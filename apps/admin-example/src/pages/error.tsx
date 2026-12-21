@@ -1,6 +1,6 @@
-import { ErrorBoundary } from '@shell/ui/antd';
-import type { ErrorComponentProps } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
+import { ErrorBoundary } from "@shell/ui/antd";
+import type { ErrorComponentProps } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 const ErrorPage = (props: ErrorComponentProps) => {
   const { error, reset } = props;
@@ -9,9 +9,9 @@ const ErrorPage = (props: ErrorComponentProps) => {
   return (
     <ErrorBoundary
       error={error}
-      errorHint={t('common.errorHint')}
+      errorHint={t("common.errorHint")}
       resetErrorBoundary={reset}
-      retryText={t('common.tryAlign')}
+      retryText={t("common.tryAlign")}
     />
   );
 };

@@ -9,6 +9,7 @@ const AppAntdProvider = (props: PropsWithChildren) => {
   const { children } = props;
 
   const { locale } = useLang();
+
   const { data: userInfo } = useUserInfoQuery();
 
   return (
