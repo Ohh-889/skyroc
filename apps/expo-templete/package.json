@@ -40,6 +40,7 @@
     "@tanstack/react-query": "catalog:core",
     "axios": "catalog:utils",
     "expo": "~57.0.15",
+    "expo-asset": "~57.0.13",
     "expo-constants": "~57.0.13",
     "expo-device": "~57.0.1",
     "expo-font": "~57.0.1",
@@ -78,6 +79,7 @@
     "uniwind": "catalog:native"
   },
   "devDependencies": {
+    "@babel/core": "7.29.0",
     "@types/react": "19.2.14",
     "dotenv-cli": "^11.0.0",
     "oxlint": "catalog:dev",

@@ -13,7 +13,6 @@ packages:
 
 strictPeerDependencies: false
 ignoreWorkspaceRootCheck: true
-shamefullyHoist: true
 linkWorkspacePackages: true
 autoInstallPeers: true
 dedupePeerDependents: true
@@ -298,3 +297,6 @@ catalogs:
   peer:
     react: 19.2.1
     react-dom: 19.2.1
+
+patchedDependencies:
+  '@shopify/react-native-skia@2.4.18': patches/@shopify__react-native-skia@2.4.18.patch

@@ -1,0 +1,72 @@
+diff --git a/lib/commonjs/external/reanimated/useVideo.js b/lib/commonjs/external/reanimated/useVideo.js
+index 6019a76dca6fc73e64019fc59fa39c15a7b70d45..d2ce4f39648ed6261463e33e0e870f8f1356554b 100644
+--- a/lib/commonjs/external/reanimated/useVideo.js
++++ b/lib/commonjs/external/reanimated/useVideo.js
+@@ -44,7 +44,7 @@ const useOption = value => {
+   "worklet";
+ 
+   // TODO: only create defaultValue is needed (via makeMutable)
+-  const defaultValue = _ReanimatedProxy.default.useSharedValue(_ReanimatedProxy.default.isSharedValue(value) ? value.value : value);
++  const defaultValue = _ReanimatedProxy.default.useSharedValue(_ReanimatedProxy.default.isSharedValue(value) ? undefined : value);
+   return _ReanimatedProxy.default.isSharedValue(value) ? value : defaultValue;
+ };
+ const disposeVideo = video => {
+@@ -94,6 +94,10 @@ const useVideo = (source, userOptions) => {
+   _ReanimatedProxy.default.useAnimatedReaction(() => seek.value, value => {
+     if (value !== null) {
+       video === null || video === void 0 || video.seek(value);
++      // Seeking from EOF does not restart the native player by itself.
++      if (!isPaused.value) {
++        video === null || video === void 0 || video.play();
++      }
+       currentTime.value = value;
+       seek.value = null;
+     }
+diff --git a/lib/module/external/reanimated/useVideo.js b/lib/module/external/reanimated/useVideo.js
+index 86669a3633dc8483c6e45cf98b43571d3c1ebba8..01f9c4fdb3abc3625d703108a64bee16b04ca91b 100644
+--- a/lib/module/external/reanimated/useVideo.js
++++ b/lib/module/external/reanimated/useVideo.js
+@@ -37,7 +37,7 @@ const useOption = value => {
+   "worklet";
+ 
+   // TODO: only create defaultValue is needed (via makeMutable)
+-  const defaultValue = Rea.useSharedValue(Rea.isSharedValue(value) ? value.value : value);
++  const defaultValue = Rea.useSharedValue(Rea.isSharedValue(value) ? undefined : value);
+   return Rea.isSharedValue(value) ? value : defaultValue;
+ };
+ const disposeVideo = video => {
+@@ -87,6 +87,10 @@ export const useVideo = (source, userOptions) => {
+   Rea.useAnimatedReaction(() => seek.value, value => {
+     if (value !== null) {
+       video === null || video === void 0 || video.seek(value);
++      // Seeking from EOF does not restart the native player by itself.
++      if (!isPaused.value) {
++        video === null || video === void 0 || video.play();
++      }
+       currentTime.value = value;
+       seek.value = null;
+     }
+diff --git a/src/external/reanimated/useVideo.ts b/src/external/reanimated/useVideo.ts
+index f1d72183866c77572090fec857a418be1591e79f..2a68fdc7d7cb33373ec5c4064a350277f6bf4dbb 100644
+--- a/src/external/reanimated/useVideo.ts
++++ b/src/external/reanimated/useVideo.ts
+@@ -52,7 +52,7 @@ const useOption = <T>(value: MaybeAnimated<T>) => {
+   "worklet";
+   // TODO: only create defaultValue is needed (via makeMutable)
+   const defaultValue = Rea.useSharedValue(
+-    Rea.isSharedValue(value) ? value.value : value
++    Rea.isSharedValue(value) ? undefined : value
+   );
+   return Rea.isSharedValue(value)
+     ? (value as SharedValue<T>)
+@@ -101,6 +101,10 @@ export const useVideo = (
+     (value) => {
+       if (value !== null) {
+         video?.seek(value);
++        // Seeking from EOF does not restart the native player by itself.
++        if (!isPaused.value) {
++          video?.play();
++        }
+         currentTime.value = value;
+         seek.value = null;
+       }
