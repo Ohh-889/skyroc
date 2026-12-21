@@ -27,7 +27,7 @@ const ADMIN_AUTO_IMPORT_OPTION_KEYS = new Set([
 
 const TSR_SPLIT_RE = /\.[tj]sx?(\?.*)?$/;
 
-export function setupAdminAutoImport(options: ResolvedSetupAdminAutoImportOptions = {}) {
+export function setupAdminAutoImport(options: ResolvedSetupAdminAutoImportOptions = {}): ReturnType<typeof AutoImport> {
   const autoImportOptions = createAutoImportOptions(options);
   const {
     dirs = ['src/components/**', 'src/config.ts'],
