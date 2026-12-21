@@ -23,7 +23,6 @@ import {
   shareVideo,
   shareWebpage
 } from '@skyroc/expo-wechat';
-import { MaxContentWidth } from '@/constants/theme';
 import { DemoHeader } from './modules/DemoHeader';
 
 /** 演示用的远程素材，换成你自己的地址即可。 缩略图故意用了一张大图，用来验证原生侧的 32KB 自动压缩。 */
@@ -501,7 +500,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     width: '100%',
-    maxWidth: MaxContentWidth,
     alignSelf: 'center'
   }
 });
