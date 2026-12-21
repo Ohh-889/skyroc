@@ -91,6 +91,13 @@ export const DEMO_ENTRY_GROUPS: DemoEntryGroup[] = [
     title: '原生能力',
     entries: [
       {
+        api: 'Reanimated · Skia 视频 · Alpha 合成',
+        href: '/demo/pet',
+        icon: 'dog-side',
+        subtitle: '动态宠物、漂浮气泡、深浅色切换与前后遮挡',
+        title: '动态宠物'
+      },
+      {
         api: 'openMapLink · canOpenURL 探测 · showActionSheet',
         href: '/demo/map',
         icon: 'map-marker-radius-outline',
