@@ -135,6 +135,9 @@
   "oxc.enable": true,
   "oxc.enable.oxfmt": true,
   "oxc.enable.oxlint": true,
+  // 显式写出来，避免在 *.code-workspace 里作为 root 文件夹打开时继承到 ../../ 的路径
+  "oxc.configPath": ".oxlintrc.json",
+  "oxc.fmt.configPath": ".oxfmtrc.json",
   "prettier.enable": false,
 
   // extensions
@@ -253,8 +256,7 @@
   "typescript.tsserver.exclude": ["**/node_modules", "**/dist", "**/.turbo", "**/.next", "**/coverage"],
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsserver.maxMemory": 4096,
-  // 详细日志会持续写入几十 MB 文件并明显拖慢 tsserver，只在排查问题时临时打开
-  "js/ts.tsserver.log": "off",
+
   // 关闭 @types 自动获取，monorepo 里依赖已由 pnpm 管理，避免额外的解析开销
   "js/ts.tsserver.automaticTypeAcquisition.enabled": false,
 
