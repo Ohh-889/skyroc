@@ -44,32 +44,33 @@ function buildAntdMainPalette(name: string) {
   };
 }
 /**
- * Create color palette with semantic color variables for a single color
- *
- * 调色板阶层设计： - 50-200: 浅色区（背景、填充、装饰性边框） - 300-400: 过渡区（交互反馈、次要状态） - 500: 主色区（默认按钮、链接、图标） - 600-700: 深色区（激活状态、强调） -
- * 800-950: 极深区（深色模式适配） 语义化颜色映射： - bg (50): 背景色 - 极浅，不干扰内容 - bg-hover (100): 背景悬停色 - border (200): 边框色 - 可见但不抢眼 -
- * border-hover (300): 边框悬停色 - hover (400): 悬停色 - 比主色浅，表示"即将激活" - text (500): 文字色 - 使用主色 - active (600): 激活色 -
- * 比主色深，表示"已被按下" - text-active (700): 文字激活色
- *
- * @param name - Color name (e.g., 'primary', 'success')
+ * 功能色语义别名跟随主题 token；数字色阶与浅色别名保持固定明度。
+ * 预设色没有语义 token，继续使用色阶变量。
  */
 function createColorsPalette(name: string) {
   const colors = buildAntdMainPalette(name);
+
+  const isFunctionalColor = ['primary', 'info', 'success', 'warning', 'error'].includes(name);
+
+  function semanticColor(suffix: string, shade: number) {
+    return isFunctionalColor ? `var(--color-${name}-${suffix})` : `var(--${name}-${shade})`;
+  }
+
   return {
     ...colors,
     DEFAULT: `var(--${name})`,
 
     // 背景相关
-    bg: `var(--${name}-50)`,
-    'bg-hover': `var(--${name}-100)`,
+    bg: semanticColor('bg', 50),
+    'bg-hover': semanticColor('bg-hover', 100),
 
     // 边框相关
-    border: `var(--${name}-200)`,
-    'border-hover': `var(--${name}-300)`,
+    border: semanticColor('border', 200),
+    'border-hover': semanticColor('border-hover', 300),
 
     // 交互状态
-    hover: `var(--${name}-400)`,
-    active: `var(--${name}-600)`,
+    hover: semanticColor('hover', 400),
+    active: semanticColor('active', 600),
 
     // 语义别名，色值由浅到深：lightest(50) → lighter(100) → light(200)
     lightest: `var(--${name}-50)`, // 50 - 最浅
@@ -77,9 +78,9 @@ function createColorsPalette(name: string) {
     light: `var(--${name}-200)`, // 200 - 稍浅
 
     // 文字相关
-    text: `var(--${name}-500)`,
-    'text-hover': `var(--${name}-400)`,
-    'text-active': `var(--${name}-700)`
+    text: semanticColor('text', 500),
+    'text-hover': semanticColor('text-hover', 400),
+    'text-active': semanticColor('text-active', 700)
   };
 }
 
