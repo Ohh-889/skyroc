@@ -38,6 +38,8 @@ Web Admin、Web UI、React Native / Expo 组件库和 Expo 业务模板都已经
 | **Web UI 文档**     | Web 组件 API 与设计系统      | [web-ui-docs.skyroc.me](https://web-ui-docs.skyroc.me/) |
 | **Native UI 文档**  | Native 组件 API 与真实 Demo  | [native-ui.skyroc.me](https://native-ui.skyroc.me/)     |
 
+[The Evolution of Skyroc](./EVOLUTION.md) · [Skyroc 的版本演进](./EVOLUTION_ZH.md) 记录每个主版本的设计思路，以及各次版本新增了什么、为什么要加。
+
 <details>
 <summary><strong>历史版本与文档</strong></summary>
 
