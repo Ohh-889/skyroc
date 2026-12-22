@@ -8,7 +8,7 @@
 
 从中后台应用到 Web / Native UI，再到请求、状态、日志与工程工具，能力全部沉淀为边界清晰的 workspace 包。
 
-[在线预览](https://admin.skyroc.me/) · [项目文档](https://project-docs.skyroc.me/) · [Admin 文档](https://admin-docs.skyroc.me/) · [Web UI 文档](https://web-ui-docs.skyroc.me/) · [Native UI 文档](https://native-ui.skyroc.me/) · [GitHub](https://github.com/Ohh-889/skyroc) · [Gitee](https://gitee.com/sjgk_dl/skyroc)
+[在线预览](https://admin.skyroc.me/) · [项目文档](https://project-docs.skyroc.me/) · [版本演进](./EVOLUTION.md) · [Admin 文档](https://admin-docs.skyroc.me/) · [Web UI 文档](https://web-ui-docs.skyroc.me/) · [Native UI 文档](https://native-ui.skyroc.me/) · [GitHub](https://github.com/Ohh-889/skyroc) · [Gitee](https://gitee.com/sjgk_dl/skyroc)
 
 <p align="center"><a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.2-149ECA?logo=react&amp;logoColor=white" alt="React" height="20" /></a> <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript" height="20" /></a> <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8.0-646CFF?logo=vite&amp;logoColor=white" alt="Vite" height="20" /></a> <a href="https://expo.dev/"><img src="https://img.shields.io/badge/Expo-SDK_57-000020?logo=expo&amp;logoColor=white" alt="Expo" height="20" /></a> <a href="https://pnpm.io/"><img src="https://img.shields.io/badge/pnpm-10.4-F69220?logo=pnpm&amp;logoColor=white" alt="pnpm" height="20" /></a> <a href="https://turbo.build/"><img src="https://img.shields.io/badge/Turborepo-2.7-EF4444?logo=turborepo&amp;logoColor=white" alt="Turborepo" height="20" /></a></p>
 
@@ -28,6 +28,14 @@
 
 Web Admin、Web UI、React Native / Expo 组件库和 Expo 业务模板都已经落地；小程序目录仍作为后续扩展预留。
 
+## 📖 Skyroc 的版本演进
+
+最早，我只是想把喜欢的 Soybean Admin 用 React 重写一遍，顺便练练手。没想到，光是「进入页面前怎么检查权限」这个问题，就让我从 v0 一直琢磨到了 v3。
+
+为什么后来删掉了自己写的路由库？原本打算换用 Zustand，最后又为什么选了 Jotai？我按版本写下了这些决定背后的取舍，也聊了聊对 v4 的设想。
+
+**[阅读完整故事（英文）→](./EVOLUTION.md)** · [简体中文](./EVOLUTION_ZH.md)
+
 ## 🚀 在线体验与文档
 
 | 内容                | 说明                         | 入口                                                    |
@@ -37,8 +45,6 @@ Web Admin、Web UI、React Native / Expo 组件库和 Expo 业务模板都已经
 | **Admin 文档**      | 路由、菜单、权限、请求与主题 | [admin-docs.skyroc.me](https://admin-docs.skyroc.me/)   |
 | **Web UI 文档**     | Web 组件 API 与设计系统      | [web-ui-docs.skyroc.me](https://web-ui-docs.skyroc.me/) |
 | **Native UI 文档**  | Native 组件 API 与真实 Demo  | [native-ui.skyroc.me](https://native-ui.skyroc.me/)     |
-
-[The Evolution of Skyroc](./EVOLUTION.md) · [Skyroc 的版本演进](./EVOLUTION_ZH.md) 记录每个主版本的设计思路，以及各次版本新增了什么、为什么要加。
 
 <details>
 <summary><strong>历史版本与文档</strong></summary>
