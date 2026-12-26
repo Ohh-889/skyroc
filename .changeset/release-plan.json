@@ -7,19 +7,19 @@
           "type": "minor"
         }
       ],
-      "summary": "Migrated Accordion to Radix subpath imports and added usage guides in English and Chinese. <!-- zh-CN: Accordion 改用 Radix 子路径导入，并新增中英文使用指南。 -->",
-      "id": "web-ui-accordion"
+      "summary": "Migrated Alert to `radix-ui/slot`, positioned the close button according to text direction, and added usage guides in English and Chinese. <!-- zh-CN: Alert 改用 `radix-ui/slot`，关闭按钮的位置可随文字方向自动调整，并新增中英文使用指南。 -->",
+      "id": "web-ui-alert"
     }
   ],
   "releases": [
     {
       "name": "@skyroc/web-ui",
       "type": "minor",
-      "oldVersion": "0.2.2",
+      "oldVersion": "0.3.0",
       "changesets": [
-        "web-ui-accordion"
+        "web-ui-alert"
       ],
-      "newVersion": "0.3.0"
+      "newVersion": "0.4.0"
     },
     {
       "name": "skyroc-admin",
