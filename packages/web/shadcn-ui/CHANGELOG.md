@@ -1,5 +1,11 @@
 # @skyroc/web-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 2f55311: Migrated Accordion to Radix subpath imports and added usage guides in English and Chinese.
+
 ## 0.2.2
 
 ### Patch Changes
