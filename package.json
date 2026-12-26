@@ -79,6 +79,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
+      "version": "11.24.0",
       "onFail": "error"
     }
   },
