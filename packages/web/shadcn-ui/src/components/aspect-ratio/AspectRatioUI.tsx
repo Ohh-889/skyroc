@@ -1,7 +1,7 @@
 'use client';
 
-import { Root } from '@radix-ui/react-aspect-ratio';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/aspect-ratio';
 import React from 'react';
 import type { AspectRatioProps } from './types';
 

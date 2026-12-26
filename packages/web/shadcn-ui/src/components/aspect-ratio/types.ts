@@ -1,4 +1,4 @@
-import type { AspectRatioProps as _AspectRatioProps } from '@radix-ui/react-aspect-ratio';
+import type { AspectRatioProps as _AspectRatioProps } from 'radix-ui/aspect-ratio';
 import type { StyledComponentProps } from '../../types/shared';
 
 /**
