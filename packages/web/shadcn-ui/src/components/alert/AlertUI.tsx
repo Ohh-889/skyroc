@@ -1,7 +1,7 @@
 'use client';
 
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef } from 'react';
 import { alertVariants } from './alert-variants';
 import AlertDescription from './AlertDescription';
