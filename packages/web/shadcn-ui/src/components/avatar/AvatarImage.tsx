@@ -1,5 +1,5 @@
-import { Image } from '@radix-ui/react-avatar';
 import { cn } from '@skyroc/utils';
+import { Image } from 'radix-ui/avatar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { avatarVariants } from './avatar-variants';

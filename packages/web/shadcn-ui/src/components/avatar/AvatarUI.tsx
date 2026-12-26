@@ -1,35 +1,50 @@
 'use client';
 
-import type { Image } from '@radix-ui/react-avatar';
+import type { Root } from 'radix-ui/avatar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
+import AvatarBadge from './AvatarBadge';
 import AvatarFallback from './AvatarFallback';
 import AvatarImage from './AvatarImage';
 import AvatarRoot from './AvatarRoot';
 import type { AvatarProps } from './types';
 
-const Avatar = forwardRef<ComponentRef<typeof Image>, AvatarProps>((props, ref) => {
-  const { className, classNames, delayMs, fallback, fallbackProps, rootProps, size, ...rest } = props;
+const Avatar = forwardRef<ComponentRef<typeof Root>, AvatarProps>((props, ref) => {
+  const { alt, badge, badgeProps, className, classNames, delayMs, fallback, fallbackProps, rootProps, size, ...rest } =
+    props;
 
   return (
     <AvatarRoot
-      className={classNames?.root}
+      className={className || classNames?.root}
+      ref={ref}
       size={size}
       {...rootProps}
     >
       <AvatarImage
-        className={className || classNames?.image}
-        ref={ref}
+        alt={alt}
+        className={classNames?.image}
         {...rest}
       />
 
+      {/* 图片未加载时 img 不在页面中，由回退内容承担 alt 的语义 */}
       <AvatarFallback
+        aria-label={alt || undefined}
         className={classNames?.fallback}
         delayMs={delayMs}
+        role={alt ? 'img' : undefined}
         {...fallbackProps}
       >
         {fallback}
       </AvatarFallback>
+
+      {badge ? (
+        <AvatarBadge
+          className={classNames?.badge}
+          {...badgeProps}
+        >
+          {badge === true ? null : badge}
+        </AvatarBadge>
+      ) : null}
     </AvatarRoot>
   );
 });
