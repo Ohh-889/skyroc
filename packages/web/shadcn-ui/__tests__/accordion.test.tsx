@@ -3,12 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { Accordion } from '../src/preset/accordion';
 import { render, screen, setupUser } from './helpers/render';
 
+// Radix 新版只在展开时才给 trigger 输出 aria-controls，所以按所在 item 查找内容区
 function getControlledContent(trigger: HTMLElement) {
-  const contentId = trigger.getAttribute('aria-controls');
+  const content = trigger.closest('[data-slot="accordion-item"]')?.querySelector('[data-slot="accordion-content"]');
 
-  expect(contentId).toBeTruthy();
+  expect(content).toBeTruthy();
 
-  return document.getElementById(contentId!)!;
+  return content as HTMLElement;
 }
 
 describe('Accordion', () => {
@@ -38,6 +39,7 @@ describe('Accordion', () => {
 
     expect(accountTrigger).toHaveAttribute('data-state', 'open');
     expect(accountContent).toHaveAttribute('data-state', 'open');
+    expect(accountTrigger).toHaveAttribute('aria-controls', accountContent.id);
     expect(screen.getByText('Account details')).toBeInTheDocument();
     expect(onValueChange).toHaveBeenLastCalledWith('account');
 

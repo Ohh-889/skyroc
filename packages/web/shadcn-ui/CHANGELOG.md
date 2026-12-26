@@ -1,5 +1,11 @@
 # @skyroc/web-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 5fbdfab: Migrated Accordion to Radix subpath imports and added usage guides in English and Chinese.
+
 ## 0.2.2
 
 ### Patch Changes
@@ -11,10 +17,14 @@
 
 ### Patch Changes
 
-- d5f4596: 支持自定义单选卡片内容
+- d5f4596: Added support for custom radio card content.
 
 ## 0.2.0
 
 ### Minor Changes
 
-- e3aeccc: 1.支持最小单位的引入css 可以借助@skyroc/tailwind-plugin 自定义预设主题色 2.提升密码显隐按钮可访问性 3.修正消息提示的内容宽度与定位4.导出表单控件组件
+- e3aeccc:
+  - Added support for granular CSS imports and customizable theme color presets via `@skyroc/tailwind-plugin`.
+  - Improved accessibility of the password visibility toggle.
+  - Fixed the content width and positioning of message notifications.
+  - Exported form control components.
