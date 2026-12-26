@@ -1,5 +1,11 @@
 # @skyroc/web-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- d834d5e: Migrated Alert to `radix-ui/slot`, positioned the close button according to text direction, and added usage guides in English and Chinese.
+
 ## 0.3.0
 
 ### Minor Changes
