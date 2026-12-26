@@ -2,8 +2,8 @@
 
 import { type ComponentRef, forwardRef } from 'react';
 import type { Content } from 'vaul';
-import { Root as _Root } from 'vaul';
-import { DialogFooter, DialogHeader, DialogTrigger } from '../dialog';
+import { Drawer, Root as _Root } from 'vaul';
+import { DialogFooter, DialogHeader } from '../dialog';
 import BottomSheetClose from './BottomSheetClose';
 import BottomSheetContent from './BottomSheetContent';
 import BottomSheetDescription from './BottomSheetDescription';
@@ -34,7 +34,7 @@ const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>
       shouldScaleBackground={shouldScaleBackground}
       {...props}
     >
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>
 
       <BottomSheetContent
         classNames={classNames}
