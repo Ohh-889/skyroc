@@ -92,6 +92,37 @@ Set `size` on the group and it applies to every avatar and the count. An avatar'
 </AvatarGroup>
 ```
 
+To show everyone, make the count a button with `asChild` and use it as a `Popover` trigger. Avatars inside the popover also inherit the group's `size`; set their own `size` to change it.
+
+```tsx
+<AvatarGroup>
+  {users.slice(0, 4).map(user => (
+    <Avatar
+      alt={user.name}
+      fallback={user.name.slice(0, 2)}
+      key={user.name}
+      src={user.src}
+    />
+  ))}
+
+  <Popover
+    title="All members"
+    trigger={
+      <AvatarGroupCount asChild>
+        <button
+          aria-label={`View all ${users.length} members`}
+          type="button"
+        >
+          +{users.length - 4}
+        </button>
+      </AvatarGroupCount>
+    }
+  >
+    {/* Full list */}
+  </Popover>
+</AvatarGroup>
+```
+
 ### Styling
 
 Each part is rounded separately, so change the radius on all of them.
@@ -157,6 +188,8 @@ All parts accept `className` and the native attributes of their element. `size` 
 | `AvatarBadge`      | `span`  | Yes    | Badge in the bottom-right corner                            |
 | `AvatarGroup`      | `div`   | Yes    | Stacks avatars with an overlap and a ring around each       |
 | `AvatarGroupCount` | `div`   | Yes    | Circle at the end of a group showing how many are not shown |
+
+`AvatarGroupCount` also accepts `asChild` to render as its child element, such as a `button`.
 
 ### classNames slots
 

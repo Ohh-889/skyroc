@@ -1,13 +1,16 @@
 'use client';
 
 import { cn } from '@skyroc/utils';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef } from 'react';
 import { avatarVariants } from './avatar-variants';
 import { useAvatarSize } from './AvatarSizeContext';
 import type { AvatarGroupCountProps } from './types';
 
 const AvatarGroupCount = forwardRef<HTMLDivElement, AvatarGroupCountProps>((props, ref) => {
-  const { className, size: sizeProp, ...rest } = props;
+  const { asChild, className, size: sizeProp, ...rest } = props;
+
+  const Comp = asChild ? Slot : 'div';
 
   const contextSize = useAvatarSize();
 
@@ -18,7 +21,7 @@ const AvatarGroupCount = forwardRef<HTMLDivElement, AvatarGroupCountProps>((prop
   const mergedCls = cn(groupCount(), className);
 
   return (
-    <div
+    <Comp
       {...rest}
       className={mergedCls}
       data-slot="avatar-group-count"

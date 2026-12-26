@@ -11,8 +11,12 @@ export const avatarVariants = tv({
     ],
     fallback: 'flex justify-center items-center size-full rounded-full bg-muted font-medium',
     group: 'flex rtl:space-x-reverse [&>*]:ring-2 [&>*]:ring-background',
-    groupCount:
+    groupCount: [
       'relative flex shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground font-medium',
+      // 通过 asChild 渲染为按钮或链接时的交互样式
+      '[&:is(a,button)]:cursor-pointer [&:is(a,button)]:transition-colors [&:is(a,button)]:hover:text-foreground',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+    ],
     image: 'aspect-square size-full rounded-full object-cover',
     // 不加 overflow-hidden：圆形裁切交给 image / fallback 自身的 rounded-full，否则右下角的 badge 会被裁掉
     root: 'relative flex shrink-0 rounded-full'

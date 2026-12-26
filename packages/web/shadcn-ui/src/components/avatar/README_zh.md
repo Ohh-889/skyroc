@@ -92,6 +92,37 @@ const Demo = () => (
 </AvatarGroup>
 ```
 
+需要查看全部成员时，用 `asChild` 把数量标记渲染为按钮，并作为 `Popover` 的触发器。弹窗内的头像同样会继承头像组的 `size`，需要其他尺寸时请单独设置。
+
+```tsx
+<AvatarGroup>
+  {users.slice(0, 4).map(user => (
+    <Avatar
+      alt={user.name}
+      fallback={user.name.slice(0, 2)}
+      key={user.name}
+      src={user.src}
+    />
+  ))}
+
+  <Popover
+    title="全部成员"
+    trigger={
+      <AvatarGroupCount asChild>
+        <button
+          aria-label={`查看全部 ${users.length} 位成员`}
+          type="button"
+        >
+          +{users.length - 4}
+        </button>
+      </AvatarGroupCount>
+    }
+  >
+    {/* 完整名单 */}
+  </Popover>
+</AvatarGroup>
+```
+
 ### 自定义样式
 
 各部分的圆角是分别设置的，修改圆角时需要一起改。
@@ -157,6 +188,8 @@ const Demo = () => (
 | `AvatarBadge`      | `span` | 是     | 右下角标记                             |
 | `AvatarGroup`      | `div`  | 是     | 叠放头像，并为每个头像添加描边         |
 | `AvatarGroupCount` | `div`  | 是     | 头像组末尾的圆形标记，显示未展示的人数 |
+
+`AvatarGroupCount` 还支持 `asChild`，可渲染为子元素，如 `button`。
 
 ### classNames 插槽
 

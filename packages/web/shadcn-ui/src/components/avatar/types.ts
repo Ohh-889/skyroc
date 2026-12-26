@@ -48,7 +48,10 @@ export type AvatarBadgeProps = HTMLComponentProps<'span'>;
 export type AvatarGroupProps = HTMLComponentProps<'div'>;
 
 /** Props for the avatar group count component. A circle at the end of an avatar group showing how many are hidden. */
-export type AvatarGroupCountProps = HTMLComponentProps<'div'>;
+export interface AvatarGroupCountProps extends HTMLComponentProps<'div'> {
+  /** Render as the child element instead of a `div`, such as a `button` that opens the full list. */
+  asChild?: boolean;
+}
 
 /**
  * Props for the main Avatar component. Combines image and fallback content for displaying user avatars with graceful
