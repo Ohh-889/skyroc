@@ -1,7 +1,7 @@
-import { Trigger } from '@radix-ui/react-accordion';
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { ChevronDown } from 'lucide-react';
+import { Trigger } from 'radix-ui/accordion';
+import { Slot } from 'radix-ui/slot';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { accordionVariants } from './accordion-variants';

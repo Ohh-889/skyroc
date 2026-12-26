@@ -16,7 +16,7 @@ export const accordionVariants = tv({
       `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary`,
       `hover:underline [&[data-state=open]>.trigger-icon]:rotate-180`
     ],
-    triggerIcon: `trigger-icon ml-auto shrink-0 text-muted-foreground transition-transform duration-200`,
+    triggerIcon: `trigger-icon ms-auto shrink-0 text-muted-foreground transition-transform duration-200`,
     triggerLeadingIcon: `shrink-0`
   },
   variants: {

@@ -1,5 +1,5 @@
-import { Header } from '@radix-ui/react-accordion';
 import { cn } from '@skyroc/utils';
+import { Header } from 'radix-ui/accordion';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { accordionVariants } from './accordion-variants';
