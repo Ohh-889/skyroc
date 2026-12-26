@@ -1,3 +1,5 @@
-export { Arrow } from '@radix-ui/react-arrow';
+import { Arrow as ArrowPrimitive } from 'radix-ui/internal';
 
-export type { ArrowProps } from '@radix-ui/react-arrow';
+export const Arrow = ArrowPrimitive.Arrow;
+
+export type ArrowProps = ArrowPrimitive.ArrowProps;
