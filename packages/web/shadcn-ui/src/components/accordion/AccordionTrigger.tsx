@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Trigger } from 'radix-ui/accordion';
 import { Slot } from 'radix-ui/slot';
 import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import { forwardRef, isValidElement } from 'react';
 import { accordionVariants } from './accordion-variants';
 import type { AccordionTriggerProps } from './types';
 
@@ -18,6 +18,8 @@ const AccordionTrigger = forwardRef<ComponentRef<typeof Trigger>, AccordionTrigg
 
   const iconCls = cn(triggerIcon(), classNames?.triggerIcon);
 
+  const iconNode = icon || <ChevronDown />;
+
   return (
     <Trigger
       className={mergedCls}
@@ -25,10 +27,12 @@ const AccordionTrigger = forwardRef<ComponentRef<typeof Trigger>, AccordionTrigg
       ref={ref}
       {...rest}
     >
-      <Slot className={leadingIcon}>{leading}</Slot>
+      {leading ? (
+        <Slot className={leadingIcon}>{isValidElement(leading) ? leading : <span>{leading}</span>}</Slot>
+      ) : null}
       {children}
       {trailing}
-      <Slot className={iconCls}>{icon || <ChevronDown />}</Slot>
+      <Slot className={iconCls}>{isValidElement(iconNode) ? iconNode : <span>{iconNode}</span>}</Slot>
     </Trigger>
   );
 });

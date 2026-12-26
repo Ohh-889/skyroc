@@ -64,8 +64,8 @@ export type AccordionProps<T extends AccordionItemData = AccordionItemData> = Ac
   contentProps?: AccordionContentProps;
   /** Props for the accordion header component. */
   headerProps?: AccordionHeaderProps;
-  /** Props for the accordion item component. */
-  itemProps?: AccordionItemProps;
+  /** Props for the accordion item component. `value` always comes from `items`. */
+  itemProps?: Omit<AccordionItemProps, 'value'>;
   /** Array of accordion items to render. Each item should have a unique `value` property. */
   items: T[];
   /** Size variant for the accordion (affects spacing and typography). */

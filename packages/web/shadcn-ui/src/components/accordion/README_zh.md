@@ -122,25 +122,25 @@ const [value, setValue] = useState<string[]>([]);
 
 同时支持 Radix Accordion Root 的其他属性。
 
-| 属性              | 类型                                              | 默认值            | 说明                                               |
-| ----------------- | ------------------------------------------------- | ----------------- | -------------------------------------------------- |
-| `items`           | `AccordionItemData[]`                             | 必填              | 要渲染的条目列表                                   |
-| `type`            | `'single' \| 'multiple'`                          | 必填              | 选择模式                                           |
-| `collapsible`     | `boolean`                                         | `false`           | 是否允许收起已展开的面板，仅 `single` 模式可用     |
-| `value`           | `string \| string[]`                              | -                 | 当前展开的面板（受控）                             |
-| `defaultValue`    | `string \| string[]`                              | -                 | 初始展开的面板（非受控）                           |
-| `onValueChange`   | `(value: string) => void \| (value: string[]) => void` | -            | 展开的面板变化时触发                               |
-| `disabled`        | `boolean`                                         | `false`           | 禁用整个手风琴                                     |
-| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`   | `'md'`            | 触发器与内容区的间距                               |
-| `className`       | `ClassValue`                                      | -                 | 根元素 class，与 `classNames.root` 同时设置时取代后者 |
-| `classNames`      | `AccordionClassNames`                             | -                 | 各 slot 的 class                                   |
-| `triggerIcon`     | `ReactNode`                                       | `<ChevronDown />` | 所有触发器的展开图标                               |
-| `triggerLeading`  | `ReactNode`                                       | -                 | 标题前的默认内容                                   |
-| `triggerTrailing` | `ReactNode`                                       | -                 | 标题后的默认内容                                   |
-| `headerProps`     | `AccordionHeaderProps`                            | -                 | 传给每个 Header 的属性                             |
-| `triggerProps`    | `AccordionTriggerProps`                           | -                 | 传给每个 Trigger 的属性                            |
-| `contentProps`    | `AccordionContentProps`                           | -                 | 传给每个 Content 的属性                            |
-| `itemProps`       | `AccordionItemProps`                              | -                 | 传给每个 Item 的属性，见[注意事项](#注意事项)      |
+| 属性              | 类型                                                   | 默认值            | 说明                                                  |
+| ----------------- | ------------------------------------------------------ | ----------------- | ----------------------------------------------------- |
+| `items`           | `AccordionItemData[]`                                  | 必填              | 要渲染的条目列表                                      |
+| `type`            | `'single' \| 'multiple'`                               | 必填              | 选择模式                                              |
+| `collapsible`     | `boolean`                                              | `false`           | 是否允许收起已展开的面板，仅 `single` 模式可用        |
+| `value`           | `string \| string[]`                                   | -                 | 当前展开的面板（受控）                                |
+| `defaultValue`    | `string \| string[]`                                   | -                 | 初始展开的面板（非受控）                              |
+| `onValueChange`   | `(value: string) => void \| (value: string[]) => void` | -                 | 展开的面板变化时触发                                  |
+| `disabled`        | `boolean`                                              | `false`           | 禁用整个手风琴                                        |
+| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`        | `'md'`            | 字号与间距                                            |
+| `className`       | `ClassValue`                                           | -                 | 根元素 class，与 `classNames.root` 同时设置时取代后者 |
+| `classNames`      | `AccordionClassNames`                                  | -                 | 各 slot 的 class                                      |
+| `triggerIcon`     | `ReactNode`                                            | `<ChevronDown />` | 所有触发器的展开图标                                  |
+| `triggerLeading`  | `ReactNode`                                            | -                 | 标题前的默认内容                                      |
+| `triggerTrailing` | `ReactNode`                                            | -                 | 标题后的默认内容                                      |
+| `headerProps`     | `AccordionHeaderProps`                                 | -                 | 传给每个 Header 的属性                                |
+| `triggerProps`    | `AccordionTriggerProps`                                | -                 | 传给每个 Trigger 的属性                               |
+| `contentProps`    | `AccordionContentProps`                                | -                 | 传给每个 Content 的属性                               |
+| `itemProps`       | `Omit<AccordionItemProps, 'value'>`                    | -                 | 传给每个 Item 的属性                                  |
 
 ### AccordionItemData
 
@@ -155,19 +155,17 @@ const [value, setValue] = useState<string[]>([]);
 
 ### classNames 插槽
 
-| Slot                 | 对应元素                 |
-| -------------------- | ------------------------ |
-| `root`               | 最外层容器               |
-| `item`               | 每个条目，默认带下边框   |
-| `header`             | 触发器的外层容器         |
-| `trigger`            | 可点击的按钮             |
-| `triggerLeadingIcon` | 标题前的元素             |
-| `triggerIcon`        | 展开图标                 |
-| `content`            | 可折叠的内容区           |
+| Slot                 | 对应元素               |
+| -------------------- | ---------------------- |
+| `root`               | 最外层容器             |
+| `item`               | 每个条目，默认带下边框 |
+| `header`             | 触发器的外层容器       |
+| `trigger`            | 可点击的按钮           |
+| `triggerLeadingIcon` | 标题前的元素           |
+| `triggerIcon`        | 展开图标               |
+| `content`            | 可折叠的内容区         |
 
 ## 注意事项
 
-- `leading`、`triggerLeading` 和 `triggerIcon` 必须是**单个 React 元素**。它们通过 Radix `Slot` 渲染，传入纯文本或多个节点会抛出错误，文本请用 `<span>` 包裹。`trailing` 没有此限制。
-- `Accordion` 的 `size` 只影响间距，不影响字号，因为它没有传给 Root。需要调整字号时，可设置 `className="text-base"` 等 class，或自行组合各部分并把 `size` 传给 `AccordionRoot`。
-- `itemProps` 最后展开，其中的 `value` 和 `disabled` 会覆盖每个条目自身的值。而它的类型又要求必填 `value`，传入后所有条目的值会相同。设置样式请优先使用 `classNames.item`。
+- `itemProps.disabled` 会覆盖每个条目自身的 `disabled`。
 - `headerProps`、`triggerProps`、`contentProps`、`itemProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。

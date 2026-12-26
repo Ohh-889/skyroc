@@ -31,6 +31,7 @@ const AccordionUI = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props
     <AccordionRoot
       className={className || classNames?.root}
       ref={ref}
+      size={size}
       {...rest}
     >
       {items.map(item => (
