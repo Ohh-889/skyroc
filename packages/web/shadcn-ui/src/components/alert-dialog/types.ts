@@ -5,7 +5,7 @@ import type {
   AlertDialogPortalProps as _AlertDialogPortalProps,
   AlertDialogProps as _AlertDialogProps,
   AlertDialogTitleProps as _AlertDialogTitleProps
-} from '@radix-ui/react-alert-dialog';
+} from 'radix-ui/alert-dialog';
 import type { ClassValue, HTMLComponentProps, StyledComponentProps, ThemeColor } from '../../types/shared';
 import type { ButtonProps } from '../button';
 import type { DialogSlots } from './alert-dialog-variants';
@@ -16,7 +16,7 @@ import type { DialogSlots } from './alert-dialog-variants';
  */
 export type AlertDialogClassNames = Partial<Record<DialogSlots, ClassValue>> & {
   /** Class names for the icon element within the alert dialog. */
-  icon?: string;
+  icon?: ClassValue;
 };
 
 /**
@@ -40,6 +40,18 @@ export type AlertDialogFooterProps = HTMLComponentProps<'div'>;
 /** Props for the alert dialog header component. Container for title, icon, and other header content. */
 export type AlertDialogHeaderProps = HTMLComponentProps<'div'>;
 
+/**
+ * Props for the alert dialog media component. A tinted box above the title for a large icon or illustration.
+ *
+ * @example
+ *   ```jsx
+ *   <AlertDialogMedia>
+ *     <TrashIcon />
+ *   </AlertDialogMedia>;
+ *   ```;
+ */
+export type AlertDialogMediaProps = HTMLComponentProps<'div'>;
+
 /** Props for the alert dialog overlay component. Semi-transparent backdrop that appears behind the alert dialog. */
 export interface AlertDialogOverlayProps extends StyledComponentProps<_AlertDialogOverlayProps> {}
 
@@ -57,9 +69,8 @@ export interface AlertDialogTitleProps extends StyledComponentProps<_AlertDialog
  *     title="Confirm Deletion"
  *     description="This action cannot be undone."
  *     icon={<TrashIcon />}
- *   >
- *     <Button>Delete</Button>
- *   </AlertDialog>;
+ *     trigger={<Button>Delete</Button>}
+ *   />;
  *   ```;
  */
 export type AlertDialogProps = StyledComponentProps<_AlertDialogProps> &
@@ -94,6 +105,13 @@ export type AlertDialogProps = StyledComponentProps<_AlertDialogProps> &
     headerProps?: AlertDialogHeaderProps;
     /** Icon or visual element displayed at the top of the alert dialog. */
     icon?: React.ReactNode;
+    /**
+     * Large icon or illustration rendered in a tinted box above the title. Unlike `icon`, which sits inline with the
+     * title, this gives the visual its own block.
+     */
+    media?: React.ReactNode;
+    /** Props for the alert dialog media component. */
+    mediaProps?: AlertDialogMediaProps;
     /** Props for the OK button. */
     okButtonProps?: ButtonProps;
     /** Text of the OK button. Default is "OK". */
@@ -112,6 +130,6 @@ export type AlertDialogProps = StyledComponentProps<_AlertDialogProps> &
     titleProps?: AlertDialogTitleProps;
     /** Element that triggers the alert dialog to open when clicked. */
     trigger?: React.ReactNode;
-    /** The alert type which determines styling (destructive, info, success, or warning). */
+    /** The alert type which determines the built-in icon (destructive, info, success, or warning). */
     type?: AlertType;
   };

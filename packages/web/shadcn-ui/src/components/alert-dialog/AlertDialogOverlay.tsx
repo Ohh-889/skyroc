@@ -1,5 +1,5 @@
-import { Overlay } from '@radix-ui/react-alert-dialog';
 import { cn } from '@skyroc/utils';
+import { Overlay } from 'radix-ui/alert-dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { dialogVariants } from './alert-dialog-variants';
