@@ -2,7 +2,7 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
+import { forwardRef, isValidElement } from 'react';
 import { alertVariants } from './alert-variants';
 import AlertDescription from './AlertDescription';
 import AlertRoot from './AlertRoot';
@@ -42,7 +42,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
       ref={ref}
     >
       {leading}
-      <Slot className={mergedCls}>{icon}</Slot>
+      {icon ? <Slot className={mergedCls}>{isValidElement(icon) ? icon : <span>{icon}</span>}</Slot> : null}
 
       <AlertWrapper
         className={classNames?.wrapper}

@@ -27,13 +27,13 @@ const Demo = () => (
 
 ### 变体
 
-| 变体      | 外观                                       |
-| --------- | ------------------------------------------ |
-| `solid`   | 以主题色填充背景                           |
+| 变体      | 外观                                         |
+| --------- | -------------------------------------------- |
+| `solid`   | 以主题色填充背景                             |
 | `pure`    | 页面背景色，中性边框与文字，仅图标使用主题色 |
-| `outline` | 页面背景色，主题色边框与文字               |
-| `soft`    | 淡色背景，无边框                           |
-| `ghost`   | 淡色背景，主题色边框（默认）               |
+| `outline` | 页面背景色，主题色边框与文字                 |
+| `soft`    | 淡色背景，无边框                             |
+| `ghost`   | 淡色背景，主题色边框（默认）                 |
 
 ### 关闭
 
@@ -106,22 +106,22 @@ const Demo = () => {
 
 同时支持原生 `div` 的属性。
 
-| 属性               | 类型                                                                                                         | 默认值      | 说明                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ | ----------- | ----------------------------------------------------- |
-| `color`            | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'`       | `'primary'` | 主题颜色                                              |
-| `variant`          | `'solid' \| 'pure' \| 'outline' \| 'soft' \| 'ghost'`                                                        | `'ghost'`   | 视觉样式                                              |
-| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                              | `'md'`      | 字号与间距                                            |
-| `title`            | `ReactNode`                                                                                                  | -           | 标题                                                  |
-| `description`      | `ReactNode`                                                                                                  | -           | 标题下方的描述                                        |
-| `children`         | `ReactNode`                                                                                                  | -           | 描述下方的额外内容                                    |
-| `icon`             | `ReactNode`                                                                                                  | -           | 内容前的图标                                          |
-| `leading`          | `ReactNode`                                                                                                  | -           | 图标之前的内容                                        |
-| `trailing`         | `ReactNode`                                                                                                  | -           | 末尾的内容，如关闭按钮                                |
-| `className`        | `ClassValue`                                                                                                 | -           | 根元素 class，与 `classNames.root` 同时设置时取代后者 |
-| `classNames`       | `AlertClassNames`                                                                                            | -           | 各 slot 的 class                                      |
-| `wrapperProps`     | `AlertWrapperProps`                                                                                          | -           | 传给 `AlertWrapper` 的属性                            |
-| `titleProps`       | `AlertTitleProps`                                                                                            | -           | 传给 `AlertTitle` 的属性                              |
-| `descriptionProps` | `AlertDescriptionProps`                                                                                      | -           | 传给 `AlertDescription` 的属性                        |
+| 属性               | 类型                                                                                                    | 默认值      | 说明                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------- |
+| `color`            | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | 主题颜色                                              |
+| `variant`          | `'solid' \| 'pure' \| 'outline' \| 'soft' \| 'ghost'`                                                   | `'ghost'`   | 视觉样式                                              |
+| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | 字号与间距                                            |
+| `title`            | `ReactNode`                                                                                             | -           | 标题                                                  |
+| `description`      | `ReactNode`                                                                                             | -           | 标题下方的描述                                        |
+| `children`         | `ReactNode`                                                                                             | -           | 描述下方的额外内容                                    |
+| `icon`             | `ReactNode`                                                                                             | -           | 内容前的图标                                          |
+| `leading`          | `ReactNode`                                                                                             | -           | 图标之前的内容                                        |
+| `trailing`         | `ReactNode`                                                                                             | -           | 末尾的内容，如关闭按钮                                |
+| `className`        | `ClassValue`                                                                                            | -           | 根元素 class，与 `classNames.root` 同时设置时取代后者 |
+| `classNames`       | `AlertClassNames`                                                                                       | -           | 各 slot 的 class                                      |
+| `wrapperProps`     | `AlertWrapperProps`                                                                                     | -           | 传给 `AlertWrapper` 的属性                            |
+| `titleProps`       | `AlertTitleProps`                                                                                       | -           | 传给 `AlertTitle` 的属性                              |
+| `descriptionProps` | `AlertDescriptionProps`                                                                                 | -           | 传给 `AlertDescription` 的属性                        |
 
 ### 子组件
 
@@ -129,17 +129,15 @@ const Demo = () => {
 
 ### classNames 插槽
 
-| Slot          | 对应元素                            |
-| ------------- | ----------------------------------- |
-| `root`        | 最外层容器                          |
-| `icon`        | 图标                                |
-| `wrapper`     | 标题、描述与 `children` 的外层容器  |
-| `title`       | 标题                                |
-| `description` | 描述                                |
+| Slot          | 对应元素                           |
+| ------------- | ---------------------------------- |
+| `root`        | 最外层容器                         |
+| `icon`        | 图标                               |
+| `wrapper`     | 标题、描述与 `children` 的外层容器 |
+| `title`       | 标题                               |
+| `description` | 描述                               |
 
 ## 注意事项
 
-- `icon` 必须是**单个 React 元素**。它通过 Radix `Slot` 渲染，传入纯文本或多个节点会抛出错误。`leading` 和 `trailing` 没有此限制。
-- `AlertClassNames` 类型中还包含 `close` 和 `action`，但目前没有元素使用它们，设置后不会生效。
 - `wrapperProps`、`titleProps`、`descriptionProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。
 - 根元素带有 `role="alert"`，提示出现时屏幕阅读器可能会立即播报。非紧急信息可传入 `role="status"`。

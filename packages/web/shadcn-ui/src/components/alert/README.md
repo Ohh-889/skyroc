@@ -27,13 +27,13 @@ const Demo = () => (
 
 ### Variants
 
-| Variant   | Appearance                                                                  |
-| --------- | --------------------------------------------------------------------------- |
-| `solid`   | Filled with the theme color                                                 |
+| Variant   | Appearance                                                                   |
+| --------- | ---------------------------------------------------------------------------- |
+| `solid`   | Filled with the theme color                                                  |
 | `pure`    | Page background, neutral border and text; only the icon uses the theme color |
-| `outline` | Page background, colored border and text                                    |
-| `soft`    | Light tinted background, no border                                          |
-| `ghost`   | Light tinted background, colored border (default)                           |
+| `outline` | Page background, colored border and text                                     |
+| `soft`    | Light tinted background, no border                                           |
+| `ghost`   | Light tinted background, colored border (default)                            |
 
 ### Closing
 
@@ -106,22 +106,22 @@ const Demo = () => {
 
 Also accepts native `div` attributes.
 
-| Prop               | Type                                                                                                         | Default     | Description                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------ | ----------- | -------------------------------------------------------- |
-| `color`            | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'`       | `'primary'` | Theme color                                              |
-| `variant`          | `'solid' \| 'pure' \| 'outline' \| 'soft' \| 'ghost'`                                                        | `'ghost'`   | Visual style                                             |
-| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                              | `'md'`      | Font size and spacing                                    |
-| `title`            | `ReactNode`                                                                                                  | -           | Title                                                    |
-| `description`      | `ReactNode`                                                                                                  | -           | Text below the title                                     |
-| `children`         | `ReactNode`                                                                                                  | -           | Extra content below the description                      |
-| `icon`             | `ReactNode`                                                                                                  | -           | Icon before the content                                  |
-| `leading`          | `ReactNode`                                                                                                  | -           | Content before the icon                                  |
-| `trailing`         | `ReactNode`                                                                                                  | -           | Content at the end, such as a close button               |
-| `className`        | `ClassValue`                                                                                                 | -           | Root class; replaces `classNames.root` when both are set |
-| `classNames`       | `AlertClassNames`                                                                                            | -           | Class for each slot                                      |
-| `wrapperProps`     | `AlertWrapperProps`                                                                                          | -           | Props passed to `AlertWrapper`                           |
-| `titleProps`       | `AlertTitleProps`                                                                                            | -           | Props passed to `AlertTitle`                             |
-| `descriptionProps` | `AlertDescriptionProps`                                                                                      | -           | Props passed to `AlertDescription`                       |
+| Prop               | Type                                                                                                    | Default     | Description                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ----------- | -------------------------------------------------------- |
+| `color`            | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | Theme color                                              |
+| `variant`          | `'solid' \| 'pure' \| 'outline' \| 'soft' \| 'ghost'`                                                   | `'ghost'`   | Visual style                                             |
+| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | Font size and spacing                                    |
+| `title`            | `ReactNode`                                                                                             | -           | Title                                                    |
+| `description`      | `ReactNode`                                                                                             | -           | Text below the title                                     |
+| `children`         | `ReactNode`                                                                                             | -           | Extra content below the description                      |
+| `icon`             | `ReactNode`                                                                                             | -           | Icon before the content                                  |
+| `leading`          | `ReactNode`                                                                                             | -           | Content before the icon                                  |
+| `trailing`         | `ReactNode`                                                                                             | -           | Content at the end, such as a close button               |
+| `className`        | `ClassValue`                                                                                            | -           | Root class; replaces `classNames.root` when both are set |
+| `classNames`       | `AlertClassNames`                                                                                       | -           | Class for each slot                                      |
+| `wrapperProps`     | `AlertWrapperProps`                                                                                     | -           | Props passed to `AlertWrapper`                           |
+| `titleProps`       | `AlertTitleProps`                                                                                       | -           | Props passed to `AlertTitle`                             |
+| `descriptionProps` | `AlertDescriptionProps`                                                                                 | -           | Props passed to `AlertDescription`                       |
 
 ### Parts
 
@@ -139,7 +139,5 @@ All parts accept native `div` attributes plus `className` and `size`. `AlertRoot
 
 ## Notes
 
-- `icon` must be a **single React element**. It is rendered through Radix `Slot`, so plain text or multiple nodes throw an error. `leading` and `trailing` have no such restriction.
-- The `AlertClassNames` type also contains `close` and `action`, but no element uses them, so setting them has no effect.
 - A `className` in `wrapperProps`, `titleProps` or `descriptionProps` replaces the matching `classNames` entry instead of merging with it.
 - The root has `role="alert"`, which screen readers may announce immediately when the alert appears. For non-urgent messages, pass `role="status"`.
