@@ -7,7 +7,7 @@ const dependencies = (pkg as { dependencies?: Record<string, string> }).dependen
 export default defineConfig({
   clean: true,
   deps: {
-    neverBundle: Object.keys(dependencies)
+    neverBundle: [...Object.keys(dependencies), 'react']
   },
   dts: true,
   entry: [

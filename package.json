@@ -45,7 +45,7 @@
     "changeset": "changeset",
     "release:plan": "tsx scripts/release/prepare-release-plan.ts",
     "release:status": "changeset status",
-    "release:version": "pnpm release:plan && changeset version && pnpm install --lockfile-only --ignore-scripts",
+    "release:version": "pnpm release:plan && changeset version && tsx scripts/release/sync-web-ui-changelog.ts && pnpm install --lockfile-only --ignore-scripts",
     "release:build": "tsx scripts/release/build-release-plan.ts",
     "release:publish": "pnpm release:build && changeset publish",
     "test:ui": "vitest --ui",
@@ -58,6 +58,7 @@
     "@skyroc/tsconfig": "workspace:*",
     "@testing-library/jest-dom": "catalog:dev",
     "@testing-library/react": "catalog:dev",
+    "@types/node": "catalog:dev",
     "@types/react": "catalog:dev",
     "@types/react-dom": "catalog:dev",
     "@vitest/coverage-v8": "catalog:dev",
@@ -72,6 +73,7 @@
     "tsx": "^4.21.0",
     "turbo": "catalog:dev",
     "typescript": "catalog:core",
+    "vite": "catalog:core",
     "vitest": "catalog:dev"
   },
   "devEngines": {
