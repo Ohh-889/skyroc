@@ -1,5 +1,12 @@
 import type { ComponentProps } from 'react';
-import type { PrimitiveProps, StyledComponentProps, ThemeColor, ThemeOrientation } from '../../types/shared';
+import type {
+  HTMLComponentProps,
+  PrimitiveProps,
+  StyledComponentProps,
+  ThemeColor,
+  ThemeOrientation
+} from '../../types/shared';
+import type { DividerRootProps } from '../divider';
 import type { IconProps } from '../icon';
 import type { ButtonShadow, ButtonShape, ButtonVariant } from './button-variants';
 
@@ -55,6 +62,15 @@ export interface ButtonGroupProps extends StyledComponentProps<React.HTMLAttribu
   /** Direction of button group layout (horizontal or vertical). */
   orientation?: ThemeOrientation;
 }
+
+/** 按钮组中的静态文字、图标或表单标签。 */
+export interface ButtonGroupTextProps extends Omit<HTMLComponentProps<'div'>, 'size'> {
+  /** 将样式和属性合并到唯一子元素，可配合 label 关联输入框。 */
+  asChild?: boolean;
+}
+
+/** 按钮之间的分隔线，默认竖向拉伸，仅作装饰。 */
+export type ButtonGroupSeparatorProps = Omit<DividerRootProps, 'size'>;
 
 /**
  * Props for the ButtonIcon component. A specialized button variant that displays primarily an icon with optional

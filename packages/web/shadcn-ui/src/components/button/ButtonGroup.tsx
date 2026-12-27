@@ -4,13 +4,14 @@ import { buttonGroupVariants } from './button-group-variants';
 import type { ButtonGroupProps } from './types';
 
 const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>((props, ref) => {
-  const { children, className, orientation, ...rest } = props;
+  const { children, className, orientation = 'horizontal', size: _, ...rest } = props;
 
   const mergedCls = cn(buttonGroupVariants({ orientation }), className);
 
   return (
     <div
       className={mergedCls}
+      data-orientation={orientation}
       data-slot="button-group"
       role="group"
       {...rest}

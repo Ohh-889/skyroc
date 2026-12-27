@@ -1,8 +1,8 @@
 'use client';
 
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { Loader2 } from 'lucide-react';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef } from 'react';
 import { buttonVariants } from './button-variants';
 import type { ButtonProps } from './types';
@@ -52,7 +52,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
       role="button"
       {...rest}
     >
-      {loading ? leading || <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : leading}
+      {loading ? leading || <Loader2 className="me-2 h-4 w-4 animate-spin" /> : leading}
       {children}
       {trailing}
     </Comp>

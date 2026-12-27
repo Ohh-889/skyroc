@@ -334,6 +334,11 @@ export const buttonVariants = tv({
       class: 'h-12 px-10'
     },
     {
+      fitContent: false,
+      shape: ['square', 'circle'],
+      class: 'p-0'
+    },
+    {
       size: 'xs',
       fitContent: false,
       shape: ['square', 'circle'],
@@ -406,8 +411,8 @@ export const buttonVariants = tv({
     shape: {
       auto: 'rounded-md',
       rounded: 'rounded-full',
-      square: 'h-8 w-8 p-0 gap-0 rounded-md',
-      circle: 'h-8 w-8 p-0 gap-0 rounded-full'
+      square: 'h-8 w-8 gap-0 rounded-md',
+      circle: 'h-8 w-8 gap-0 rounded-full'
     }
   },
 
