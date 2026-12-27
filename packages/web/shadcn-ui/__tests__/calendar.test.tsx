@@ -1,3 +1,4 @@
+import { zhCN } from 'react-day-picker/locale';
 import { describe, expect, it, vi } from 'vitest';
 import { Calendar } from '../src/preset/calendar';
 import { render, screen, setupUser } from './helpers/render';
@@ -40,6 +41,33 @@ describe('Calendar', () => {
     expect(screen.getByRole('button', { name: /January 10th, 2026/ })).toHaveAttribute('data-range-start', 'true');
     expect(screen.getByRole('button', { name: /January 11th, 2026/ })).toHaveAttribute('data-range-middle', 'true');
     expect(screen.getByRole('button', { name: /January 12th, 2026/ })).toHaveAttribute('data-range-end', 'true');
+  });
+
+  it('lets the day text follow the calendar size instead of the Button default', () => {
+    render(
+      <Calendar
+        defaultMonth={MONTH}
+        mode="single"
+        size="2xl"
+      />
+    );
+
+    const day = screen.getByRole('button', { name: /January 15th, 2026/ });
+
+    expect(day).toHaveClass('text-[1em]', 'leading-none');
+    expect(day).not.toHaveClass('text-sm');
+  });
+
+  it('translates the month dropdown with locale', () => {
+    const { container } = render(
+      <Calendar
+        captionLayout="dropdown-months"
+        defaultMonth={MONTH}
+        locale={zhCN}
+      />
+    );
+
+    expect(container.querySelector('select option')).toHaveTextContent('1月');
   });
 
   it('lets DayPicker flip the nav chevrons when dir is given, and falls back to CSS otherwise', () => {
