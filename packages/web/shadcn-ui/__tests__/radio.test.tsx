@@ -1,4 +1,4 @@
-import { Root as RadioGroupRoot } from '@radix-ui/react-radio-group';
+import { Root as RadioGroupRoot } from 'radix-ui/radio-group';
 import { describe, expect, it, vi } from 'vitest';
 import { Radio, RadioCardGroup, RadioGroup } from '../src/preset/radio';
 import { render, screen, setupUser, within } from './helpers/render';

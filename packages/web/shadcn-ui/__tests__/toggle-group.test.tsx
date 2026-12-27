@@ -28,7 +28,8 @@ describe('ToggleGroup', () => {
       />
     );
 
-    const root = screen.getByRole('group');
+    // Radix 新版 multiple 模式的 role 为 toolbar（single 为 radiogroup）
+    const root = screen.getByRole('toolbar');
     const bold = screen.getByRole('button', { name: 'Format Bold' });
     const italic = screen.getByRole('button', { name: 'Format Italic' });
     const underline = screen.getByRole('button', { name: 'Format Underline' });

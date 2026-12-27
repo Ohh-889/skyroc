@@ -1,4 +1,4 @@
-import { Provider as TooltipProvider } from '@radix-ui/react-tooltip';
+import { Provider as TooltipProvider } from 'radix-ui/tooltip';
 import { describe, expect, it } from 'vitest';
 import { ConfigProvider } from '../src/preset/config-provider';
 import { Tooltip } from '../src/preset/tooltip';
