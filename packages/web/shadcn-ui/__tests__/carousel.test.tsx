@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Carousel, CarouselContent } from '../src/preset/carousel';
 import { render, screen, waitFor } from './helpers/render';
@@ -183,6 +183,40 @@ describe('Carousel', () => {
     expect(screen.getByText('Horizontal fallback slide')).toBeInTheDocument();
     expect(buttons).toHaveLength(2);
     expect(buttons.every(button => button.querySelector('svg'))).toBe(true);
+  });
+
+  it('updates button states on select when the API becomes ready after the first render', () => {
+    const slides = [<div key="one">Slide one</div>, <div key="two">Slide two</div>];
+
+    // Embla returns no API on the first render
+    // Embla 首次渲染时还没有 api
+    carouselMock.useEmblaCarousel.mockReturnValue([carouselMock.carouselRef, undefined as unknown as MockCarouselApi]);
+
+    const { rerender, unmount } = render(<Carousel>{slides}</Carousel>);
+
+    carouselMock.api.canScrollPrev.mockReturnValue(false);
+    carouselMock.useEmblaCarousel.mockReturnValue([carouselMock.carouselRef, carouselMock.api]);
+    rerender(<Carousel>{slides}</Carousel>);
+
+    const next = screen.getByRole('button', { name: 'Next slide' });
+    const previous = screen.getByRole('button', { name: 'Previous slide' });
+
+    expect(next).not.toBeDisabled();
+    expect(previous).toBeDisabled();
+
+    const onSelect = carouselMock.api.on.mock.calls.find(([event]) => event === 'select')?.[1];
+
+    carouselMock.api.canScrollNext.mockReturnValue(false);
+    carouselMock.api.canScrollPrev.mockReturnValue(true);
+    act(() => onSelect?.(carouselMock.api));
+
+    expect(next).toBeDisabled();
+    expect(previous).not.toBeDisabled();
+
+    unmount();
+
+    expect(carouselMock.api.off).toHaveBeenCalledWith('reInit', onSelect);
+    expect(carouselMock.api.off).toHaveBeenCalledWith('select', onSelect);
   });
 
   it('ignores unrelated keyboard events', () => {
