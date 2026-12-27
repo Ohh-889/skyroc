@@ -1,5 +1,5 @@
-import { Close as _Close } from '@radix-ui/react-dialog';
 import { cn } from '@skyroc/utils';
+import { Close as _Close } from 'radix-ui/dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { ButtonIcon } from '../button';
@@ -12,8 +12,13 @@ const DialogClose = forwardRef<ComponentRef<typeof _Close>, DialogCloseProps>((p
   const { close } = dialogVariants({ size });
 
   const mergedClass = cn(close(), className);
+  // Only the default icon needs a name; custom children supply their own.
+  // 仅默认图标需要补充名称，自定义 children 由其自身提供
+  const defaultLabel = children ? undefined : 'Close';
+
   return (
     <Close
+      aria-label={defaultLabel}
       {...rest}
       asChild
       className={children ? (className as string) : mergedClass}

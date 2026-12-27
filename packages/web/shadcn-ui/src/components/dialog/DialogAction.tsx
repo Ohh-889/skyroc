@@ -1,4 +1,4 @@
-import { Close } from '@radix-ui/react-dialog';
+import { Close } from 'radix-ui/dialog';
 import { forwardRef } from 'react';
 import { Button, type ButtonProps } from '../button';
 

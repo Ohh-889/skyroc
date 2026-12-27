@@ -1,5 +1,5 @@
-import { Title as _Title } from '@radix-ui/react-dialog';
 import { cn } from '@skyroc/utils';
+import { Title as _Title } from 'radix-ui/dialog';
 import { type ComponentRef, forwardRef } from 'react';
 import { dialogVariants } from './dialog-variants';
 import type { DialogTitleProps } from './types';

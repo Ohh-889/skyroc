@@ -1,5 +1,5 @@
-import { Description as _Description } from '@radix-ui/react-dialog';
 import { cn } from '@skyroc/utils';
+import { Description as _Description } from 'radix-ui/dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { dialogVariants } from './dialog-variants';

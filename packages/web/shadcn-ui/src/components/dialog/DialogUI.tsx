@@ -1,7 +1,7 @@
 'use client';
 
-import type { Content } from '@radix-ui/react-dialog';
-import { Close, Portal, Root, Trigger } from '@radix-ui/react-dialog';
+import type { Content } from 'radix-ui/dialog';
+import { Close, Portal, Root, Trigger } from 'radix-ui/dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import DialogAction from './DialogAction';
@@ -35,6 +35,7 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
     onOpenChange,
     open,
     overlayProps,
+    showCloseButton = true,
     size,
     title,
     titleProps,
@@ -63,10 +64,10 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
         />
 
         <ContentComponent
-          {...contentProps}
           className={className || classNames?.content}
           ref={ref}
           size={size}
+          {...contentProps}
         >
           <DialogHeader
             className={classNames?.header}
@@ -92,12 +93,14 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
             ) : null}
           </DialogHeader>
 
-          <DialogClose
-            className={classNames?.close}
-            component={Close}
-            size={size}
-            {...closeProps}
-          />
+          {showCloseButton ? (
+            <DialogClose
+              className={classNames?.close}
+              component={Close}
+              size={size}
+              {...closeProps}
+            />
+          ) : null}
 
           {children}
 
@@ -109,6 +112,7 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
             >
               {footer || (
                 <DialogAction
+                  size={size}
                   onClick={onOk}
                   {...okButtonProps}
                 >

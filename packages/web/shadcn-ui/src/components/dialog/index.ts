@@ -1,4 +1,4 @@
-export { Portal as DialogPortal, Root as DialogRoot, Trigger as DialogTrigger } from '@radix-ui/react-dialog';
+export { Portal as DialogPortal, Root as DialogRoot, Trigger as DialogTrigger } from 'radix-ui/dialog';
 
 export { default as DialogAction } from './DialogAction';
 

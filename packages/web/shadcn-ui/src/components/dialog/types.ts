@@ -6,7 +6,7 @@ import type {
   DialogPortalProps,
   DialogProps as _DialogProps,
   DialogTitleProps as _DialogTitleProps
-} from '@radix-ui/react-dialog';
+} from 'radix-ui/dialog';
 import type { ComponentPropsWithoutRef, ComponentType } from 'react';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { ButtonProps } from '../button';
@@ -20,7 +20,7 @@ export type DialogClassNames = Partial<Record<DialogSlots, ClassValue>>;
  *
  * @example
  *   ```tsx
- *   <DialogClose className="absolute top-4 right-4">X</DialogClose>;
+ *   <DialogClose className="absolute top-4 end-4">X</DialogClose>;
  *   ```;
  */
 export interface DialogCloseProps extends StyledComponentProps<_DialogCloseProps> {
@@ -53,11 +53,16 @@ export interface DialogDescriptionProps extends StyledComponentProps<_DialogDesc
  *   ```tsx
  *   <DialogFooter>
  *     <Button onClick={onCancel}>Cancel</Button>
- *     <Button onClick={onConfirm}>Confirm</Button>
+ *     <Button onClick={onSave}>Save</Button>
  *   </DialogFooter>;
  *   ```;
  */
-export interface DialogFooterProps extends StyledComponentProps<ComponentPropsWithoutRef<'footer'>> {}
+export interface DialogFooterProps extends StyledComponentProps<ComponentPropsWithoutRef<'footer'>> {
+  /** Text of the built-in close button rendered when `showCloseButton` is enabled. Default is "Close". */
+  closeText?: React.ReactNode;
+  /** Whether to append an outline close button after the footer content. Default is false. */
+  showCloseButton?: boolean;
+}
 
 /**
  * Props for the dialog header component. Container for the dialog title and optional close button.
@@ -65,7 +70,7 @@ export interface DialogFooterProps extends StyledComponentProps<ComponentPropsWi
  * @example
  *   ```tsx
  *   <DialogHeader>
- *     <DialogTitle>Delete Item</DialogTitle>
+ *     <DialogTitle>Edit profile</DialogTitle>
  *     <DialogClose />
  *   </DialogHeader>;
  *   ```;
@@ -96,13 +101,13 @@ export interface DialogTitleProps extends StyledComponentProps<_DialogTitleProps
  * @example
  *   ```tsx
  *   <Dialog
- *     trigger={<Button>Open Dialog</Button>}
- *     title="Confirm Action"
- *     description="Are you sure you want to delete?"
- *     okText="Confirm"
- *     onOk={() => console.log('confirmed')}
+ *     trigger={<Button>Edit profile</Button>}
+ *     title="Edit profile"
+ *     description="Update your name and email."
+ *     okText="Save"
+ *     onOk={() => console.log('saved')}
  *   >
- *     <p>This action cannot be undone.</p>
+ *     <Input placeholder="Name" />
  *   </Dialog>;
  *   ```;
  *
@@ -153,6 +158,8 @@ export interface DialogProps<
   onOk?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   /** Props for the dialog overlay component. */
   overlayProps?: DialogOverlayProps;
+  /** Whether to render the close button in the top-right corner. Default is true. */
+  showCloseButton?: boolean;
   /** Title text displayed at the top of the dialog. Should clearly indicate the purpose of the dialog. */
   title?: React.ReactNode;
   /** Props for the dialog title component. */
