@@ -60,23 +60,26 @@ function renderBreadcrumbContent<T extends BreadcrumbItem>(
 ) {
   if (renderItem) return renderItem(item);
 
+  // 这几项由外层渲染，不能透传到 DOM
+  const { label, leading: _leading, trailing: _trailing, value: _value, ...itemRest } = item;
+
   if (item.href) {
     return (
       <BreadcrumbLink
-        {...item}
+        {...itemRest}
         {...linkProps}
       >
-        {item.label}
+        {label}
       </BreadcrumbLink>
     );
   }
 
   return (
     <BreadcrumbPage
-      {...item}
+      {...itemRest}
       {...pageProps}
     >
-      {item.label}
+      {label}
     </BreadcrumbPage>
   );
 }
@@ -142,6 +145,15 @@ const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Re
     return [start, end];
   }
 
+  const separatorNode = (
+    <BreadcrumbSeparator
+      className={classNames?.separator}
+      {...separatorProps}
+    >
+      {separator || separatorProps?.children}
+    </BreadcrumbSeparator>
+  );
+
   return (
     <BreadcrumbRoot
       className={className || classNames?.root}
@@ -163,22 +175,19 @@ const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Re
             <Fragment key={item.value}>
               {isEllipsis ? (
                 <>
-                  <Ellipsis<T>
-                    className={classNames?.ellipsis}
-                    ellipsisDropdownProps={ellipsisDropdownProps}
-                    ellipsisIcon={ellipsisIcon}
-                    ellipsisProps={ellipsisProps}
-                    handleItemClick={handleItemClick}
-                    items={ellipsisItems}
-                    renderEllipsis={renderEllipsis}
-                  />
-
-                  {separator || (
-                    <BreadcrumbSeparator
-                      className={classNames?.separator}
-                      {...separatorProps}
+                  <BreadcrumbItemContent size={size}>
+                    <Ellipsis<T>
+                      className={classNames?.ellipsis}
+                      ellipsisDropdownProps={ellipsisDropdownProps}
+                      ellipsisIcon={ellipsisIcon}
+                      ellipsisProps={ellipsisProps}
+                      handleItemClick={handleItemClick}
+                      items={ellipsisItems}
+                      renderEllipsis={renderEllipsis}
                     />
-                  )}
+                  </BreadcrumbItemContent>
+
+                  {separatorNode}
                 </>
               ) : null}
 
@@ -193,14 +202,7 @@ const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Re
                 {item.trailing}
               </BreadcrumbItemContent>
 
-              {isShowSeparator
-                ? separator || (
-                    <BreadcrumbSeparator
-                      className={classNames?.separator}
-                      {...separatorProps}
-                    />
-                  )
-                : null}
+              {isShowSeparator ? separatorNode : null}
             </Fragment>
           );
         })}

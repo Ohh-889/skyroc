@@ -1,5 +1,5 @@
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbLinkProps } from './types';

@@ -2,11 +2,8 @@ import type { ClassValue, HTMLComponentProps, SlotProps } from '../../types/shar
 import type { DropdownMenuProps } from '../dropdown-menu';
 import type { BreadcrumbSlots } from './breadcrumb-variants';
 
-/**
- * Props for the breadcrumb ellipsis component. Displays a visual indicator (usually "...") when breadcrumb items are
- * hidden.
- */
-export type BreadcrumbEllipsisProps = HTMLComponentProps<'span'>;
+/** Props for the breadcrumb ellipsis component. A button (usually "...") that opens the menu of hidden breadcrumb items. */
+export type BreadcrumbEllipsisProps = Omit<HTMLComponentProps<'button'>, 'size'>;
 
 /** Props for the breadcrumb item component. Represents a single breadcrumb navigation item. */
 export type BreadcrumbItemProps = HTMLComponentProps<'li'>;
@@ -99,7 +96,7 @@ export type BreadcrumbProps<T extends BreadcrumbItem> = BreadcrumbRootProps & {
   renderEllipsis?: (items: T[]) => React.ReactNode;
   /** Custom render function for displaying individual breadcrumb items. */
   renderItem?: (item: T) => React.ReactNode;
-  /** Visual separator displayed between breadcrumb items (e.g., "/", ">", "|"). */
+  /** Content of the separator between breadcrumb items (e.g., "/", ">", "|"). Replaces the default chevron. */
   separator?: React.ReactNode;
   /** Props for the breadcrumb separator component. */
   separatorProps?: BreadcrumbSeparatorProps;

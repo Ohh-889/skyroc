@@ -5,7 +5,8 @@ export const breadcrumbVariants = tv({
     size: 'md'
   },
   slots: {
-    ellipsis: 'flex items-center justify-center',
+    ellipsis:
+      'flex cursor-pointer items-center justify-center hover:text-foreground transition-colors-200 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary',
     item: 'inline-flex items-center list-none',
     link: 'hover:text-foreground transition-colors-200 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary',
     list: 'flex flex-wrap items-center my-0 break-words text-muted-foreground',

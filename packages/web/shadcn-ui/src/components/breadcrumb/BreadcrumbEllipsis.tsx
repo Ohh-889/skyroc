@@ -1,27 +1,29 @@
 import { cn } from '@skyroc/utils';
 import { Ellipsis } from 'lucide-react';
+import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbEllipsisProps } from './types';
 
-const BreadcrumbEllipsis = (props: BreadcrumbEllipsisProps) => {
+const BreadcrumbEllipsis = forwardRef<HTMLButtonElement, BreadcrumbEllipsisProps>((props, ref) => {
   const { children, className, ...rest } = props;
 
   const { ellipsis } = breadcrumbVariants();
 
-  const mergedCls = cn(ellipsis, className);
+  const mergedCls = cn(ellipsis(), className);
+
   return (
-    <span
-      aria-hidden="true"
+    <button
       className={mergedCls}
       data-slot="breadcrumb-ellipsis"
-      role="presentation"
+      ref={ref}
+      type="button"
       {...rest}
     >
-      {children || <Ellipsis className="cursor-pointer" />}
+      {children || <Ellipsis />}
       <span className="sr-only">More</span>
-    </span>
+    </button>
   );
-};
+});
 
 BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';
 
