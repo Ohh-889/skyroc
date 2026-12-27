@@ -76,4 +76,37 @@ describe('Combobox', () => {
 
     expect(onValueChange).not.toHaveBeenCalled();
   });
+
+  it('renders the list in a portal outside the parent container', async () => {
+    const user = setupUser();
+
+    const { container } = render(<Combobox items={items} />);
+
+    await user.click(screen.getByRole('combobox'));
+
+    const input = await screen.findByPlaceholderText('Search...');
+
+    expect(container).not.toContainElement(input);
+  });
+
+  it('marks the trigger as pointer focused only after a pointer selection', async () => {
+    const user = setupUser();
+
+    render(<Combobox items={items} />);
+
+    const trigger = screen.getByRole('combobox');
+
+    await user.click(trigger);
+    await user.click(await screen.findByRole('option', { name: /Remix/ }));
+
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute('data-pointer-focus');
+
+    await user.keyboard('{Enter}');
+    await user.type(await screen.findByPlaceholderText('Search...'), 'next{Enter}');
+
+    expect(trigger).toHaveTextContent('Next.js');
+    expect(trigger).toHaveFocus();
+    expect(trigger).not.toHaveAttribute('data-pointer-focus');
+  });
 });
