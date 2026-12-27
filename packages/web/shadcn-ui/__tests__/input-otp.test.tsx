@@ -1,8 +1,12 @@
 import { act } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { InputOTP } from '../src/preset/input-otp';
+import { InputOTP, InputOTPSlot, InputOtpRoot } from '../src/preset/input-otp';
 import { render, screen, setupUser, waitFor } from './helpers/render';
+
+function getSlotTexts() {
+  return Array.from(document.querySelectorAll('[data-slot="input-otp-slot"]')).map(slot => slot.textContent);
+}
 
 describe('InputOTP', () => {
   afterEach(async () => {
@@ -91,7 +95,7 @@ describe('InputOTP', () => {
     });
   });
 
-  it('uses the default separator icon for non-element separator content', () => {
+  it('uses the default separator icon when separator is true', () => {
     render(
       <InputOTP
         aria-label="Separated code"
@@ -104,5 +108,96 @@ describe('InputOTP', () => {
 
     expect(separators).toHaveLength(2);
     expect(separators.every(separator => Boolean(separator.querySelector('svg')))).toBe(true);
+  });
+
+  it('renders text separators as given', () => {
+    render(
+      <InputOTP
+        aria-label="Text separated code"
+        inputCount={3}
+        separator="-"
+      />
+    );
+
+    const separators = Array.from(document.querySelectorAll('[data-slot="input-otp-separator"]'));
+
+    expect(separators.map(separator => separator.textContent)).toEqual(['-', '-']);
+  });
+
+  it('shows the placeholder in every slot until a value is entered', () => {
+    const { rerender } = render(
+      <InputOTP
+        aria-label="Code"
+        inputCount={3}
+        placeholder="○"
+        value=""
+      />
+    );
+
+    expect(getSlotTexts()).toEqual(['○', '○', '○']);
+
+    rerender(
+      <InputOTP
+        aria-label="Code"
+        inputCount={3}
+        placeholder="○"
+        value="1"
+      />
+    );
+
+    expect(getSlotTexts()).toEqual(['1', '', '']);
+  });
+
+  it('keeps slot indexes when slotProps is given', () => {
+    render(
+      <InputOTP
+        aria-label="Code"
+        inputCount={3}
+        slotProps={{ title: 'digit' }}
+        value="123"
+      />
+    );
+
+    const slots = Array.from(document.querySelectorAll('[data-slot="input-otp-slot"]'));
+
+    expect(slots.map(slot => slot.textContent)).toEqual(['1', '2', '3']);
+    expect(slots[2]).toHaveAttribute('title', 'digit');
+  });
+
+  it('puts the disabled style on the container that holds the input', () => {
+    render(
+      <InputOTP
+        disabled
+        aria-label="Code"
+        containerClassName="custom-container"
+      />
+    );
+
+    const container = document.querySelector('[data-input-otp-container]');
+
+    expect(container).toHaveClass('has-[:disabled]:opacity-50', 'custom-container');
+    expect(container).toContainElement(screen.getByRole('textbox', { name: 'Code' }));
+  });
+
+  it('supports InputOTPSlot inside render', () => {
+    render(
+      <InputOtpRoot
+        aria-label="Code"
+        maxLength={2}
+        render={({ slots }) =>
+          slots.map((_, index) => (
+            <InputOTPSlot
+              index={index}
+              key={String(index)}
+            />
+          ))
+        }
+        value="12"
+      />
+    );
+
+    const slots = Array.from(document.querySelectorAll('[data-slot="input-otp-slot"]'));
+
+    expect(slots.map(slot => slot.textContent)).toEqual(['1', '2']);
   });
 });

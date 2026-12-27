@@ -11,11 +11,13 @@ const InputOTPSlot = (props: InputOTPSlotProps) => {
 
   const inputOTPContext = useContext(OTPInputContext);
 
-  const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index];
+  const { char, hasFakeCaret, isActive, placeholderChar } = inputOTPContext.slots[index];
 
   const { input } = inputOTPVariants({ isActive, separate, size });
 
   const mergedCls = cn(input(), className);
+
+  const showPlaceholder = Boolean(placeholderChar) && !hasFakeCaret;
 
   return (
     <div
@@ -29,6 +31,8 @@ const InputOTPSlot = (props: InputOTPSlotProps) => {
       {...rest}
     >
       {mask && char ? '●' : char}
+
+      {showPlaceholder ? <span className="text-muted-foreground">{placeholderChar}</span> : null}
 
       {hasFakeCaret ? (
         <div className="absolute inset-0 flex cursor-not-allowed items-center justify-center">

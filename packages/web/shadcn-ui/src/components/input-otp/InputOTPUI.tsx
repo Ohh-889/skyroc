@@ -15,6 +15,7 @@ const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>(
     groupProps,
     inputCount = 6,
     mask,
+    placeholder,
     separator,
     separatorProps,
     size,
@@ -24,10 +25,15 @@ const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>(
 
   const isSeparator = Boolean(separator);
 
+  // Each slot shows the placeholder character at its own index, so a single character is repeated for all slots.
+  // 每个格子按序号取占位字符，因此单个字符需重复填满所有格子
+  const slotPlaceholder = placeholder?.length === 1 ? placeholder.repeat(inputCount) : placeholder;
+
   return (
     <InputOtpRoot
       className={className || classNames?.root}
       maxLength={inputCount}
+      placeholder={slotPlaceholder}
       ref={ref}
       {...rest}
     >
@@ -41,11 +47,11 @@ const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>(
           <Fragment key={String(index)}>
             <InputOTPSlot
               className={classNames?.input}
-              index={index}
               mask={mask}
               separate={isSeparator}
               size={size}
               {...slotProps}
+              index={index}
             />
 
             {isSeparator && index !== inputCount - 1 ? (

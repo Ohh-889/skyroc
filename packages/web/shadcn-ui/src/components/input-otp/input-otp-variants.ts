@@ -43,9 +43,9 @@ export const inputOTPVariants = tv({
     size: 'md'
   },
   slots: {
-    group: 'flex items-center disabled:opacity-50 has-[:disabled]:opacity-50',
+    group: 'flex items-center',
     input: [
-      `relative flex items-center justify-center text-center border-y border-r border-solid border-input bg-background transition-all duration-200`,
+      `relative flex items-center justify-center text-center border-y border-e border-solid border-input bg-background transition-all duration-200`,
       `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary focus-visible:z-2`,
       `disabled:cursor-not-allowed disabled:opacity-50`
     ],
@@ -60,7 +60,7 @@ export const inputOTPVariants = tv({
     },
     separate: {
       false: {
-        input: `first:rounded-l-md first:border-l last:rounded-r-md`
+        input: `first:rounded-s-md first:border-s last:rounded-e-md`
       },
       true: {
         group: `gap-1`,

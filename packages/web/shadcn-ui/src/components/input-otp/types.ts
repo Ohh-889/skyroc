@@ -23,9 +23,14 @@ type OTPInputRootStyledComponentProps = OverrideProps<
     /** Callback fired when the OTP value changes. Receives the current OTP string value. */
     onChange?: (newValue: string) => unknown;
     /** Callback fired when all OTP slots are filled. Receives the complete OTP value. */
-    onComplete?: (...args: any[]) => unknown;
+    onComplete?: (value: string) => unknown;
     /** Function to transform pasted OTP values. Used to handle various paste formats (e.g., "123-456" to "123456"). */
     pasteTransformer?: (pasted: string) => string;
+    /**
+     * Placeholder characters, one per slot, shown while the value is empty. `InputOTP` repeats a single character for
+     * every slot.
+     */
+    placeholder?: string;
     /**
      * Strategy for handling password manager auto-fill. 'increase-width' expands the input width temporarily. 'none'
      * disables special handling.
@@ -58,23 +63,23 @@ export type InputOTPGroupProps = HTMLComponentProps<'div'> & {
  * @example
  *   ```tsx
  *   // Using children rendering
- *   <InputOTPRoot value={otp} onChange={setOtp} maxLength={6}>
+ *   <InputOtpRoot value={otp} onChange={setOtp} maxLength={6}>
  *   <InputOTPGroup>
  *   {Array.from({ length: 6 }).map((_, i) => (
  *   <InputOTPSlot key={i} index={i} />
  *   ))}
  *   </InputOTPGroup>
- *   </InputOTPRoot>
+ *   </InputOtpRoot>
  *
  *   // Using render prop
- *   <InputOTPRoot
+ *   <InputOtpRoot
  *   value={otp}
  *   onChange={setOtp}
  *   maxLength={6}
  *   render={({ slots }) => (
  *   <InputOTPGroup>
- *   {slots.map((slot, i) => (
- *   <InputOTPSlot key={i} index={i} {...slot} />
+ *   {slots.map((_, i) => (
+ *   <InputOTPSlot key={i} index={i} />
  *   ))}
  *   </InputOTPGroup>
  *   )}
@@ -132,7 +137,7 @@ export interface InputOTPSlotProps extends HTMLComponentProps<'div'> {
 export type InputOTPClassNames = Partial<Record<InputOTPSlots, ClassValue>>;
 
 /**
- * Props for the main Input OTP component. A convenient wrapper around InputOTPRoot with sensible defaults for common
+ * Props for the main Input OTP component. A convenient wrapper around InputOtpRoot with sensible defaults for common
  * OTP patterns.
  *
  * @example
@@ -157,12 +162,12 @@ export type InputOTPProps = Omit<OTPInputRootStyledComponentProps, 'maxLength' |
   inputCount?: number;
   /** Whether to mask OTP values with bullets/dots for privacy. Defaults to false. */
   mask?: boolean;
-  /** Separator element displayed between OTP slot groups. Can be a React element or true to use default separator. */
+  /** Separator displayed between the OTP slots. Pass true to use the default icon. */
   separator?: React.ReactNode | true;
   /** Props for the input OTP separator component. */
   separatorProps?: InputOTPSeparatorProps;
   /** Size variant for the OTP input slots (sm, md, lg, etc). */
   size?: ThemeSize;
-  /** Props for the input OTP slot component. */
-  slotProps?: InputOTPSlotProps;
+  /** Props for every input OTP slot component. `index` is set internally. */
+  slotProps?: Omit<InputOTPSlotProps, 'index'>;
 };

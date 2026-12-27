@@ -1,6 +1,5 @@
 import { cn } from '@skyroc/utils';
 import { Minus } from 'lucide-react';
-import { isValidElement } from 'react';
 import { inputOTPVariants } from './input-otp-variants';
 import type { InputOTPSeparatorProps } from './types';
 
@@ -11,6 +10,8 @@ const InputOTPSeparator = (props: InputOTPSeparatorProps) => {
 
   const mergedCls = cn(separator(), className);
 
+  const hasCustomContent = Boolean(children) && children !== true;
+
   return (
     <div
       className={mergedCls}
@@ -18,7 +19,7 @@ const InputOTPSeparator = (props: InputOTPSeparatorProps) => {
       data-slot="input-otp-separator"
       {...rest}
     >
-      {isValidElement(children) ? children : <Minus />}
+      {hasCustomContent ? children : <Minus />}
     </div>
   );
 };

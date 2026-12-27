@@ -3,11 +3,11 @@
 import { InputOTP, toast } from '@skyroc/web-ui';
 
 const InputOtpDefault = () => {
-  const handleComplete = (value: string[]) => {
+  function handleComplete(value: string) {
     toast.info(`the input value is ${value}`, {
       position: 'top-center'
     });
-  };
+  }
 
   return (
     <InputOTP
