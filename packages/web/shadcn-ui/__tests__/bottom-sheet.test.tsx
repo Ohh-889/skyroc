@@ -1,6 +1,14 @@
 import { fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { BottomSheet } from '../src/preset/bottom-sheet';
+import {
+  BottomSheet,
+  BottomSheetClose,
+  BottomSheetContent,
+  BottomSheetDescription,
+  BottomSheetRoot,
+  BottomSheetTitle,
+  BottomSheetTrigger
+} from '../src/preset/bottom-sheet';
 import { render, screen, waitFor } from './helpers/render';
 
 describe('BottomSheet', () => {
@@ -85,5 +93,90 @@ describe('BottomSheet', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Confirm' }).parentElement).toHaveClass('flex-col-reverse!');
+  });
+
+  it('applies size to the content body and knob', async () => {
+    render(
+      <BottomSheet
+        classNames={{ knob: 'custom-knob' }}
+        description="Large sheet description."
+        size="2xl"
+        title="Large sheet"
+        trigger={<button type="button">Open large sheet</button>}
+      >
+        <p>Large body</p>
+      </BottomSheet>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open large sheet' }));
+
+    const dialog = await screen.findByRole('dialog');
+
+    expect(screen.getByText('Large body').parentElement).toHaveClass('max-w-3xl', 'text-xl');
+    expect(dialog.querySelector('.custom-knob')).toHaveClass('h-3.5', 'w-40');
+  });
+
+  it('opens and closes when composed from the parts', async () => {
+    render(
+      <BottomSheetRoot>
+        <BottomSheetTrigger asChild>
+          <button type="button">Open parts</button>
+        </BottomSheetTrigger>
+        <BottomSheetContent>
+          <BottomSheetTitle>Parts title</BottomSheetTitle>
+          <BottomSheetDescription>Parts description</BottomSheetDescription>
+          <BottomSheetClose>
+            <button type="button">Close parts</button>
+          </BottomSheetClose>
+        </BottomSheetContent>
+      </BottomSheetRoot>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open parts' }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Parts title' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close parts' }));
+
+    await waitFor(() => {
+      expect(dialog).toHaveAttribute('data-state', 'closed');
+    });
+  });
+
+  it('omits the description element and its reference when no description is given', async () => {
+    render(
+      <BottomSheet
+        title="No description"
+        trigger={<button type="button">Open plain sheet</button>}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open plain sheet' }));
+
+    const dialog = await screen.findByRole('dialog');
+
+    expect(dialog).not.toHaveAttribute('aria-describedby');
+    expect(dialog.querySelector('[data-slot="dialog-description"]')).not.toBeInTheDocument();
+  });
+
+  it('keeps the knob outside the scrollable body and free of vaul handle styles', async () => {
+    render(
+      <BottomSheet
+        description="Scrollable description."
+        title="Scrollable"
+        trigger={<button type="button">Open scrollable sheet</button>}
+      >
+        <p>Scrollable body</p>
+      </BottomSheet>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open scrollable sheet' }));
+
+    const dialog = await screen.findByRole('dialog');
+    const knob = dialog.querySelector('[data-slot="bottom-sheet-knob"]');
+
+    expect(knob?.parentElement).toBe(dialog);
+    expect(knob).not.toHaveAttribute('data-vaul-handle');
+    expect(screen.getByText('Scrollable body').parentElement).toHaveClass('overflow-y-auto');
   });
 });
