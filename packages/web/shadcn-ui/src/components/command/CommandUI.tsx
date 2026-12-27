@@ -17,6 +17,7 @@ const CommandUI = forwardRef<ComponentRef<typeof CommandRoot>, CommandProps>((pr
       {...rest}
       className={className || classNames?.root}
       ref={ref}
+      size={size}
     >
       <CommandInput
         classNames={classNames}

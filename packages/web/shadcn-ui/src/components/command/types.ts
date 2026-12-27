@@ -35,6 +35,8 @@ export type CommandInputProps = StyledComponentProps<Omit<ComponentPropsWithoutR
 
 /** Props for individual command item component. Represents a single selectable command in the list. */
 export type CommandItemProps = StyledComponentProps<ComponentPropsWithoutRef<typeof CommandItem>> & {
+  /** Custom class names for item-related slots. 命令项相关插槽的自定义类名。 */
+  classNames?: Pick<CommandClassNames, 'item' | 'itemIcon' | 'shortcut'>;
   /**
    * Keyboard shortcut associated with this command. Can be a single string or array of modifier combinations.
    *

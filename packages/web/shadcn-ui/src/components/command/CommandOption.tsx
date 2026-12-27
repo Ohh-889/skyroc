@@ -40,7 +40,7 @@ const CommandOption = (props: CommandOptionProps) => {
 
   return (
     <CommandItem
-      className={classNames?.item}
+      classNames={classNames}
       size={size}
       {...item}
     >
