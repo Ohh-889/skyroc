@@ -72,13 +72,14 @@ export type CardUi = Partial<Record<CardSlots, ClassValue>>;
  * @example
  *   ```jsx
  *   <Card
- *     size="md"
- *     split={false}
- *     flexHeight={true}
+ *     split
  *     title="Card Title"
  *     titleLeading={<IconComponent />}
- *     header={<CustomHeader />}
- *     footer={<Button>Action</Button>}
+ *     footer={
+ *       <CardFooter>
+ *         <Button>Action</Button>
+ *       </CardFooter>
+ *     }
  *   >
  *     Card content goes here
  *   </Card>;
@@ -91,7 +92,10 @@ export interface CardProps extends CardRootProps {
   contentProps?: CardContentProps;
   /** Extra content displayed in the header area, typically alongside the title. */
   extra?: ReactNode;
-  /** Custom footer content rendered at the bottom of the card. */
+  /**
+   * Footer content rendered at the bottom of the card. Strings and numbers are wrapped in `CardFooter`; other nodes are
+   * rendered as is.
+   */
   footer?: ReactNode;
   /** Props for the card footer component. */
   footerProps?: CardFooterProps;

@@ -32,7 +32,9 @@ export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) =
     ...rest
   } = props;
 
-  const showHeader = Boolean(header || title || extra);
+  // 0 is a valid title, so it must not be treated as empty
+  // 0 是有效的标题，不能当作空值
+  const showHeader = Boolean(header || title || title === 0 || extra || titleRoot || titleLeading || titleTrailing);
 
   return (
     <CardRoot

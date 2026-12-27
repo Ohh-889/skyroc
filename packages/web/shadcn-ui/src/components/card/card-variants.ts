@@ -7,7 +7,7 @@ export const cardVariants = tv({
     size: 'md'
   },
   slots: {
-    content: 'flex-grow overflow-auto',
+    content: 'flex-grow',
     footer: 'flex items-center justify-between',
     header: 'flex items-center justify-between',
     root: 'flex flex-col items-stretch rounded-md border bg-card text-card-foreground shadow-sm',
