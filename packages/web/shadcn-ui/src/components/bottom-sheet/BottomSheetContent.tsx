@@ -25,8 +25,15 @@ const BottomSheetContent = forwardRef<ComponentRef<typeof Content>, BottomSheetC
         ref={ref}
         {...rest}
       >
-        <BottomSheetContentBody className={classNames?.contentBody}>
-          <BottomSheetKnob className={classNames?.knob} />
+        <BottomSheetKnob
+          className={classNames?.knob}
+          size={size}
+        />
+
+        <BottomSheetContentBody
+          className={classNames?.contentBody}
+          size={size}
+        >
           {children}
         </BottomSheetContentBody>
       </Content>

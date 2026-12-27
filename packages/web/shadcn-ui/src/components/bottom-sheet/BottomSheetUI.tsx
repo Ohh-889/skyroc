@@ -40,6 +40,8 @@ const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>
         classNames={classNames}
         ref={ref}
         size={size}
+        // 没有描述时去掉 aria-describedby，避免指向不存在的元素
+        {...(description ? null : { 'aria-describedby': undefined })}
         {...contentProps}
       >
         <DialogHeader
@@ -55,13 +57,15 @@ const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>
             {title}
           </BottomSheetTitle>
 
-          <BottomSheetDescription
-            className={classNames?.description}
-            size={size}
-            {...descriptionProps}
-          >
-            {description}
-          </BottomSheetDescription>
+          {description ? (
+            <BottomSheetDescription
+              className={classNames?.description}
+              size={size}
+              {...descriptionProps}
+            >
+              {description}
+            </BottomSheetDescription>
+          ) : null}
         </DialogHeader>
 
         {showClose ? (

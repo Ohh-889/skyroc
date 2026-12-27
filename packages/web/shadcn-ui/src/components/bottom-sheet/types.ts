@@ -1,4 +1,5 @@
-import type { ContentProps, DialogProps } from 'vaul';
+import type { ComponentPropsWithRef } from 'react';
+import type { ContentProps, DialogProps, Drawer } from 'vaul';
 import type { ClassValue, HTMLComponentProps, StyledComponentProps, ThemeSize } from '../../types/shared';
 import type {
   DialogCloseProps,
@@ -68,6 +69,9 @@ export type BottomSheetDescriptionProps = Omit<DialogDescriptionProps, 'componen
 
 /** Props for the bottom-sheet title component. The main heading/title displayed in the bottom-sheet header. */
 export type BottomSheetTitleProps = Omit<DialogTitleProps, 'component'>;
+
+/** Props for the bottom-sheet trigger component. Opens the bottom-sheet when clicked. */
+export type BottomSheetTriggerProps = ComponentPropsWithRef<typeof Drawer.Trigger>;
 
 /** Props for the bottom-sheet close button component. Button trigger to dismiss and close the bottom-sheet. */
 export type BottomSheetCloseProps = Omit<DialogCloseProps, 'component'>;
