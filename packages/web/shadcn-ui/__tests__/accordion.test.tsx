@@ -115,4 +115,22 @@ describe('Accordion', () => {
     expect(screen.getByLabelText('trailing content')).toBeInTheDocument();
     expect(content).toHaveClass('custom-content');
   });
+
+  it('applies size to the root and accepts plain text in trigger slots', () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <Accordion
+        ref={ref}
+        items={[{ children: 'Content', leading: 'Lead', title: 'Title', value: 'item' }]}
+        size="lg"
+        triggerIcon="+"
+        type="single"
+      />
+    );
+
+    expect(ref.current).toHaveClass('text-base');
+    expect(screen.getByText('Lead')).toHaveClass('shrink-0');
+    expect(screen.getByText('+')).toHaveClass('trigger-icon');
+  });
 });
