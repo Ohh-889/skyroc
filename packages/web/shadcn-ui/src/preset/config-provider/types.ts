@@ -22,6 +22,7 @@ import type { DropdownMenuProps } from '../../components/dropdown-menu/types';
 import type { FormFieldProps } from '../../components/form/types';
 import type { HoverCardProps } from '../../components/hover-card/types';
 import type { IconProps } from '../../components/icon';
+import type { InputGroupProps } from '../../components/input-group/types';
 import type { InputOTPProps } from '../../components/input-otp/types';
 import type { InputProps } from '../../components/input/types';
 import type { KeyboardKeyProps } from '../../components/keyboard-key/types';
@@ -149,6 +150,9 @@ export interface ComponentConfig {
 
   /** Default configuration for input components. */
   input?: InputConfig;
+
+  /** Default configuration for input group components. */
+  inputGroup?: InputGroupConfig;
 
   /** Default configuration for input OTP components. */
   inputOtp?: InputOtpConfig;
@@ -529,3 +533,9 @@ export type TreeConfig = Pick<
   | 'size'
   | 'toggleBehavior'
 >;
+
+/**
+ * Configuration options for input group components. Selects specific props that can be set globally for all input
+ * groups.
+ */
+export type InputGroupConfig = Pick<InputGroupProps, 'className' | 'size'>;

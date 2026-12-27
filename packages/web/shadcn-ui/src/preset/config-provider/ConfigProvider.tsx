@@ -28,6 +28,7 @@ const COMPONENT_KEYS = [
   'hoverCard',
   'icon',
   'input',
+  'inputGroup',
   'inputOtp',
   'keyboardKey',
   'label',
