@@ -243,7 +243,7 @@ describe('Menubar', () => {
     expect(screen.getByTestId('tools-leading-icon')).toHaveClass('text-muted-foreground');
     expect(await screen.findByRole('menu')).toHaveClass('primitive-menubar-content');
     expect(screen.getByTestId('primitive-menubar-group')).toBeInTheDocument();
-    expect(screen.getByRole('menuitem', { name: 'Build' })).toHaveClass('pl-8');
+    expect(screen.getByRole('menuitem', { name: 'Build' })).toHaveClass('ps-8');
     expect(screen.getByRole('menuitemradio', { name: 'Preview' })).toBeChecked();
     expect(screen.getByTestId('menubar-portal-child')).toHaveTextContent('Portal child');
     expect(document.querySelector('.primitive-menubar-shortcut')).toHaveTextContent('META');
