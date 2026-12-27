@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Button } from '../src/preset/button';
 
 describe('Button', () => {
@@ -42,6 +42,32 @@ describe('Button', () => {
 
     expect(link).toHaveAttribute('href', '/components/button');
     expect(link).toHaveClass('inline-flex', 'custom-link-button');
+  });
+
+  it('blocks clicks on asChild links while disabled or loading', () => {
+    const handleClick = vi.fn();
+
+    render(
+      <Button
+        asChild
+        loading
+      >
+        <a
+          href="/docs"
+          onClick={handleClick}
+        >
+          Docs
+        </a>
+      </Button>
+    );
+
+    const link = screen.getByRole('link', { name: 'Docs' });
+
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    // fireEvent returns false when preventDefault is called.
+    // fireEvent 在 preventDefault 被调用时返回 false
+    expect(fireEvent.click(link)).toBe(false);
+    expect(handleClick).not.toHaveBeenCalled();
   });
 
   it('forwards refs to the underlying button element', () => {
