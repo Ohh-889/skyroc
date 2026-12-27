@@ -489,3 +489,96 @@ describe('CheckboxGroupCard', () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });
+
+describe('Checkbox regressions', () => {
+  it('shows the indeterminate icon for an uncontrolled checkbox and switches after a click', () => {
+    render(
+      <Checkbox
+        checkedIcon={<span>Checked icon</span>}
+        defaultChecked="indeterminate"
+        indeterminateIcon={<span>Partial icon</span>}
+        size="2xl"
+      >
+        Select all
+      </Checkbox>
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Select all' });
+
+    expect(screen.getByText('Partial icon')).toBeInTheDocument();
+    expect(checkbox.parentElement).toHaveClass('gap-3.5');
+    expect(screen.getByText('Select all')).toHaveClass('text-xl');
+
+    fireEvent.click(checkbox);
+
+    expect(checkbox).toBeChecked();
+    expect(screen.getByText('Checked icon')).toBeInTheDocument();
+  });
+
+  it('keeps the card state in sync when uncontrolled', () => {
+    const onCheckedChange = vi.fn();
+
+    render(
+      <CheckboxCard
+        defaultChecked
+        label="Email"
+        onCheckedChange={onCheckedChange}
+      />
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Email' });
+    const card = checkbox.closest('[data-slot="checkbox-card"]');
+
+    expect(card).toHaveAttribute('data-state', 'checked');
+
+    fireEvent.click(checkbox);
+
+    expect(card).toHaveAttribute('data-state', 'unchecked');
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it.each([
+    ['CheckboxGroup', CheckboxGroup],
+    ['CheckboxGroupCard', CheckboxGroupCard]
+  ])('%s emits once, keeps item callbacks and cannot be re-enabled by an item', (_, Group) => {
+    const onValueChange = vi.fn();
+    const onCheckedChange = vi.fn();
+    const items = [{ disabled: false, label: 'Read', onCheckedChange, value: 'read' }];
+
+    const { rerender } = render(
+      <Group
+        items={items}
+        onValueChange={onValueChange}
+      />
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Read' });
+
+    fireEvent.click(checkbox);
+
+    expect(checkbox).toBeChecked();
+    expect(checkbox).not.toHaveAttribute('label');
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['read']);
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true);
+
+    rerender(
+      <Group
+        disabled
+        items={items}
+      />
+    );
+
+    expect(checkbox).toBeDisabled();
+  });
+
+  it('passes slot class names and descriptions to group cards', () => {
+    render(
+      <CheckboxGroupCard
+        classNames={{ card: 'custom-card' }}
+        items={[{ description: 'Monthly digest', label: 'Email', value: 'email' }]}
+      />
+    );
+
+    expect(screen.getByText('Monthly digest').closest('[data-slot="checkbox-card"]')).toHaveClass('custom-card');
+  });
+});
