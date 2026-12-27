@@ -83,4 +83,15 @@ describe('Alert', () => {
     expect(alert.querySelector('[data-slot="alert-title"]')).not.toBeInTheDocument();
     expect(alert.querySelector('[data-slot="alert-description"]')).not.toBeInTheDocument();
   });
+
+  it('accepts plain text as icon', () => {
+    render(
+      <Alert
+        icon="!"
+        title="Heads up"
+      />
+    );
+
+    expect(screen.getByText('!')).toHaveClass('shrink-0');
+  });
 });
