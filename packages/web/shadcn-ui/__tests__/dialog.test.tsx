@@ -90,4 +90,81 @@ describe('Dialog', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
+
+  it('names the default close button and allows overriding the name', () => {
+    const { rerender } = render(
+      <Dialog
+        defaultOpen
+        title="Profile"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+
+    rerender(
+      <Dialog
+        defaultOpen
+        closeProps={{ 'aria-label': 'Dismiss' }}
+        title="Profile"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeInTheDocument();
+  });
+
+  it('keeps the name of a custom close button', () => {
+    render(
+      <Dialog
+        defaultOpen
+        closeProps={{ children: <button type="button">Done</button> }}
+        title="Profile"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'Done' })).not.toHaveAttribute('aria-label');
+  });
+
+  it('sizes the default OK button with the dialog unless okButtonProps overrides it', () => {
+    const footerProps = { closeText: 'Cancel', showCloseButton: true };
+
+    const { rerender } = render(
+      <Dialog
+        defaultOpen
+        footerProps={footerProps}
+        okButtonProps={{ variant: 'outline' }}
+        size="xl"
+        title="Profile"
+      />
+    );
+
+    const cancelClass = screen.getByRole('button', { name: 'Cancel' }).className;
+    expect(screen.getByRole('button', { name: 'OK' }).className).toBe(cancelClass);
+
+    rerender(
+      <Dialog
+        defaultOpen
+        footerProps={footerProps}
+        okButtonProps={{ size: 'xs', variant: 'outline' }}
+        size="xl"
+        title="Profile"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'OK' }).className).not.toBe(cancelClass);
+  });
+
+  it('applies className and size from contentProps', () => {
+    render(
+      <Dialog
+        defaultOpen
+        className="root-class"
+        contentProps={{ className: 'content-class', size: 'xl' }}
+        title="Profile"
+      />
+    );
+
+    const content = screen.getByRole('dialog');
+    expect(content).toHaveClass('content-class', 'max-w-2xl');
+    expect(content).not.toHaveClass('root-class');
+  });
 });
