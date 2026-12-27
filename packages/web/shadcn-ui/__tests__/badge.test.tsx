@@ -53,4 +53,38 @@ describe('Badge', () => {
     expect(screen.queryByText('9')).not.toBeInTheDocument();
     expect(root.querySelector('[data-slot="badge-content"]')).not.toBeInTheDocument();
   });
+
+  it('fits the target by default and can be stretched', () => {
+    render(
+      <>
+        <Badge data-testid="fit">Inbox</Badge>
+        <Badge
+          className="w-full"
+          data-testid="full"
+        >
+          Inbox
+        </Badge>
+      </>
+    );
+
+    expect(screen.getByTestId('fit')).toHaveClass('w-fit');
+    expect(screen.getByTestId('full')).toHaveClass('w-full');
+    expect(screen.getByTestId('full')).not.toHaveClass('w-fit');
+  });
+
+  it.each([
+    ['top-right', 'end-0', 'rtl:-translate-x-1/2'],
+    ['bottom-right', 'end-0', 'rtl:-translate-x-1/2'],
+    ['top-left', 'start-0', 'rtl:translate-x-1/2'],
+    ['bottom-left', 'start-0', 'rtl:translate-x-1/2']
+  ] as const)('mirrors %s in right-to-left layouts', (position, inset, translate) => {
+    render(
+      <Badge
+        content="3"
+        position={position}
+      />
+    );
+
+    expect(screen.getByText('3')).toHaveClass(inset, translate);
+  });
 });
