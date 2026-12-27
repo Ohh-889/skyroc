@@ -28,10 +28,10 @@ import type { ButtonShadow, ButtonShape, ButtonVariant } from './button-variants
  *   </Button>;
  *   ```;
  */
-export interface ButtonProps extends PrimitiveProps, StyledComponentProps<ComponentProps<'button'>> {
+export interface ButtonProps extends Pick<PrimitiveProps, 'asChild'>, StyledComponentProps<ComponentProps<'button'>> {
   /** The color theme of the button (e.g., primary, secondary, destructive, success). */
   color?: ThemeColor;
-  /** If true, the button width will be constrained to fit its content. */
+  /** If true, the button width and height fit its content, with small even padding. */
   fitContent?: boolean;
   /** Content or icon displayed at the start of the button (before text). */
   leading?: React.ReactNode;
@@ -79,14 +79,14 @@ export type ButtonGroupSeparatorProps = Omit<DividerRootProps, 'size'>;
  * @example
  *   ```jsx
  *   <ButtonIcon
- *     icon="bell"
- *     iconProps={{ size: 'lg' }}
+ *     icon="lucide:bell"
+ *     iconProps={{ width: 20, height: 20 }}
  *     variant="ghost"
  *   />;
  *   ```;
  */
 export interface ButtonIconProps extends ButtonProps {
-  /** Icon identifier or icon element to display in the button. */
+  /** Iconify icon name or icon data. Pass an icon element as `children` instead. */
   icon?: IconProps['icon'];
   /** Additional props to pass to the Icon component. */
   iconProps?: Omit<IconProps, 'icon'>;

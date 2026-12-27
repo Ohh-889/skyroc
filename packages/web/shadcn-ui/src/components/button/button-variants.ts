@@ -5,7 +5,8 @@ export const buttonVariants = tv({
   base: [
     'inline-flex items-center justify-center font-medium transition-all-200 cursor-pointer',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-    'disabled:cursor-not-allowed disabled:opacity-50'
+    'disabled:cursor-not-allowed disabled:opacity-50',
+    'aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
   ],
   compoundVariants: [
     {
@@ -351,6 +352,12 @@ export const buttonVariants = tv({
       class: 'w-7'
     },
     {
+      size: 'md',
+      fitContent: false,
+      shape: ['square', 'circle'],
+      class: 'w-8'
+    },
+    {
       size: 'lg',
       fitContent: false,
       shape: ['square', 'circle'],
@@ -411,8 +418,8 @@ export const buttonVariants = tv({
     shape: {
       auto: 'rounded-md',
       rounded: 'rounded-full',
-      square: 'h-8 w-8 gap-0 rounded-md',
-      circle: 'h-8 w-8 gap-0 rounded-full'
+      square: 'gap-0 rounded-md',
+      circle: 'gap-0 rounded-full'
     }
   },
 

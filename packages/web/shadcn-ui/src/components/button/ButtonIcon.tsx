@@ -7,7 +7,7 @@ const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>((props, ref) =
   const {
     children,
     color = 'accent',
-    fitContent = true,
+    fitContent,
     icon,
     iconProps,
     shape = 'square',
@@ -15,21 +15,27 @@ const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>((props, ref) =
     ...rest
   } = props;
 
+  // square / circle use a fixed width and height based on size; other shapes fit the content.
+  // square / circle 按 size 使用固定宽高，其余形状贴合内容
+  const isFixedShape = shape === 'square' || shape === 'circle';
+
+  const iconNode = icon ? (
+    <Icon
+      icon={icon}
+      {...iconProps}
+    />
+  ) : null;
+
   return (
     <Button
       color={color}
-      fitContent={fitContent}
+      fitContent={fitContent ?? !isFixedShape}
       ref={ref}
       shape={shape}
       variant={variant}
       {...rest}
     >
-      {children || (
-        <Icon
-          icon={String(icon)}
-          {...iconProps}
-        />
-      )}
+      {children || iconNode}
     </Button>
   );
 });

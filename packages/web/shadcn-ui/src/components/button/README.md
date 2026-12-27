@@ -92,12 +92,12 @@ Pass the icon as `children`, or pass an [Iconify](https://icon-sets.iconify.desi
 />
 ```
 
-By default, `size` changes only the icon size and padding; the button stays 32px square. Set `fitContent={false}` to make the button follow `size` as well.
+The button is square and follows `size`, from 24px (`xs`) to 48px (`2xl`). Set `fitContent` to shrink it to the icon plus a small padding.
 
 ```tsx
 <ButtonIcon
   aria-label="Close"
-  fitContent={false}
+  fitContent
   size="lg"
 >
   <X />
@@ -167,12 +167,12 @@ Also accepts native `button` attributes.
 
 ### ButtonIcon
 
-Accepts all `Button` props, with different defaults: `variant="ghost"`, `color="accent"`, `shape="square"` and `fitContent`.
+Accepts all `Button` props, with different defaults: `variant="ghost"`, `color="accent"` and `shape="square"`. `fitContent` defaults to `true` when `shape` is `auto` or `rounded`.
 
 | Prop        | Type                      | Default | Description                                          |
 | ----------- | ------------------------- | ------- | ---------------------------------------------------- |
 | `children`  | `ReactNode`               | -       | Icon element; takes precedence over `icon`           |
-| `icon`      | `string`                  | -       | Iconify icon name                                    |
+| `icon`      | `string \| IconifyIcon`   | -       | Iconify icon name or icon data                       |
 | `iconProps` | `Omit<IconProps, 'icon'>` | -       | Props passed to `Icon`, such as `width` and `height` |
 
 ### ButtonGroup
@@ -203,6 +203,6 @@ Also accepts the other `DividerRoot` props, except `size`.
 ## Notes
 
 - `type` is not set by default, so a `Button` inside a form submits it. Pass `type="button"` for other actions.
-- With `asChild`, `disabled` and `loading` do not stop a link from being clicked. Handle that yourself.
+- With `asChild`, `disabled` and `loading` block clicks and set `aria-disabled`, but a link can still receive keyboard focus.
 - `ButtonGroup` does not pass `size` to its children; set it on each button.
-- `ButtonIcon` does not use the `button` defaults from `ConfigProvider`.
+- `ButtonIcon` also uses the `button` defaults from `ConfigProvider`, except `shape`.

@@ -92,12 +92,12 @@ const Demo = () => (
 />
 ```
 
-默认情况下，`size` 只改变图标大小和内边距，按钮始终为 32px 见方。设置 `fitContent={false}` 后，按钮尺寸也会随 `size` 变化。
+按钮为正方形，尺寸随 `size` 变化，从 24px（`xs`）到 48px（`2xl`）。设置 `fitContent` 后，按钮会缩小到图标加少量内边距的大小。
 
 ```tsx
 <ButtonIcon
   aria-label="关闭"
-  fitContent={false}
+  fitContent
   size="lg"
 >
   <X />
@@ -167,12 +167,12 @@ const Demo = () => (
 
 ### ButtonIcon
 
-支持 `Button` 的所有属性，但默认值不同：`variant="ghost"`、`color="accent"`、`shape="square"`，并默认开启 `fitContent`。
+支持 `Button` 的所有属性，但默认值不同：`variant="ghost"`、`color="accent"`、`shape="square"`。`shape` 为 `auto` 或 `rounded` 时，`fitContent` 默认为 `true`。
 
 | 属性        | 类型                      | 默认值 | 说明                                     |
 | ----------- | ------------------------- | ------ | ---------------------------------------- |
 | `children`  | `ReactNode`               | -      | 图标元素，优先级高于 `icon`              |
-| `icon`      | `string`                  | -      | Iconify 图标名                           |
+| `icon`      | `string \| IconifyIcon`   | -      | Iconify 图标名或图标数据                 |
 | `iconProps` | `Omit<IconProps, 'icon'>` | -      | 传给 `Icon` 的属性，如 `width`、`height` |
 
 ### ButtonGroup
@@ -203,6 +203,6 @@ const Demo = () => (
 ## 注意事项
 
 - 默认不设置 `type`，因此表单内的 `Button` 会提交表单。用于其他操作时请传入 `type="button"`。
-- 使用 `asChild` 时，`disabled` 和 `loading` 无法阻止链接被点击，需要自行处理。
+- 使用 `asChild` 时，`disabled` 和 `loading` 会拦截点击并设置 `aria-disabled`，但链接仍可通过键盘聚焦。
 - `ButtonGroup` 不会将 `size` 传给子元素，需要在每个按钮上单独设置。
-- `ButtonIcon` 不读取 `ConfigProvider` 中的 `button` 默认配置。
+- `ButtonIcon` 也会读取 `ConfigProvider` 中的 `button` 默认配置，但 `shape` 除外。
