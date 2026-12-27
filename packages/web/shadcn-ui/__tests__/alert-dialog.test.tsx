@@ -113,4 +113,118 @@ describe('AlertDialog', () => {
 
     expect(onCustomAction).toHaveBeenCalledOnce();
   });
+
+  it('supports controlled state without leaking root props to the DOM', async () => {
+    const user = setupUser();
+    const onOpenChange = vi.fn();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(
+      <AlertDialog
+        open
+        description="Controlled description."
+        title="Controlled"
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    expect(screen.getByRole('alertdialog')).not.toHaveAttribute('open');
+    expect(consoleError).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'OK' }));
+
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    consoleError.mockRestore();
+  });
+
+  it('stays open when onOk prevents the default behavior', async () => {
+    const user = setupUser();
+
+    render(
+      <AlertDialog
+        defaultOpen
+        description="Async description."
+        title="Async"
+        onOk={event => event.preventDefault()}
+      />
+    );
+
+    await user.click(screen.getByRole('button', { name: 'OK' }));
+
+    expect(screen.getByRole('alertdialog')).toHaveAttribute('data-state', 'open');
+  });
+
+  it('renders into a custom container or in place when the portal is disabled', () => {
+    const portalContainer = document.createElement('div');
+    document.body.append(portalContainer);
+
+    const { unmount } = render(
+      <AlertDialog
+        defaultOpen
+        container={portalContainer}
+        description="Container description."
+        title="Container"
+      />
+    );
+
+    expect(portalContainer).toContainElement(screen.getByText('Container'));
+    unmount();
+    portalContainer.remove();
+
+    const { container } = render(
+      <AlertDialog
+        defaultOpen
+        disabledPortal
+        description="Inline description."
+        title="Inline"
+      />
+    );
+
+    expect(container).toContainElement(screen.getByText('Inline'));
+  });
+
+  it('applies the icon class name to custom icons', () => {
+    render(
+      <AlertDialog
+        defaultOpen
+        classNames={{ icon: 'custom-icon' }}
+        description="Icon description."
+        icon={<span aria-label="heart" />}
+        title="Icon"
+      />
+    );
+
+    expect(screen.getByLabelText('heart')).toHaveClass('custom-icon');
+  });
+
+  it('waits for the exit animation before unmounting', async () => {
+    const user = setupUser();
+    const getComputedStyle = window.getComputedStyle.bind(window);
+    const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+      const styles = getComputedStyle(element, pseudo);
+
+      return new Proxy(styles, {
+        get(target, key) {
+          // Presence 会缓存 styles，需像真实浏览器一样实时反映 data-state
+          if (key === 'animationName') return element.getAttribute('data-state') === 'closed' ? 'exit' : 'enter';
+
+          const value = Reflect.get(target, key, target);
+          return typeof value === 'function' ? value.bind(target) : value;
+        }
+      });
+    });
+
+    render(
+      <AlertDialog
+        defaultOpen
+        description="Animated description."
+        title="Animated"
+      />
+    );
+
+    await user.click(screen.getByRole('button', { name: 'OK' }));
+
+    expect(document.querySelector('[data-slot="alert-dialog-content"]')).toHaveAttribute('data-state', 'closed');
+    spy.mockRestore();
+  });
 });
