@@ -30,9 +30,12 @@ describe('Divider', () => {
     expect(ref.current).toBe(separator);
     expect(separator).toHaveClass('custom-divider-root');
     expect(separator).not.toHaveClass('configured-divider-root');
-    expect(screen.getByText('Before')).toBeInTheDocument();
-    expect(screen.getByText('General')).toHaveClass('custom-divider-label');
-    expect(screen.getByText('After')).toBeInTheDocument();
+
+    const label = screen.getByText('General');
+
+    expect(label).toHaveClass('custom-divider-label');
+    expect(label).toContainElement(screen.getByText('Before'));
+    expect(label).toContainElement(screen.getByText('After'));
   });
 
   it('uses configured root classes and supports vertical dividers without labels', () => {
@@ -49,5 +52,23 @@ describe('Divider', () => {
     expect(separator).toHaveAttribute('data-orientation', 'vertical');
     expect(separator).toHaveClass('configured-divider-root');
     expect(screen.queryByText('General')).not.toBeInTheDocument();
+  });
+
+  it('positions the label along the line in both orientations', () => {
+    render(
+      <>
+        <Divider align="end">Horizontal end</Divider>
+        <Divider
+          align="end"
+          orientation="vertical"
+        >
+          Vertical end
+        </Divider>
+      </>
+    );
+
+    expect(screen.getByText('Horizontal end')).toHaveClass('top-1/2', 'start-15/16');
+    expect(screen.getByText('Vertical end')).toHaveClass('top-7/8', 'left-1/2');
+    expect(screen.getByText('Vertical end')).not.toHaveClass('top-1/2');
   });
 });
