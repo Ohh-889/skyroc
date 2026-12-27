@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Command, CommandDialog, CommandGroup, CommandItem, CommandRoot, CommandShortcut } from '../src/preset/command';
-import { render, screen, setupUser } from './helpers/render';
+import { render, screen, setupUser, waitFor } from './helpers/render';
 
 vi.mock('@iconify/react', () => ({
   Icon: (props: { className?: string; icon: string }) => (
@@ -164,5 +164,42 @@ describe('Command', () => {
     render(<CommandShortcut>Custom shortcut</CommandShortcut>);
 
     expect(screen.getByText('Custom shortcut')).toHaveAttribute('data-slot', 'command-shortcut');
+  });
+
+  it('applies size to the root and class names to item icons and shortcuts', () => {
+    render(
+      <Command
+        classNames={{ itemIcon: 'custom-item-icon', shortcut: 'custom-shortcut' }}
+        items={[{ label: 'Save', leading: <span aria-label="save icon" />, shortcut: ['command', 's'], value: 'save' }]}
+        size="xl"
+      />
+    );
+
+    expect(document.querySelector('[data-slot="command-root"]')).toHaveClass('text-lg');
+    expect(screen.getByLabelText('save icon')).toHaveClass('custom-item-icon');
+    expect(document.querySelector('[data-slot="command-shortcut"]')).toHaveClass('custom-shortcut');
+  });
+
+  it('keeps the hidden header inside the dialog and focuses the search box on open', async () => {
+    render(
+      <CommandDialog
+        defaultOpen
+        description="Run a command."
+        title="Command palette"
+      >
+        <Command
+          inputProps={{ placeholder: 'Search commands' }}
+          items={[]}
+        />
+      </CommandDialog>
+    );
+
+    const dialog = screen.getByRole('dialog', { name: 'Command palette' });
+
+    expect(dialog).toHaveClass('p-0');
+    expect(dialog).toContainElement(screen.getByText('Command palette'));
+    expect(screen.getByText('Command palette').parentElement).toHaveClass('sr-only');
+
+    await waitFor(() => expect(screen.getByPlaceholderText('Search commands')).toHaveFocus());
   });
 });
