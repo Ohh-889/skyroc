@@ -17,6 +17,7 @@ const COMPONENT_KEYS = [
   'card',
   'carousel',
   'checkbox',
+  'codeBlock',
   'collapsible',
   'command',
   'contextMenu',

@@ -67,6 +67,7 @@ export * from './button';
 export * from './card';
 export * from './carousel';
 export * from './checkbox';
+export * from './code-block';
 export * from './collapsible';
 export * from './command';
 export * from './config-provider';

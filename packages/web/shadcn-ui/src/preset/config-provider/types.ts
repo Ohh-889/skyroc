@@ -12,6 +12,7 @@ import type { ButtonProps } from '../../components/button/types';
 import type { CardProps } from '../../components/card/types';
 import type { CarouselProps } from '../../components/carousel/types';
 import type { CheckboxProps } from '../../components/checkbox/types';
+import type { CodeBlockProps } from '../../components/code-block/types';
 import type { CollapsibleProps } from '../../components/collapsible/types';
 import type { CommandProps } from '../../components/command/types';
 import type { ContextMenuProps } from '../../components/context-menu/types';
@@ -117,6 +118,9 @@ export interface ComponentConfig {
 
   /** Default configuration for checkbox components. */
   checkbox?: CheckboxConfig;
+
+  /** Default configuration for code block components. */
+  codeBlock?: CodeBlockConfig;
 
   /** Default configuration for collapsible components. */
   collapsible?: CollapsibleConfig;
@@ -310,6 +314,12 @@ export type AlertDialogConfig = Pick<
  *   ```;
  */
 export type AspectRatioConfig = Pick<AspectRatioProps, 'className'>;
+
+/** Configuration options for code block components. Selects specific props that can be set globally for all code blocks. */
+export type CodeBlockConfig = Pick<
+  CodeBlockProps,
+  'className' | 'classNames' | 'copyable' | 'copyButtonProps' | 'lineNumbers' | 'size' | 'variant' | 'wrap'
+>;
 
 /**
  * Configuration options for collapsible components. Selects specific props that can be set globally for all collapsible
