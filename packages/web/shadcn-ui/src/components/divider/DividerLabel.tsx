@@ -13,6 +13,7 @@ const DividerLabel = React.forwardRef<HTMLSpanElement, DividerLabelProps>((props
   return (
     <span
       className={mergedCls}
+      data-slot="divider-label"
       {...rest}
       ref={ref}
     />

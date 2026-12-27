@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-separator';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/separator';
 import React from 'react';
 import { dividerVariants } from './divider-variants';
 import type { DividerRootProps } from './types';
@@ -14,6 +14,7 @@ const DividerRoot = React.forwardRef<HTMLDivElement, DividerRootProps>((props, r
   return (
     <Root
       className={mergedCls}
+      data-slot="divider-root"
       orientation={orientation}
       {...rest}
       ref={ref}

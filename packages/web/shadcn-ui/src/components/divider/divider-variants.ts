@@ -4,6 +4,34 @@ import type { VariantProps } from 'tailwind-variants';
 export const dividerVariants = tv({
   compoundVariants: [
     {
+      align: 'start',
+      class: {
+        label: 'start-1/16 sm:start-1/8 md:start-1/10 lg:start-1/12 rtl:translate-x-1/2'
+      },
+      orientation: 'horizontal'
+    },
+    {
+      align: 'end',
+      class: {
+        label: 'start-15/16 sm:start-7/8 md:start-9/10 lg:start-11/12 rtl:translate-x-1/2'
+      },
+      orientation: 'horizontal'
+    },
+    {
+      align: 'start',
+      class: {
+        label: 'left-1/2 top-1/8'
+      },
+      orientation: 'vertical'
+    },
+    {
+      align: 'end',
+      class: {
+        label: 'left-1/2 top-7/8'
+      },
+      orientation: 'vertical'
+    },
+    {
       class: {
         label: 'px-0.75 py-1.5'
       },
@@ -103,12 +131,8 @@ export const dividerVariants = tv({
       center: {
         label: 'left-1/2'
       },
-      end: {
-        label: 'left-15/16 sm:left-7/8 md:left-9/10 lg:left-11/12'
-      },
-      start: {
-        label: 'left-1/16 sm:left-1/8 md:left-1/10 lg:left-1/12'
-      }
+      end: '',
+      start: ''
     },
     border: {
       dashed: {
@@ -123,32 +147,32 @@ export const dividerVariants = tv({
     },
     orientation: {
       horizontal: {
-        label: 'h-[1px]',
+        label: 'h-[1px] whitespace-nowrap',
         root: 'w-full border-t'
       },
       vertical: {
-        label: 'w-[1px]',
-        root: 'h-full border-l'
+        label: 'w-[1px] flex-col',
+        root: 'h-full border-s'
       }
     },
     size: {
       '2xl': {
-        label: 'text-2xl'
+        label: 'gap-3 text-2xl'
       },
       lg: {
-        label: 'text-base'
+        label: 'gap-2.25 text-base'
       },
       md: {
-        label: 'text-sm'
+        label: 'gap-2 text-sm'
       },
       sm: {
-        label: 'text-xs'
+        label: 'gap-1.75 text-xs'
       },
       xl: {
-        label: 'text-lg'
+        label: 'gap-2.5 text-lg'
       },
       xs: {
-        label: 'text-2xs'
+        label: 'gap-1.5 text-2xs'
       }
     }
   }
