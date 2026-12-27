@@ -60,6 +60,7 @@ function renderBreadcrumbContent<T extends BreadcrumbItem>(
 ) {
   if (renderItem) return renderItem(item);
 
+  // These fields are rendered by the wrapper and must not reach the DOM.
   // 这几项由外层渲染，不能透传到 DOM
   const { label, leading: _leading, trailing: _trailing, value: _value, ...itemRest } = item;
 
