@@ -80,6 +80,43 @@ describe('Breadcrumb', () => {
     expect(handleItemClick).toHaveBeenCalledWith(expect.objectContaining({ value: 'components' }));
   });
 
+  it('opens the ellipsis dropdown with the keyboard', async () => {
+    const user = setupUser();
+
+    render(
+      <Breadcrumb
+        ellipsis
+        items={items}
+      />
+    );
+
+    const trigger = screen.getByRole('button', { name: 'More' });
+
+    expect(trigger).toHaveClass('flex');
+
+    trigger.focus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByRole('menuitem', { name: 'Components' })).toBeInTheDocument();
+  });
+
+  it('keeps list markup valid and does not leak item fields to the DOM', () => {
+    const { container } = render(
+      <Breadcrumb
+        ellipsis
+        classNames={{ separator: 'custom-separator' }}
+        items={items.map(item => ({ ...item, leading: <i>icon</i> }))}
+        separator="/"
+      />
+    );
+
+    const list = container.querySelector('ol');
+
+    expect([...(list?.childNodes ?? [])].every(node => node.nodeName === 'LI')).toBe(true);
+    expect(container.querySelectorAll('.custom-separator')).toHaveLength(3);
+    expect(container.querySelector('[leading], [trailing], [label], [value]')).toBeNull();
+  });
+
   it('supports custom item and ellipsis renderers', () => {
     render(
       <Breadcrumb
