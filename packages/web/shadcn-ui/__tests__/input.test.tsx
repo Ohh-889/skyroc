@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Input } from '../src/preset/input';
 import { render, screen, setupUser } from './helpers/render';
@@ -92,5 +92,63 @@ describe('Input', () => {
     expect(readonlyInput).toBeDisabled();
     expect(readonlyInput).toHaveAttribute('readonly');
     expect(readonlyRoot).toHaveAttribute('data-readonly');
+  });
+
+  it('calls onChange when cleared in controlled mode', async () => {
+    const user = setupUser();
+    const onChange = vi.fn();
+
+    const ControlledInput = () => {
+      const [value, setValue] = useState('soybean');
+
+      return (
+        <Input
+          clearable
+          aria-label="Controlled input"
+          value={value}
+          onChange={event => {
+            onChange(event.target.value);
+            setValue(event.target.value);
+          }}
+        />
+      );
+    };
+
+    const { container } = render(<ControlledInput />);
+
+    await user.click(container.querySelector('[data-slot="input-clearable"]')!);
+
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith('');
+    expect(screen.getByRole('textbox', { name: 'Controlled input' })).toHaveValue('');
+  });
+
+  it('applies className to the root only', () => {
+    const { container } = render(
+      <Input
+        clearable
+        aria-label="Styled input"
+        className="w-80"
+        classNames={{ control: 'text-center' }}
+      />
+    );
+
+    expect(container.querySelector('[data-slot="input-root"]')).toHaveClass('w-80');
+    expect(container.querySelector('[data-slot="input-clearable"]')).not.toHaveClass('w-80');
+    expect(screen.getByRole('textbox', { name: 'Styled input' })).not.toHaveClass('w-80');
+    expect(screen.getByRole('textbox', { name: 'Styled input' })).toHaveClass('text-center');
+  });
+
+  it.each([{ disabled: true }, { readOnly: true }])('hides the clear icon with %o', state => {
+    const { container } = render(
+      <Input
+        clearable
+        aria-label="Locked input"
+        defaultValue="soybean"
+        {...state}
+      />
+    );
+
+    expect(container.querySelector('[data-slot="input-clearable"]')).not.toBeInTheDocument();
   });
 });

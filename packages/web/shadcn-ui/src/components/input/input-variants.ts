@@ -4,6 +4,7 @@ export const inputVariants = tv({
   slots: {
     root: [
       `group flex items-center w-full rounded-md border border-solid border-input bg-background`,
+      `data-[disabled]:cursor-not-allowed data-[disabled]:bg-input/50 data-[disabled]:text-muted-foreground`,
       `focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-background focus-within:ring-primary`
     ],
     control: [
