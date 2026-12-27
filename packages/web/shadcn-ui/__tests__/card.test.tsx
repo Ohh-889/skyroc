@@ -67,6 +67,7 @@ describe('Card', () => {
   it('supports custom title root and React node footers', () => {
     render(
       <Card
+        classNames={{ footer: 'custom-card-footer' }}
         footer={<button type="button">Save</button>}
         title="Title root trigger"
         titleRoot={<div data-testid="custom-title-root">Custom title root</div>}
@@ -76,7 +77,8 @@ describe('Card', () => {
     );
 
     expect(screen.getByTestId('custom-title-root')).toHaveTextContent('Custom title root');
-    expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Save' }).parentElement).toHaveAttribute('data-slot', 'card-footer');
+    expect(screen.getByRole('button', { name: 'Save' }).parentElement).toHaveClass('custom-card-footer', 'px-4');
     expect(screen.getByText('Editable content')).toHaveAttribute('data-slot', 'card-content');
   });
 
@@ -93,5 +95,25 @@ describe('Card', () => {
     expect(screen.getByText('Plain content')).toHaveAttribute('data-slot', 'card-content');
     expect(document.querySelector('[data-slot="card-header"]')).not.toBeInTheDocument();
     expect(document.querySelector('[data-slot="card-footer"]')).not.toBeInTheDocument();
+  });
+
+  it('does not clip or scroll the content when scrollable is false', () => {
+    render(<Card scrollable={false}>Static content</Card>);
+
+    expect(screen.getByText('Static content')).not.toHaveClass('overflow-auto');
+  });
+
+  it('renders the header when only a title slot is provided or the title is 0', () => {
+    const { rerender } = render(<Card titleRoot={<div>Custom title row</div>}>Body</Card>);
+
+    expect(screen.getByText('Custom title row')).toBeInTheDocument();
+
+    rerender(<Card titleLeading={<span>Leading</span>}>Body</Card>);
+
+    expect(screen.getByText('Leading')).toBeInTheDocument();
+
+    rerender(<Card title={0}>Body</Card>);
+
+    expect(screen.getByText('0')).toHaveAttribute('data-slot', 'card-title');
   });
 });
