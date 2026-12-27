@@ -2,7 +2,7 @@ import type {
   CheckboxIndicatorProps as _CheckboxIndicatorProps,
   CheckboxProps as _CheckboxRootProps,
   CheckedState as _CheckedState
-} from '@radix-ui/react-checkbox';
+} from 'radix-ui/checkbox';
 import type { ReactNode } from 'react';
 import type {
   ClassValue,
@@ -59,7 +59,7 @@ export interface CheckboxRootProps extends HTMLComponentProps<'div'> {}
  * @example
  *   ```tsx
  *   <Checkbox
- *     color="blue"
+ *     color="success"
  *     classNames={{ control: 'w-5 h-5' }}
  *     forceMountIndicator
  *     checkedIcon={<CustomCheckIcon />}
@@ -140,9 +140,11 @@ export interface CheckboxGroupProps extends Pick<
   value?: Value[];
 }
 
-/** Item configuration for CheckboxGroupCard. Extends CheckboxGroupItem with icon for card display. */
+/** Item configuration for CheckboxGroupCard. Extends CheckboxItemProps with card content. */
 export interface CheckboxGroupCardItem extends CheckboxItemProps {
-  /** Icon to display on the card. */
+  /** Description text displayed below the label. */
+  description?: ReactNode;
+  /** Icon element to display on the card. Must be a single React element. */
   icon?: ReactNode;
 }
 
@@ -184,7 +186,7 @@ export interface CheckboxGroupCardProps extends Omit<CheckboxGroupProps, 'items'
  * @example
  *   ```tsx
  *   <CheckboxCard
- *     icon="lucide:swatch-book"
+ *     icon={<SwatchBook />}
  *     label="Label"
  *     description="This is a description"
  *     checkboxPosition="right"
@@ -206,7 +208,7 @@ export interface CheckboxCardProps extends CheckboxControlProps {
   description?: ReactNode;
   /** Forces the indicator to always be mounted in the DOM. */
   forceMountIndicator?: true;
-  /** Icon name or ReactNode to display on the card. */
+  /** Icon element to display on the card. Must be a single React element. */
   icon?: ReactNode;
   /** Custom icon to display when checkbox is in indeterminate state. Defaults to a minus/dash icon. */
   indeterminateIcon?: ReactNode;

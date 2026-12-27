@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-checkbox';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/checkbox';
 import type { ComponentRef } from 'react';
 import React from 'react';
 import { checkboxVariants } from './checkbox-variants';

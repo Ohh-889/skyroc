@@ -1,8 +1,8 @@
 'use client';
 
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
-import { useCallback, useMemo } from 'react';
+import { useControllableState } from 'radix-ui/internal';
+import type { Value } from '../../types/shared';
 import { checkboxVariants } from './checkbox-variants';
 import CheckboxCard from './CheckboxCard';
 import { CheckboxGroupProvider } from './CheckboxGroupContext';
@@ -26,44 +26,28 @@ const CheckboxGroupCard = (props: CheckboxGroupCardProps) => {
     value: controlledValue
   } = props;
 
-  const [uncontrolledValue, setUncontrolledValue] = useControllableState({
+  const [value, setValue] = useControllableState<Value[]>({
     caller: 'checkbox-group-card',
-    defaultProp: defaultValue || [],
+    defaultProp: defaultValue ?? [],
     onChange: onValueChange,
     prop: controlledValue
   });
-
-  const isControlled = controlledValue !== undefined;
-
-  const value = isControlled ? controlledValue : uncontrolledValue;
 
   const { groupRoot } = checkboxVariants({ orientation, size });
 
   const mergedCls = cn(groupRoot(), className || classNames?.groupRoot);
 
-  const handleValueChange = useCallback(
-    (itemValue: string, checked: boolean) => {
-      const newValue = checked ? [...value, itemValue] : value.filter(v => v !== itemValue);
+  const handleValueChange = (itemValue: Value, checked: boolean) => {
+    setValue(checked ? [...value, itemValue] : value.filter(v => v !== itemValue));
+  };
 
-      if (!isControlled) {
-        setUncontrolledValue(newValue);
-      }
-
-      onValueChange?.(newValue);
-    },
-    [value, isControlled, onValueChange, setUncontrolledValue]
-  );
-
-  const contextValue = useMemo(
-    () => ({
-      color,
-      disabled,
-      onValueChange: handleValueChange,
-      size,
-      value
-    }),
-    [color, disabled, handleValueChange, size, value]
-  );
+  const contextValue = {
+    color,
+    disabled,
+    onValueChange: handleValueChange,
+    size,
+    value
+  };
 
   return (
     <CheckboxGroupProvider value={contextValue}>
@@ -73,26 +57,28 @@ const CheckboxGroupCard = (props: CheckboxGroupCardProps) => {
         role="group"
       >
         {items.map(item => {
-          const isChecked = value.includes(item.value);
-          const isDisabled = disabled || item.disabled;
+          const { disabled: itemDisabled, onCheckedChange, ...itemProps } = item;
 
           return (
             <CheckboxCard
               checkboxPosition={checkboxPosition}
-              checked={isChecked}
               checkedIcon={checkedIcon}
+              classNames={classNames}
               color={color}
-              disabled={isDisabled}
               indeterminateIcon={indeterminateIcon}
               key={item.value}
               shape={shape}
               size={size}
+              {...itemProps}
+              checked={value.includes(item.value)}
+              disabled={disabled || itemDisabled}
               onCheckedChange={checked => {
+                onCheckedChange?.(checked);
+
                 if (checked !== 'indeterminate') {
                   handleValueChange(item.value, checked);
                 }
               }}
-              {...item}
             />
           );
         })}

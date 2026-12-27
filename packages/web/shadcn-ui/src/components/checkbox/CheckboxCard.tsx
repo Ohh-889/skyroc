@@ -1,24 +1,26 @@
 'use client';
 
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { Check, Minus } from 'lucide-react';
+import { useControllableState } from 'radix-ui/internal';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef, useId } from 'react';
 import CheckboxLabel from '../label/LabelUI';
 import { checkboxVariants } from './checkbox-variants';
 import CheckboxControl from './CheckboxControl';
 import CheckboxIndicator from './CheckboxIndicator';
-import type { CheckboxCardProps } from './types';
+import type { CheckboxCardProps, CheckedState } from './types';
 
 // eslint-disable-next-line complexity
 const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref) => {
   const {
     checkboxPosition = 'left',
-    checked,
+    checked: checkedProp,
     checkedIcon = <Check className="size-full" />,
     className,
     classNames,
     color,
+    defaultChecked,
     description,
     disabled,
     forceMountIndicator,
@@ -26,10 +28,20 @@ const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref
     id: controlId,
     indeterminateIcon = <Minus className="size-full" />,
     label,
+    onCheckedChange,
     shape,
     size,
     ...rest
   } = props;
+
+  // Track the state here so the uncontrolled mode also gets the right icon and border
+  // 在这里维护选中状态，非受控模式下也能显示正确的图标和边框
+  const [checked, setChecked] = useControllableState<CheckedState>({
+    caller: 'checkbox-card',
+    defaultProp: defaultChecked ?? false,
+    onChange: onCheckedChange,
+    prop: checkedProp
+  });
 
   const isIndeterminate = checked === 'indeterminate';
   const isChecked = checked === true;
@@ -55,6 +67,7 @@ const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref
       id={controlId || id}
       shape={shape}
       size={size}
+      onCheckedChange={setChecked}
       {...rest}
     >
       <CheckboxIndicator
