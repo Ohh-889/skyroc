@@ -146,6 +146,44 @@ describe('ContextMenu', () => {
     expect(await screen.findByRole('menuitem', { name: 'Duplicate' })).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Move to trash' })).toBeInTheDocument();
   });
+
+  it('applies size and class names to the panel, arrow and submenu trigger', async () => {
+    render(
+      <ContextMenu
+        classNames={{ arrow: 'custom-arrow', content: 'custom-content', subTrigger: 'custom-sub-trigger' }}
+        contentProps={{ showArrow: true }}
+        items={[{ children: [{ label: 'Email' }], label: 'Share', type: 'sub' }]}
+        size="lg"
+      >
+        <button type="button">Notes.txt</button>
+      </ContextMenu>
+    );
+
+    openContextMenu(screen.getByRole('button', { name: 'Notes.txt' }));
+
+    expect(await screen.findByRole('menu')).toHaveClass('custom-content', 'text-base');
+    expect(document.querySelector('.custom-arrow')).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveClass('custom-sub-trigger', 'px-2.5');
+  });
+
+  it('prefers className over classNames.content for the panel', async () => {
+    render(
+      <ContextMenu
+        className="panel-class"
+        classNames={{ content: 'custom-content' }}
+        items={[{ label: 'Open' }]}
+      >
+        <button type="button">Draft.md</button>
+      </ContextMenu>
+    );
+
+    openContextMenu(screen.getByRole('button', { name: 'Draft.md' }));
+
+    const menu = await screen.findByRole('menu');
+
+    expect(menu).toHaveClass('panel-class');
+    expect(menu).not.toHaveClass('custom-content');
+  });
 });
 
 describe('ContextMenuCheckbox', () => {
