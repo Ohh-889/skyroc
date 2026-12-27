@@ -54,4 +54,32 @@ describe('Drawer', () => {
 
     expect(onOk).toHaveBeenCalledOnce();
   });
+
+  it('slides in from the right by default', async () => {
+    render(
+      <Drawer
+        defaultOpen
+        description="Order details."
+        title="Order"
+      />
+    );
+
+    const drawer = await screen.findByRole('dialog');
+
+    expect(drawer).toHaveAttribute('data-side', 'right');
+    expect(drawer).toHaveClass('right-0', 'border-l');
+  });
+
+  it.each(['top', 'bottom'] as const)('limits the height of a %s drawer so long content can scroll', async side => {
+    render(
+      <Drawer
+        defaultOpen
+        contentProps={{ side }}
+        description="Order details."
+        title="Order"
+      />
+    );
+
+    expect(await screen.findByRole('dialog')).toHaveClass('max-h-[calc(100dvh-2rem)]');
+  });
 });
