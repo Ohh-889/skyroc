@@ -91,7 +91,7 @@ export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) =
         {children}
       </CardContent>
 
-      {typeof footer === 'string' || typeof footer === 'number' ? (
+      {footer || footer === 0 ? (
         <CardFooter
           className={classNames?.footer}
           size={size}
@@ -99,9 +99,7 @@ export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) =
         >
           {footer}
         </CardFooter>
-      ) : (
-        footer
-      )}
+      ) : null}
     </CardRoot>
   );
 });

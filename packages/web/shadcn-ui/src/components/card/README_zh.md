@@ -35,16 +35,17 @@ const Demo = () => (
 
 ### 底部
 
-字符串或数字会自动用 `CardFooter` 包裹。其他元素会原样渲染，没有内边距，需要自行用 `CardFooter` 包裹。
+`footer` 会自动用 `CardFooter` 包裹，有多个元素时默认分布在两端。可通过 `classNames.footer` 调整布局。
 
 ```tsx
 <Card
+  classNames={{ footer: 'justify-end gap-2' }}
   title="删除项目"
   footer={
-    <CardFooter className="justify-end gap-2">
+    <>
       <Button variant="outline">取消</Button>
       <Button color="destructive">删除</Button>
-    </CardFooter>
+    </>
   }
 >
   此操作无法撤销。
@@ -132,7 +133,7 @@ const Demo = () => (
 | `titleTrailing`  | `ReactNode`                                     | -       | 标题后的内容                                          |
 | `extra`          | `ReactNode`                                     | -       | 头部末尾的内容，如操作按钮                            |
 | `children`       | `ReactNode`                                     | -       | 卡片内容                                              |
-| `footer`         | `ReactNode`                                     | -       | 底部内容，字符串或数字会用 `CardFooter` 包裹          |
+| `footer`         | `ReactNode`                                     | -       | 底部内容，会用 `CardFooter` 包裹                      |
 | `titleRoot`      | `ReactNode`                                     | -       | 替换标题行                                            |
 | `header`         | `ReactNode`                                     | -       | 替换头部内的所有内容                                  |
 | `size`           | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | 字号与间距                                            |
@@ -169,6 +170,6 @@ const Demo = () => (
 
 ## 注意事项
 
-- `classNames.title` 和 `titleProps` 仅在 `title` 为字符串或数字时生效，`classNames.footer` 和 `footerProps` 对 `footer` 同理。
+- `classNames.title` 和 `titleProps` 仅在 `title` 为字符串或数字时生效。
 - `headerProps`、`titleRootProps`、`titleProps`、`contentProps`、`footerProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。
 - 标题渲染为 `div`，不是标题标签。如需纳入文档大纲，请设置 `titleProps={{ role: 'heading', 'aria-level': 2 }}`。

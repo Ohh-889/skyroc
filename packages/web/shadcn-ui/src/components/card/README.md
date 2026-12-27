@@ -35,16 +35,17 @@ const Demo = () => (
 
 ### Footer
 
-A string or number is wrapped in `CardFooter`. Any other element is rendered as is, without padding, so wrap it in `CardFooter` yourself.
+`footer` is wrapped in `CardFooter`, which places multiple elements at opposite ends. Use `classNames.footer` to change the layout.
 
 ```tsx
 <Card
+  classNames={{ footer: 'justify-end gap-2' }}
   title="Delete project"
   footer={
-    <CardFooter className="justify-end gap-2">
+    <>
       <Button variant="outline">Cancel</Button>
       <Button color="destructive">Delete</Button>
-    </CardFooter>
+    </>
   }
 >
   This action cannot be undone.
@@ -132,7 +133,7 @@ Also accepts native `div` attributes, which are passed to the root element.
 | `titleTrailing`  | `ReactNode`                                     | -       | Content after the title                                  |
 | `extra`          | `ReactNode`                                     | -       | Content at the end of the header, such as actions        |
 | `children`       | `ReactNode`                                     | -       | Card content                                             |
-| `footer`         | `ReactNode`                                     | -       | Footer; strings and numbers are wrapped in `CardFooter`  |
+| `footer`         | `ReactNode`                                     | -       | Footer content, wrapped in `CardFooter`                  |
 | `titleRoot`      | `ReactNode`                                     | -       | Replaces the title row                                   |
 | `header`         | `ReactNode`                                     | -       | Replaces the content of the header                       |
 | `size`           | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Font size and spacing                                    |
@@ -169,6 +170,6 @@ All subcomponents render a `div` and accept its native attributes, plus `classNa
 
 ## Notes
 
-- `classNames.title` and `titleProps` only apply when `title` is a string or number; `classNames.footer` and `footerProps` only apply when `footer` is.
+- `classNames.title` and `titleProps` only apply when `title` is a string or number.
 - `className` in `headerProps`, `titleRootProps`, `titleProps`, `contentProps` and `footerProps` replaces the matching `classNames` entry instead of merging with it.
 - The title is a `div`, not a heading. To include it in the document outline, set `titleProps={{ role: 'heading', 'aria-level': 2 }}`.
