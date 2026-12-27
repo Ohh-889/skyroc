@@ -1,4 +1,4 @@
-import { Sub } from '@radix-ui/react-context-menu';
+import { Sub } from 'radix-ui/context-menu';
 import MenuOption from '../menu/MenuOption';
 import ContextMenuItem from './ContextMenuItem';
 import ContextMenuLabel from './ContextMenuLabel';

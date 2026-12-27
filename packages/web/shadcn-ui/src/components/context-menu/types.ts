@@ -1,4 +1,4 @@
-import type { ContextMenuProps as _ContextMenuProps } from '@radix-ui/react-context-menu';
+import type { ContextMenuProps as _ContextMenuProps } from 'radix-ui/context-menu';
 import type { ReactNode } from 'react';
 import type { StyledComponentProps } from '../../types/shared';
 import type {
@@ -136,7 +136,7 @@ interface ContextMenuRadioOption {
 }
 
 /** Union type for all context menu option types. */
-export type ContextMenuOption = ContextMenuCheckboxOption | ContextMenuOptionProps['item'] | ContextMenuRadioOption;
+export type ContextMenuOptionData = ContextMenuCheckboxOption | ContextMenuOptionProps['item'] | ContextMenuRadioOption;
 
 /**
  * Props for the main ContextMenu component. A right-click context menu with support for nested items, checkbox groups,
@@ -197,5 +197,5 @@ export interface ContextMenuProps extends StyledComponentProps<_ContextMenuProps
   contentProps?: Omit<ContextMenuContentProps, 'children'>;
 
   /** Array of context menu items, checkbox groups, radio groups, or separators. */
-  items: ContextMenuOption[];
+  items: ContextMenuOptionData[];
 }

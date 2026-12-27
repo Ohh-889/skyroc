@@ -1,22 +1,22 @@
 'use client';
 
-import { Root, Trigger } from '@radix-ui/react-context-menu';
+import { Root, Trigger } from 'radix-ui/context-menu';
 import ContextMenuCheckboxGroup from './ContextMenuCheckboxGroup';
 import ContextMenuContent from './ContextMenuContent';
 import ContextMenuOption from './ContextMenuOption';
 import ContextMenuRadioGroup from './ContextMenuRadioGroup';
-import type { ContextMenuOption as ContextMenuOptionType, ContextMenuProps } from './types';
+import type { ContextMenuOptionData, ContextMenuProps } from './types';
 
-const isCheckboxMenu = (item: ContextMenuOptionType): item is Extract<ContextMenuOptionType, { type: 'checkbox' }> => {
+const isCheckboxMenu = (item: ContextMenuOptionData): item is Extract<ContextMenuOptionData, { type: 'checkbox' }> => {
   return item.type === 'checkbox';
 };
 
-const isRadioMenu = (item: ContextMenuOptionType): item is Extract<ContextMenuOptionType, { type: 'radio' }> => {
+const isRadioMenu = (item: ContextMenuOptionData): item is Extract<ContextMenuOptionData, { type: 'radio' }> => {
   return item.type === 'radio';
 };
 
 const ContextMenuUI = (props: ContextMenuProps) => {
-  const { children, classNames, contentProps, dir, items, modal, onOpenChange, size } = props;
+  const { children, className, classNames, contentProps, dir, items, modal, onOpenChange, size } = props;
 
   return (
     <Root
@@ -26,7 +26,12 @@ const ContextMenuUI = (props: ContextMenuProps) => {
     >
       <Trigger asChild>{children}</Trigger>
 
-      <ContextMenuContent {...contentProps}>
+      <ContextMenuContent
+        arrowClass={classNames?.arrow}
+        className={className || classNames?.content}
+        size={size}
+        {...contentProps}
+      >
         {items.map((item, index) => {
           // Checkbox menu
           if (isCheckboxMenu(item)) {

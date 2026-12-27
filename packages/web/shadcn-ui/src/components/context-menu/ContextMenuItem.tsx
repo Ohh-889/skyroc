@@ -1,4 +1,4 @@
-import { Item } from '@radix-ui/react-context-menu';
+import { Item } from 'radix-ui/context-menu';
 import MenuItem from '../menu/MenuItem';
 import type { ContextMenuItemProps } from './types';
 

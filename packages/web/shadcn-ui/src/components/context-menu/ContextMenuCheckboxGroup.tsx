@@ -1,4 +1,4 @@
-import { Group } from '@radix-ui/react-context-menu';
+import { Group } from 'radix-ui/context-menu';
 import MenuCheckboxGroup from '../menu/MenuCheckboxGroup';
 import ContextMenuCheckboxItem from './ContextMenuCheckboxItem';
 import ContextMenuLabel from './ContextMenuLabel';

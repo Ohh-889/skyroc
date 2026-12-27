@@ -1,4 +1,4 @@
-import { Label } from '@radix-ui/react-context-menu';
+import { Label } from 'radix-ui/context-menu';
 import MenuLabel from '../menu/MenuLabel';
 import type { ContextMenuLabelProps } from './types';
 

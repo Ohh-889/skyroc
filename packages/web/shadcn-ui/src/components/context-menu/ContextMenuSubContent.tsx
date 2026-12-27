@@ -1,4 +1,4 @@
-import { Group, Portal, SubContent } from '@radix-ui/react-context-menu';
+import { Group, Portal, SubContent } from 'radix-ui/context-menu';
 import MenuSubContent from '../menu/MenuSubContent';
 import type { ContextMenuSubContentProps } from './types';
 

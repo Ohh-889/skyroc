@@ -1,4 +1,4 @@
-import { Separator } from '@radix-ui/react-context-menu';
+import { Separator } from 'radix-ui/context-menu';
 import MenuSeparator from '../menu/MenuSeparator';
 import type { ContextMenuSeparatorProps } from './types';
 

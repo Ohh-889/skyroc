@@ -1,4 +1,4 @@
-import { Content, Portal } from '@radix-ui/react-context-menu';
+import { Content, Portal } from 'radix-ui/context-menu';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import MenuContent from '../menu/MenuContent';

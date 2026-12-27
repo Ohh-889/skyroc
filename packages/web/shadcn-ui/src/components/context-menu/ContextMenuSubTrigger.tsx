@@ -1,4 +1,4 @@
-import { SubTrigger } from '@radix-ui/react-context-menu';
+import { SubTrigger } from 'radix-ui/context-menu';
 import MenuSubTrigger from '../menu/MenuSubTrigger';
 import type { ContextMenuSubTriggerProps } from './types';
 
