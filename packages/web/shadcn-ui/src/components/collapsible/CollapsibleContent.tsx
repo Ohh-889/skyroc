@@ -1,5 +1,5 @@
-import { Content } from '@radix-ui/react-collapsible';
 import { cn } from '@skyroc/utils';
+import { Content } from 'radix-ui/collapsible';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { collapsibleVariants } from './collapsible-variants';

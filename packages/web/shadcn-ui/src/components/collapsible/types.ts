@@ -1,7 +1,7 @@
 import type {
   CollapsibleContentProps as _CollapsibleContentProps,
   CollapsibleProps as _CollapsibleRootProps
-} from '@radix-ui/react-collapsible';
+} from 'radix-ui/collapsible';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { CollapsibleSlots } from './collapsible-variants';
 
@@ -15,7 +15,7 @@ export type CollapsibleRootProps = StyledComponentProps<Omit<_CollapsibleRootPro
  * Props for the collapsible content component. The expandable/collapsible content area that shows or hides based on
  * state.
  */
-export type CollapsibleContentProps = StyledComponentProps<_CollapsibleContentProps>;
+export type CollapsibleContentProps = Omit<StyledComponentProps<_CollapsibleContentProps>, 'size'>;
 
 /**
  * Class names for different slots in the collapsible component. Allows customizing styles for specific parts of the
