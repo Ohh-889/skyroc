@@ -35,13 +35,13 @@ export type BottomSheetClassNames = Partial<Record<BottomSheetSlots | DialogSlot
  *   </BottomSheet.Content>;
  *   ```;
  */
-export type BottomSheetContentProps = StyledComponentProps<ContentProps> & {
+export interface BottomSheetContentProps extends StyledComponentProps<ContentProps> {
   /**
    * Class names for customizing specific parts of the bottom-sheet content area. Includes content, contentBody, knob,
    * and overlay styling slots.
    */
   classNames?: Pick<BottomSheetClassNames, 'content' | 'contentBody' | 'knob' | 'overlay'>;
-};
+}
 
 /** Props for the bottom-sheet content body component. Standard div element props for the inner content wrapper. */
 export type BottomSheetContentBodyProps = HTMLComponentProps<'div'>;
