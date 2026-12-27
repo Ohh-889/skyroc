@@ -23,7 +23,7 @@ const Demo = () => (
 );
 ```
 
-The root is a block-level `div`, and the badge sits at its corner. If the root is stretched wider than the target, add `className="w-fit"`.
+The root shrinks to fit the target, so the badge sits at the target's corner. For a full-width target, add `className="w-full"`.
 
 ### Dot
 
@@ -67,7 +67,7 @@ A dot is as wide as it is tall. With `content`, the badge grows to fit the text.
 <Badge
   classNames={{
     content: 'ring-2 ring-background',
-    root: 'w-fit'
+    root: 'mt-2'
   }}
   content="New"
   position="bottom-right"
@@ -81,7 +81,7 @@ A dot is as wide as it is tall. With `content`, the badge grows to fit the text.
 Pass `color`, `position` and `size` to `BadgeContent`. This also lets you set native attributes on the badge itself.
 
 ```tsx
-<BadgeRoot className="w-fit">
+<BadgeRoot>
   <Button>Server</Button>
   <BadgeContent
     aria-label="Online"
@@ -126,5 +126,5 @@ Also accepts native `div` attributes, which are passed to the root along with `r
 ## Notes
 
 - A dot has no text, so screen readers cannot announce it. Describe the state in the target's label, such as `aria-label="Messages, unread"`.
-- `position` uses physical left and right, so it does not flip in right-to-left layouts.
+- `position` is mirrored in right-to-left layouts: `top-right` appears at the top left. To offset the badge with `classNames.content`, use `start-*` / `end-*` rather than `left-*` / `right-*`.
 - To attach a status to an avatar, use the `badge` prop of [`Avatar`](../avatar/README.md).

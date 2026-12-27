@@ -9,7 +9,7 @@ export interface BadgeContentProps extends HTMLComponentProps<'span'> {
   /** Theme color for the badge. Determines the visual styling and background color. */
   color?: ThemeColor;
 
-  /** Position where the badge is placed. Affects the badge's layout and positioning within its container. */
+  /** Corner the badge is centered on. Left and right are mirrored in right-to-left layouts. */
   position?: BadgePosition;
 
   /** Size variant for the badge. Controls the overall dimensions and padding. */
@@ -25,9 +25,9 @@ export type BadgeUi = Partial<Record<BadgeSlots, ClassValue>>;
  * @example
  *   ```tsx
  *   <Badge
- *     color="blue"
+ *     color="primary"
  *     size="md"
- *     position="left"
+ *     position="top-right"
  *     content="Label"
  *     open={true}
  *   />;

@@ -23,7 +23,7 @@ const Demo = () => (
 );
 ```
 
-根元素是块级 `div`，徽标定位在它的角上。如果根元素被拉伸得比目标元素宽，请加上 `className="w-fit"`。
+根元素的宽度与目标元素一致，徽标会贴在目标元素的角上。目标元素需要撑满宽度时，请加上 `className="w-full"`。
 
 ### 圆点
 
@@ -67,7 +67,7 @@ const Demo = () => (
 <Badge
   classNames={{
     content: 'ring-2 ring-background',
-    root: 'w-fit'
+    root: 'mt-2'
   }}
   content="新"
   position="bottom-right"
@@ -81,7 +81,7 @@ const Demo = () => (
 `color`、`position`、`size` 传给 `BadgeContent`。这种方式还可以给徽标本身设置原生属性。
 
 ```tsx
-<BadgeRoot className="w-fit">
+<BadgeRoot>
   <Button>服务器</Button>
   <BadgeContent
     aria-label="在线"
@@ -126,5 +126,5 @@ const Demo = () => (
 ## 注意事项
 
 - 圆点没有文字，屏幕阅读器无法播报。请在目标元素的标签中说明状态，如 `aria-label="消息，有未读"`。
-- `position` 使用物理方向的左和右，在从右到左的布局中不会翻转。
+- 在从右到左的布局中，`position` 会左右镜像，`top-right` 会显示在左上角。通过 `classNames.content` 调整偏移时，请使用 `start-*` / `end-*`，不要用 `left-*` / `right-*`。
 - 给头像附加状态时，请使用 [`Avatar`](../avatar/README_zh.md) 的 `badge` 属性。

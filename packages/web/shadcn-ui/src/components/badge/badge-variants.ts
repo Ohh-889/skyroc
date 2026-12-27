@@ -9,7 +9,8 @@ export const badgeVariants = tv({
   },
   slots: {
     content: `absolute flex justify-center items-center whitespace-nowrap rounded-full transform`,
-    root: 'relative'
+    // w-fit：块级布局下根元素不撑满整行，徽标才能贴住目标元素的角
+    root: 'relative w-fit'
   },
   variants: {
     color: {
@@ -40,16 +41,16 @@ export const badgeVariants = tv({
     },
     position: {
       'bottom-left': {
-        content: 'left-0 bottom-0 -translate-x-1/2 translate-y-1/2'
+        content: 'start-0 bottom-0 -translate-x-1/2 translate-y-1/2 rtl:translate-x-1/2'
       },
       'bottom-right': {
-        content: 'right-0 bottom-0 translate-x-1/2 translate-y-1/2'
+        content: 'end-0 bottom-0 translate-x-1/2 translate-y-1/2 rtl:-translate-x-1/2'
       },
       'top-left': {
-        content: 'left-0 top-0 -translate-x-1/2 -translate-y-1/2'
+        content: 'start-0 top-0 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2'
       },
       'top-right': {
-        content: 'right-0 top-0 translate-x-1/2 -translate-y-1/2'
+        content: 'end-0 top-0 translate-x-1/2 -translate-y-1/2 rtl:-translate-x-1/2'
       }
     },
     size: {
