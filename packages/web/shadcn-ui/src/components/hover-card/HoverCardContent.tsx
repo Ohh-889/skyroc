@@ -1,14 +1,14 @@
-import { Content, Portal } from '@radix-ui/react-hover-card';
 import { cn } from '@skyroc/utils';
+import { Content, Portal } from 'radix-ui/hover-card';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { hoverCardVariants } from './hover-card-variants';
 import type { HoverCardContentProps } from './types';
 
 const HoverCardContent = forwardRef<ComponentRef<typeof Content>, HoverCardContentProps>((props, ref) => {
-  const { align = 'center', className, sideOffset = 8, ...rest } = props;
+  const { align = 'center', className, sideOffset = 8, size, ...rest } = props;
 
-  const { content } = hoverCardVariants();
+  const { content } = hoverCardVariants({ size });
 
   const mergedCls = cn(content(), className);
 

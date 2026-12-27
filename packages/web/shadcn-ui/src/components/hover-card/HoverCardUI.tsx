@@ -1,6 +1,6 @@
 'use client';
 
-import { Root, Trigger } from '@radix-ui/react-hover-card';
+import { Root, Trigger } from 'radix-ui/hover-card';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import HoverCardArrow from './HoverCardArrow';
@@ -8,7 +8,7 @@ import HoverCardContent from './HoverCardContent';
 import type { HoverCardProps } from './types';
 
 const HoverCardUI = forwardRef<ComponentRef<typeof HoverCardContent>, HoverCardProps>((props, ref) => {
-  const { arrowProps, children, className, classNames, contentProps, showArrow, trigger, ...rest } = props;
+  const { arrowProps, children, className, classNames, contentProps, showArrow, size, trigger, ...rest } = props;
 
   return (
     <Root
@@ -25,6 +25,7 @@ const HoverCardUI = forwardRef<ComponentRef<typeof HoverCardContent>, HoverCardP
       <HoverCardContent
         className={className || classNames?.content}
         ref={ref}
+        size={size}
         {...contentProps}
       >
         {children}
@@ -32,6 +33,7 @@ const HoverCardUI = forwardRef<ComponentRef<typeof HoverCardContent>, HoverCardP
         {showArrow ? (
           <HoverCardArrow
             className={classNames?.arrow}
+            size={size}
             {...arrowProps}
           />
         ) : null}

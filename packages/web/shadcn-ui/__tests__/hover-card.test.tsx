@@ -54,4 +54,24 @@ describe('HoverCard', () => {
     );
     expect(document.querySelector('[data-slot="hover-card-arrow"]')).not.toBeInTheDocument();
   });
+
+  it('applies size to the content and arrow, and lets className override the width', () => {
+    render(
+      <HoverCard
+        className="w-auto"
+        defaultOpen
+        showArrow
+        size="lg"
+        trigger={<button type="button">Team</button>}
+      >
+        Team details
+      </HoverCard>
+    );
+
+    const content = screen.getByText('Team details').closest('[data-slot="hover-card-content"]');
+
+    expect(content).toHaveClass('w-auto', 'p-4.5', 'text-base');
+    expect(content).not.toHaveClass('w-72');
+    expect(document.querySelector('[data-slot="hover-card-arrow"]')).toHaveClass('text-sm');
+  });
 });

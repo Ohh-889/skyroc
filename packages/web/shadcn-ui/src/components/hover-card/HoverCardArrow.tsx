@@ -1,5 +1,5 @@
-import { Arrow } from '@radix-ui/react-hover-card';
 import { cn } from '@skyroc/utils';
+import { Arrow } from 'radix-ui/hover-card';
 import { hoverCardVariants } from './hover-card-variants';
 import type { HoverCardArrowProps } from './types';
 
@@ -8,12 +8,12 @@ const HoverCardArrow = (props: HoverCardArrowProps) => {
 
   const { arrow } = hoverCardVariants({ size });
 
-  const mergedClass = cn(arrow(), className);
+  const mergedCls = cn(arrow(), className);
 
   return (
     <Arrow
       {...rest}
-      className={mergedClass}
+      className={mergedCls}
       data-slot="hover-card-arrow"
     />
   );

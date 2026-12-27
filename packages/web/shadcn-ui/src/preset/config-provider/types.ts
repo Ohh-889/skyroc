@@ -485,7 +485,7 @@ export type BottomSheetConfig = Pick<BottomSheetProps, 'classNames' | 'size'>;
 export type InputOtpConfig = Pick<InputOTPProps, 'className' | 'classNames' | 'size'>;
 
 /** Configuration options for hover card components. Selects specific props that can be set globally for all hover cards. */
-export type HoverCardConfig = Pick<HoverCardProps, 'className' | 'classNames' | 'showArrow'>;
+export type HoverCardConfig = Pick<HoverCardProps, 'className' | 'classNames' | 'showArrow' | 'size'>;
 
 /** Configuration options for menu components. Selects specific props that can be set globally for all menus. */
 export type MenuConfig = Pick<MenuProps, 'classNames' | 'size'>;

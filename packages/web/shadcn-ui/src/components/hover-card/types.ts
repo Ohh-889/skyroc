@@ -2,7 +2,7 @@ import type {
   HoverCardArrowProps as _HoverCardArrowProps,
   HoverCardContentProps as _HoverCardContentProps,
   HoverCardProps as _HoverCardProps
-} from '@radix-ui/react-hover-card';
+} from 'radix-ui/hover-card';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { HoverCardSlots } from './hover-card-variants';
 
