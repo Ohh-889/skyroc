@@ -1,4 +1,4 @@
-import { SubTrigger } from '@radix-ui/react-dropdown-menu';
+import { SubTrigger } from 'radix-ui/dropdown-menu';
 import MenuSubTrigger from '../menu/MenuSubTrigger';
 import type { DropdownMenuSubTriggerProps } from './types';
 

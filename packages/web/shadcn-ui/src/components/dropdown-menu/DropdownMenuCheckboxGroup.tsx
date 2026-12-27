@@ -1,6 +1,6 @@
 'use client';
 
-import { Group } from '@radix-ui/react-dropdown-menu';
+import { Group } from 'radix-ui/dropdown-menu';
 import MenuCheckboxGroup from '../menu/MenuCheckboxGroup';
 import DropdownMenuCheckboxItem from './DropdownMenuCheckboxItem';
 import DropdownMenuLabel from './DropdownMenuLabel';

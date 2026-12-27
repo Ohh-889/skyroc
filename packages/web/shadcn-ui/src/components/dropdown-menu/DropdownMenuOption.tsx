@@ -1,4 +1,4 @@
-import { Sub } from '@radix-ui/react-dropdown-menu';
+import { Sub } from 'radix-ui/dropdown-menu';
 import MenuOption from '../menu/MenuOption';
 import DropdownMenuItem from './DropdownMenuItem';
 import DropdownMenuLabel from './DropdownMenuLabel';

@@ -1,4 +1,4 @@
-import { Separator } from '@radix-ui/react-dropdown-menu';
+import { Separator } from 'radix-ui/dropdown-menu';
 import MenuSeparator from '../menu/MenuSeparator';
 import type { DropdownMenuSeparatorProps } from './types';
 

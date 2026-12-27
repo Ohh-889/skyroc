@@ -1,4 +1,4 @@
-import type { DropdownMenuProps as _DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { DropdownMenuProps as _DropdownMenuProps } from 'radix-ui/dropdown-menu';
 import type { ReactNode } from 'react';
 import type { StyledComponentProps } from '../../types/shared';
 import type {
@@ -137,7 +137,10 @@ interface DropdownMenuRadioOption {
 }
 
 /** Union type for all dropdown menu option types. */
-export type DropdownMenuOption = DropdownMenuCheckboxOption | DropdownMenuOptionProps['item'] | DropdownMenuRadioOption;
+export type DropdownMenuOptionData =
+  | DropdownMenuCheckboxOption
+  | DropdownMenuOptionProps['item']
+  | DropdownMenuRadioOption;
 
 /**
  * Props for the main Dropdown Menu component. A context menu triggered by an element with customizable items and
@@ -196,5 +199,5 @@ export interface DropdownMenuProps extends StyledComponentProps<_DropdownMenuPro
   /** Props to customize the dropdown menu content container. */
   contentProps?: Omit<DropdownMenuContentProps, 'children'>;
   /** Array of dropdown menu items, checkbox groups, radio groups, or separators. */
-  items: DropdownMenuOption[];
+  items: DropdownMenuOptionData[];
 }

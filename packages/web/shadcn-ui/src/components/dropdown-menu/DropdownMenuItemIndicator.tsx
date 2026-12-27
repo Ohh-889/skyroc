@@ -1,4 +1,4 @@
-import { ItemIndicator } from '@radix-ui/react-dropdown-menu';
+import { ItemIndicator } from 'radix-ui/dropdown-menu';
 import MenuItemIndicator from '../menu/MenuItemIndicator';
 import type { DropdownMenuItemIndicatorProps } from './types';
 

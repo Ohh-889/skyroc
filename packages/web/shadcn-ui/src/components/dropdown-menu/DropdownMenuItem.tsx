@@ -1,4 +1,4 @@
-import { Item } from '@radix-ui/react-dropdown-menu';
+import { Item } from 'radix-ui/dropdown-menu';
 import MenuItem from '../menu/MenuItem';
 import type { DropdownMenuItemProps } from './types';
 

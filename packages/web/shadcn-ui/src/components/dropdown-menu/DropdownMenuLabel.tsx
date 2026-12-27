@@ -1,4 +1,4 @@
-import { Label } from '@radix-ui/react-dropdown-menu';
+import { Label } from 'radix-ui/dropdown-menu';
 import MenuLabel from '../menu/MenuLabel';
 import type { DropdownMenuLabelProps } from './types';
 

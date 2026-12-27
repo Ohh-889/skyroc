@@ -1,6 +1,6 @@
 'use client';
 
-import { RadioGroup } from '@radix-ui/react-dropdown-menu';
+import { RadioGroup } from 'radix-ui/dropdown-menu';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import MenuRadioGroup from '../menu/MenuRadioGroup';

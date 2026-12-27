@@ -1,4 +1,4 @@
-import { RadioItem } from '@radix-ui/react-dropdown-menu';
+import { RadioItem } from 'radix-ui/dropdown-menu';
 import MenuRadioItem from '../menu/MenuRadioItem';
 import DropdownMenuItemIndicator from './DropdownMenuItemIndicator';
 import type { DropdownMenuRadioItemProps } from './types';

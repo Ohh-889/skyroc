@@ -1,35 +1,37 @@
-import { Root, Trigger } from '@radix-ui/react-dropdown-menu';
-import DropdownMenuCheckboxGroup from './DropdownMenuCheckboxGroup';
-import DropdownMenuContent from './DropdownMenuContent';
+import DropdownMenuUI from './DropdownMenuUI';
 import type { DropdownMenuCheckboxProps } from './types';
 
 const DropdownMenuCheckbox = (props: DropdownMenuCheckboxProps) => {
-  const { children, className, classNames, contentProps, defaultOpen, dir, modal, onOpenChange, open, size, ...rest } =
-    props;
+  const {
+    children,
+    className,
+    classNames,
+    contentProps,
+    defaultOpen,
+    dir,
+    items,
+    modal,
+    onOpenChange,
+    open,
+    size,
+    ...rest
+  } = props;
 
   return (
-    <Root
+    <DropdownMenuUI
+      className={className}
+      classNames={classNames}
+      contentProps={contentProps}
       defaultOpen={defaultOpen}
       dir={dir}
+      items={[{ ...rest, children: items, type: 'checkbox' }]}
       modal={modal}
       open={open}
+      size={size}
       onOpenChange={onOpenChange}
     >
-      <Trigger asChild>{children}</Trigger>
-
-      <DropdownMenuContent
-        arrowClass={classNames?.arrow}
-        className={className || classNames?.content}
-        size={size}
-        {...contentProps}
-      >
-        <DropdownMenuCheckboxGroup
-          classNames={classNames}
-          size={size}
-          {...rest}
-        />
-      </DropdownMenuContent>
-    </Root>
+      {children}
+    </DropdownMenuUI>
   );
 };
 
