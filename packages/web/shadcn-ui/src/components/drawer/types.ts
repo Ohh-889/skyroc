@@ -1,4 +1,4 @@
-import type { DialogContentProps } from '@radix-ui/react-dialog';
+import type { DialogContentProps } from 'radix-ui/dialog';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { DialogSlots as DrawerSlots } from '../dialog/dialog-variants';
 import type { DialogProps } from '../dialog/types';
@@ -10,9 +10,9 @@ import type { DrawerSide } from './drawer-variants';
  * @example
  *   ```tsx
  *   <DrawerContent side="right">
- *     <DrawerHeader>
- *       <DrawerTitle>Drawer Title</DrawerTitle>
- *     </DrawerHeader>
+ *     <DialogHeader>
+ *       <DialogTitle>Drawer Title</DialogTitle>
+ *     </DialogHeader>
  *     <div>Drawer content goes here</div>
  *   </DrawerContent>;
  *   ```;
@@ -33,16 +33,12 @@ export type DrawerClassNames = Partial<Record<DrawerSlots, ClassValue>>;
  *
  * @example
  *   ```tsx
- *   <Drawer scrollable>
- *     <DrawerTrigger>Open Drawer</DrawerTrigger>
- *     <DrawerContent side="left">
- *       <DrawerHeader>
- *         <DrawerTitle>Navigation</DrawerTitle>
- *       </DrawerHeader>
- *       <DrawerBody>
- *         <nav>Navigation items here</nav>
- *       </DrawerBody>
- *     </DrawerContent>
+ *   <Drawer
+ *     contentProps={{ side: 'left' }}
+ *     title="Navigation"
+ *     trigger={<Button>Open Drawer</Button>}
+ *   >
+ *     <nav>Navigation items here</nav>
  *   </Drawer>;
  *   ```;
  */
