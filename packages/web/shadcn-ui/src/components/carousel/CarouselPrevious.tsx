@@ -26,6 +26,9 @@ const CarouselNext = forwardRef<HTMLButtonElement, CarouselNextProps>((props, re
 
   const previousClassName = cn(previous(), className);
 
+  // 文字内容本身就是按钮名称，默认 aria-label 只用于图标等非文字内容，避免覆盖可见文字
+  const defaultLabel = typeof children === 'string' && children ? undefined : 'Previous slide';
+
   return (
     <ButtonIcon
       className={previousClassName}
@@ -35,10 +38,10 @@ const CarouselNext = forwardRef<HTMLButtonElement, CarouselNextProps>((props, re
       size={size}
       variant={variant}
       onClick={scrollPrev}
-      aria-label={ariaLabel ?? 'Previous slide'}
+      aria-label={ariaLabel ?? defaultLabel}
       {...rest}
     >
-      {children || <ChevronLeft />}
+      {children || <ChevronLeft className={orientation === 'horizontal' ? 'rtl:rotate-180' : undefined} />}
     </ButtonIcon>
   );
 });

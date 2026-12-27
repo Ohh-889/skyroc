@@ -2,14 +2,26 @@
 
 import { cn } from '@skyroc/utils';
 import useEmblaCarousel from 'embla-carousel-react';
+import { useDirection } from 'radix-ui/direction';
 import { forwardRef, useCallback, useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { carouselVariants } from './carousel-variants';
 import { CarouselContext } from './context';
 import type { CarouselApi, CarouselRootProps } from './types';
 
+const VERTICAL_KEYS = { next: 'ArrowDown', prev: 'ArrowUp' };
+
+/** RTL 下横向的「上一张」在右边，左右方向键随之对调 */
+const HORIZONTAL_KEYS = {
+  ltr: { next: 'ArrowRight', prev: 'ArrowLeft' },
+  rtl: { next: 'ArrowLeft', prev: 'ArrowRight' }
+};
+
 const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
-  const { children, className, opts, orientation = 'horizontal', plugins, setApi, size, ...rest } = props;
+  const { children, className, dir, opts, orientation = 'horizontal', plugins, setApi, size, ...rest } = props;
+
+  // 组件自身的 dir 优先，其次取 ConfigProvider 下发的 DirectionProvider
+  const direction = useDirection(dir === 'rtl' || dir === 'ltr' ? dir : undefined);
 
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -20,6 +32,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
 
   const [carouselRef, api] = useEmblaCarousel(
     {
+      direction,
       ...opts,
       axis: orientation === 'horizontal' ? 'x' : 'y'
     },
@@ -45,8 +58,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      const prevKey = orientation === 'vertical' ? 'ArrowUp' : 'ArrowLeft';
-      const nextKey = orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight';
+      const keys = orientation === 'vertical' ? VERTICAL_KEYS : HORIZONTAL_KEYS[direction];
+      const prevKey = keys.prev;
+      const nextKey = keys.next;
 
       if (event.key === prevKey) {
         event.preventDefault();
@@ -56,7 +70,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
         scrollNext();
       }
     },
-    [orientation, scrollNext, scrollPrev]
+    [direction, orientation, scrollNext, scrollPrev]
   );
 
   useEffect(() => {
@@ -80,10 +94,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
     api?.on('select', onSelect);
 
     return () => {
+      api?.off('reInit', onSelect);
       api?.off('select', onSelect);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [api, onSelect]);
 
   useEffect(() => {
     checkApi();
@@ -106,6 +120,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
       <div
         aria-roledescription="carousel"
         className={rootClassName}
+        dir={dir}
         ref={ref}
         role="region"
         tabIndex={0}

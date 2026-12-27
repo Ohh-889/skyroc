@@ -4,50 +4,50 @@ export const carouselVariants = tv({
   compoundVariants: [
     {
       class: {
-        content: '-ml-3',
-        item: 'pl-3',
-        next: '-right-10',
-        previous: '-left-10'
+        content: '-ms-3',
+        item: 'ps-3',
+        next: '-end-10',
+        previous: '-start-10'
       },
       orientation: 'horizontal',
       size: 'xs'
     },
     {
       class: {
-        content: '-ml-3.5',
-        item: 'pl-3.5',
-        next: '-right-11',
-        previous: '-left-11'
+        content: '-ms-3.5',
+        item: 'ps-3.5',
+        next: '-end-11',
+        previous: '-start-11'
       },
       orientation: 'horizontal',
       size: 'sm'
     },
     {
       class: {
-        content: '-ml-4.5',
-        item: 'pl-4.5',
-        next: '-right-13',
-        previous: '-left-13'
+        content: '-ms-4.5',
+        item: 'ps-4.5',
+        next: '-end-13',
+        previous: '-start-13'
       },
       orientation: 'horizontal',
       size: 'lg'
     },
     {
       class: {
-        content: '-ml-5',
-        item: 'pl-5',
-        next: '-right-14',
-        previous: '-left-14'
+        content: '-ms-5',
+        item: 'ps-5',
+        next: '-end-14',
+        previous: '-start-14'
       },
       orientation: 'horizontal',
       size: 'xl'
     },
     {
       class: {
-        content: '-ml-6',
-        item: 'pl-6',
-        next: '-right-16',
-        previous: '-left-16'
+        content: '-ms-6',
+        item: 'ps-6',
+        next: '-end-16',
+        previous: '-start-16'
       },
       orientation: 'horizontal',
       size: '2xl'
@@ -117,10 +117,10 @@ export const carouselVariants = tv({
   variants: {
     orientation: {
       horizontal: {
-        content: '-ml-4',
-        item: 'pl-4',
-        next: '-right-12 top-1/2 -translate-y-1/2',
-        previous: '-left-12 top-1/2 -translate-y-1/2'
+        content: '-ms-4',
+        item: 'ps-4',
+        next: '-end-12 top-1/2 -translate-y-1/2',
+        previous: '-start-12 top-1/2 -translate-y-1/2'
       },
       vertical: {
         content: 'flex-col -mt-4',
