@@ -3,7 +3,13 @@
 import React from 'react';
 import { ListItemUI } from './ListItemUI';
 import { ListRoot } from './ListRoot';
-import type { ListProps } from './types';
+import type { ListItemVariant, ListProps } from './types';
+
+// Bordered or filled items already look separate, so no divider is added between them.
+// 带边框或背景的列表项本身已有区分，不再自动添加分隔线。
+function hasOwnBoundary(variant?: ListItemVariant) {
+  return variant === 'muted' || variant === 'outline';
+}
 
 export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref) => {
   const {
@@ -17,6 +23,7 @@ export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref)
     size,
     titleProps,
     trailing,
+    variant,
     ...rest
   } = props;
 
@@ -34,12 +41,13 @@ export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref)
           classNames={classNames}
           contentProps={contentProps}
           descriptionProps={descriptionProps}
-          divider={index !== length - 1}
+          divider={index !== length - 1 && !hasOwnBoundary(item.variant ?? variant)}
           key={String(index)}
           leading={leading}
           size={size}
           titleProps={titleProps}
           trailing={trailing}
+          variant={variant}
           {...item}
         />
       ))}

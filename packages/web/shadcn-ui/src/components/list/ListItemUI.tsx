@@ -4,7 +4,6 @@ import { cn } from '@skyroc/utils';
 import { isValidElement } from 'react';
 import type { ReactNode } from 'react';
 import { Divider } from '../divider';
-import { listVariants } from './list-variants';
 import { ListContent } from './ListContent';
 import { ListDescription } from './ListDescription';
 import { ListItem } from './ListItem';
@@ -41,16 +40,16 @@ export const ListItemUI = (props: ListItemUIProps) => {
     title,
     titleProps,
     trailing,
+    variant,
     ...rest
   } = props;
-
-  const { item } = listVariants({ size });
 
   return (
     <>
       <ListItem
-        className={cn(item(), className, classNames?.item)}
+        className={cn(className, classNames?.item)}
         size={size}
+        variant={variant}
         {...rest}
       >
         {leading}

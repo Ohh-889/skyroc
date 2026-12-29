@@ -7,7 +7,7 @@
 有两种使用方式：
 
 - **`List`**：传入 `items`，自动渲染完整结构，适合大多数场景。
-- **`ListRoot` / `ListItem` / `ListContent` / `ListTitle` / `ListDescription`**：自行组合各部分，适合需要完全控制结构的场景。
+- **`ListRoot` / `ListItem` / `ListMedia` / `ListContent` / `ListTitle` / `ListDescription` / `ListActions` / `ListHeader` / `ListFooter`**：自行组合各部分，适合需要完全控制结构的场景。
 
 ## 使用
 
@@ -68,6 +68,19 @@ const Demo = () => (
 />
 ```
 
+### 外观
+
+`variant` 会添加内边距、圆角，以及链接和按钮的悬停、聚焦样式。`plain` 无边框和背景，`outline` 带边框，`muted` 带浅色背景。不设置时列表项仅有布局。
+
+```tsx
+<List
+  items={items}
+  variant="outline"
+/>
+```
+
+`outline` 和 `muted` 列表项后不会自动添加分隔线，需要时在列表项上设置 `divider`。
+
 ### 尺寸
 
 `size` 影响字号与间距。
@@ -96,6 +109,56 @@ const Demo = () => (
 </ListRoot>
 ```
 
+### 链接与单独使用
+
+在 `ListItem` 上设置 `asChild`，可将整个列表项变为链接。放在 `ListRoot` 中时，外层需要包一个 `<li>`，以保证列表结构合法。
+
+```tsx
+<ListRoot>
+  <li>
+    <ListItem
+      asChild
+      variant="outline"
+    >
+      <a href="/settings">
+        <ListMedia variant="icon">
+          <Settings />
+        </ListMedia>
+        <ListContent>
+          <ListTitle>设置</ListTitle>
+          <ListDescription>管理你的账号设置。</ListDescription>
+        </ListContent>
+        <ListActions>
+          <ChevronRight />
+        </ListActions>
+      </a>
+    </ListItem>
+  </li>
+</ListRoot>
+```
+
+在列表之外单独使用时，设置 `asChild` 并传入 `<div>` 或 `<a>`。此时应同时设置 `variant`，因为字号通常由 `ListRoot` 提供，单独使用时由 `variant` 提供。
+
+### 媒体、头部与底部
+
+`ListMedia` 用于放置图标、头像或图片。`variant="icon"` 添加带边框的底框，`variant="image"` 将图片裁剪为方形。`ListHeader` 和 `ListFooter` 在内容上下各占一整行，需要列表项设置 `variant`。
+
+```tsx
+<ListItem variant="outline">
+  <ListHeader>...</ListHeader>
+  <ListMedia variant="image">
+    <img
+      alt=""
+      src="/cover.png"
+    />
+  </ListMedia>
+  <ListContent>...</ListContent>
+  <ListFooter>...</ListFooter>
+</ListItem>
+```
+
+### ListItemUI
+
 `ListItemUI` 的属性与 `items` 中的每一项相同，会渲染完整的列表项，可放在 `ListRoot` 中使用。未设置 `divider` 时不显示分隔线。
 
 ## API
@@ -110,6 +173,7 @@ const Demo = () => (
 | `leading`          | `ReactNode`                                     | -      | 每项开头的内容                                        |
 | `trailing`         | `ReactNode`                                     | -      | 每项末尾的内容                                        |
 | `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'` | 字号与间距                                            |
+| `variant`          | `'plain' \| 'outline' \| 'muted'`               | -      | 所有列表项的外观                                      |
 | `className`        | `ClassValue`                                    | -      | 根元素 class，与 `classNames.root` 同时设置时取代后者 |
 | `classNames`       | `ListUi`                                        | -      | 各 slot 的 class                                      |
 | `contentProps`     | `ListContentProps`                              | -      | 传给每个 `ListContent` 的属性                         |
@@ -120,19 +184,19 @@ const Demo = () => (
 
 `items` 中每一项的类型。同时支持原生 `<li>` 的属性，如 `onClick`。
 
-| 属性          | 类型                   | 默认值                | 说明                                    |
-| ------------- | ---------------------- | --------------------- | --------------------------------------- |
-| `title`       | `ReactNode`            | -                     | 标题                                    |
-| `description` | `ReactNode`            | -                     | 描述                                    |
-| `content`     | `ReactNode`            | -                     | 标题和描述下方的内容                    |
-| `divider`     | `ReactNode \| boolean` | 除最后一项外为 `true` | 是否显示该项后的分隔线，或自定义元素    |
-| `className`   | `ClassValue`           | -                     | 列表项 class，与 `classNames.item` 合并 |
+| 属性          | 类型                   | 默认值                                             | 说明                                    |
+| ------------- | ---------------------- | -------------------------------------------------- | --------------------------------------- |
+| `title`       | `ReactNode`            | -                                                  | 标题                                    |
+| `description` | `ReactNode`            | -                                                  | 描述                                    |
+| `content`     | `ReactNode`            | -                                                  | 标题和描述下方的内容                    |
+| `divider`     | `ReactNode \| boolean` | 除最后一项及 `outline` / `muted` 列表项外为 `true` | 是否显示该项后的分隔线，或自定义元素    |
+| `className`   | `ClassValue`           | -                                                  | 列表项 class，与 `classNames.item` 合并 |
 
-还支持 `leading`、`trailing`、`size`、`classNames`、`contentProps`、`titleProps` 和 `descriptionProps`，会覆盖 `List` 上的同名属性。
+还支持 `leading`、`trailing`、`size`、`variant`、`classNames`、`contentProps`、`titleProps` 和 `descriptionProps`，会覆盖 `List` 上的同名属性。
 
 ### 子组件
 
-所有子组件都支持对应元素的原生属性，以及 `className`、`size`。
+所有子组件都支持对应元素的原生属性和 `className`。除 `ListActions`、`ListHeader`、`ListFooter` 外，都支持 `size`。
 
 | 子组件            | 渲染元素 |
 | ----------------- | -------- |
@@ -141,6 +205,16 @@ const Demo = () => (
 | `ListContent`     | `<div>`  |
 | `ListTitle`       | `<h3>`   |
 | `ListDescription` | `<p>`    |
+| `ListMedia`       | `<div>`  |
+| `ListActions`     | `<div>`  |
+| `ListHeader`      | `<div>`  |
+| `ListFooter`      | `<div>`  |
+
+| 属性      | 子组件                                     | 类型                              | 说明                 |
+| --------- | ------------------------------------------ | --------------------------------- | -------------------- |
+| `asChild` | `ListItem`、`ListTitle`、`ListDescription` | `boolean`                         | 渲染为子元素         |
+| `variant` | `ListItem`                                 | `'plain' \| 'outline' \| 'muted'` | 外观                 |
+| `variant` | `ListMedia`                                | `'icon' \| 'image'`               | 媒体类型，默认无样式 |
 
 ### classNames 插槽
 
@@ -154,8 +228,9 @@ const Demo = () => (
 
 ## 无障碍
 
-- 在列表项上设置 `onClick` 不会使其支持键盘操作。列表项可点击时，请在其中放置链接或按钮，例如放在 `title` 中。
-- 标题渲染为 `<h3>`，需要其他标题级别时请自行组合各部分。
+- 在列表项上设置 `onClick` 不会使其支持键盘操作。列表项可点击时，请在其中放置链接或按钮，例如放在 `title` 中，或使用 `asChild` 将整项变为链接。
+- 列表项本身是链接时，请勿在其中放置其他按钮或链接。
+- 标题渲染为 `<h3>`，需要其他标题级别时，在 `ListTitle` 上设置 `asChild` 并传入其他元素。
 - `description` 渲染在 `<p>` 中，请勿放置块级元素，可改用 `content`。
 
 ## 注意事项
@@ -164,4 +239,4 @@ const Demo = () => (
 - 列表项上的 `classNames`、`titleProps` 等对象会取代 `List` 上的同名属性，而不是合并。
 - `contentProps`、`titleProps`、`descriptionProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。
 - 列表项以索引作为 key。如果列表项带有状态且会重新排序，请使用 `ListRoot` 和 `ListItemUI` 并自行设置 key。
-- 可通过 `ConfigProvider` 的 `list` 统一设置所有 `List` 的 `className`、`classNames` 和 `size`，对自行组合的列表不生效。
+- 可通过 `ConfigProvider` 的 `list` 统一设置所有 `List` 的 `className`、`classNames`、`size` 和 `variant`，对自行组合的列表不生效。
