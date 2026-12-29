@@ -1,12 +1,15 @@
 'use client';
 
-import type { Content } from '@radix-ui/react-popover';
-import { Close, Portal, Root, Trigger } from '@radix-ui/react-popover';
+import type { Content } from 'radix-ui/popover';
+import { Close, Portal, Root, Trigger } from 'radix-ui/popover';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import PopoverAnchor from './PopoverAnchor';
 import PopoverArrow from './PopoverArrow';
 import PopoverContent from './PopoverContent';
+import PopoverDescription from './PopoverDescription';
+import PopoverHeader from './PopoverHeader';
+import PopoverTitle from './PopoverTitle';
 import type { PopoverProps } from './types';
 
 const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props, ref) => {
@@ -22,14 +25,19 @@ const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props,
     container,
     contentProps,
     defaultOpen,
+    description,
+    descriptionProps,
     disabledPortal,
     forceMount,
     forceMountPortal,
+    headerProps,
     modal,
     onOpenChange,
     open,
     showArrow,
     size,
+    title,
+    titleProps,
     trigger,
     ...rest
   } = props;
@@ -42,16 +50,43 @@ const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props,
       ref={ref}
       size={size}
     >
+      {title || description ? (
+        <PopoverHeader
+          className={classNames?.header}
+          size={size}
+          {...headerProps}
+        >
+          {title ? (
+            <PopoverTitle
+              className={classNames?.title}
+              size={size}
+              {...titleProps}
+            >
+              {title}
+            </PopoverTitle>
+          ) : null}
+
+          {description ? (
+            <PopoverDescription
+              className={classNames?.description}
+              size={size}
+              {...descriptionProps}
+            >
+              {description}
+            </PopoverDescription>
+          ) : null}
+        </PopoverHeader>
+      ) : null}
+
       {children}
       {closeIcon ? <Close asChild>{closeIcon}</Close> : null}
 
       {showArrow ? (
         <PopoverArrow
           className={classNames?.arrow}
-          height={arrowHeight}
           size={size}
-          width={arrowWidth}
           {...arrowProps}
+          style={{ height: arrowHeight, width: arrowWidth, ...arrowProps?.style }}
         />
       ) : null}
     </PopoverContent>
@@ -64,7 +99,12 @@ const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props,
       open={open}
       onOpenChange={onOpenChange}
     >
-      {anchorProps ? <PopoverAnchor {...anchorProps} /> : null}
+      {anchorProps ? (
+        <PopoverAnchor
+          className={classNames?.anchor}
+          {...anchorProps}
+        />
+      ) : null}
 
       <Trigger asChild>{trigger}</Trigger>
 

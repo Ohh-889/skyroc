@@ -4,9 +4,9 @@ import type {
   PopoverContentProps as _PopoverContentProps,
   PopoverPortalProps,
   PopoverProps as _PopoverProps
-} from '@radix-ui/react-popover';
-import type { ClassValue, StyledComponentProps } from '../../types/shared';
-import type { PopoverSlots } from './popover-varianst';
+} from 'radix-ui/popover';
+import type { ClassValue, HTMLComponentProps, StyledComponentProps } from '../../types/shared';
+import type { PopoverSlots } from './popover-variants';
 
 /**
  * Class names for different slots in the popover component. Allows customizing styles for specific parts of the
@@ -31,6 +31,23 @@ export type PopoverArrowProps = StyledComponentProps<_PopoverArrowProps>;
  *   </PopoverContent>;
  */
 export type PopoverContentProps = StyledComponentProps<_PopoverContentProps>;
+
+/**
+ * Props for the PopoverHeader component. Groups the popover title and description at the top of the content.
+ *
+ * @example
+ *   <PopoverHeader>
+ *     <PopoverTitle>Dimensions</PopoverTitle>
+ *     <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+ *   </PopoverHeader>;
+ */
+export type PopoverHeaderProps = HTMLComponentProps<'div'>;
+
+/** Props for the PopoverTitle component. The heading text of the popover. */
+export type PopoverTitleProps = HTMLComponentProps<'h2'>;
+
+/** Props for the PopoverDescription component. Supporting text displayed below the popover title. */
+export type PopoverDescriptionProps = HTMLComponentProps<'p'>;
 
 /**
  * Props for the main Popover component. A component that displays content in a floating panel relative to a trigger
@@ -69,7 +86,7 @@ export type PopoverContentProps = StyledComponentProps<_PopoverContentProps>;
  */
 export type PopoverProps = _PopoverProps &
   Pick<PopoverPortalProps, 'container' | 'forceMount'> &
-  Omit<PopoverContentProps, 'forceMount'> & {
+  Omit<PopoverContentProps, 'forceMount' | 'title'> & {
     /** Props for the popover anchor component */
     anchorProps?: PopoverAnchorProps;
     /** Height of the arrow element in pixels */
@@ -84,12 +101,22 @@ export type PopoverProps = _PopoverProps &
     closeIcon?: React.ReactNode;
     /** Props for the popover content component */
     contentProps?: PopoverContentProps;
+    /** Supporting text rendered below the title in the popover header */
+    description?: React.ReactNode;
+    /** Props for the popover description component */
+    descriptionProps?: PopoverDescriptionProps;
     /** Whether to disable the portal container */
     disabledPortal?: boolean;
     /** Force mount the popover portal */
     forceMountPortal?: true;
+    /** Props for the popover header component */
+    headerProps?: PopoverHeaderProps;
     /** Whether to display an arrow pointing to the trigger */
     showArrow?: boolean;
+    /** Heading rendered at the top of the popover content */
+    title?: React.ReactNode;
+    /** Props for the popover title component */
+    titleProps?: PopoverTitleProps;
     /** Content to display in the popover trigger button */
     trigger?: React.ReactNode;
   };

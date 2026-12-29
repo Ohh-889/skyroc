@@ -1,6 +1,6 @@
-import { Arrow } from '@radix-ui/react-popover';
 import { cn } from '@skyroc/utils';
-import { popoverVariants } from './popover-varianst';
+import { Arrow } from 'radix-ui/popover';
+import { popoverVariants } from './popover-variants';
 import type { PopoverArrowProps } from './types';
 
 const PopoverArrow = (props: PopoverArrowProps) => {

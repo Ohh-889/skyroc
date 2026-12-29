@@ -1,8 +1,8 @@
-import { Content } from '@radix-ui/react-popover';
 import { cn } from '@skyroc/utils';
+import { Content } from 'radix-ui/popover';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
-import { popoverVariants } from './popover-varianst';
+import { popoverVariants } from './popover-variants';
 import type { PopoverContentProps } from './types';
 
 const PopoverContent = forwardRef<ComponentRef<typeof Content>, PopoverContentProps>((props, ref) => {

@@ -1,6 +1,6 @@
-import { Anchor } from '@radix-ui/react-popover';
 import { cn } from '@skyroc/utils';
-import { popoverVariants } from './popover-varianst';
+import { Anchor } from 'radix-ui/popover';
+import { popoverVariants } from './popover-variants';
 import type { PopoverAnchorProps } from './types';
 
 const PopoverAnchor = (props: PopoverAnchorProps) => {
