@@ -1,7 +1,7 @@
 'use client';
 
-import { Indicator, Root } from '@radix-ui/react-progress';
 import { cn } from '@skyroc/utils';
+import { Indicator, Root } from 'radix-ui/progress';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { progressVariants } from './progress-variants';

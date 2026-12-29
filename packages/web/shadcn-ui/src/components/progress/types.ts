@@ -1,4 +1,4 @@
-import type { ProgressProps as _ProgressProps } from '@radix-ui/react-progress';
+import type { ProgressProps as _ProgressProps } from 'radix-ui/progress';
 import type { ClassValue, StyledComponentProps, ThemeColor } from '../../types/shared';
 import type { ProgressSlots } from './progress-variants';
 

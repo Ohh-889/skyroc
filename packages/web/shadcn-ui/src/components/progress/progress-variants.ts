@@ -46,22 +46,22 @@ export const progressVariants = tv({
     },
     size: {
       '2xl': {
-        root: 'h-4'
-      },
-      lg: {
-        root: 'h-3'
-      },
-      md: {
-        root: 'h-2.5'
-      },
-      sm: {
-        root: 'h-2'
-      },
-      xl: {
         root: 'h-3.5'
       },
+      lg: {
+        root: 'h-2.5'
+      },
+      md: {
+        root: 'h-2'
+      },
+      sm: {
+        root: 'h-1.5'
+      },
+      xl: {
+        root: 'h-3'
+      },
       xs: {
-        root: 'h-1.75'
+        root: 'h-1'
       }
     }
   }
