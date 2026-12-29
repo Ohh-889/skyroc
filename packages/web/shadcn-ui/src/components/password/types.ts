@@ -30,7 +30,7 @@ import type { InputProps } from '../input';
  *   <Password disabled placeholder="Disabled" />
  *   ```;
  */
-export interface PasswordProps extends InputProps {
+export interface PasswordProps extends Omit<InputProps, 'type'> {
   /**
    * Default visibility state when uncontrolled.
    *
@@ -43,8 +43,20 @@ export interface PasswordProps extends InputProps {
    * @default <EyeOff />
    */
   hiddenIcon?: ReactNode;
+  /**
+   * Accessible name of the toggle button while the password is visible. 密码可见时切换按钮的无障碍名称
+   *
+   * @default 'Hide password'
+   */
+  hideLabel?: string;
   /** Callback when visibility state changes. */
   onVisibleChange?: (visible: boolean) => void;
+  /**
+   * Accessible name of the toggle button while the password is hidden. 密码隐藏时切换按钮的无障碍名称
+   *
+   * @default 'Show password'
+   */
+  showLabel?: string;
   /** Controlled visibility state of the password. */
   visible?: boolean;
   /**
