@@ -1,6 +1,6 @@
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { GripVertical } from 'lucide-react';
+import { Slot } from 'radix-ui/slot';
 import { Separator as PanelResizeHandle } from 'react-resizable-panels';
 import { resizableVariants } from './resizable-variants';
 import type { ResizableHandleProps } from './types';

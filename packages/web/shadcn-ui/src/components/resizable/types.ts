@@ -38,9 +38,9 @@ export interface ResizableHandleProps extends StyledComponentProps<ComponentProp
  * @example
  *   ```tsx
  *   <ResizablePanelGroup orientation="horizontal">
- *     <Panel defaultSize={50}>Left Panel</Panel>
+ *     <ResizablePanel defaultSize="50%">Left Panel</ResizablePanel>
  *     <ResizableHandle withHandle />
- *     <Panel defaultSize={50}>Right Panel</Panel>
+ *     <ResizablePanel defaultSize="50%">Right Panel</ResizablePanel>
  *   </ResizablePanelGroup>;
  *   ```;
  */
