@@ -1,5 +1,5 @@
-import { Indicator } from '@radix-ui/react-radio-group';
 import { cn } from '@skyroc/utils';
+import { Indicator } from 'radix-ui/radio-group';
 import { radioVariants } from './radio-variants';
 import type { RadioIndicatorProps } from './types';
 

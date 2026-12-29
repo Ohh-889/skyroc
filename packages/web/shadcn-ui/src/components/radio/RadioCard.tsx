@@ -1,13 +1,19 @@
 'use client';
 
-import { Item } from '@radix-ui/react-radio-group';
-import { Slot } from '@radix-ui/react-slot';
 import { cn, isNil } from '@skyroc/utils';
+import { Item } from 'radix-ui/radio-group';
+import { Slot } from 'radix-ui/slot';
 import { forwardRef, useId } from 'react';
 import RadioLabel from '../label/LabelUI';
 import { radioVariants } from './radio-variants';
 import RadioIndicator from './RadioIndicator';
 import type { RadioCardProps } from './types';
+
+function getCardState(checked?: boolean) {
+  if (isNil(checked)) return undefined;
+
+  return checked ? 'checked' : 'unchecked';
+}
 
 const RadioCard = forwardRef<HTMLButtonElement, RadioCardProps>((props, ref) => {
   const {
@@ -85,7 +91,7 @@ const RadioCard = forwardRef<HTMLButtonElement, RadioCardProps>((props, ref) => 
     <RadioLabel
       className={mergedCls}
       data-slot="radio-card"
-      data-state={checked ? 'checked' : 'unchecked'}
+      data-state={getCardState(checked)}
       htmlFor={controlId || id}
     >
       {radioPosition === 'left' && radioElement}

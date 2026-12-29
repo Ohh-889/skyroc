@@ -1,8 +1,8 @@
 'use client';
 
-import { Root } from '@radix-ui/react-radio-group';
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
+import { useControllableState } from 'radix-ui/internal';
+import { Root } from 'radix-ui/radio-group';
 import { radioVariants } from './radio-variants';
 import RadioCard from './RadioCard';
 import type { RadioCardGroupProps } from './types';

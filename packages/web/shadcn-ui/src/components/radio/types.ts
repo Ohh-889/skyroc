@@ -2,7 +2,7 @@ import type {
   RadioGroupIndicatorProps as _RadioGroupIndicatorProps,
   RadioGroupItemProps as _RadioGroupItemProps,
   RadioGroupProps as _RadioGroupProps
-} from '@radix-ui/react-radio-group';
+} from 'radix-ui/radio-group';
 import type { ReactNode } from 'react';
 import type { ClassValue, HTMLComponentProps, StyledComponentProps, ThemeColor, ThemeSize } from '../../types/shared';
 import type { RadioSlots, radioVariants } from './radio-variants';
@@ -111,7 +111,10 @@ export interface RadioIndicatorProps extends StyledComponentProps<_RadioGroupInd
 export interface RadioRootProps extends HTMLComponentProps<'div'> {}
 
 /** Item configuration for RadioCardGroup. Extends RadioProps with icon and description for card display. */
-export interface RadioCardGroupItem extends Omit<RadioProps, 'classNames' | 'color' | 'size' | 'variant'> {
+export interface RadioCardGroupItem extends Omit<
+  RadioProps,
+  'classNames' | 'color' | 'indicatorProps' | 'itemProps' | 'rootProps' | 'size' | 'variant'
+> {
   /** Description text displayed below the label. */
   description?: ReactNode;
   /** Icon to display on the card. */
@@ -133,7 +136,10 @@ export interface RadioCardGroupItem extends Omit<RadioProps, 'classNames' | 'col
  *   ```;
  */
 export interface RadioCardProps extends RadioGroupItemProps {
-  /** Whether the radio is checked (controlled). */
+  /**
+   * Checked state exposed as `data-state` on the card. Does not select the radio. When omitted, the border follows the
+   * radio inside the card. 卡片上 data-state 表示的选中状态，不会选中单选框；不传时边框跟随内部单选框
+   */
   checked?: boolean;
   /** Custom card content. When omitted, icon, label and description use the default layout. */
   children?: ReactNode;
