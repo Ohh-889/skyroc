@@ -1,4 +1,4 @@
-import { CheckboxItem } from '@radix-ui/react-menubar';
+import { CheckboxItem } from 'radix-ui/menubar';
 import MenuCheckboxItem from '../menu/MenuCheckboxItem';
 import MenubarItemIndicator from './MenubarItemIndicator';
 import type { MenubarCheckboxItemProps } from './types';

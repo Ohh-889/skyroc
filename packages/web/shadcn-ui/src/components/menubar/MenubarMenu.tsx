@@ -1,4 +1,4 @@
-import { Menu } from '@radix-ui/react-menubar';
+import { Menu } from 'radix-ui/menubar';
 import type { MenubarMenuPrimitiveProps } from './types';
 
 /** MenubarMenu - Simple wrapper for composable usage (shadcn style) */

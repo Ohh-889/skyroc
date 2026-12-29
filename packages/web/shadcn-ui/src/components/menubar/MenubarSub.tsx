@@ -1,4 +1,4 @@
-import { Sub } from '@radix-ui/react-menubar';
+import { Sub } from 'radix-ui/menubar';
 import type { MenubarSubProps } from './types';
 
 const MenubarSub = (props: MenubarSubProps) => {

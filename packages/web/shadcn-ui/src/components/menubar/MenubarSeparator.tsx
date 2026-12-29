@@ -1,4 +1,4 @@
-import { Separator } from '@radix-ui/react-menubar';
+import { Separator } from 'radix-ui/menubar';
 import MenuSeparator from '../menu/MenuSeparator';
 import type { MenubarSeparatorProps } from './types';
 

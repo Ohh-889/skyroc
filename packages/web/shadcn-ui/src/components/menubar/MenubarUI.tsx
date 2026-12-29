@@ -5,23 +5,27 @@ import MenubarMenuComposed from './MenubarMenuComposed';
 import MenubarOption from './MenubarOption';
 import MenubarRadioGroup from './MenubarRadioGroup';
 import MenubarRoot from './MenubarRoot';
-import type { MenubarOption as MenubarOptionType, MenubarProps } from './types';
+import type { MenubarOptionData, MenubarProps } from './types';
 
-const isCheckboxMenu = (item: MenubarOptionType): item is Extract<MenubarOptionType, { type: 'checkbox' }> => {
+const isCheckboxMenu = (item: MenubarOptionData): item is Extract<MenubarOptionData, { type: 'checkbox' }> => {
   return item.type === 'checkbox';
 };
 
-const isRadioMenu = (item: MenubarOptionType): item is Extract<MenubarOptionType, { type: 'radio' }> => {
+const isRadioMenu = (item: MenubarOptionData): item is Extract<MenubarOptionData, { type: 'radio' }> => {
   return item.type === 'radio';
 };
 
 const MenubarUI = (props: MenubarProps) => {
-  const { classNames, items, size, ...rest } = props;
+  const { classNames, contentProps, items, size, ...rest } = props;
 
   return (
-    <MenubarRoot {...rest}>
+    <MenubarRoot
+      size={size}
+      {...rest}
+    >
       {items.map((item, index) => {
         const { label } = item;
+        const menuSize = item.size ?? size;
 
         // Checkbox menu
         if (isCheckboxMenu(item)) {
@@ -29,6 +33,7 @@ const MenubarUI = (props: MenubarProps) => {
           return (
             <MenubarMenuComposed
               classNames={classNames}
+              contentProps={contentProps}
               key={String(index)}
               size={size}
               {...checkboxRest}
@@ -38,7 +43,7 @@ const MenubarUI = (props: MenubarProps) => {
                 checks={checks}
                 classNames={classNames}
                 items={children}
-                size={size}
+                size={menuSize}
                 onChecksChange={onChecksChange}
               />
             </MenubarMenuComposed>
@@ -47,19 +52,21 @@ const MenubarUI = (props: MenubarProps) => {
 
         // Radio menu
         if (isRadioMenu(item)) {
-          const { children, onValueChange, type: _type, value, ...radioRest } = item;
+          const { children, menuValue, onValueChange, type: _type, value, ...radioRest } = item;
           return (
             <MenubarMenuComposed
               classNames={classNames}
+              contentProps={contentProps}
               key={String(index)}
               size={size}
               {...radioRest}
               trigger={label}
+              value={menuValue}
             >
               <MenubarRadioGroup
                 classNames={classNames}
                 items={children}
-                size={size}
+                size={menuSize}
                 value={value}
                 onValueChange={onValueChange}
               />
@@ -72,6 +79,7 @@ const MenubarUI = (props: MenubarProps) => {
         return (
           <MenubarMenuComposed
             classNames={classNames}
+            contentProps={contentProps}
             key={String(index)}
             size={size}
             {...normalRest}
@@ -84,7 +92,7 @@ const MenubarUI = (props: MenubarProps) => {
                       classNames={classNames}
                       item={child}
                       key={String(childIndex)}
-                      size={size}
+                      size={menuSize}
                     />
                   );
                 })

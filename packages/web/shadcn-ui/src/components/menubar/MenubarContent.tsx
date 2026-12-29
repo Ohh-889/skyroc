@@ -1,5 +1,5 @@
-import { Content, Portal } from '@radix-ui/react-menubar';
 import { cn } from '@skyroc/utils';
+import { Content, Portal } from 'radix-ui/menubar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { menuVariants } from '../menu/menu-variants';

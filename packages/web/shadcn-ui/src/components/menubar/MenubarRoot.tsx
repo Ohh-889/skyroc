@@ -1,8 +1,8 @@
-import { Root } from '@radix-ui/react-menubar';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/menubar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
-import { menubarVariants } from './menubar-variansts';
+import { menubarVariants } from './menubar-variants';
 import type { MenubarRootProps } from './types';
 
 const MenubarRoot = forwardRef<ComponentRef<typeof Root>, MenubarRootProps>((props, ref) => {

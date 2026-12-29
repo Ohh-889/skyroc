@@ -1,4 +1,4 @@
-import { RadioGroup } from '@radix-ui/react-menubar';
+import { RadioGroup } from 'radix-ui/menubar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import type { MenubarRadioGroupPrimitiveProps } from './types';

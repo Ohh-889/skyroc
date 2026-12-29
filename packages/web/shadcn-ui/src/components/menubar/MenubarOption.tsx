@@ -1,4 +1,4 @@
-import { Sub } from '@radix-ui/react-menubar';
+import { Sub } from 'radix-ui/menubar';
 import MenuOption from '../menu/MenuOption';
 import MenubarItem from './MenubarItem';
 import MenubarLabel from './MenubarLabel';

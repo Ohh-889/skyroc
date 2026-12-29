@@ -7,7 +7,7 @@ import type {
   MenubarRadioGroupProps as _MenubarRadioGroupProps,
   MenubarSubProps as _MenubarSubProps,
   MenubarTriggerProps as _MenubarTriggerProps
-} from '@radix-ui/react-menubar';
+} from 'radix-ui/menubar';
 import type { ReactNode } from 'react';
 import type { ClassValue, StyledComponentProps, ThemeSize } from '../../types/shared';
 import type {
@@ -38,6 +38,8 @@ export interface MenubarMenuComposedProps extends Omit<MenubarTriggerProps, 'chi
   classNames?: Pick<MenuClassNames, 'content' | 'shortcut'> & {
     trigger?: ClassValue;
   };
+  /** Position and behavior of the menu panel / 菜单面板的位置与行为 */
+  contentProps?: MenubarPanelProps;
   size?: ThemeSize;
   trigger: ReactNode;
   value?: string;
@@ -47,6 +49,9 @@ export interface MenubarMenuComposedProps extends Omit<MenubarTriggerProps, 'chi
 export interface MenubarContentProps extends StyledComponentProps<_MenubarContentProps> {
   size?: ThemeSize;
 }
+
+/** Panel props that can be set from data; styling goes through `className` / 可通过数据设置的面板属性，样式请使用 `className` */
+export type MenubarPanelProps = Omit<MenubarContentProps, 'children' | 'className' | 'size'>;
 
 /** Props for a menubar item. */
 export interface MenubarItemProps extends Omit<MenuItemProps, 'component'> {
@@ -141,6 +146,8 @@ interface MenubarCheckboxOption extends MenubarOptionBase {
 interface MenubarRadioOption extends MenubarOptionBase {
   /** Radio items to render */
   children: MenuRadioItemOptionProps[];
+  /** Identifies the menu, because `value` is the selected item / 菜单的标识，因为 `value` 表示选中项 */
+  menuValue?: string;
   /** Callback when selected value changes */
   onValueChange?: (value: string) => void;
   /** Menu type */
@@ -150,7 +157,7 @@ interface MenubarRadioOption extends MenubarOptionBase {
 }
 
 /** Union type for all menu option types. */
-export type MenubarOption = MenubarCheckboxOption | MenubarNormalOption | MenubarRadioOption;
+export type MenubarOptionData = MenubarCheckboxOption | MenubarNormalOption | MenubarRadioOption;
 
 export interface MenubarRootProps extends StyledComponentProps<_MenubarProps> {}
 
@@ -170,5 +177,7 @@ export interface MenubarProps extends Omit<_MenubarProps, 'children'>, Omit<Menu
   classNames?: MenuCommonProps['classNames'] & {
     trigger?: ClassValue;
   };
-  items: MenubarOption[];
+  /** Panel props for all menus; a menu's own `contentProps` replaces them / 所有菜单的面板属性，会被菜单自身的 `contentProps` 取代 */
+  contentProps?: MenubarPanelProps;
+  items: MenubarOptionData[];
 }

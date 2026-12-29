@@ -1,4 +1,4 @@
-import { Group } from '@radix-ui/react-menubar';
+import { Group } from 'radix-ui/menubar';
 import MenuCheckboxGroup from '../menu/MenuCheckboxGroup';
 import MenubarCheckboxItem from './MenubarCheckboxItem';
 import MenubarLabel from './MenubarLabel';

@@ -1,6 +1,6 @@
-import { Content, Menu, Portal } from '@radix-ui/react-menubar';
 import { cn } from '@skyroc/utils';
-import { menuVariants } from '../menu/menu-variants';
+import { Menu } from 'radix-ui/menubar';
+import MenubarContent from './MenubarContent';
 import MenubarTrigger from './MenubarTrigger';
 import type { MenubarMenuComposedProps } from './types';
 
@@ -9,24 +9,27 @@ import type { MenubarMenuComposedProps } from './types';
  * rendering
  */
 const MenubarMenuComposed = (props: MenubarMenuComposedProps) => {
-  const { children, className, classNames, size, trigger, value, ...rest } = props;
+  const { children, className, classNames, contentProps, size, trigger, value, ...rest } = props;
 
-  const { content } = menuVariants({ size });
-
-  const mergedCls = cn(content(), className, classNames?.content);
+  const mergedCls = cn(className, classNames?.content);
 
   return (
     <Menu value={value}>
       <MenubarTrigger
         {...rest}
         classNames={classNames}
+        size={size}
       >
         {trigger}
       </MenubarTrigger>
 
-      <Portal>
-        <Content className={mergedCls}>{children}</Content>
-      </Portal>
+      <MenubarContent
+        {...contentProps}
+        className={mergedCls}
+        size={size}
+      >
+        {children}
+      </MenubarContent>
     </Menu>
   );
 };

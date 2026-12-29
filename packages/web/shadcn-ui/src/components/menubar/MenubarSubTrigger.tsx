@@ -1,4 +1,4 @@
-import { SubTrigger } from '@radix-ui/react-menubar';
+import { SubTrigger } from 'radix-ui/menubar';
 import MenuSubTrigger from '../menu/MenuSubTrigger';
 import type { MenubarSubTriggerProps } from './types';
 

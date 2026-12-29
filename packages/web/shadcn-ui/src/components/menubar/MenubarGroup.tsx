@@ -1,4 +1,4 @@
-import { Group } from '@radix-ui/react-menubar';
+import { Group } from 'radix-ui/menubar';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import type { MenubarGroupProps } from './types';

@@ -1,4 +1,4 @@
-import { Portal } from '@radix-ui/react-menubar';
+import { Portal } from 'radix-ui/menubar';
 import type { MenubarPortalProps } from './types';
 
 const MenubarPortal = (props: MenubarPortalProps) => {

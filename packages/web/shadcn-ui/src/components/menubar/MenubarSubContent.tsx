@@ -1,4 +1,4 @@
-import { Group, Portal, SubContent } from '@radix-ui/react-menubar';
+import { Group, Portal, SubContent } from 'radix-ui/menubar';
 import MenuSubContent from '../menu/MenuSubContent';
 import type { MenubarSubContentProps } from './types';
 

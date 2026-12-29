@@ -1,4 +1,4 @@
-import { Label } from '@radix-ui/react-menubar';
+import { Label } from 'radix-ui/menubar';
 import MenuLabel from '../menu/MenuLabel';
 import type { MenubarLabelProps } from './types';
 

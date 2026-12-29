@@ -1,4 +1,4 @@
-import { RadioItem } from '@radix-ui/react-menubar';
+import { RadioItem } from 'radix-ui/menubar';
 import MenuRadioItem from '../menu/MenuRadioItem';
 import MenubarItemIndicator from './MenubarItemIndicator';
 import type { MenubarRadioItemProps } from './types';

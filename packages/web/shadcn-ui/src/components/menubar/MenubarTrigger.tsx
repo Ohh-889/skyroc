@@ -1,6 +1,6 @@
-import { Trigger } from '@radix-ui/react-menubar';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
+import { Trigger } from 'radix-ui/menubar';
 import type { ComponentRef } from 'react';
 import { forwardRef, isValidElement } from 'react';
 import { menuVariants } from '../menu/menu-variants';

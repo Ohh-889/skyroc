@@ -1,4 +1,4 @@
-import { ItemIndicator } from '@radix-ui/react-menubar';
+import { ItemIndicator } from 'radix-ui/menubar';
 import MenuItemIndicator from '../menu/MenuItemIndicator';
 import type { MenubarItemIndicatorProps } from './types';
 
