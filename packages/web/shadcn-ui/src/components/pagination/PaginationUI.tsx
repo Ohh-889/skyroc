@@ -1,6 +1,6 @@
 'use client';
 
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
+import { composeEventHandlers, useControllableState } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import PaginationContent from './PaginationContent';
@@ -12,7 +12,13 @@ import PaginationNext from './PaginationNext';
 import PaginationPrevious from './PaginationPrevious';
 import PaginationRoot from './PaginationRoot';
 import { getPageCount, getRange, transform } from './shared';
-import type { PaginationProps } from './types';
+import type { PaginationItemProps, PaginationProps } from './types';
+
+/** Runs the caller's onClick before paging; preventDefault in it cancels paging */
+/** 先执行传入的 onClick 再翻页，在其中调用 preventDefault 可取消翻页 */
+function withClick(partProps: Pick<PaginationItemProps, 'onClick'> | undefined, onPage: () => void) {
+  return composeEventHandlers(partProps?.onClick, onPage);
+}
 
 const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, ref) => {
   const {
@@ -21,7 +27,7 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
     classNames,
     contentProps,
     defaultPage = 1,
-    disabled = false,
+    disabled,
     ellipsisIcon,
     ellipsisProps,
     firstIcon,
@@ -50,7 +56,7 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
     ...rest
   } = props;
 
-  const [currentPage, setCurrentPage] = useControllableState({
+  const [pageState, setCurrentPage] = useControllableState({
     caller: 'pagination',
     defaultProp: defaultPage,
     onChange: onPageChange,
@@ -58,6 +64,10 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
   });
 
   const pageCount = getPageCount(total, itemsPerPage);
+
+  // Keep the page in range, e.g. when total shrinks
+  // 保证页码不越界，例如 total 变小时
+  const currentPage = Math.min(Math.max(pageState, 1), pageCount);
 
   // ---------------------------
   // Calculated pages
@@ -86,7 +96,7 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
 
   return (
     <PaginationRoot
-      className={className}
+      className={className || classNames?.root}
       ref={ref}
       size={size}
       {...rest}
@@ -106,8 +116,8 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
             shape={shape}
             size={size}
             variant={variant}
-            onClick={handleFirst}
             {...firstProps}
+            onClick={withClick(firstProps, handleFirst)}
           />
         ) : null}
 
@@ -120,8 +130,8 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
           shape={shape}
           size={size}
           variant={variant}
-          onClick={handlePrevious}
           {...previousProps}
+          onClick={withClick(previousProps, handlePrevious)}
         />
 
         {pages.map((item, index) => {
@@ -147,8 +157,8 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
               size={size}
               value={item.value}
               variant={variant}
-              onClick={() => handlePageChange(item.value)}
               {...itemProps}
+              onClick={withClick(itemProps, () => handlePageChange(item.value))}
             />
           );
         })}
@@ -162,8 +172,8 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
           shape={shape}
           size={size}
           variant={variant}
-          onClick={handleNext}
           {...nextProps}
+          onClick={withClick(nextProps, handleNext)}
         />
 
         {showFirstLast ? (
@@ -176,8 +186,8 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
             shape={shape}
             size={size}
             variant={variant}
-            onClick={handleLast}
             {...lastProps}
+            onClick={withClick(lastProps, handleLast)}
           />
         ) : null}
       </PaginationContent>

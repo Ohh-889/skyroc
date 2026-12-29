@@ -21,8 +21,10 @@ const PaginationPrevious = (props: PaginationPreviousProps) => {
     >
       {children ?? (
         <>
-          {icon ?? <ChevronLeftIcon />}
-          {isValidElement(label) ? label : Boolean(label) && <span className="hidden sm:block">{label}</span>}
+          {icon ?? <ChevronLeftIcon className="rtl:rotate-180" />}
+          {isValidElement(label)
+            ? label
+            : Boolean(label) && <span className="hidden sm:block">{label === true ? 'Previous' : label}</span>}
         </>
       )}
     </button>

@@ -22,8 +22,10 @@ const PaginationLast = (props: PaginationLastProps) => {
     >
       {children ?? (
         <>
-          {isValidElement(label) ? label : Boolean(label) && <span className="hidden sm:block">{label}</span>}
-          {icon ?? <ChevronsRightIcon />}
+          {isValidElement(label)
+            ? label
+            : Boolean(label) && <span className="hidden sm:block">{label === true ? 'Last' : label}</span>}
+          {icon ?? <ChevronsRightIcon className="rtl:rotate-180" />}
         </>
       )}
     </button>

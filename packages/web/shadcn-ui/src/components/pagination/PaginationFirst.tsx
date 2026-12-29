@@ -24,8 +24,10 @@ const PaginationFirst = (props: PaginationFirstProps) => {
     >
       {children ?? (
         <>
-          {icon ?? <ChevronsLeftIcon />}
-          {isValidElement(label) ? label : Boolean(label) && <span className="hidden sm:block">{label}</span>}
+          {icon ?? <ChevronsLeftIcon className="rtl:rotate-180" />}
+          {isValidElement(label)
+            ? label
+            : Boolean(label) && <span className="hidden sm:block">{label === true ? 'First' : label}</span>}
         </>
       )}
     </button>

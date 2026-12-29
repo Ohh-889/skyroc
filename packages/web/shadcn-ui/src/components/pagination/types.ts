@@ -60,41 +60,25 @@ export interface PaginationNavigationButtonProps extends StyledComponentProps<Re
 
 /** Props for the PaginationPrevious component */
 export interface PaginationPreviousProps extends PaginationNavigationButtonProps {
-  /**
-   * Custom label text
-   *
-   * @default 'Previous'
-   */
+  /** Label text; `true` shows 'Previous', and no label is shown by default */
   label?: ReactNode;
 }
 
 /** Props for the PaginationNext component */
 export interface PaginationNextProps extends PaginationNavigationButtonProps {
-  /**
-   * Custom label text
-   *
-   * @default 'Next'
-   */
+  /** Label text; `true` shows 'Next', and no label is shown by default */
   label?: ReactNode;
 }
 
 /** Props for the PaginationFirst component */
 export interface PaginationFirstProps extends PaginationNavigationButtonProps {
-  /**
-   * Custom label text
-   *
-   * @default 'First'
-   */
+  /** Label text; `true` shows 'First', and no label is shown by default */
   label?: ReactNode;
 }
 
 /** Props for the PaginationLast component */
 export interface PaginationLastProps extends PaginationNavigationButtonProps {
-  /**
-   * Custom label text
-   *
-   * @default 'Last'
-   */
+  /** Label text; `true` shows 'Last', and no label is shown by default */
   label?: ReactNode;
 }
 
@@ -147,11 +131,7 @@ export interface PaginationProps extends StyledComponentProps<Omit<React.Compone
   ellipsisProps?: Omit<PaginationEllipsisProps, 'children'>;
   /** Custom icon for the first button */
   firstIcon?: ReactNode;
-  /**
-   * Custom label for the first button
-   *
-   * @default 'First'
-   */
+  /** Label for the first button; `true` shows 'First', and no label is shown by default */
   firstLabel?: ReactNode | true;
   /** Props for the first button */
   firstProps?: Omit<PaginationFirstProps, 'children'>;
@@ -165,21 +145,13 @@ export interface PaginationProps extends StyledComponentProps<Omit<React.Compone
   itemsPerPage?: number;
   /** Custom icon for the last button */
   lastIcon?: ReactNode;
-  /**
-   * Custom label for the last button
-   *
-   * @default 'Last'
-   */
+  /** Label for the last button; `true` shows 'Last', and no label is shown by default */
   lastLabel?: ReactNode | true;
   /** Props for the last button */
   lastProps?: Omit<PaginationLastProps, 'children'>;
   /** Custom icon for the next button */
   nextIcon?: ReactNode;
-  /**
-   * Custom label for the next button
-   *
-   * @default 'Next'
-   */
+  /** Label for the next button; `true` shows 'Next', and no label is shown by default */
   nextLabel?: ReactNode | true;
   /** Props for the next button */
   nextProps?: Omit<PaginationNextProps, 'children'>;
@@ -189,11 +161,7 @@ export interface PaginationProps extends StyledComponentProps<Omit<React.Compone
   page?: number;
   /** Custom icon for the previous button */
   previousIcon?: ReactNode;
-  /**
-   * Custom label for the previous button
-   *
-   * @default 'Previous'
-   */
+  /** Label for the previous button; `true` shows 'Previous', and no label is shown by default */
   previousLabel?: ReactNode | true;
   /** Props for the previous button */
   previousProps?: Omit<PaginationPreviousProps, 'children'>;

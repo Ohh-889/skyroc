@@ -21,8 +21,10 @@ const PaginationNext = (props: PaginationNextProps) => {
     >
       {children ?? (
         <>
-          {isValidElement(label) ? label : Boolean(label) && <span className="hidden sm:block">{label}</span>}
-          {icon ?? <ChevronRightIcon />}
+          {isValidElement(label)
+            ? label
+            : Boolean(label) && <span className="hidden sm:block">{label === true ? 'Next' : label}</span>}
+          {icon ?? <ChevronRightIcon className="rtl:rotate-180" />}
         </>
       )}
     </button>
