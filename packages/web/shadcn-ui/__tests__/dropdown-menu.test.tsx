@@ -81,6 +81,31 @@ describe('DropdownMenu', () => {
     });
   });
 
+  it('marks the trigger as pointer focused only after a pointer selection', async () => {
+    const user = setupUser();
+
+    render(
+      <DropdownMenu items={[{ label: 'Edit' }]}>
+        <button type="button">Actions</button>
+      </DropdownMenu>
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+
+    await user.click(trigger);
+    await user.click(await screen.findByRole('menuitem', { name: 'Edit' }));
+
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(trigger).toHaveAttribute('data-pointer-focus');
+
+    await user.keyboard('{Enter}');
+    await screen.findByRole('menuitem', { name: 'Edit' });
+    await user.keyboard('{Enter}');
+
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(trigger).not.toHaveAttribute('data-pointer-focus');
+  });
+
   it('renders checkbox groups and emits checked values', async () => {
     const user = setupUser();
     const onChecksChange = vi.fn();
