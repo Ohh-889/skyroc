@@ -1,6 +1,6 @@
-import { Trigger } from '@radix-ui/react-navigation-menu';
 import { cn } from '@skyroc/utils';
 import { ChevronDown } from 'lucide-react';
+import { Trigger } from 'radix-ui/navigation-menu';
 import { navigationMenuVariants } from './navigation-menu';
 import type { NavigationMenuTriggerProps } from './types';
 
@@ -21,7 +21,7 @@ const NavigationMenuTrigger = (props: NavigationMenuTriggerProps) => {
       data-slot="navigation-menu-trigger"
     >
       {leading}
-      <span data-slot="navigation-menu-trigger-labe">{children}</span>
+      <span data-slot="navigation-menu-trigger-label">{children}</span>
 
       {trailing || (
         <ChevronDown

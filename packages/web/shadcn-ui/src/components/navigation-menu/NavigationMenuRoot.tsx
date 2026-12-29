@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-navigation-menu';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/navigation-menu';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { navigationMenuVariants } from './navigation-menu';

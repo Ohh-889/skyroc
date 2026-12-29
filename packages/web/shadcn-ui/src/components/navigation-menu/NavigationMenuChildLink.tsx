@@ -1,10 +1,12 @@
-import { NavigationMenuLink } from '@radix-ui/react-navigation-menu';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { ArrowUpRight } from 'lucide-react';
+import { NavigationMenuLink } from 'radix-ui/navigation-menu';
 import { isValidElement } from 'react';
 import { navigationMenuVariants } from './navigation-menu';
 import type { NavigationMenuChildLinkProps } from './types';
+
+const preventDefault = (event: Pick<Event, 'preventDefault'>) => event.preventDefault();
 
 const NavigationMenuChildLink = (props: NavigationMenuChildLinkProps) => {
   const {
@@ -40,6 +42,17 @@ const NavigationMenuChildLink = (props: NavigationMenuChildLinkProps) => {
       data-disabled={disabled ? '' : undefined}
       data-slot="navigation-menu-child-link"
       {...rest}
+      {...(disabled
+        ? {
+            'aria-disabled': true,
+            // Block navigation (including middle click) and keep the panel open
+            // 阻止跳转（包括中键点击），并保持面板展开
+            onAuxClick: preventDefault,
+            onClick: preventDefault,
+            onSelect: preventDefault,
+            tabIndex: -1
+          }
+        : null)}
     >
       <Component>
         {isValidElement(leading) ? withClassName(leading, mergedCls.icon) : leading}

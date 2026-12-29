@@ -1,5 +1,5 @@
-import { Item } from '@radix-ui/react-navigation-menu';
 import { cn } from '@skyroc/utils';
+import { Item } from 'radix-ui/navigation-menu';
 import { navigationMenuVariants } from './navigation-menu';
 import type { NavigationMenuItemProps } from './types';
 

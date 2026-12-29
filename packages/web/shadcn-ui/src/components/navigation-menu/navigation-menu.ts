@@ -13,7 +13,8 @@ export const navigationMenuVariants = tv({
       `left-0 top-0 w-full md:absolute md:w-auto`,
       `data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in`,
       `data-[motion^=to-]:animate-out data-[motion^=to-]:fade-out`,
-      `data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52`
+      `data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52`,
+      `rtl:data-[motion=from-end]:slide-in-from-left-52 rtl:data-[motion=from-start]:slide-in-from-right-52 rtl:data-[motion=to-end]:slide-out-to-left-52 rtl:data-[motion=to-start]:slide-out-to-right-52`
     ],
     arrow: 'relative top-[70%] rotate-45 border border-border bg-background rounded-[2px]',
     list: `group grow flex items-center justify-center my-0 list-none`,
@@ -30,7 +31,7 @@ export const navigationMenuVariants = tv({
       `data-[state=open]:bg-accent/50`
     ],
     subItemContent: `flex items-start rounded-md outline-none cursor-default select-none`,
-    triggerIcon: `ml-auto transition duration-200 group-data-[state=open]:rotate-180`,
+    triggerIcon: `ms-auto transition duration-200 group-data-[state=open]:rotate-180`,
     indicator: [
       `absolute top-full z-2 flex mt-[1px] w-[var(--radix-navigation-menu-indicator-size)] items-end justify-center overflow-hidden transition-transform-200 ease-out translate-x-[var(--radix-navigation-menu-indicator-position)]`,
       `data-[state=visible]:animate-in data-[state=visible]:fade-in-0`,
@@ -63,7 +64,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-1 px-1 py-1',
         subItemContent: 'gap-1 px-1 py-1',
         subLink: 'gap-1 px-1 py-1',
-        linkIcon: 'size-2 -ml-1',
+        linkIcon: 'size-2 -ms-1',
         subLinkDescription: 'mt-1.25'
       },
       sm: {
@@ -76,7 +77,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-1.5 px-1.5 py-1',
         subItemContent: 'gap-1.5 px-1.5 py-1',
         subLink: 'gap-1.5 px-1.5 py-1',
-        linkIcon: 'size-2.5 -ml-1.5',
+        linkIcon: 'size-2.5 -ms-1.5',
         subLinkDescription: 'mt-1.25'
       },
       md: {
@@ -89,7 +90,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-2 px-2 py-1.5',
         subItemContent: 'gap-2 px-2 py-1.5',
         subLink: 'gap-2 px-2 py-1.5',
-        linkIcon: 'size-3 -ml-2',
+        linkIcon: 'size-3 -ms-2',
         subLinkDescription: 'mt-1.5'
       },
       lg: {
@@ -102,7 +103,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-2.5 px-2.5 py-1.5',
         subItemContent: 'gap-2.5 px-2.5 py-1.5',
         subLink: 'gap-2.5 px-2.5 py-1.5',
-        linkIcon: 'size-3.5 -ml-2.5',
+        linkIcon: 'size-3.5 -ms-2.5',
         subLinkDescription: 'mt-1.75'
       },
       xl: {
@@ -115,7 +116,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-3 px-3 py-2',
         subItemContent: 'gap-3 px-3 py-2',
         subLink: 'gap-3 px-3 py-2',
-        linkIcon: 'size-4 -ml-3',
+        linkIcon: 'size-4 -ms-3',
         subLinkDescription: 'mt-2'
       },
       '2xl': {
@@ -128,7 +129,7 @@ export const navigationMenuVariants = tv({
         link: 'gap-3.5 px-3.5 py-2.5',
         subItemContent: 'gap-3.5 px-3.5 py-2.5',
         subLink: 'gap-3.5 px-3.5 py-2.5',
-        linkIcon: 'size-4.5 -ml-3.5',
+        linkIcon: 'size-4.5 -ms-3.5',
         subLinkDescription: 'mt-2.5'
       }
     }

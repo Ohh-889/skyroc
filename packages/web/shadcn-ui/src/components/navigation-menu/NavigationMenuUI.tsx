@@ -11,26 +11,10 @@ import NavigationMenuList from './NavigationMenuList';
 import NavigationMenuRoot from './NavigationMenuRoot';
 import NavigationMenuTrigger from './NavigationMenuTrigger';
 import NavigationMenuViewport from './NavigationMenuViewport';
-import type {
-  NavigationMenuItemChildOption,
-  NavigationMenuItemOption,
-  NavigationMenuLinkBaseOption,
-  NavigationMenuProps,
-  NavigationMenuTriggerProps
-} from './types';
+import type { NavigationMenuItemOption, NavigationMenuLinkBaseOption, NavigationMenuProps } from './types';
 
 function isLink(item: NavigationMenuItemOption): item is NavigationMenuLinkBaseOption {
   return item.type === 'link' || !item.children;
-}
-
-function getItem(itemOption: NavigationMenuItemOption): [NavigationMenuItemOption, NavigationMenuItemChildOption[]] {
-  if (isLink(itemOption)) {
-    return [itemOption, []];
-  }
-
-  const { children = [], ...item } = itemOption;
-
-  return [item, children];
 }
 
 const NavigationMenuUI = (props: NavigationMenuProps) => {
@@ -38,20 +22,24 @@ const NavigationMenuUI = (props: NavigationMenuProps) => {
     childLinkProps,
     childListItemProps,
     childListProps,
+    className,
     classNames,
     contentProps,
     itemProps,
     items,
     linkProps,
     listProps,
-    showArrow: _showArrow,
+    showArrow,
     size,
     triggerProps,
     ...rest
   } = props;
 
   return (
-    <NavigationMenuRoot {...rest}>
+    <NavigationMenuRoot
+      className={className || classNames?.root}
+      {...rest}
+    >
       <NavigationMenuList
         className={classNames?.list}
         size={size}
@@ -60,79 +48,83 @@ const NavigationMenuUI = (props: NavigationMenuProps) => {
         {items.map((itemOption, index) => {
           const itemKey = String(index);
 
-          const [item, children] = getItem(itemOption);
+          if (isLink(itemOption)) {
+            const { label, type: _type, ...linkRest } = itemOption;
+
+            return (
+              <NavigationMenuItem
+                className={classNames?.item}
+                key={itemKey}
+                {...itemProps}
+              >
+                <NavigationMenuLink
+                  classNames={classNames}
+                  size={size}
+                  {...linkProps}
+                  {...linkRest}
+                >
+                  {label}
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            );
+          }
+
+          const { children = [], description: _description, label, type: _type, value, ...triggerRest } = itemOption;
 
           return (
             <NavigationMenuItem
               className={classNames?.item}
               key={itemKey}
               {...itemProps}
+              value={value ?? itemProps?.value}
             >
-              {isLink(itemOption) ? (
-                <NavigationMenuLink
-                  classNames={classNames}
+              <NavigationMenuTrigger
+                classNames={classNames}
+                size={size}
+                {...triggerProps}
+                {...triggerRest}
+              >
+                {label}
+              </NavigationMenuTrigger>
+
+              <NavigationMenuContent
+                className={classNames?.content}
+                {...contentProps}
+              >
+                <NavigationMenuChildList
+                  className={classNames?.subList}
                   size={size}
-                  {...linkProps}
-                  {...(item as Omit<NavigationMenuLinkBaseOption, 'children'>)}
+                  {...childListProps}
                 >
-                  {item.label}
-                </NavigationMenuLink>
-              ) : (
-                <>
-                  <NavigationMenuTrigger
-                    classNames={classNames}
-                    size={size}
-                    {...triggerProps}
-                    {...(item as Omit<NavigationMenuTriggerProps, 'children'>)}
-                  >
-                    {item.label}
-                  </NavigationMenuTrigger>
-
-                  <NavigationMenuContent
-                    className={classNames?.content}
-                    {...contentProps}
-                  >
-                    <NavigationMenuChildList
-                      className={classNames?.subList}
-                      size={size}
-                      {...childListProps}
+                  {children.map(({ label: childLabel, ...childRest }, childIndex) => (
+                    <NavigationMenuChildListItem
+                      className={classNames?.subItem}
+                      key={String(childIndex)}
+                      {...childListItemProps}
                     >
-                      {children && children.length > 0
-                        ? children.map((child, childIndex) => {
-                            // Child items should be link type
-                            const childItem = child;
-
-                            return (
-                              <NavigationMenuChildListItem
-                                className={classNames?.subItem}
-                                key={String(childIndex)}
-                                {...childListItemProps}
-                              >
-                                <NavigationMenuChildLink
-                                  classNames={classNames}
-                                  size={size}
-                                  {...childLinkProps}
-                                  {...childItem}
-                                >
-                                  {childItem.label}
-                                </NavigationMenuChildLink>
-                              </NavigationMenuChildListItem>
-                            );
-                          })
-                        : null}
-                    </NavigationMenuChildList>
-                  </NavigationMenuContent>
-                </>
-              )}
+                      <NavigationMenuChildLink
+                        classNames={classNames}
+                        size={size}
+                        {...childLinkProps}
+                        {...childRest}
+                      >
+                        {childLabel}
+                      </NavigationMenuChildLink>
+                    </NavigationMenuChildListItem>
+                  ))}
+                </NavigationMenuChildList>
+              </NavigationMenuContent>
             </NavigationMenuItem>
           );
         })}
       </NavigationMenuList>
 
-      <NavigationMenuIndicator
-        classNames={classNames}
-        size={size}
-      />
+      {showArrow ? (
+        <NavigationMenuIndicator
+          classNames={classNames}
+          size={size}
+        />
+      ) : null}
 
       <NavigationMenuViewport
         classNames={classNames}
