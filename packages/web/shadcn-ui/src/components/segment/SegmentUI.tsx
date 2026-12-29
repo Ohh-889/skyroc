@@ -1,6 +1,6 @@
 'use client';
 
-import type { Root } from '@radix-ui/react-tabs';
+import type { Root } from 'radix-ui/tabs';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import SegmentList from '../tabs/TabsList';
@@ -64,6 +64,7 @@ const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOption
             enableIndicator={enableIndicator}
             key={item.value}
             size={size}
+            type={type}
             value={item.value}
             {...triggerProps}
           >
