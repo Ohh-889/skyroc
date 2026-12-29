@@ -1,4 +1,4 @@
-import type { LabelProps as _LabelProps } from '@radix-ui/react-label';
+import type { LabelProps as _LabelProps } from 'radix-ui/label';
 import type { StyledComponentProps } from '../../types/shared';
 
 /**

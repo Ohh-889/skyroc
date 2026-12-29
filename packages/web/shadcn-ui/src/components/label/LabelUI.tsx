@@ -1,7 +1,7 @@
 'use client';
 
-import { Root } from '@radix-ui/react-label';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/label';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { labelVariants } from './label-variants';
