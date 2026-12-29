@@ -1,11 +1,13 @@
-import { SubTrigger as _SubTrigger } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { ChevronRight } from 'lucide-react';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef, isValidElement } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuSubTriggerProps } from './types';
+
+const { SubTrigger: _SubTrigger } = Menu;
 
 const MenuSubTrigger = forwardRef<ComponentRef<typeof _SubTrigger>, MenuSubTriggerProps>((props, ref) => {
   const {
@@ -22,9 +24,9 @@ const MenuSubTrigger = forwardRef<ComponentRef<typeof _SubTrigger>, MenuSubTrigg
 
   const { itemIcon, subTrigger, subTriggerIcon } = menuVariants({ size });
 
-  const mergedCls = cn(subTrigger(), className);
+  const mergedCls = cn(subTrigger(), className || classNames?.subTrigger);
 
-  const mergedTrailingIconCls = cn(subTriggerIcon(), classNames?.subTriggerIcon);
+  const mergedTrailingIconCls = cn(subTriggerIcon(), 'rtl:rotate-180', classNames?.subTriggerIcon);
 
   return (
     <SubTrigger

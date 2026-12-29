@@ -1,17 +1,4 @@
-import type {
-  MenuArrowProps as _MenuArrowProps,
-  MenuCheckboxItemProps as _MenuCheckboxItemProps,
-  MenuContentProps as _MenuContentProps,
-  MenuGroupProps as _MenuGroupProps,
-  MenuItemIndicatorProps as _MenuItemIndicatorProps,
-  MenuItemProps as _MenuItemProps,
-  MenuLabelProps as _MenuLabelProps,
-  MenuRadioGroupProps as _MenuRadioGroupProps,
-  MenuRadioItemProps as _MenuRadioItemProps,
-  MenuSeparatorProps as _MenuSeparatorProps,
-  MenuSubContentProps as _MenuSubContentProps,
-  MenuSubTriggerProps as _MenuSubTriggerProps
-} from '@radix-ui/react-menu';
+import type { Menu } from 'radix-ui/internal';
 import type { ComponentType, ElementType, ReactNode } from 'react';
 import type { ClassValue, HTMLComponentProps, StyledComponentProps, ThemeSize } from '../../types/shared';
 import type { MenuSlots } from './menu-variants';
@@ -20,7 +7,7 @@ import type { MenuSlots } from './menu-variants';
 export type MenuClassNames = Partial<Record<MenuSlots, ClassValue>>;
 
 /** Props for the MenuArrow component. Renders a decorative arrow pointing to the menu trigger. */
-export type MenuArrowProps = StyledComponentProps<_MenuArrowProps> & {
+export type MenuArrowProps = StyledComponentProps<Menu.MenuArrowProps> & {
   /** Custom component to use for rendering the arrow */
   component?: ElementType<MenuArrowProps>;
 };
@@ -49,7 +36,7 @@ export type MenuCheckboxGroupItemProps =
  *     onChecksChange={checks => console.log(checks)}
  *   />;
  */
-export interface MenuCheckboxGroupProps extends MenuCommonProps, StyledComponentProps<_MenuGroupProps> {
+export interface MenuCheckboxGroupProps extends MenuCommonProps, StyledComponentProps<Menu.MenuGroupProps> {
   /** Array of checked item values */
   checks?: string[];
   /** Custom component for rendering checkbox items */
@@ -75,11 +62,11 @@ export interface MenuCheckboxGroupProps extends MenuCommonProps, StyledComponent
  *     Enable Notifications
  *   </MenuCheckboxItem>;
  */
-export interface MenuCheckboxItemProps extends StyledComponentProps<_MenuCheckboxItemProps> {
+export interface MenuCheckboxItemProps extends StyledComponentProps<Menu.MenuCheckboxItemProps> {
   /** Class names for customizing checkbox item slots */
   classNames?: Pick<MenuClassNames, 'item' | 'itemIndicator' | 'shortcut'>;
   /** Custom component for rendering the item */
-  component?: ElementType<_MenuCheckboxItemProps>;
+  component?: ElementType<Menu.MenuCheckboxItemProps>;
   /** Custom component for the indicator */
   indicatorComponent?: ElementType<MenuItemIndicatorProps>;
   /** Icon to display in the indicator */
@@ -106,7 +93,7 @@ export interface MenuCheckboxItemProps extends StyledComponentProps<_MenuCheckbo
  *     <MenuItem>Delete</MenuItem>
  *   </MenuContent>;
  */
-export type MenuContentProps = StyledComponentProps<_MenuContentProps> & {
+export type MenuContentProps = StyledComponentProps<Menu.MenuContentProps> & {
   /** Class names for the arrow element */
   arrowClass?: ClassValue;
   /** Custom component for rendering the arrow */
@@ -128,11 +115,11 @@ export type MenuContentProps = StyledComponentProps<_MenuContentProps> & {
  *     Edit
  *   </MenuItem>;
  */
-export interface MenuItemProps extends StyledComponentProps<_MenuItemProps> {
+export interface MenuItemProps extends StyledComponentProps<Menu.MenuItemProps> {
   /** Class names for customizing menu item slots */
   classNames?: Pick<MenuClassNames, 'item' | 'shortcut'>;
   /** Custom component for rendering the item */
-  component?: ComponentType<_MenuItemProps>;
+  component?: ComponentType<Menu.MenuItemProps>;
   /** Content to display before the label */
   leading?: ReactNode;
   /** Keyboard shortcut to display (e.g., "Cmd+K") */
@@ -142,9 +129,9 @@ export interface MenuItemProps extends StyledComponentProps<_MenuItemProps> {
 }
 
 /** Props for the MenuItemIndicator component. Renders an indicator (check mark, radio button, etc.) within a menu item. */
-export interface MenuItemIndicatorProps extends StyledComponentProps<_MenuItemIndicatorProps> {
+export interface MenuItemIndicatorProps extends StyledComponentProps<Menu.MenuItemIndicatorProps> {
   /** Custom component for rendering the indicator */
-  component?: ComponentType<_MenuItemIndicatorProps>;
+  component?: ComponentType<Menu.MenuItemIndicatorProps>;
 }
 
 /**
@@ -155,7 +142,7 @@ export interface MenuItemIndicatorProps extends StyledComponentProps<_MenuItemIn
  *   <MenuItem>Cut</MenuItem>
  *   <MenuItem>Copy</MenuItem>
  */
-export interface MenuLabelProps extends StyledComponentProps<_MenuLabelProps> {
+export interface MenuLabelProps extends StyledComponentProps<Menu.MenuLabelProps> {
   /** Class names for customizing label slots */
   classNames?: Pick<MenuClassNames, 'itemIcon' | 'label'>;
   /** Custom component for rendering the label */
@@ -207,9 +194,9 @@ export interface MenuSubOption extends Omit<MenuSubTriggerProps, 'children'> {
   /** Display text for the submenu trigger */
   label?: ReactNode;
   /** Props to pass to the submenu content component */
-  subContentProps?: _MenuSubContentProps;
+  subContentProps?: Menu.MenuSubContentProps;
   /** Props to pass to the submenu trigger component */
-  subProps?: _MenuSubTriggerProps;
+  subProps?: Menu.MenuSubTriggerProps;
   /** Option type identifier */
   type: 'sub';
 }
@@ -244,7 +231,7 @@ export interface MenuOptionProps extends MenuCommonProps {
 }
 
 /** Props for the MenuSeparator component. A visual divider between menu items. */
-export type MenuSeparatorProps = StyledComponentProps<_MenuSeparatorProps> & {
+export type MenuSeparatorProps = StyledComponentProps<Menu.MenuSeparatorProps> & {
   /** Custom component for rendering the separator */
   component?: ElementType<MenuSeparatorProps>;
 };
@@ -262,7 +249,7 @@ export type MenuShortcutProps = HTMLComponentProps<'div'> & {
 };
 
 /** Props for the MenuSubContent component. Container for submenu items that appear when a submenu is opened. */
-export type MenuSubContentProps = StyledComponentProps<_MenuSubContentProps> & {
+export type MenuSubContentProps = StyledComponentProps<Menu.MenuSubContentProps> & {
   /** Custom component for the content wrapper */
   component?: ElementType<MenuSubContentProps>;
   /** Custom component for grouping items */
@@ -277,9 +264,9 @@ export type MenuSubContentProps = StyledComponentProps<_MenuSubContentProps> & {
  * @example
  *   <MenuSubTrigger triggerIcon={<ChevronRight />}>More Options</MenuSubTrigger>;
  */
-export interface MenuSubTriggerProps extends StyledComponentProps<_MenuSubTriggerProps> {
-  /** Class names for customizing submenu trigger icon slot */
-  classNames?: Pick<MenuClassNames, 'subTriggerIcon'>;
+export interface MenuSubTriggerProps extends StyledComponentProps<Menu.MenuSubTriggerProps> {
+  /** Class names for customizing submenu trigger slots */
+  classNames?: Pick<MenuClassNames, 'subTrigger' | 'subTriggerIcon'>;
   /** Custom component for rendering the trigger */
   component?: ElementType<MenuSubTriggerProps>;
   /** Content to display before the label */
@@ -299,11 +286,11 @@ export interface MenuSubTriggerProps extends StyledComponentProps<_MenuSubTrigge
  *     Light Theme
  *   </MenuRadioItem>;
  */
-export interface MenuRadioItemProps extends StyledComponentProps<_MenuRadioItemProps> {
+export interface MenuRadioItemProps extends StyledComponentProps<Menu.MenuRadioItemProps> {
   /** Class names for customizing radio item slots */
   classNames?: Pick<MenuClassNames, 'item' | 'itemIndicator' | 'radioIndicatorIcon' | 'shortcut'>;
   /** Custom component for rendering the item */
-  component?: ElementType<_MenuRadioItemProps>;
+  component?: ElementType<Menu.MenuRadioItemProps>;
   /** Custom component for the radio indicator */
   indicatorComponent?: ElementType<MenuItemIndicatorProps>;
   /** Icon to display in the radio indicator */
@@ -338,7 +325,7 @@ export type MenuRadioItemOptionProps =
  *     ]}
  *   />;
  */
-export interface MenuRadioGroupProps extends MenuCommonProps, StyledComponentProps<_MenuRadioGroupProps> {
+export interface MenuRadioGroupProps extends MenuCommonProps, StyledComponentProps<Menu.MenuRadioGroupProps> {
   /** Custom component for rendering radio items */
   component?: ElementType<MenuRadioItemProps>;
   /** Custom component for the group wrapper */

@@ -1,11 +1,13 @@
-import { Item as _Item } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef, isValidElement } from 'react';
 import { menuVariants } from './menu-variants';
 import MenuShortcut from './MenuShortcut';
 import type { MenuItemProps } from './types';
+
+const { Item: _Item } = Menu;
 
 const MenuItem = forwardRef<ComponentRef<typeof _Item>, MenuItemProps>((props, ref) => {
   const {

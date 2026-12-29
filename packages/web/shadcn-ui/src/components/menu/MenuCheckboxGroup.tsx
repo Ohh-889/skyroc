@@ -1,7 +1,7 @@
 'use client';
 
-import { Group as _Group } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import _MenuCheckboxItem from './MenuCheckboxItem';
@@ -9,6 +9,8 @@ import MenuLabel from './MenuLabel';
 import MenuSeparator from './MenuSeparator';
 import { isLabel, isSeparator } from './shared';
 import type { MenuCheckboxGroupProps } from './types';
+
+const { Group: _Group } = Menu;
 
 const MenuCheckboxGroup = forwardRef<ComponentRef<typeof _Group>, MenuCheckboxGroupProps>((props, ref) => {
   const {

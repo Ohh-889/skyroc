@@ -1,9 +1,11 @@
-import { Group as _Group, Portal as _Portal, SubContent as _SubContent } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuSubContentProps } from './types';
+
+const { Group: _Group, Portal: _Portal, SubContent: _SubContent } = Menu;
 
 const MenuSubContent = forwardRef<ComponentRef<typeof _SubContent>, MenuSubContentProps>((props, ref) => {
   const {

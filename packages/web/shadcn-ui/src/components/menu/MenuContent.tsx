@@ -1,10 +1,12 @@
-import { Content as _Content, Portal as _Portal } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { menuVariants } from './menu-variants';
 import MenuArrow from './MenuArrow';
 import type { MenuContentProps } from './types';
+
+const { Content: _Content, Portal: _Portal } = Menu;
 
 const MenuContent = forwardRef<ComponentRef<typeof _Content>, MenuContentProps>((props, ref) => {
   const {

@@ -1,7 +1,7 @@
 'use client';
 
-import { RadioGroup as _RadioGroup } from '@radix-ui/react-dropdown-menu';
 import { cn } from '@skyroc/utils';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import MenuLabel from './MenuLabel';
@@ -9,6 +9,8 @@ import MenuRadioItem from './MenuRadioItem';
 import MenuSeparator from './MenuSeparator';
 import { isLabel, isSeparator } from './shared';
 import type { MenuRadioGroupProps } from './types';
+
+const { RadioGroup: _RadioGroup } = Menu;
 
 const MenuRadioGroup = forwardRef<ComponentRef<typeof _RadioGroup>, MenuRadioGroupProps>((props, ref) => {
   const {

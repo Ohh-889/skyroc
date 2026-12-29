@@ -1,13 +1,15 @@
-import { RadioItem as _RadioItem } from '@radix-ui/react-dropdown-menu';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { CircleSmall } from 'lucide-react';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef, isValidElement } from 'react';
 import MenuShortcut from '../menu/MenuShortcut';
 import { menuVariants } from './menu-variants';
-import DropdownMenuItemIndicator from './MenuItemIndicator';
+import MenuItemIndicator from './MenuItemIndicator';
 import type { MenuRadioItemProps } from './types';
+
+const { RadioItem: _RadioItem } = Menu;
 
 const MenuRadioItem = forwardRef<ComponentRef<typeof _RadioItem>, MenuRadioItemProps>((props, ref) => {
   const {
@@ -15,7 +17,7 @@ const MenuRadioItem = forwardRef<ComponentRef<typeof _RadioItem>, MenuRadioItemP
     className,
     classNames,
     component: RadioItem = _RadioItem,
-    indicatorComponent: IndicatorComponent = DropdownMenuItemIndicator,
+    indicatorComponent: IndicatorComponent = MenuItemIndicator,
     indicatorIcon,
     leading,
     shortcut,

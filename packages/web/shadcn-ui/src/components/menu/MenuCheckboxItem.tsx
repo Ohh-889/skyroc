@@ -1,13 +1,15 @@
-import { CheckboxItem as _CheckboxItem } from '@radix-ui/react-menu';
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { Check } from 'lucide-react';
+import { Menu } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef, isValidElement } from 'react';
 import MenuShortcut from '../menu/MenuShortcut';
 import { menuVariants } from './menu-variants';
 import MenuItemIndicator from './MenuItemIndicator';
 import type { MenuCheckboxItemProps } from './types';
+
+const { CheckboxItem: _CheckboxItem } = Menu;
 
 const MenuCheckboxItem = forwardRef<ComponentRef<typeof _CheckboxItem>, MenuCheckboxItemProps>((props, ref) => {
   const {
