@@ -37,7 +37,7 @@ export interface NumberInputControlProps extends StyledComponentProps<
  * @example
  *   ```tsx
  *   // Basic number input
- *   <NumberInput value={count} onChange={setCount} />
+ *   <NumberInput value={count} onValueChange={setCount} />
  *
  *   // With min/max limits
  *   <NumberInput min={0} max={100} step={5} />

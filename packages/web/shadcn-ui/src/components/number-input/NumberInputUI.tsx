@@ -1,10 +1,9 @@
 'use client';
 
-import { useComposedRefs } from '@radix-ui/react-compose-refs';
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
 import { Minus, Plus, X } from 'lucide-react';
-import { forwardRef, useRef } from 'react';
+import { useComposedRefs } from 'radix-ui/internal';
+import { forwardRef, useRef, useState } from 'react';
 import { numberInputVariants } from './number-input-variants';
 import NumberInputControl from './NumberInputControl';
 import type { NumberInputProps } from './types';
@@ -45,14 +44,29 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
   const inputRef = useRef<HTMLInputElement>(null);
   const composedRefs = useComposedRefs(inputRef, ref);
 
-  const [value, setValue] = useControllableState({
-    caller: 'number-input',
-    defaultProp: defaultValue,
-    prop: valueProp,
-    onChange: onValueChange
-  });
+  const inputProps = { ...rest, ...controlProps };
 
-  const displayValue = value === undefined ? '' : String(value);
+  const [innerValue, setInnerValue] = useState(valueProp ?? defaultValue);
+  const [prevValueProp, setPrevValueProp] = useState(valueProp);
+
+  // Mirror the controlled value, so that clearing it to `undefined` does not bring back an earlier inner value.
+  // 同步受控值，避免受控值清空为 undefined 后显示之前的内部值
+  if (valueProp !== prevValueProp) {
+    setPrevValueProp(valueProp);
+    setInnerValue(valueProp);
+  }
+
+  const value = valueProp ?? innerValue;
+  const valueText = value === undefined ? '' : String(value);
+  const numericValue = parseNumberValue(valueText);
+
+  // Text being typed, which may not be a complete number yet, such as `-` or `1.`.
+  // 正在键入的文本，可能还不是完整的数字，例如 `-` 或 `1.`
+  const [draft, setDraft] = useState<string | null>(null);
+
+  // Drop the draft once it no longer matches the value, for example after the parent changes it.
+  // 草稿与当前值不一致时（例如父组件修改了值）以当前值为准
+  const displayValue = draft !== null && parseNumberValue(draft) === numericValue ? draft : valueText;
 
   // ---------------------------
   // Tools
@@ -65,19 +79,20 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
     return x;
   };
 
-  const updateValue = (n: number | undefined) => {
-    if (n === undefined) {
-      setValue(undefined);
-    } else {
-      setValue(clamp(n));
-    }
+  const changeInputText = (text: string) => {
+    const input = inputRef.current!;
+
+    // React skips onChange if `value` is set directly, so use the native setter and dispatch an input event.
+    // 直接赋值不会触发 onChange，需调用原生 setter 并派发 input 事件
+    const setNativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    setNativeValue?.call(input, text);
+
+    input.dispatchEvent(new Event('input', { bubbles: true }));
   };
 
   // ---------------------------
   // Common reusable boolean flags
   // ---------------------------
-
-  const numericValue = parseNumberValue(displayValue);
 
   const isInteractable = !disabled && !readOnly;
   const hasValue = numericValue !== undefined;
@@ -95,21 +110,49 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
 
-    if (raw === '' || raw === '-' || /^-?\d*(?:\.\d*)?$/.test(raw)) {
-      updateValue(parseNumberValue(raw));
-      onChange?.(e);
+    // The exponent is only for stepped values such as `1e-7`; it cannot be typed character by character.
+    // 指数部分仅用于增减得到的值（如 `1e-7`），无法逐字符键入
+    if (!/^-?\d*(?:\.\d*)?(?:e[+-]?\d+)?$/.test(raw)) return;
+
+    const nextValue = parseNumberValue(raw);
+
+    setDraft(raw);
+
+    if (nextValue !== value) {
+      setInnerValue(nextValue);
+      onValueChange?.(nextValue);
     }
+
+    onChange?.(e);
   };
 
-  const handleBlur = () => {
-    if (!hasValue) return;
-    updateValue(numericValue);
+  // Apply the range and tidy up unfinished text once typing ends.
+  // 键入结束后应用范围限制，并整理未输完的文本
+  const commit = () => {
+    if (!isInteractable) return;
+
+    const text = numericValue === undefined ? '' : String(clamp(numericValue));
+
+    if (text !== displayValue) changeInputText(text);
+
+    setDraft(null);
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    commit();
+    inputProps.onBlur?.(e);
   };
 
   const stepChange = (amount: number) => {
     if (!isInteractable) return;
-    const current = numericValue ?? 0;
-    updateValue(current + amount);
+
+    const next = (numericValue ?? 0) + amount;
+
+    // Remove floating point errors such as 0.1 + 0.2 = 0.30000000000000004.
+    // 消除浮点误差，例如 0.1 + 0.2 = 0.30000000000000004
+    const rounded = Number.isInteger(next) ? next : Number(next.toPrecision(15));
+
+    changeInputText(String(clamp(rounded)));
   };
 
   const handleIncrement = () => stepChange(step);
@@ -117,12 +160,14 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
 
   const handleClear = () => {
     if (!isInteractable) return;
-    updateValue(undefined);
+    changeInputText('');
     inputRef.current?.focus();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!isInteractable) return;
+    inputProps.onKeyDown?.(e);
+
+    if (!isInteractable || e.defaultPrevented) return;
 
     if (e.key === 'ArrowUp') {
       e.preventDefault();
@@ -130,6 +175,8 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       handleDecrement();
+    } else if (e.key === 'Enter') {
+      commit();
     } else if (e.key === 'Escape') {
       inputRef.current?.blur();
     }
@@ -156,11 +203,13 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
 
       {/* Input */}
       <NumberInputControl
-        {...rest}
-        {...controlProps}
+        {...inputProps}
+        aria-valuenow={numericValue}
         center={center}
         className={classNames?.control}
         disabled={disabled}
+        max={max}
+        min={min}
         readOnly={readOnly}
         ref={composedRefs}
         size={size}

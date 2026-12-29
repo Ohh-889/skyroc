@@ -13,8 +13,8 @@ const NumberInputControl = forwardRef<HTMLInputElement, NumberInputControlProps>
   return (
     <input
       aria-roledescription="Number Input"
-      aria-valuemax={Number(max)}
-      aria-valuemin={Number(min)}
+      aria-valuemax={max}
+      aria-valuemin={min}
       autoComplete="off"
       autoCorrect="off"
       className={mergedCls}
@@ -23,7 +23,7 @@ const NumberInputControl = forwardRef<HTMLInputElement, NumberInputControlProps>
       data-size={size}
       data-slot="number-input-control"
       disabled={disabled}
-      inputMode="numeric"
+      inputMode="decimal"
       max={max}
       min={min}
       readOnly={readOnly}
