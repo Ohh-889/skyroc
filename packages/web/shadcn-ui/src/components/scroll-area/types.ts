@@ -1,9 +1,11 @@
 import type {
+  ScrollAreaCornerProps as _ScrollAreaCornerProps,
   ScrollAreaProps as _ScrollAreaProps,
   ScrollAreaScrollbarProps as _ScrollAreaScrollbarProps,
   ScrollAreaThumbProps as _ScrollAreaThumbProps,
   ScrollAreaViewportProps as _ScrollAreaViewportProps
-} from '@radix-ui/react-scroll-area';
+} from 'radix-ui/scroll-area';
+import type { RefAttributes } from 'react';
 
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 
@@ -33,6 +35,13 @@ export interface ScrollAreaScrollbarProps extends StyledComponentProps<_ScrollAr
  */
 export interface ScrollAreaThumbProps extends StyledComponentProps<_ScrollAreaThumbProps> {}
 
+/**
+ * Props for the scroll area corner component. Fills the space where the two scrollbars meet.
+ *
+ * 滚动区域角落组件的属性，用于填充两个滚动条的交汇处。
+ */
+export interface ScrollAreaCornerProps extends StyledComponentProps<_ScrollAreaCornerProps> {}
+
 /** Props for the scroll area viewport component. The container that holds the actual scrollable content. */
 export interface ScrollAreaViewportProps extends StyledComponentProps<_ScrollAreaViewportProps> {}
 
@@ -52,9 +61,9 @@ export interface ScrollAreaProps
   /** Class names for customizing different parts of the scroll area component. */
   classNames?: ScrollAreaUi;
   /** Props for the scroll area scrollbar component. */
-  scrollbarProps?: ScrollAreaScrollbarProps;
+  scrollbarProps?: ScrollAreaScrollbarProps & RefAttributes<HTMLDivElement>;
   /** Props for the scroll area thumb component. */
-  thumbProps?: ScrollAreaThumbProps;
+  thumbProps?: ScrollAreaThumbProps & RefAttributes<HTMLDivElement>;
   /** Props for the scroll area viewport component. */
-  viewportProps?: ScrollAreaViewportProps;
+  viewportProps?: ScrollAreaViewportProps & RefAttributes<HTMLDivElement>;
 }

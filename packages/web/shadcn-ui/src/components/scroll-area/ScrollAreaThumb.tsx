@@ -1,10 +1,12 @@
-import { Thumb } from '@radix-ui/react-scroll-area';
 import { cn } from '@skyroc/utils';
+import { Thumb } from 'radix-ui/scroll-area';
+import type { ComponentRef } from 'react';
+import { forwardRef } from 'react';
 
 import { scrollAreaVariants } from './scroll-area-variants';
 import type { ScrollAreaThumbProps } from './types';
 
-const ScrollAreaScrollbar = (props: ScrollAreaThumbProps) => {
+const ScrollAreaThumb = forwardRef<ComponentRef<typeof Thumb>, ScrollAreaThumbProps>((props, ref) => {
   const { className, ...rest } = props;
 
   const { thumb } = scrollAreaVariants();
@@ -16,10 +18,11 @@ const ScrollAreaScrollbar = (props: ScrollAreaThumbProps) => {
       className={mergedCls}
       data-slot="scroll-area-thumb"
       {...rest}
+      ref={ref}
     />
   );
-};
+});
 
-ScrollAreaScrollbar.displayName = 'ScrollAreaScrollbar';
+ScrollAreaThumb.displayName = 'ScrollAreaThumb';
 
-export default ScrollAreaScrollbar;
+export default ScrollAreaThumb;

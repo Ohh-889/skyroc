@@ -1,3 +1,4 @@
+export { default as ScrollAreaCorner } from './ScrollAreaCorner';
 export { default as ScrollAreaRoot } from './ScrollAreaRoot';
 
 export { default as ScrollAreaScrollbar } from './ScrollAreaScrollbar';

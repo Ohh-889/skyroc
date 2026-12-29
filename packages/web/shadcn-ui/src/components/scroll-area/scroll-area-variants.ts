@@ -104,7 +104,7 @@ export const scrollAreaVariants = tv({
         scrollbar: 'flex-col p-px border-t border-t-transparent'
       },
       vertical: {
-        scrollbar: 'h-full p-px border-l border-l-transparent'
+        scrollbar: 'h-full p-px border-s border-s-transparent'
       }
     },
     size: {
