@@ -14,11 +14,17 @@ import type { ListItemUIProps } from './types';
 function getDividerNode(divider?: ReactNode) {
   if (!divider) return null;
 
-  if (isValidElement(divider)) {
-    return divider;
-  }
-
-  return <Divider />;
+  // Only `<li>` is valid inside `<ul>`; the presentation role keeps it out of the item count.
+  // `<ul>` 内只能放 `<li>`；presentation 角色避免它被计入列表项数量。
+  return (
+    <li
+      className="list-none"
+      data-slot="list-divider"
+      role="presentation"
+    >
+      {isValidElement(divider) ? divider : <Divider />}
+    </li>
+  );
 }
 
 export const ListItemUI = (props: ListItemUIProps) => {

@@ -8,7 +8,7 @@ export const listVariants = tv({
     content: 'flex flex-col grow',
     description: '[&_p]:leading-relaxed text-muted-foreground',
     item: 'flex list-none',
-    root: 'flex flex-col cursor-pointer',
+    root: 'flex flex-col',
     title: 'font-medium tracking-tight'
   },
   variants: {

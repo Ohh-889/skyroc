@@ -41,16 +41,18 @@ export type ListUi = Partial<Record<ListSlots, ClassValue>>;
  *
  * @example
  *   ```jsx
- *   <List size="md">
- *     <ListItem
- *       title="Item Title"
- *       description="Item description"
- *       leading={<Icon />}
- *       trailing={<ChevronIcon />}
- *     >
- *       Additional content
- *     </ListItem>
- *   </List>;
+ *   <List
+ *     size="md"
+ *     items={[
+ *       {
+ *         content: 'Additional content',
+ *         description: 'Item description',
+ *         leading: <Icon />,
+ *         title: 'Item Title',
+ *         trailing: <ChevronIcon />
+ *       }
+ *     ]}
+ *   />;
  *   ```;
  */
 export interface ListProps
