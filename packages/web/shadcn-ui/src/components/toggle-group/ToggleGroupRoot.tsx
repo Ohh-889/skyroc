@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-toggle-group';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/toggle-group';
 import { toggleVariants } from '../toggle/toggle-variants';
 import type { ToggleGroupRootProps } from './types';
 

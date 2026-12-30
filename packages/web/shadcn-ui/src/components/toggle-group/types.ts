@@ -2,8 +2,8 @@ import type {
   ToggleGroupItemProps as _ToggleGroupItemProps,
   ToggleGroupMultipleProps,
   ToggleGroupSingleProps
-} from '@radix-ui/react-toggle-group';
-import type { ReactNode } from 'react';
+} from 'radix-ui/toggle-group';
+import type { ReactNode, Ref } from 'react';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { ToggleProps } from '../toggle';
 import type { ToggleSlots } from '../toggle/toggle-variants';
@@ -12,9 +12,17 @@ import type { ToggleSlots } from '../toggle/toggle-variants';
  * Props for the toggle group root component. Can be either single or multiple selection mode. Single mode allows only
  * one toggle to be active at a time. Multiple mode allows multiple toggles to be active simultaneously.
  */
-export type ToggleGroupRootProps =
+export type ToggleGroupRootProps = (
   | StyledComponentProps<ToggleGroupMultipleProps>
-  | StyledComponentProps<ToggleGroupSingleProps>;
+  | StyledComponentProps<ToggleGroupSingleProps>
+) & {
+  /**
+   * Ref to the group container element.
+   *
+   * 按钮组容器元素的 ref。
+   */
+  ref?: Ref<HTMLDivElement>;
+};
 
 /**
  * Props for individual toggle items within the group. Extends the base Radix UI toggle group item with style
@@ -30,7 +38,13 @@ export type ToggleGroupRootProps =
  *   ```;
  */
 export type ToggleGroupItemProps = StyledComponentProps<_ToggleGroupItemProps> & {
-  /** Visual variant style for the toggle item (e.g., outline, solid, ghost). */
+  /**
+   * Ref to the toggle item button element.
+   *
+   * 单个按钮元素的 ref。
+   */
+  ref?: Ref<HTMLButtonElement>;
+  /** Visual variant style for the toggle item (ghost or outline). */
   variant?: ToggleProps['variant'];
 };
 
@@ -41,8 +55,8 @@ export type ToggleGroupItemProps = StyledComponentProps<_ToggleGroupItemProps> &
  * @example
  *   ```tsx
  *   const classNames: ToggleGroupClassNames = {
- *     root: 'custom-group',
- *     item: 'custom-toggle-item'
+ *     groupRoot: 'custom-group',
+ *     toggle: 'custom-toggle-item'
  *   };
  *   ```;
  */
@@ -81,7 +95,7 @@ export type ToggleGroupItemData = Omit<ToggleGroupItemProps, 'children'> & {
  *   type="single"
  *   defaultValue="bold"
  *   variant="outline"
- *   classNames={{ item: 'custom-toggle' }}
+ *   classNames={{ toggle: 'custom-toggle' }}
  *   />
  *   ```;
  *
@@ -98,8 +112,8 @@ export type ToggleGroupProps<T extends ToggleGroupItemData = ToggleGroupItemData
   /** Array of toggle items to render. Each item should have a unique `value` property. */
   items: T[];
   /**
-   * Visual variant style for all toggle items in the group (e.g., outline, solid, ghost). Can be overridden per item if
-   * specified in item props.
+   * Visual variant style for all toggle items in the group (ghost or outline). Can be overridden per item if specified
+   * in item props.
    */
   variant?: ToggleProps['variant'];
 };
