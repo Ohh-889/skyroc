@@ -1,7 +1,7 @@
 'use client';
 
-import { Root } from '@radix-ui/react-toggle';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/toggle';
 import { toggleVariants } from './toggle-variants';
 import type { ToggleProps } from './types';
 

@@ -1,4 +1,5 @@
-import type { ToggleProps as _ToggleProps } from '@radix-ui/react-toggle';
+import type { Root } from 'radix-ui/toggle';
+import type { ComponentProps } from 'react';
 import type { StyledComponentProps } from '../../types/shared';
 import type { ToggleVariant } from './toggle-variants';
 
@@ -24,10 +25,10 @@ import type { ToggleVariant } from './toggle-variants';
  *   </Toggle>
  *   ```;
  */
-export interface ToggleProps extends StyledComponentProps<_ToggleProps> {
+export interface ToggleProps extends StyledComponentProps<ComponentProps<typeof Root>> {
   /**
-   * Visual variant style for the toggle button. Determines the appearance and styling of the toggle component. Common
-   * variants include 'outline', 'solid', 'ghost', etc.
+   * Visual variant style for the toggle button. Determines the appearance and styling of the toggle component. Either
+   * 'ghost' or 'outline'.
    */
   variant?: ToggleVariant;
 }
