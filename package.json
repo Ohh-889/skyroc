@@ -1,5 +1,6 @@
 {
   "name": "skyroc",
+  "version": "3.0.0",
   "private": true,
   "description": "A cross-platform, layered and reusable frontend engineering platform for React, Vite and Expo",
   "keywords": [
@@ -62,7 +63,7 @@
     "@types/react": "catalog:dev",
     "@types/react-dom": "catalog:dev",
     "@vitest/coverage-v8": "catalog:dev",
-    "@vitest/ui": "^4.0.18",
+    "@vitest/ui": "catalog:dev",
     "happy-dom": "catalog:dev",
     "msw": "catalog:dev",
     "oxfmt": "^0.65.0",
@@ -79,12 +80,12 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.24.0",
+      "version": "^12.0.0",
       "onFail": "error"
     }
   },
   "engines": {
-    "node": "^22.11 || ^24 || >=26",
+    "node": "^22.12 || ^24 || >=26",
     "pnpm": ">=11"
   }
 }
