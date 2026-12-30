@@ -16,7 +16,7 @@ export const switchVariants = tv({
       `disabled:cursor-not-allowed disabled:opacity-50`,
       `data-[state=unchecked]:bg-input`
     ],
-    thumb: `flex justify-center items-center rounded-full shadow-lg transition-transform duration-200 bg-background cursor-not-allowed data-[state=unchecked]:translate-x-0.5`
+    thumb: `flex justify-center items-center rounded-full shadow-lg transition-transform duration-200 bg-background cursor-not-allowed data-[state=unchecked]:translate-x-0.5 rtl:data-[state=unchecked]:-translate-x-0.5`
   },
   variants: {
     color: {
@@ -58,27 +58,27 @@ export const switchVariants = tv({
     size: {
       '2xl': {
         root: 'h-7 w-13',
-        thumb: 'size-6 data-[state=checked]:translate-x-6.5'
+        thumb: 'size-6 data-[state=checked]:translate-x-6.5 rtl:data-[state=checked]:-translate-x-6.5'
       },
       lg: {
         root: 'h-5.5 w-10',
-        thumb: 'size-4.5 data-[state=checked]:translate-x-5'
+        thumb: 'size-4.5 data-[state=checked]:translate-x-5 rtl:data-[state=checked]:-translate-x-5'
       },
       md: {
         root: 'h-5 w-9',
-        thumb: 'size-4 data-[state=checked]:translate-x-4.5'
+        thumb: 'size-4 data-[state=checked]:translate-x-4.5 rtl:data-[state=checked]:-translate-x-4.5'
       },
       sm: {
         root: 'h-4.5 w-8',
-        thumb: 'size-3.5 data-[state=checked]:translate-x-4'
+        thumb: 'size-3.5 data-[state=checked]:translate-x-4 rtl:data-[state=checked]:-translate-x-4'
       },
       xl: {
         root: 'h-6 w-11',
-        thumb: 'size-5 data-[state=checked]:translate-x-5.5'
+        thumb: 'size-5 data-[state=checked]:translate-x-5.5 rtl:data-[state=checked]:-translate-x-5.5'
       },
       xs: {
         root: 'h-4 w-7',
-        thumb: 'size-3 data-[state=checked]:translate-x-3.5'
+        thumb: 'size-3 data-[state=checked]:translate-x-3.5 rtl:data-[state=checked]:-translate-x-3.5'
       }
     }
   }

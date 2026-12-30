@@ -1,5 +1,5 @@
-import { Thumb } from '@radix-ui/react-switch';
 import { cn } from '@skyroc/utils';
+import { Thumb } from 'radix-ui/switch';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { switchVariants } from './switch-varianst';
