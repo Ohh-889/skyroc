@@ -1,8 +1,7 @@
 'use client';
 
 import type { Root } from 'radix-ui/scroll-area';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import ScrollAreaCorner from './ScrollAreaCorner';
 import ScrollAreaRoot from './ScrollAreaRoot';
@@ -11,13 +10,14 @@ import ScrollAreaThumb from './ScrollAreaThumb';
 import ScrollAreaViewport from './ScrollAreaViewport';
 import type { ScrollAreaProps } from './types';
 
-const ScrollAreaUI = forwardRef<ComponentRef<typeof Root>, ScrollAreaProps>((props, ref) => {
+const ScrollAreaUI = (props: ScrollAreaProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const {
     children,
     className,
     classNames,
     nonce,
     orientation,
+    ref,
     scrollbarProps,
     size,
     thumbProps,
@@ -54,7 +54,7 @@ const ScrollAreaUI = forwardRef<ComponentRef<typeof Root>, ScrollAreaProps>((pro
       <ScrollAreaCorner className={classNames?.corner} />
     </ScrollAreaRoot>
   );
-});
+};
 
 ScrollAreaUI.displayName = 'ScrollAreaUI';
 

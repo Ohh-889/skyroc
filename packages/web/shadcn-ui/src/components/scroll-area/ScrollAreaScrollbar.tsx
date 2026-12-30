@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Scrollbar } from 'radix-ui/scroll-area';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import { scrollAreaVariants } from './scroll-area-variants';
 import type { ScrollAreaScrollbarProps } from './types';
 
-const ScrollAreaScrollbar = forwardRef<ComponentRef<typeof Scrollbar>, ScrollAreaScrollbarProps>((props, ref) => {
-  const { className, orientation, size, ...rest } = props;
+const ScrollAreaScrollbar = (props: ScrollAreaScrollbarProps & RefAttributes<ComponentRef<typeof Scrollbar>>) => {
+  const { className, orientation, ref, size, ...rest } = props;
 
   const { scrollbar } = scrollAreaVariants({ orientation, size });
 
@@ -22,7 +21,7 @@ const ScrollAreaScrollbar = forwardRef<ComponentRef<typeof Scrollbar>, ScrollAre
       ref={ref}
     />
   );
-});
+};
 
 ScrollAreaScrollbar.displayName = 'ScrollAreaScrollbar';
 

@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Corner } from 'radix-ui/scroll-area';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import { scrollAreaVariants } from './scroll-area-variants';
 import type { ScrollAreaCornerProps } from './types';
 
-const ScrollAreaCorner = forwardRef<ComponentRef<typeof Corner>, ScrollAreaCornerProps>((props, ref) => {
-  const { className, ...rest } = props;
+const ScrollAreaCorner = (props: ScrollAreaCornerProps & RefAttributes<ComponentRef<typeof Corner>>) => {
+  const { className, ref, ...rest } = props;
 
   const { corner } = scrollAreaVariants();
 
@@ -21,7 +20,7 @@ const ScrollAreaCorner = forwardRef<ComponentRef<typeof Corner>, ScrollAreaCorne
       ref={ref}
     />
   );
-});
+};
 
 ScrollAreaCorner.displayName = 'ScrollAreaCorner';
 

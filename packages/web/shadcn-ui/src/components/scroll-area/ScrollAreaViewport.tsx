@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Viewport } from 'radix-ui/scroll-area';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import { scrollAreaVariants } from './scroll-area-variants';
 import type { ScrollAreaViewportProps } from './types';
 
-const ScrollAreaViewport = forwardRef<ComponentRef<typeof Viewport>, ScrollAreaViewportProps>((props, ref) => {
-  const { className, ...rest } = props;
+const ScrollAreaViewport = (props: ScrollAreaViewportProps & RefAttributes<ComponentRef<typeof Viewport>>) => {
+  const { className, ref, ...rest } = props;
 
   const { viewport } = scrollAreaVariants();
 
@@ -21,7 +20,7 @@ const ScrollAreaViewport = forwardRef<ComponentRef<typeof Viewport>, ScrollAreaV
       ref={ref}
     />
   );
-});
+};
 
 ScrollAreaViewport.displayName = 'ScrollAreaViewport';
 

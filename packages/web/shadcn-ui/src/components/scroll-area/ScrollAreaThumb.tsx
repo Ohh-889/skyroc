@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Thumb } from 'radix-ui/scroll-area';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import { scrollAreaVariants } from './scroll-area-variants';
 import type { ScrollAreaThumbProps } from './types';
 
-const ScrollAreaThumb = forwardRef<ComponentRef<typeof Thumb>, ScrollAreaThumbProps>((props, ref) => {
-  const { className, ...rest } = props;
+const ScrollAreaThumb = (props: ScrollAreaThumbProps & RefAttributes<ComponentRef<typeof Thumb>>) => {
+  const { className, ref, ...rest } = props;
 
   const { thumb } = scrollAreaVariants();
 
@@ -21,7 +20,7 @@ const ScrollAreaThumb = forwardRef<ComponentRef<typeof Thumb>, ScrollAreaThumbPr
       ref={ref}
     />
   );
-});
+};
 
 ScrollAreaThumb.displayName = 'ScrollAreaThumb';
 
