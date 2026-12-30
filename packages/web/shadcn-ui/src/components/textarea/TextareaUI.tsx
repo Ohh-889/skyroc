@@ -1,6 +1,6 @@
 'use client';
 
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
+import { useControllableState } from 'radix-ui/internal';
 import { type ChangeEvent, forwardRef } from 'react';
 import TextareaContent from './TextareaContent';
 import TextareaCount from './TextareaCount';

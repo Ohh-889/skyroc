@@ -39,7 +39,7 @@ export type TextareaClassNames = Partial<Record<TextareaSlots, ClassValue>>;
  *   const countProps: TextareaCountProps = {
  *   value: 'text',
  *   maxLength: 100,
- *   children: count => `${count}/100`,
+ *   children: count => `Count: ${count}`,
  *   countGraphemes: input => input.length
  *   };
  *   ```
@@ -70,7 +70,7 @@ export interface TextareaRootProps extends HTMLComponentProps<'div'> {}
  *   placeholder="Enter your message..."
  *   maxLength={500}
  *   showCount={true}
- *   countRender={count => `${count}/500`}
+ *   countRender={count => `Count: ${count}`}
  *   onTextChange={value => console.log(value)}
  *   classNames={{ count: 'text-gray-500' }}
  *   />;
