@@ -1,13 +1,12 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type { Content } from 'vaul';
 import BottomSheetUI from '../../components/bottom-sheet/BottomSheetUI';
 import type { BottomSheetProps } from '../../components/bottom-sheet/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const BottomSheet = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>((props, ref) => {
+const BottomSheet = (props: BottomSheetProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const config = useComponentConfig('bottomSheet');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const BottomSheet = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>((
     ...props
   };
 
-  return (
-    <BottomSheetUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <BottomSheetUI {...mergedProps} />;
+};
 
 BottomSheet.displayName = 'BottomSheet';
 

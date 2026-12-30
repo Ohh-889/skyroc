@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentRef, forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type { Content } from 'vaul';
 import { Drawer, Root as _Root } from 'vaul';
 import { DialogFooter, DialogHeader } from '../dialog';
@@ -10,7 +10,7 @@ import BottomSheetDescription from './BottomSheetDescription';
 import BottomSheetTitle from './BottomSheetTitle';
 import type { BottomSheetProps } from './types';
 
-const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>((props, ref) => {
+const BottomSheetUI = (props: BottomSheetProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const {
     children,
     classNames,
@@ -21,6 +21,7 @@ const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>
     footer,
     footerProps,
     headerProps,
+    ref,
     shouldScaleBackground = true,
     showClose,
     size,
@@ -90,7 +91,7 @@ const BottomSheetUI = forwardRef<ComponentRef<typeof Content>, BottomSheetProps>
       </BottomSheetContent>
     </_Root>
   );
-});
+};
 
 BottomSheetUI.displayName = 'BottomSheetUI';
 
