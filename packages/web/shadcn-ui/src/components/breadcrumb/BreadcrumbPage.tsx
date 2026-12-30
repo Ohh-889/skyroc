@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbPageProps } from './types';
 
-const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const BreadcrumbPage = (props: BreadcrumbPageProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { page } = breadcrumbVariants({ size });
 
@@ -21,7 +20,7 @@ const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>((props, 
       {...rest}
     />
   );
-});
+};
 
 BreadcrumbPage.displayName = 'BreadcrumbPage';
 

@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbListProps } from './types';
 
-const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const BreadcrumbList = (props: BreadcrumbListProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { list } = breadcrumbVariants({ size });
 
@@ -18,7 +17,7 @@ const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>((props,
       {...rest}
     />
   );
-});
+};
 
 BreadcrumbList.displayName = 'BreadcrumbList';
 

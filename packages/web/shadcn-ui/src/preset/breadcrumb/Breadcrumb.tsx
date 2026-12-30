@@ -1,31 +1,21 @@
 'use client';
 
-import type { Ref } from 'react';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import BreadcrumbUI from '../../components/breadcrumb/BreadcrumbUI';
 import type { BreadcrumbItem, BreadcrumbProps } from '../../components/breadcrumb/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const BreadcrumbInner = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Ref<HTMLElement>) => {
+const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T> & RefAttributes<HTMLElement>) => {
   const config = useComponentConfig('breadcrumb');
 
   const mergedProps = {
     ...config,
     ...props
-  } as BreadcrumbProps<T>;
+  } as BreadcrumbProps<T> & RefAttributes<HTMLElement>;
 
-  return (
-    <BreadcrumbUI<T>
-      {...mergedProps}
-      ref={ref}
-    />
-  );
+  return <BreadcrumbUI<T> {...mergedProps} />;
 };
 
-BreadcrumbInner.displayName = 'Breadcrumb';
-
-const Breadcrumb = forwardRef(BreadcrumbInner) as <T extends BreadcrumbItem>(
-  props: BreadcrumbProps<T> & { ref?: Ref<HTMLElement> }
-) => React.ReactElement;
+Breadcrumb.displayName = 'Breadcrumb';
 
 export default Breadcrumb;

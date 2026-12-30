@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbLinkProps } from './types';
 
-const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>((props, ref) => {
-  const { asChild, className, ...rest } = props;
+const BreadcrumbLink = (props: BreadcrumbLinkProps) => {
+  const { asChild, className, ref, ...rest } = props;
 
   const Comp = asChild ? Slot : 'a';
 
@@ -21,7 +20,7 @@ const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>((props
       {...rest}
     />
   );
-});
+};
 
 BreadcrumbLink.displayName = 'BreadcrumbLink';
 

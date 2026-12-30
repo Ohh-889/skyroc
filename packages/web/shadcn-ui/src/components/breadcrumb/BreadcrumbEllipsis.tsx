@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Ellipsis } from 'lucide-react';
-import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbEllipsisProps } from './types';
 
-const BreadcrumbEllipsis = forwardRef<HTMLButtonElement, BreadcrumbEllipsisProps>((props, ref) => {
-  const { children, className, ...rest } = props;
+const BreadcrumbEllipsis = (props: BreadcrumbEllipsisProps) => {
+  const { children, className, ref, ...rest } = props;
 
   const { ellipsis } = breadcrumbVariants();
 
@@ -23,7 +22,7 @@ const BreadcrumbEllipsis = forwardRef<HTMLButtonElement, BreadcrumbEllipsisProps
       <span className="sr-only">More</span>
     </button>
   );
-});
+};
 
 BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';
 

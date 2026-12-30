@@ -1,7 +1,7 @@
 'use client';
 
-import type { Ref } from 'react';
-import { Fragment, forwardRef } from 'react';
+import type { RefAttributes } from 'react';
+import { Fragment } from 'react';
 import { DropdownMenu, type DropdownMenuProps } from '../dropdown-menu';
 import BreadcrumbEllipsis from './BreadcrumbEllipsis';
 import BreadcrumbItemContent from './BreadcrumbItem';
@@ -85,7 +85,7 @@ function renderBreadcrumbContent<T extends BreadcrumbItem>(
   );
 }
 
-const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Ref<HTMLElement>) => {
+const BreadcrumbUI = <T extends BreadcrumbItem>(props: BreadcrumbProps<T> & RefAttributes<HTMLElement>) => {
   const {
     className,
     classNames,
@@ -99,6 +99,7 @@ const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Re
     linkProps,
     listProps,
     pageProps,
+    ref,
     renderEllipsis,
     renderItem,
     separator,
@@ -212,10 +213,6 @@ const Breadcrumb = <T extends BreadcrumbItem>(props: BreadcrumbProps<T>, ref: Re
   );
 };
 
-Breadcrumb.displayName = 'BreadcrumbUI';
-
-const BreadcrumbUI = forwardRef(Breadcrumb) as <T extends BreadcrumbItem>(
-  props: BreadcrumbProps<T> & { ref?: Ref<HTMLElement> }
-) => React.ReactElement;
+BreadcrumbUI.displayName = 'BreadcrumbUI';
 
 export default BreadcrumbUI;

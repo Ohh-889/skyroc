@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { breadcrumbVariants } from './breadcrumb-variants';
 import type { BreadcrumbRootProps } from './types';
 
-const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const BreadcrumbRoot = (props: BreadcrumbRootProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = breadcrumbVariants({ size });
 
@@ -19,7 +18,7 @@ const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbRootProps>((props, ref)
       {...rest}
     />
   );
-});
+};
 
 BreadcrumbRoot.displayName = 'BreadcrumbRoot';
 
