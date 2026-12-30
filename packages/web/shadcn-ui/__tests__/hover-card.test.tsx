@@ -74,4 +74,31 @@ describe('HoverCard', () => {
     expect(content).not.toHaveClass('w-72');
     expect(document.querySelector('[data-slot="hover-card-arrow"]')).toHaveClass('text-sm');
   });
+
+  it('passes side to the content and lets contentProps.side override it', () => {
+    render(
+      <>
+        <HoverCard
+          defaultOpen
+          className="side-hover-card"
+          side="right"
+          trigger={<button type="button">Side</button>}
+        >
+          Side details
+        </HoverCard>
+        <HoverCard
+          defaultOpen
+          className="override-side-hover-card"
+          contentProps={{ side: 'left' }}
+          side="right"
+          trigger={<button type="button">Override side</button>}
+        >
+          Override side details
+        </HoverCard>
+      </>
+    );
+
+    expect(document.querySelector('.side-hover-card')).toHaveAttribute('data-side', 'right');
+    expect(document.querySelector('.override-side-hover-card')).toHaveAttribute('data-side', 'left');
+  });
 });
