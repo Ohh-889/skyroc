@@ -39,22 +39,18 @@
     "README.md"
   ],
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./src/index.ts",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
-  "typesVersions": {
-    "*": {
-      "primitives": [
-        "./src/components/index.ts"
-      ]
-    }
-  },
   "exports": {
     ".": "./src/index.ts",
     "./primitives": "./src/components/index.ts",
     "./style.css": "./src/style.css",
-    "./tailwind.css": "./src/tailwind.css"
+    "./tailwind.css": "./src/tailwind.css",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "main": "./dist/index.js",
@@ -74,7 +70,8 @@
         }
       },
       "./style.css": "./dist/style.css",
-      "./tailwind.css": "./dist/tailwind.css"
+      "./tailwind.css": "./dist/tailwind.css",
+      "./package.json": "./package.json"
     },
     "access": "public",
     "registry": "https://registry.npmjs.org/"
