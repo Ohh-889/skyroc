@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { Form, FormField } from '../src/preset/form';
 import { NumberInput } from '../src/preset/number-input';
-import { render, screen, setupUser } from './helpers/render';
+import { render, screen, setupUser, waitFor } from './helpers/render';
 
 describe('NumberInput', () => {
   it('steps values from buttons and keyboard while respecting min and max', async () => {
@@ -251,5 +253,194 @@ describe('NumberInput', () => {
 
     await user.click(screen.getByRole('button', { name: 'Increment' }));
     expect(readOnlyChange).not.toHaveBeenCalled();
+  });
+
+  it('allows typing decimals and negative numbers', async () => {
+    const user = setupUser();
+    const onValueChange = vi.fn();
+
+    render(
+      <NumberInput
+        aria-label="Decimal"
+        onValueChange={onValueChange}
+      />
+    );
+
+    const input = screen.getByRole('spinbutton');
+
+    await user.type(input, '-1.05');
+    expect(input).toHaveValue('-1.05');
+    expect(onValueChange).toHaveBeenLastCalledWith(-1.05);
+
+    await user.clear(input);
+    await user.type(input, '2.');
+    expect(input).toHaveValue('2.');
+    await user.tab();
+    expect(input).toHaveValue('2');
+
+    await user.clear(input);
+    await user.type(input, '-');
+    await user.tab();
+    expect(input).toHaveValue('');
+  });
+
+  it('applies the range on blur or Enter instead of while typing', async () => {
+    const user = setupUser();
+
+    render(
+      <NumberInput
+        aria-label="Range"
+        max={50}
+        min={10}
+      />
+    );
+
+    const input = screen.getByRole('spinbutton');
+
+    await user.type(input, '25');
+    expect(input).toHaveValue('25');
+
+    await user.clear(input);
+    await user.type(input, '2');
+    await user.tab();
+    expect(input).toHaveValue('10');
+
+    await user.clear(input);
+    await user.type(input, '99{Enter}');
+    expect(input).toHaveValue('50');
+  });
+
+  it('steps decimals without floating point errors', async () => {
+    const user = setupUser();
+
+    render(
+      <NumberInput
+        aria-label="Ratio"
+        defaultValue={0.2}
+        step={0.1}
+      />
+    );
+
+    const input = screen.getByRole('spinbutton');
+
+    await user.click(input);
+    await user.keyboard('{ArrowUp}');
+    expect(input).toHaveValue('0.3');
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+    expect(input).toHaveValue('0');
+  });
+
+  it('stays empty after a controlled value is cleared to undefined', async () => {
+    const user = setupUser();
+
+    const Demo = () => {
+      const [value, setValue] = useState<number | string | undefined>();
+
+      return (
+        <NumberInput
+          clearable
+          aria-label="Controlled"
+          value={value}
+          onValueChange={setValue}
+        />
+      );
+    };
+
+    const { container } = render(<Demo />);
+    const input = screen.getByRole('spinbutton');
+
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
+    await user.type(input, '5');
+    expect(input).toHaveValue('15');
+
+    await user.click(container.querySelector('.lucide-x')!);
+    expect(input).toHaveValue('');
+
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
+    expect(input).toHaveValue('1');
+  });
+
+  it.each([
+    { cleared: '', stepped: '4', trigger: 'onChange', typed: '45' },
+    { cleared: undefined, stepped: 4, trigger: 'onValueChange', typed: 45 }
+  ])('updates the form from every interaction with trigger $trigger', async ({ cleared, stepped, trigger, typed }) => {
+    const user = setupUser();
+    const onFinish = vi.fn();
+
+    const { container } = render(
+      <Form
+        initialValues={{ count: 3 }}
+        onFinish={onFinish}
+      >
+        <FormField
+          label="Count"
+          name="count"
+          trigger={trigger}
+          validateTrigger={trigger}
+        >
+          <NumberInput clearable />
+        </FormField>
+        <button type="submit">Submit</button>
+      </Form>
+    );
+
+    const input = screen.getByRole('spinbutton', { name: 'Count' });
+
+    const expectSubmitted = async (count: unknown) => {
+      onFinish.mockClear();
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+      await waitFor(() => expect(onFinish).toHaveBeenCalled());
+      expect(onFinish.mock.calls[0][0].count).toBe(count);
+    };
+
+    await user.click(screen.getByRole('button', { name: 'Increment' }));
+    await expectSubmitted(stepped);
+
+    await user.type(input, '5');
+    await expectSubmitted(typed);
+
+    await user.click(container.querySelector('.lucide-x')!);
+    await expectSubmitted(cleared);
+  });
+
+  it('calls onBlur and onKeyDown, and skips the shortcut when prevented', async () => {
+    const user = setupUser();
+    const onBlur = vi.fn();
+    const onKeyDown = vi.fn((e: React.KeyboardEvent) => e.preventDefault());
+
+    render(
+      <NumberInput
+        aria-label="Handlers"
+        defaultValue={1}
+        onBlur={onBlur}
+        onKeyDown={onKeyDown}
+      />
+    );
+
+    const input = screen.getByRole('spinbutton');
+
+    await user.click(input);
+    await user.keyboard('{ArrowUp}');
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(input).toHaveValue('1');
+
+    input.blur();
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  it('exposes the current value and only the limits that are set', () => {
+    render(
+      <NumberInput
+        aria-label="Aria"
+        defaultValue={3}
+        min={0}
+      />
+    );
+
+    const input = screen.getByRole('spinbutton');
+
+    expect(input).toHaveAttribute('aria-valuenow', '3');
+    expect(input).toHaveAttribute('aria-valuemin', '0');
+    expect(input).not.toHaveAttribute('aria-valuemax');
   });
 });
