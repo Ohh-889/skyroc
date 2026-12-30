@@ -1,15 +1,14 @@
 'use client';
 
 import { useControllableState } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import TabsContent from './TabsContent';
 import TabsList from './TabsList';
 import Root from './TabsRoot';
 import TabsTrigger from './TabsTrigger';
 import type { TabsOptionData, TabsProps } from './types';
 
-const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>((props, ref) => {
+const TabsUI = (props: TabsProps<TabsOptionData> & RefAttributes<ComponentRef<typeof Root>>) => {
   const {
     className,
     classNames,
@@ -24,6 +23,7 @@ const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>(
     loop,
     onValueChange,
     orientation = 'horizontal',
+    ref,
     renderContent,
     renderTrigger,
     shape = 'square',
@@ -102,7 +102,7 @@ const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>(
       ))}
     </Root>
   );
-});
+};
 
 TabsUI.displayName = 'TabsUI';
 

@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/tabs';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { tabsVariants } from './tabs-variants';
 import type { TabsRootProps } from './types';
 
-const TabRoot = forwardRef<ComponentRef<typeof Root>, TabsRootProps>((props, ref) => {
-  const { className, fill, orientation, size, ...rest } = props;
+const TabRoot = (props: TabsRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, fill, orientation, ref, size, ...rest } = props;
 
   const { root } = tabsVariants({ fill, orientation, size });
 
@@ -21,7 +20,7 @@ const TabRoot = forwardRef<ComponentRef<typeof Root>, TabsRootProps>((props, ref
       ref={ref}
     />
   );
-});
+};
 
 TabRoot.displayName = 'TabRoot';
 

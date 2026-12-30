@@ -3,12 +3,12 @@
 import { cn } from '@skyroc/utils';
 import { useComposedRefs } from 'radix-ui/internal';
 import { List } from 'radix-ui/tabs';
-import type { CSSProperties, ComponentRef } from 'react';
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import type { CSSProperties, ComponentRef, RefAttributes } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tabsVariants } from './tabs-variants';
 import type { IndicatorStyle, TabsListProps } from './types';
 
-const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, ref) => {
+const TabsList = (props: TabsListProps & RefAttributes<ComponentRef<typeof List>>) => {
   const {
     children,
     className,
@@ -16,6 +16,7 @@ const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, re
     dir,
     enableIndicator = true,
     orientation = 'horizontal',
+    ref,
     shape,
     size,
     type = 'pill',
@@ -123,7 +124,7 @@ const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, re
       ) : null}
     </List>
   );
-});
+};
 
 TabsList.displayName = 'TabsList';
 

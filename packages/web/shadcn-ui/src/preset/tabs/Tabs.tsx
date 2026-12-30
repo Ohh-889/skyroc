@@ -1,13 +1,12 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type TabsRoot from '../../components/tabs/TabsRoot';
 import TabsUI from '../../components/tabs/TabsUI';
 import type { TabsOptionData, TabsProps } from '../../components/tabs/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Tabs = forwardRef<ComponentRef<typeof TabsRoot>, TabsProps<TabsOptionData>>((props, ref) => {
+const Tabs = (props: TabsProps<TabsOptionData> & RefAttributes<ComponentRef<typeof TabsRoot>>) => {
   const config = useComponentConfig('tabs');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Tabs = forwardRef<ComponentRef<typeof TabsRoot>, TabsProps<TabsOptionData>
     ...props
   };
 
-  return (
-    <TabsUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <TabsUI {...mergedProps} />;
+};
 
 Tabs.displayName = 'Tabs';
 

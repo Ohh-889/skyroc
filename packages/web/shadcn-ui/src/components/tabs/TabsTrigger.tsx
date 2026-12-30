@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Trigger } from 'radix-ui/tabs';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { tabsVariants } from './tabs-variants';
 import type { TabsTriggerProps } from './types';
 
-const TabsTrigger = forwardRef<ComponentRef<typeof Trigger>, TabsTriggerProps>((props, ref) => {
-  const { className, enableIndicator = true, size, type, ...rest } = props;
+const TabsTrigger = (props: TabsTriggerProps & RefAttributes<ComponentRef<typeof Trigger>>) => {
+  const { className, enableIndicator = true, ref, size, type, ...rest } = props;
 
   const { trigger } = tabsVariants({ enableIndicator, size, type });
 
@@ -20,7 +19,7 @@ const TabsTrigger = forwardRef<ComponentRef<typeof Trigger>, TabsTriggerProps>((
       ref={ref}
     />
   );
-});
+};
 
 TabsTrigger.displayName = 'TabsTrigger';
 

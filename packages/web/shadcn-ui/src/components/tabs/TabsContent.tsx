@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { TabsContent as Content } from 'radix-ui/tabs';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { tabsVariants } from './tabs-variants';
 import type { TabsContentProps } from './types';
 
-const TabsContent = forwardRef<ComponentRef<typeof Content>, TabsContentProps>((props, ref) => {
-  const { className, orientation, size, ...rest } = props;
+const TabsContent = (props: TabsContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { className, orientation, ref, size, ...rest } = props;
 
   const { content } = tabsVariants({ orientation, size });
 
@@ -20,7 +19,7 @@ const TabsContent = forwardRef<ComponentRef<typeof Content>, TabsContentProps>((
       ref={ref}
     />
   );
-});
+};
 
 TabsContent.displayName = 'TabsContent';
 
