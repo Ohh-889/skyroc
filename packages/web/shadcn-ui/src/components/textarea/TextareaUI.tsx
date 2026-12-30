@@ -1,13 +1,13 @@
 'use client';
 
 import { useControllableState } from 'radix-ui/internal';
-import { type ChangeEvent, forwardRef } from 'react';
+import type { ChangeEvent } from 'react';
 import TextareaContent from './TextareaContent';
 import TextareaCount from './TextareaCount';
 import TextareaRoot from './TextareaRoot';
 import type { TextareaProps } from './types';
 
-const TextareaUI = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) => {
+const TextareaUI = (props: TextareaProps) => {
   const {
     classNames,
     countGraphemes,
@@ -16,6 +16,7 @@ const TextareaUI = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) =
     maxLength,
     onChange,
     onTextChange,
+    ref,
     showCount,
     size,
     value,
@@ -62,7 +63,7 @@ const TextareaUI = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) =
       ) : null}
     </TextareaRoot>
   );
-});
+};
 
 TextareaUI.displayName = 'TextareaUI';
 

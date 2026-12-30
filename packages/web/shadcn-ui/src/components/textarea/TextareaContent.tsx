@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { textareaVariants } from './textarea-variants';
 import type { TextareaContentProps } from './types';
 
-const TextareaContent = forwardRef<HTMLTextAreaElement, TextareaContentProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const TextareaContent = (props: TextareaContentProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { content } = textareaVariants({ size });
 
@@ -19,7 +18,7 @@ const TextareaContent = forwardRef<HTMLTextAreaElement, TextareaContentProps>((p
       {...rest}
     />
   );
-});
+};
 
 TextareaContent.displayName = 'TextareaContent';
 

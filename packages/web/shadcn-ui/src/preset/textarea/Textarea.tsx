@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import TextareaUI from '../../components/textarea/TextareaUI';
 import type { TextareaProps } from '../../components/textarea/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) => {
+const Textarea = (props: TextareaProps) => {
   const config = useComponentConfig('textarea');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, ref) => 
     ...props
   };
 
-  return (
-    <TextareaUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <TextareaUI {...mergedProps} />;
+};
 
 Textarea.displayName = 'Textarea';
 
