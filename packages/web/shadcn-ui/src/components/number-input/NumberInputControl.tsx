@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { numberInputVariants } from './number-input-variants';
 import type { NumberInputControlProps } from './types';
 
-const NumberInputControl = forwardRef<HTMLInputElement, NumberInputControlProps>((props, ref) => {
-  const { center, className, disabled, max, min, readOnly, size, ...rest } = props;
+const NumberInputControl = (props: NumberInputControlProps & RefAttributes<HTMLInputElement>) => {
+  const { center, className, disabled, max, min, readOnly, ref, size, ...rest } = props;
 
   const { control } = numberInputVariants({ size, center });
 
@@ -34,7 +34,7 @@ const NumberInputControl = forwardRef<HTMLInputElement, NumberInputControlProps>
       {...rest}
     />
   );
-});
+};
 
 NumberInputControl.displayName = 'NumberInputControl';
 

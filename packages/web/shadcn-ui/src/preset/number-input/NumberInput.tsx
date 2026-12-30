@@ -1,11 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import NumberInputUI from '../../components/number-input/NumberInputUI';
 import type { NumberInputProps } from '../../components/number-input/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>((props, ref) => {
+const NumberInput = (props: NumberInputProps & RefAttributes<HTMLInputElement>) => {
   const config = useComponentConfig('numberInput');
 
   const mergedProps = {
@@ -13,13 +13,8 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>((props, ref) 
     ...props
   };
 
-  return (
-    <NumberInputUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <NumberInputUI {...mergedProps} />;
+};
 
 NumberInput.displayName = 'NumberInput';
 

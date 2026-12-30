@@ -3,7 +3,8 @@
 import { cn } from '@skyroc/utils';
 import { Minus, Plus, X } from 'lucide-react';
 import { useComposedRefs } from 'radix-ui/internal';
-import { forwardRef, useRef, useState } from 'react';
+import type { RefAttributes } from 'react';
+import { useRef, useState } from 'react';
 import { numberInputVariants } from './number-input-variants';
 import NumberInputControl from './NumberInputControl';
 import type { NumberInputProps } from './types';
@@ -15,7 +16,7 @@ function parseNumberValue(v: string): number | undefined {
 }
 
 // eslint-disable-next-line complexity
-const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref) => {
+const NumberInputUI = (props: NumberInputProps & RefAttributes<HTMLInputElement>) => {
   const {
     center,
     className,
@@ -32,6 +33,7 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
     onChange,
     onValueChange,
     readOnly,
+    ref,
     size,
     step = 1,
     trailing,
@@ -258,7 +260,7 @@ const NumberInputUI = forwardRef<HTMLInputElement, NumberInputProps>((props, ref
       </button>
     </div>
   );
-});
+};
 
 NumberInputUI.displayName = 'NumberInputUI';
 export default NumberInputUI;
