@@ -48,18 +48,31 @@ export interface MessageGlobalConfig {
 // Message style class - compact and sized by content within the viewport.
 const messageClassName = '!py-2 !px-3 !min-h-0 !w-max !max-w-[min(28rem,calc(100vw-2rem))]';
 
-const centeredMessageClassName =
-  '!left-1/2 !right-auto [translate:-50%_0] max-[600px]:!left-[calc(50%_-_var(--mobile-offset-left))]';
+// Keep content-sized messages aligned within Sonner's fixed-position container.
+// 宽度随内容变化的 message 需要在 sonner 的固定定位容器内自行对齐。
+const alignClassNames: Record<string, string> = {
+  center: '!left-1/2 !right-auto [translate:-50%_0] max-[600px]:!left-[calc(50%_-_var(--mobile-offset-left))]',
+  left: '!left-0 !right-auto',
+  right: '!left-auto !right-0 max-[600px]:!right-[var(--mobile-offset-right)]'
+};
 
-const leftMessageClassName = '!left-0 !right-auto';
-
-const rightMessageClassName = '!left-auto !right-0 max-[600px]:!right-[var(--mobile-offset-right)]';
+/** Toaster that renders this form, see SonnerUI. */
+/** 渲染该形态的 toaster，见 SonnerUI。 */
+export const MESSAGE_TOASTER_ID = 'skyroc-message';
 
 // Global config
 let globalConfig: MessageGlobalConfig = {
   duration: 3000,
   position: 'top-center'
 };
+
+let idSeed = 0;
+
+/** Sonner treats 0 as "not set", so map it to Infinity to keep the toast open. */
+/** Sonner 会把 0 当作未设置，转换为 Infinity 才能常驻。 */
+function resolveDuration(duration?: number) {
+  return duration === 0 ? Infinity : duration;
+}
 
 // Active messages tracking
 const activeMessages = new Set<string | number>();
@@ -69,23 +82,82 @@ function isMessageConfig(value: unknown): value is MessageConfig {
   return typeof value === 'object' && value !== null && 'content' in value;
 }
 
-/** Keep content-sized messages aligned within Sonner's fixed-position container. */
-function getMessagePositionClassName(position: ToastT['position']) {
-  if (position === 'top-center' || position === 'bottom-center') {
-    return centeredMessageClassName;
-  }
+/** Build the sonner options shared by regular and promise messages. */
+/** 构建普通 message 与 promise message 共用的 sonner 配置。 */
+function createToastOptions(config: Omit<MessageConfig, 'content'>) {
+  const {
+    className = '',
+    duration = globalConfig.duration,
+    icon,
+    key,
+    onClose,
+    position = globalConfig.position,
+    style
+  } = config;
 
-  if (position === 'top-left' || position === 'bottom-left') {
-    return leftMessageClassName;
-  }
+  const id = key ?? `message-${(idSeed += 1)}`;
 
-  return rightMessageClassName;
+  const [, align = 'center'] = position?.split('-') ?? [];
+
+  const handleClose = () => {
+    activeMessages.delete(id);
+    onClose?.();
+  };
+
+  return {
+    id,
+    toasterId: MESSAGE_TOASTER_ID,
+    closeButton: false,
+    duration: resolveDuration(duration),
+    icon,
+    style,
+    className: `${messageClassName} ${alignClassNames[align]} ${className}`.trim(),
+    classNames: {
+      title: '!font-normal'
+    },
+    position,
+    onAutoClose: handleClose,
+    onDismiss: handleClose
+  } satisfies ExternalToast;
+}
+
+/** Dismiss specific message or all messages */
+/** 关闭指定的 message，不传 id 时关闭全部 message */
+function dismissMessage(id?: string | number) {
+  // Without an id only this form is cleared; toast.dismiss() would also close the other forms.
+  // 不传 id 时只清理当前形态；直接调用 toast.dismiss() 会把其他形态一起关掉。
+  const ids = id ? [id] : [...activeMessages];
+
+  ids.forEach(item => {
+    // Promise toasts return a boxed id, which sonner cannot match when dismissing.
+    // promise 返回的是包装对象形式的 id，sonner 关闭时匹配不到，需要还原为原始值。
+    const rawId = item.valueOf() as string | number;
+
+    activeMessages.delete(rawId);
+    toast.dismiss(rawId);
+  });
+
+  return id;
+}
+
+/** Close the oldest message when a new one would exceed maxCount. */
+/** 新增 message 会超出 maxCount 时，关闭最早的一条。 */
+function closeOverflow(id: string | number) {
+  const { maxCount } = globalConfig;
+
+  // Reusing a key updates the toast in place, so it does not take another slot.
+  // 复用 key 是原地更新，不占用新的名额。
+  if (!maxCount || activeMessages.has(id) || activeMessages.size < maxCount) return;
+
+  const [oldest] = activeMessages;
+
+  if (oldest) dismissMessage(oldest);
 }
 
 /** Show message toast */
 // eslint-disable-next-line max-params
 function showMessage(
-  type: MessageType,
+  type: MessageType | 'default',
   content: React.ReactNode | MessageConfig,
   duration?: number,
   onClose?: () => void
@@ -93,88 +165,16 @@ function showMessage(
   // Support two calling methods:
   // 1. message.success('content', duration, onClose)
   // 2. message.success({ content: 'content', duration, onClose })
-  let config: MessageConfig;
+  const config: MessageConfig = isMessageConfig(content) ? content : { content, duration, onClose };
 
-  if (isMessageConfig(content)) {
-    config = content;
-  } else {
-    config = {
-      content,
-      duration,
-      onClose
-    };
-  }
+  const options = createToastOptions(config);
 
-  const {
-    className,
-    content: messageContent,
-    duration: msgDuration = globalConfig.duration,
-    icon,
-    key,
-    onClose: msgOnClose,
-    position = globalConfig.position,
-    style
-  } = config;
+  closeOverflow(options.id);
+  activeMessages.add(options.id);
 
-  // Check if max count exceeded
-  if (globalConfig.maxCount && activeMessages.size >= globalConfig.maxCount) {
-    // Close oldest message
-    const firstKey = activeMessages.values().next().value;
-    if (firstKey !== undefined) {
-      toast.dismiss(firstKey);
-      activeMessages.delete(firstKey);
-    }
-  }
+  const show = type === 'default' ? toast : toast[type];
 
-  const toastOptions: ExternalToast = {
-    id: key,
-    duration: msgDuration,
-    icon,
-    style,
-    className: `${messageClassName} ${getMessagePositionClassName(position)} ${className || ''}`.trim(),
-    classNames: {
-      title: '!font-normal'
-    },
-    position,
-    onDismiss: () => {
-      if (key) {
-        activeMessages.delete(key);
-      }
-      msgOnClose?.();
-    },
-    onAutoClose: () => {
-      if (key) {
-        activeMessages.delete(key);
-      }
-      msgOnClose?.();
-    }
-  };
-
-  let id: string | number;
-
-  switch (type) {
-    case 'success':
-      id = toast.success(messageContent, toastOptions);
-      break;
-    case 'error':
-      id = toast.error(messageContent, toastOptions);
-      break;
-    case 'warning':
-      id = toast.warning(messageContent, toastOptions);
-      break;
-    case 'info':
-      id = toast.info(messageContent, toastOptions);
-      break;
-    case 'loading':
-      id = toast.loading(messageContent, toastOptions);
-      break;
-    default:
-      id = toast(messageContent, toastOptions);
-  }
-
-  activeMessages.add(id);
-
-  return id;
+  return show(config.content, options);
 }
 
 /**
@@ -248,30 +248,19 @@ export const message = {
   promise<T>(
     promise: Promise<T> | (() => Promise<T>),
     data: MessagePromiseData<T>,
-    options?: Omit<MessageConfig, 'content'>
+    options: Omit<MessageConfig, 'content'> = {}
   ) {
-    const { className, icon, key, position = globalConfig.position, style } = options || {};
+    const toastOptions = createToastOptions(options);
 
-    const toastOptions: ExternalToast = {
-      id: key,
-      icon,
-      style,
-      className: `${messageClassName} ${getMessagePositionClassName(position)} ${className || ''}`.trim(),
-      classNames: {
-        title: '!font-normal'
-      },
-      position
-    };
+    activeMessages.add(toastOptions.id);
 
-    const result = toast.promise(promise, {
+    return toast.promise(promise, {
       loading: data.loading,
       success: data.success as string | React.ReactNode,
       error: data.error as string | React.ReactNode,
       finally: data.finally,
       ...toastOptions
     });
-
-    return result;
   },
 
   /** Open message with config */
@@ -281,19 +270,10 @@ export const message = {
   },
 
   /** Dismiss specific message or all messages */
-  dismiss(id?: string | number) {
-    if (id !== undefined) {
-      activeMessages.delete(id);
-    } else {
-      activeMessages.clear();
-    }
-    return toast.dismiss(id);
-  },
+  dismiss: dismissMessage,
 
   /** Alias for dismiss */
-  destroy(id?: string | number) {
-    return this.dismiss(id);
-  },
+  destroy: dismissMessage,
 
   /** Set global configuration */
   config(options: MessageGlobalConfig) {

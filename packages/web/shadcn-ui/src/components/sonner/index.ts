@@ -7,7 +7,14 @@ export type { MessageConfig, MessageGlobalConfig, MessagePromiseData, MessageTyp
 
 // Notification API - Rich notification toast
 export { default as Notification, notification } from './notification';
-export type { ActionConfig, NotificationConfig, NotificationGlobalConfig, NotificationType } from './notification';
+export type {
+  ActionConfig,
+  NotificationConfig,
+  NotificationGlobalConfig,
+  NotificationPromiseContent,
+  NotificationPromiseData,
+  NotificationType
+} from './notification';
 
 export { default as Sonner } from './SonnerUI';
 export * from './types';

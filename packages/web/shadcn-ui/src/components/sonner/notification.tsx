@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Action, ExternalToast, ToastT } from 'sonner';
 import { toast } from 'sonner';
 
-export type NotificationType = 'error' | 'info' | 'success' | 'warning';
+export type NotificationType = 'error' | 'info' | 'loading' | 'success' | 'warning';
 
 /** Notification configuration options Toast notification with title, description, icon, and optional buttons */
 export interface NotificationConfig {
@@ -34,6 +34,27 @@ export interface NotificationConfig {
   type?: NotificationType;
 }
 
+/** Content of one promise state */
+/** Promise 某一状态下的内容 */
+export type NotificationPromiseContent = Pick<NotificationConfig, 'description' | 'title'>;
+
+/** Promise data configuration for notification.promise() */
+/** Notification.promise() 的状态内容配置 */
+export interface NotificationPromiseData<T = unknown> {
+  /** Error state content or function that receives the error */
+  /** 失败状态的内容，或接收错误的函数 */
+  error?: NotificationPromiseContent | ((error: unknown) => NotificationPromiseContent);
+  /** Callback when promise settles (success or error) */
+  /** Promise 结束（成功或失败）后的回调 */
+  finally?: () => void | Promise<void>;
+  /** Loading state content */
+  /** 加载状态的内容 */
+  loading: NotificationPromiseContent;
+  /** Success state content or function that receives the resolved data */
+  /** 成功状态的内容，或接收结果数据的函数 */
+  success?: NotificationPromiseContent | ((data: T) => NotificationPromiseContent);
+}
+
 /** Action button configuration */
 export interface ActionConfig {
   /** Button label */
@@ -58,18 +79,23 @@ export interface NotificationGlobalConfig {
 
 // Notification style class - wider and more prominent
 // Use flex-wrap to let buttons flow to new line, content takes full width
-// First button (cancel or action) gets ml-auto to push right, action gets ml-2 when after cancel
+// First button (cancel or action) gets ms-auto to push it to the end, action gets ms-2 when after cancel
 const notificationClassName = `
-  !min-w-[320px] !max-w-[420px] !px-6 !py-5 !items-start
+  !px-6 !py-5 !items-start
   !flex-wrap
   [&>[data-content]]:!w-[calc(100%-32px)]
+  has-[[data-close-button]]:[&>[data-content]]:!w-[calc(100%-48px)]
   [&>[data-button]]:!mt-1
-  [&>[data-cancel]]:!ml-auto
-  [&>[data-cancel]+[data-action]]:!ml-2
-  [&:not(:has([data-cancel]))>[data-action]]:!ml-auto
+  [&>[data-cancel]]:!ms-auto
+  [&>[data-cancel]+[data-action]]:!ms-2
+  [&:not(:has([data-cancel]))>[data-action]]:!ms-auto
 `
   .replace(/\s+/g, ' ')
   .trim();
+
+/** Toaster that renders this form, see SonnerUI. */
+/** 渲染该形态的 toaster，见 SonnerUI。 */
+export const NOTIFICATION_TOASTER_ID = 'skyroc-notification';
 
 // Global config
 let globalConfig: NotificationGlobalConfig = {
@@ -78,6 +104,14 @@ let globalConfig: NotificationGlobalConfig = {
   closeButton: true,
   position: 'top-right'
 };
+
+let idSeed = 0;
+
+/** Sonner treats 0 as "not set", so map it to Infinity to keep the toast open. */
+/** Sonner 会把 0 当作未设置，转换为 Infinity 才能常驻。 */
+function resolveDuration(duration?: number) {
+  return duration === 0 ? Infinity : duration;
+}
 
 // Active notifications tracking
 const activeNotifications = new Set<string | number>();
@@ -98,41 +132,35 @@ function convertAction(action: ActionConfig | ReactNode | undefined): Action | R
   return action as ReactNode;
 }
 
-/** Show notification toast */
-function showNotification(type: NotificationType | 'default', config: NotificationConfig): string | number {
+/** Build the sonner options shared by regular and promise notifications. */
+/** 构建普通通知与 promise 通知共用的 sonner 配置。 */
+function createToastOptions(config: NotificationConfig) {
   const {
     action,
     cancel,
-    className,
+    className = '',
     closeButton = globalConfig.closeButton,
-    description,
     duration = globalConfig.duration,
-    icon,
     key,
     onClose,
     position = globalConfig.position,
-    style,
-    title,
+    title: _title,
+    type: _type,
     ...rest
   } = config;
 
-  // Check if max count exceeded
-  if (globalConfig.maxCount && activeNotifications.size >= globalConfig.maxCount) {
-    // Close oldest notification
-    const firstKey = activeNotifications.values().next().value;
-    if (firstKey !== undefined) {
-      toast.dismiss(firstKey);
-      activeNotifications.delete(firstKey);
-    }
-  }
+  const id = key ?? `notification-${(idSeed += 1)}`;
 
-  const toastOptions: ExternalToast = {
-    id: key,
-    description,
-    duration,
-    icon,
-    style,
-    className: `${notificationClassName} ${className || ''}`.trim(),
+  const handleClose = () => {
+    activeNotifications.delete(id);
+    onClose?.();
+  };
+
+  return {
+    id,
+    toasterId: NOTIFICATION_TOASTER_ID,
+    duration: resolveDuration(duration),
+    className: `${notificationClassName} ${className}`.trim(),
     action: convertAction(action),
     cancel: convertAction(cancel),
     closeButton,
@@ -142,43 +170,67 @@ function showNotification(type: NotificationType | 'default', config: Notificati
       description: '!mt-1.5',
       icon: '!mt-1'
     },
-    onDismiss: () => {
-      if (key) {
-        activeNotifications.delete(key);
-      }
-      onClose?.();
-    },
-    onAutoClose: () => {
-      if (key) {
-        activeNotifications.delete(key);
-      }
-      onClose?.();
-    },
+    onAutoClose: handleClose,
+    onDismiss: handleClose,
     ...rest
+  } satisfies ExternalToast;
+}
+
+/** Convert one promise state to the extended result sonner expects. */
+/** 将 promise 某一状态的内容转换为 sonner 的扩展结果。 */
+function convertPromiseContent<T>(content?: NotificationPromiseContent | ((value: T) => NotificationPromiseContent)) {
+  if (!content) return undefined;
+
+  return (value: T) => {
+    const { description, title } = typeof content === 'function' ? content(value) : content;
+
+    return { description, message: title };
   };
+}
 
-  let id: string | number;
+/** Dismiss specific notification or all notifications */
+/** 关闭指定的 notification，不传 id 时关闭全部 notification */
+function dismissNotification(id?: string | number) {
+  // Without an id only this form is cleared; toast.dismiss() would also close the other forms.
+  // 不传 id 时只清理当前形态；直接调用 toast.dismiss() 会把其他形态一起关掉。
+  const ids = id ? [id] : [...activeNotifications];
 
-  switch (type) {
-    case 'success':
-      id = toast.success(title, toastOptions);
-      break;
-    case 'error':
-      id = toast.error(title, toastOptions);
-      break;
-    case 'warning':
-      id = toast.warning(title, toastOptions);
-      break;
-    case 'info':
-      id = toast.info(title, toastOptions);
-      break;
-    default:
-      id = toast(title, toastOptions);
-  }
+  ids.forEach(item => {
+    // Promise toasts return a boxed id, which sonner cannot match when dismissing.
+    // promise 返回的是包装对象形式的 id，sonner 关闭时匹配不到，需要还原为原始值。
+    const rawId = item.valueOf() as string | number;
 
-  activeNotifications.add(id);
+    activeNotifications.delete(rawId);
+    toast.dismiss(rawId);
+  });
 
   return id;
+}
+
+/** Close the oldest notification when a new one would exceed maxCount. */
+/** 新增 notification 会超出 maxCount 时，关闭最早的一条。 */
+function closeOverflow(id: string | number) {
+  const { maxCount } = globalConfig;
+
+  // Reusing a key updates the toast in place, so it does not take another slot.
+  // 复用 key 是原地更新，不占用新的名额。
+  if (!maxCount || activeNotifications.has(id) || activeNotifications.size < maxCount) return;
+
+  const [oldest] = activeNotifications;
+
+  if (oldest) dismissNotification(oldest);
+}
+
+/** Show notification toast */
+function showNotification(type: NotificationType | 'default', config: NotificationConfig): string | number {
+  const options = createToastOptions(config);
+
+  closeOverflow(options.id);
+  activeNotifications.add(options.id);
+
+  const show = type === 'default' ? toast : toast[type];
+
+  return show(config.title, options);
 }
 
 /**
@@ -213,6 +265,13 @@ function showNotification(type: NotificationType | 'default', config: Notificati
  *     title: 'Warning',
  *     description: 'This notification shows for 10s',
  *     duration: 10000
+ *   });
+ *
+ *   // Promise usage
+ *   notification.promise(exportFile(), {
+ *     loading: { title: 'Exporting', description: 'This may take a while' },
+ *     success: { title: 'Export finished' },
+ *     error: { title: 'Export failed' }
  *   });
  *
  *   // Manual dismiss
@@ -251,6 +310,33 @@ export const notification = {
     return showNotification('info', config);
   },
 
+  /** Show loading notification. It stays open until dismissed or updated through the same key */
+  /** 展示加载通知。会一直保留，直到手动关闭或通过相同 key 更新 */
+  loading(config: NotificationConfig) {
+    return showNotification('loading', config);
+  },
+
+  /** Show promise-based notification with loading/success/error states */
+  /** 展示跟随 promise 状态变化的通知 */
+  promise<T>(
+    promise: Promise<T> | (() => Promise<T>),
+    data: NotificationPromiseData<T>,
+    options: Omit<NotificationConfig, 'description' | 'title' | 'type'> = {}
+  ) {
+    const toastOptions = createToastOptions(options);
+
+    activeNotifications.add(toastOptions.id);
+
+    return toast.promise(promise, {
+      ...toastOptions,
+      description: data.loading.description,
+      error: convertPromiseContent(data.error),
+      finally: data.finally,
+      loading: data.loading.title,
+      success: convertPromiseContent(data.success)
+    });
+  },
+
   /** Open notification with config */
   open(config: NotificationConfig & { type?: NotificationType }) {
     const { type = 'info', ...rest } = config;
@@ -258,19 +344,10 @@ export const notification = {
   },
 
   /** Dismiss specific notification or all notifications */
-  dismiss(id?: string | number) {
-    if (id !== undefined) {
-      activeNotifications.delete(id);
-    } else {
-      activeNotifications.clear();
-    }
-    return toast.dismiss(id);
-  },
+  dismiss: dismissNotification,
 
   /** Alias for dismiss */
-  destroy(id?: string | number) {
-    return this.dismiss(id);
-  },
+  destroy: dismissNotification,
 
   /** Set global configuration */
   config(options: NotificationGlobalConfig) {
