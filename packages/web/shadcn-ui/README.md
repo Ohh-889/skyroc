@@ -1,128 +1,110 @@
-# @soybean/ui
+# @skyroc/web-ui
 
-A modern React UI component library for SoybeanAdmin - built with TypeScript, React 19, and designed for enterprise applications.
+Accessible, themeable React 19 components built on [Radix UI](https://www.radix-ui.com/) and [Tailwind CSS](https://tailwindcss.com/) v4. Works with Next.js, Vite and any other React app.
+
+[Documentation](https://web-ui-docs.skyroc.me/) · [Playground](https://ui-play.skyroc.me) · [Changelog](https://github.com/Ohh-889/skyroc/blob/master/packages/web/shadcn-ui/CHANGELOG.md)
 
 ## Features
 
-- 🎨 **Modern Design** - Clean and professional UI components
-- 📦 **TypeScript First** - Full TypeScript support with comprehensive type definitions
-- ⚡ **Tree-shakeable** - Optimized bundle size with ES modules
-- 🔧 **Customizable** - Easy to customize with Tailwind CSS and CSS variables
-- 🎯 **React 19** - Built with the latest React features
-- 📱 **Responsive** - Mobile-friendly components
-- ♿ **Accessible** - WCAG compliant components
+- **60+ components**: forms, overlays, navigation, data display, layout and chat.
+- **Ready-made or composable**: use a complete component such as `Dialog`, or build your own from its parts.
+- **Themeable**: semantic colors, built-in color presets, dark mode and runtime theme switching.
+- **Consistent sizing**: one `size` scale from `xs` to `2xl`.
+- **Global defaults**: set default props for each component with `ConfigProvider`.
+- **TypeScript**: written in TypeScript, with type declarations included.
+
+## Requirements
+
+- React and React DOM 19
+- Tailwind CSS 4
 
 ## Installation
 
 ```bash
-# Using pnpm (recommended)
-pnpm add @soybean/ui
-
-# Using npm
-npm install @soybean/ui
-
-# Using yarn
-yarn add @soybean/ui
+pnpm add @skyroc/web-ui @skyroc/tailwind-plugin
 ```
+
+Tailwind CSS must already be set up in your project. If it is not, follow the [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation).
+
+## Setup
+
+Add the following to your main CSS file:
+
+```css
+@import 'tailwindcss';
+@import '@skyroc/web-ui/tailwind.css';
+
+@plugin '@skyroc/tailwind-plugin';
+
+/* Generate the classes used inside the components. */
+@source '../node_modules/@skyroc/web-ui/dist/**/*.js';
+```
+
+The `@source` path is relative to the CSS file, so adjust it to reach your `node_modules`.
 
 ## Usage
 
 ```tsx
-import { SomeComponent } from '@soybean/ui';
-// Or import specific submodules
-import { useExample } from '@soybean/ui/hooks';
-import { helperFunction } from '@soybean/ui/utils';
+import { Button, Dialog, Input } from '@skyroc/web-ui';
 
-function App() {
+const EditProfile = () => {
   return (
-    <div>
-      <SomeComponent />
-    </div>
+    <Dialog
+      description="Update your name."
+      okText="Save"
+      title="Edit profile"
+      trigger={<Button color="primary">Edit profile</Button>}
+      onOk={() => console.log('saved')}
+    >
+      <Input placeholder="Name" />
+    </Dialog>
   );
+};
+```
+
+In the Next.js App Router, a file that passes event handlers, as above, needs `'use client'` at the top.
+
+### Composing from parts
+
+The parts behind each component are exported from `@skyroc/web-ui/primitives`:
+
+```tsx
+import { DialogContent, DialogRoot, DialogTrigger } from '@skyroc/web-ui/primitives';
+```
+
+## Theming
+
+Choose a color preset and corner radius in CSS:
+
+```css
+@plugin '@skyroc/tailwind-plugin' {
+  color: blue;
+  radius: 0.75;
 }
 ```
 
-## Available Exports
+Dark mode is on when an ancestor, usually `<html>`, has the `dark` class.
 
-### Components
+Use `ConfigProvider` to change the theme at runtime and set default props:
 
-Components will be added as the library develops.
+```tsx
+import { ConfigProvider } from '@skyroc/web-ui';
 
-### Hooks
-
-Custom React hooks for common UI patterns:
-
-- Import from `@soybean/ui/hooks`
-
-### Utils
-
-Utility functions for component development:
-
-- Import from `@soybean/ui/utils`
-
-## Development
-
-This package is part of the SoybeanAdmin monorepo.
-
-### Setup
-
-```bash
-# Install dependencies
-pnpm install
-
-# Build the package
-pnpm build
-
-# Watch mode for development
-pnpm dev
-
-# Type checking
-pnpm typecheck
-
-# Linting
-pnpm lint
+<ConfigProvider
+  button={{ variant: 'outline' }}
+  size="lg"
+  theme={{ color: 'blue', radius: 0.75 }}
+>
+  <App />
+</ConfigProvider>;
 ```
 
-### Project Structure
-
-```
-ui-kit/ui/
-├── src/
-│   ├── components/     # UI components
-│   ├── hooks/         # Custom React hooks
-│   ├── utils/         # Utility functions
-│   └── index.ts       # Main entry point
-├── dist/              # Build output (generated)
-├── tsdown.config.ts   # Build configuration
-├── tsconfig.json      # TypeScript configuration
-├── eslint.config.js   # ESLint configuration
-└── package.json       # Package manifest
-```
-
-### Build System
-
-This package uses [tsdown](https://github.com/sxzz/tsdown) for building:
-
-- Fast builds with esbuild
-- Automatic type generation
-- Tree-shakeable output
-- Preserves directory structure (unbundle mode)
-
-## Peer Dependencies
-
-- React >= 18.0.0
-- React DOM >= 18.0.0
-
-## License
-
-MIT
+See the [theming guide](https://web-ui-docs.skyroc.me/overview/theming) for all options, including right-to-left layouts.
 
 ## Contributing
 
-Contributions are welcome! Please read the contributing guidelines in the main repository.
+Issues and pull requests are welcome in the [skyroc repository](https://github.com/Ohh-889/skyroc). Read the [contributing guide](https://github.com/Ohh-889/skyroc/blob/master/CONTRIBUTING.md) first.
 
-## Links
+## License
 
-- [GitHub Repository](https://github.com/soybeanjs/soybean-admin-react)
-- [Documentation](https://github.com/soybeanjs/soybean-admin-react/tree/main/ui-kit/ui)
-- [Issues](https://github.com/soybeanjs/soybean-admin-react/issues)
+[MIT](https://github.com/Ohh-889/skyroc/blob/master/LICENSE)
