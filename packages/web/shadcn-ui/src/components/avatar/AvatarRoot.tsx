@@ -2,14 +2,13 @@
 
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/avatar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { avatarVariants } from './avatar-variants';
 import { AvatarSizeProvider, useAvatarSize } from './AvatarSizeContext';
 import type { AvatarRootProps } from './types';
 
-const AvatarRoot = forwardRef<ComponentRef<typeof Root>, AvatarRootProps>((props, ref) => {
-  const { className, size: sizeProp, ...rest } = props;
+const AvatarRoot = (props: AvatarRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, size: sizeProp, ...rest } = props;
 
   const contextSize = useAvatarSize();
 
@@ -29,7 +28,7 @@ const AvatarRoot = forwardRef<ComponentRef<typeof Root>, AvatarRootProps>((props
       />
     </AvatarSizeProvider>
   );
-});
+};
 
 AvatarRoot.displayName = Root.displayName;
 

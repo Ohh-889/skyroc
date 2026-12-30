@@ -1,13 +1,12 @@
 'use client';
 
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { avatarVariants } from './avatar-variants';
 import { AvatarSizeProvider } from './AvatarSizeContext';
 import type { AvatarGroupProps } from './types';
 
-const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AvatarGroup = (props: AvatarGroupProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { group } = avatarVariants({ size });
 
@@ -23,7 +22,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>((props, ref) =>
       />
     </AvatarSizeProvider>
   );
-});
+};
 
 AvatarGroup.displayName = 'AvatarGroup';
 

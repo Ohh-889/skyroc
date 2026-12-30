@@ -1,17 +1,28 @@
 'use client';
 
 import type { Root } from 'radix-ui/avatar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import AvatarBadge from './AvatarBadge';
 import AvatarFallback from './AvatarFallback';
 import AvatarImage from './AvatarImage';
 import AvatarRoot from './AvatarRoot';
 import type { AvatarProps } from './types';
 
-const Avatar = forwardRef<ComponentRef<typeof Root>, AvatarProps>((props, ref) => {
-  const { alt, badge, badgeProps, className, classNames, delayMs, fallback, fallbackProps, rootProps, size, ...rest } =
-    props;
+const Avatar = (props: AvatarProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const {
+    alt,
+    badge,
+    badgeProps,
+    className,
+    classNames,
+    delayMs,
+    fallback,
+    fallbackProps,
+    ref,
+    rootProps,
+    size,
+    ...rest
+  } = props;
 
   return (
     <AvatarRoot
@@ -47,7 +58,7 @@ const Avatar = forwardRef<ComponentRef<typeof Root>, AvatarProps>((props, ref) =
       ) : null}
     </AvatarRoot>
   );
-});
+};
 
 Avatar.displayName = 'AvatarUI';
 

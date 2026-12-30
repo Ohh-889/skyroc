@@ -1,14 +1,13 @@
 'use client';
 
 import type { Root } from 'radix-ui/avatar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { useAvatarSize } from '../../components/avatar/AvatarSizeContext';
 import AvatarUI from '../../components/avatar/AvatarUI';
 import type { AvatarProps } from '../../components/avatar/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Avatar = forwardRef<ComponentRef<typeof Root>, AvatarProps>((props, ref) => {
+const Avatar = (props: AvatarProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const config = useComponentConfig('avatar');
   const groupSize = useAvatarSize();
 
@@ -19,13 +18,8 @@ const Avatar = forwardRef<ComponentRef<typeof Root>, AvatarProps>((props, ref) =
     size: props.size ?? groupSize ?? config?.size
   };
 
-  return (
-    <AvatarUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <AvatarUI {...mergedProps} />;
+};
 
 Avatar.displayName = 'Avatar';
 

@@ -2,13 +2,12 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import { avatarVariants } from './avatar-variants';
 import { useAvatarSize } from './AvatarSizeContext';
 import type { AvatarGroupCountProps } from './types';
 
-const AvatarGroupCount = forwardRef<HTMLDivElement, AvatarGroupCountProps>((props, ref) => {
-  const { asChild, className, size: sizeProp, ...rest } = props;
+const AvatarGroupCount = (props: AvatarGroupCountProps) => {
+  const { asChild, className, ref, size: sizeProp, ...rest } = props;
 
   const Comp = asChild ? Slot : 'div';
 
@@ -28,7 +27,7 @@ const AvatarGroupCount = forwardRef<HTMLDivElement, AvatarGroupCountProps>((prop
       ref={ref}
     />
   );
-});
+};
 
 AvatarGroupCount.displayName = 'AvatarGroupCount';
 

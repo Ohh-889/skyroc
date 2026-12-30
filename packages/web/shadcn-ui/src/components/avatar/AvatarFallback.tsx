@@ -2,14 +2,13 @@
 
 import { cn } from '@skyroc/utils';
 import { Fallback } from 'radix-ui/avatar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { avatarVariants } from './avatar-variants';
 import { useAvatarSize } from './AvatarSizeContext';
 import type { AvatarFallbackProps } from './types';
 
-const AvatarFallback = forwardRef<ComponentRef<typeof Fallback>, AvatarFallbackProps>((props, ref) => {
-  const { className, size: sizeProp, ...rest } = props;
+const AvatarFallback = (props: AvatarFallbackProps & RefAttributes<ComponentRef<typeof Fallback>>) => {
+  const { className, ref, size: sizeProp, ...rest } = props;
 
   const contextSize = useAvatarSize();
 
@@ -27,7 +26,7 @@ const AvatarFallback = forwardRef<ComponentRef<typeof Fallback>, AvatarFallbackP
       {...rest}
     />
   );
-});
+};
 
 AvatarFallback.displayName = Fallback.displayName;
 

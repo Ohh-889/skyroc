@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Image } from 'radix-ui/avatar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { avatarVariants } from './avatar-variants';
 import type { AvatarImageProps } from './types';
 
-const AvatarImage = forwardRef<ComponentRef<typeof Image>, AvatarImageProps>((props, ref) => {
-  const { className, ...rest } = props;
+const AvatarImage = (props: AvatarImageProps & RefAttributes<ComponentRef<typeof Image>>) => {
+  const { className, ref, ...rest } = props;
 
   const { image } = avatarVariants();
 
@@ -20,7 +19,7 @@ const AvatarImage = forwardRef<ComponentRef<typeof Image>, AvatarImageProps>((pr
       {...rest}
     />
   );
-});
+};
 
 AvatarImage.displayName = Image.displayName;
 
