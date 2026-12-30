@@ -15,8 +15,8 @@ import {
   MenubarSubTrigger,
   MenubarTrigger
 } from '../src/components/menubar';
-import MenubarWrapper from '../src/components/menubar/Menubar';
 import type { MenubarOptionData } from '../src/index';
+import { Menubar as MenubarPreset } from '../src/preset/menubar';
 import { render, screen, setupUser, waitFor, within } from './helpers/render';
 
 describe('Menubar', () => {
@@ -222,11 +222,11 @@ describe('Menubar', () => {
     expect(screen.getByRole('menu')).toHaveAttribute('id', 'help-panel');
   });
 
-  it('renders through the wrapper entry and supports menus without options', async () => {
+  it('renders through the preset entry and supports menus without options', async () => {
     const user = setupUser();
 
     render(
-      <MenubarWrapper
+      <MenubarPreset
         items={[
           {
             children: [],
