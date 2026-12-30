@@ -66,6 +66,17 @@ const Demo = () => {
 | `xl`  | 44 × 24px       | 20px |
 | `2xl` | 52 × 28px       | 24px |
 
+### 形状
+
+`shape` 设为 `square` 时，轨道和滑块由胶囊形变为小圆角。
+
+```tsx
+<Switch
+  aria-label="自动备份"
+  shape="square"
+/>
+```
+
 ### 滑块图标
 
 `children` 会渲染在滑块内，请使用图标等放得下的小尺寸内容。
@@ -111,7 +122,7 @@ const Demo = () => {
 
 ### 自行组合
 
-`SwitchThumb` 不会从 `SwitchRoot` 读取 `size`，请给两者传入相同的值。
+`SwitchThumb` 不会从 `SwitchRoot` 读取 `size` 和 `shape`，请给两者传入相同的值。
 
 ```tsx
 <SwitchRoot
@@ -128,20 +139,21 @@ const Demo = () => {
 
 同时支持原生 `button` 的属性，这些属性和 `ref` 都会传给轨道元素。
 
-| 属性              | 类型                                                                                                    | 默认值      | 说明                                                |
-| ----------------- | ------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------- |
-| `checked`         | `boolean`                                                                                               | -           | 是否开启（受控）                                    |
-| `defaultChecked`  | `boolean`                                                                                               | `false`     | 初始是否开启（非受控）                              |
-| `onCheckedChange` | `(checked: boolean) => void`                                                                            | -           | 状态变化时触发                                      |
-| `disabled`        | `boolean`                                                                                               | `false`     | 是否禁用                                            |
-| `required`        | `boolean`                                                                                               | -           | 是否必须开启才能提交表单                            |
-| `name`            | `string`                                                                                                | -           | 提交表单时的字段名                                  |
-| `value`           | `string`                                                                                                | `'on'`      | 开启时提交的值                                      |
-| `children`        | `ReactNode`                                                                                             | -           | 滑块内的内容                                        |
-| `color`           | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | 主题颜色                                            |
-| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | 尺寸                                                |
-| `className`       | `ClassValue`                                                                                            | -           | 轨道 class，与 `classNames.root` 同时设置时替换后者 |
-| `classNames`      | `Partial<Record<'root' \| 'thumb', ClassValue>>`                                                        | -           | 各 slot 的 class                                    |
+| 属性              | 类型                                                                                                    | 默认值      | 说明                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------- |
+| `checked`         | `boolean`                                                                                               | -           | 是否开启（受控）                                        |
+| `defaultChecked`  | `boolean`                                                                                               | `false`     | 初始是否开启（非受控）                                  |
+| `onCheckedChange` | `(checked: boolean) => void`                                                                            | -           | 状态变化时触发                                          |
+| `disabled`        | `boolean`                                                                                               | `false`     | 是否禁用                                                |
+| `required`        | `boolean`                                                                                               | -           | 是否必须开启才能提交表单                                |
+| `name`            | `string`                                                                                                | -           | 提交表单时的字段名                                      |
+| `value`           | `string`                                                                                                | `'on'`      | 开启时提交的值                                          |
+| `children`        | `ReactNode`                                                                                             | -           | 滑块内的内容                                            |
+| `color`           | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | 主题颜色                                                |
+| `shape`           | `'rounded' \| 'square'`                                                                                 | `'rounded'` | 轨道和滑块的形状                                        |
+| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | 尺寸                                                    |
+| `className`       | `ClassValue`                                                                                            | -           | 轨道 class，与 `classNames.root` 合并，冲突时以后者为准 |
+| `classNames`      | `Partial<Record<'root' \| 'thumb', ClassValue>>`                                                        | -           | 各 slot 的 class                                        |
 
 ### classNames 插槽
 
@@ -158,10 +170,11 @@ const Demo = () => {
 
 同时支持原生 `span` 的属性。
 
-| 属性        | 类型                                            | 默认值 | 说明                             |
-| ----------- | ----------------------------------------------- | ------ | -------------------------------- |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'` | 尺寸，应与 `SwitchRoot` 保持一致 |
-| `className` | `ClassValue`                                    | -      | 滑块 class                       |
+| 属性        | 类型                                            | 默认值      | 说明                             |
+| ----------- | ----------------------------------------------- | ----------- | -------------------------------- |
+| `shape`     | `'rounded' \| 'square'`                         | `'rounded'` | 形状，应与 `SwitchRoot` 保持一致 |
+| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`      | 尺寸，应与 `SwitchRoot` 保持一致 |
+| `className` | `ClassValue`                                    | -           | 滑块 class                       |
 
 ## 无障碍
 
@@ -172,6 +185,6 @@ const Demo = () => {
 ## 注意事项
 
 - `onCheckedChange` 接收的是新的状态，不是事件对象。
-- 可通过 `ConfigProvider` 的 `switch` 统一设置所有开关的 `className`、`classNames`、`color` 和 `size`。全局 `className` 也会替换单个开关的 `classNames.root`，全局样式建议使用 `classNames`。
+- 可通过 `ConfigProvider` 的 `switch` 统一设置所有开关的 `className`、`classNames`、`color`、`shape` 和 `size`。
 - 单个开关设置 `classNames` 后会整体替换全局的 `classNames`，不会按 slot 合并。
 - `SwitchRoot` 和 `SwitchThumb` 不读取 `ConfigProvider` 的配置。

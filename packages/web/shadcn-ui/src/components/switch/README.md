@@ -66,6 +66,17 @@ Use `defaultChecked` if you do not need to control the state.
 | `xl`  | 44 × 24px              | 20px  |
 | `2xl` | 52 × 28px              | 24px  |
 
+### Shape
+
+Set `shape` to `square` for small rounded corners instead of a pill.
+
+```tsx
+<Switch
+  aria-label="Auto backup"
+  shape="square"
+/>
+```
+
 ### Icon in the thumb
 
 `children` is rendered inside the thumb. Keep it small enough to fit, such as an icon.
@@ -111,7 +122,7 @@ Set `name` to submit the switch with a native form. Like a checkbox, it submits 
 
 ### Compose the parts
 
-Pass the same `size` to both parts, since `SwitchThumb` does not read it from `SwitchRoot`.
+Pass the same `size` and `shape` to both parts, since `SwitchThumb` does not read them from `SwitchRoot`.
 
 ```tsx
 <SwitchRoot
@@ -128,20 +139,21 @@ Pass the same `size` to both parts, since `SwitchThumb` does not read it from `S
 
 Also accepts native `button` attributes. They are passed to the track, and so is `ref`.
 
-| Prop              | Type                                                                                                    | Default     | Description                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------ |
-| `checked`         | `boolean`                                                                                               | -           | Whether the switch is on (controlled)                        |
-| `defaultChecked`  | `boolean`                                                                                               | `false`     | Whether the switch is initially on (uncontrolled)            |
-| `onCheckedChange` | `(checked: boolean) => void`                                                                            | -           | Called when the state changes                                |
-| `disabled`        | `boolean`                                                                                               | `false`     | Disable the switch                                           |
-| `required`        | `boolean`                                                                                               | -           | Require the switch to be on before the form can be submitted |
-| `name`            | `string`                                                                                                | -           | Field name used when submitting a form                       |
-| `value`           | `string`                                                                                                | `'on'`      | Value submitted when the switch is on                        |
-| `children`        | `ReactNode`                                                                                             | -           | Content of the thumb                                         |
-| `color`           | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | Theme color                                                  |
-| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | Size                                                         |
-| `className`       | `ClassValue`                                                                                            | -           | Track class; replaces `classNames.root` when both are set    |
-| `classNames`      | `Partial<Record<'root' \| 'thumb', ClassValue>>`                                                        | -           | Class for each slot                                          |
+| Prop              | Type                                                                                                    | Default     | Description                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `checked`         | `boolean`                                                                                               | -           | Whether the switch is on (controlled)                                        |
+| `defaultChecked`  | `boolean`                                                                                               | `false`     | Whether the switch is initially on (uncontrolled)                            |
+| `onCheckedChange` | `(checked: boolean) => void`                                                                            | -           | Called when the state changes                                                |
+| `disabled`        | `boolean`                                                                                               | `false`     | Disable the switch                                                           |
+| `required`        | `boolean`                                                                                               | -           | Require the switch to be on before the form can be submitted                 |
+| `name`            | `string`                                                                                                | -           | Field name used when submitting a form                                       |
+| `value`           | `string`                                                                                                | `'on'`      | Value submitted when the switch is on                                        |
+| `children`        | `ReactNode`                                                                                             | -           | Content of the thumb                                                         |
+| `color`           | `'primary' \| 'destructive' \| 'success' \| 'warning' \| 'info' \| 'carbon' \| 'secondary' \| 'accent'` | `'primary'` | Theme color                                                                  |
+| `shape`           | `'rounded' \| 'square'`                                                                                 | `'rounded'` | Shape of the track and the thumb                                             |
+| `size`            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                                         | `'md'`      | Size                                                                         |
+| `className`       | `ClassValue`                                                                                            | -           | Track class; merged with `classNames.root`, which wins when the two conflict |
+| `classNames`      | `Partial<Record<'root' \| 'thumb', ClassValue>>`                                                        | -           | Class for each slot                                                          |
 
 ### classNames slots
 
@@ -158,10 +170,11 @@ Accepts the same props as `Switch`, except `classNames`. Its `children` is the c
 
 Also accepts native `span` attributes.
 
-| Prop        | Type                                            | Default | Description                             |
-| ----------- | ----------------------------------------------- | ------- | --------------------------------------- |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Size; should match that of `SwitchRoot` |
-| `className` | `ClassValue`                                    | -       | Thumb class                             |
+| Prop        | Type                                            | Default     | Description                              |
+| ----------- | ----------------------------------------------- | ----------- | ---------------------------------------- |
+| `shape`     | `'rounded' \| 'square'`                         | `'rounded'` | Shape; should match that of `SwitchRoot` |
+| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`      | Size; should match that of `SwitchRoot`  |
+| `className` | `ClassValue`                                    | -           | Thumb class                              |
 
 ## Accessibility
 
@@ -172,6 +185,6 @@ Also accepts native `span` attributes.
 ## Notes
 
 - `onCheckedChange` receives the new state, not an event.
-- `ConfigProvider` can set `className`, `classNames`, `color` and `size` for all switches through `switch`. A global `className` also replaces the `classNames.root` of a single switch, so prefer `classNames` for global styles.
+- `ConfigProvider` can set `className`, `classNames`, `color`, `shape` and `size` for all switches through `switch`.
 - Setting `classNames` on a switch replaces the global `classNames` as a whole; the slots are not merged.
 - `SwitchRoot` and `SwitchThumb` do not read the `ConfigProvider` settings.
