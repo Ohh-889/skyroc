@@ -30,7 +30,7 @@ describe('Progress', () => {
     expect(progress).toHaveAttribute('data-slot', 'progress-root');
     expect(progress).toHaveAttribute('aria-valuemax', '200');
     expect(progress).toHaveAttribute('aria-valuenow', '50');
-    expect(progress).toHaveClass('custom-progress-root', 'configured-progress-root', 'bg-success/20', 'h-3');
+    expect(progress).toHaveClass('custom-progress-root', 'configured-progress-root', 'bg-success/20', 'h-2.5');
     expect(indicator).toHaveClass('custom-progress-indicator', 'bg-success');
     expect(indicator).toHaveStyle({ transform: 'translateX(-75%)' });
   });
