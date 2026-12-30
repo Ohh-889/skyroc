@@ -5,7 +5,7 @@ import { Field, useFieldError } from '@skyroc/form';
 import { useId } from 'react';
 import FormDescription from './FormDescription';
 import FormItem from './FormItem';
-import FormLabel from './FormLable';
+import FormLabel from './FormLabel';
 import FormMessage from './FormMessage';
 import type { FormFieldProps } from './types';
 

@@ -30,6 +30,21 @@ export type { FieldElement } from '@skyroc/utils/web';
 
 export { default as FormComputedField } from './FormComputedField';
 
+export { default as FormDescription } from './FormDescription';
+
 export { default as FormField } from './FormFieldUI';
 
-export type { FormComputedFieldProps, FormFieldProps } from './types';
+export { default as FormItem } from './FormItem';
+
+export { default as FormLabel } from './FormLabel';
+
+export { default as FormMessage } from './FormMessage';
+
+export type {
+  FormComputedFieldProps,
+  FormDescriptionProps,
+  FormFieldProps,
+  FormItemProps,
+  FormLabelProps,
+  FormMessageProps
+} from './types';

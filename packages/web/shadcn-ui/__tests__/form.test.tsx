@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Form, FormComputedField, FormList, useForm, useSelector, useWatch } from '../src/components/form';
 import FormDescription from '../src/components/form/FormDescription';
 import FormItem from '../src/components/form/FormItem';
-import FormLabel from '../src/components/form/FormLable';
+import FormLabel from '../src/components/form/FormLabel';
 import FormMessage from '../src/components/form/FormMessage';
 import { FormField } from '../src/preset/form';
 import { Input } from '../src/preset/input';

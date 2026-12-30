@@ -8,7 +8,7 @@ import type { FormSlots } from './form-variants';
 type FormClassNames = Partial<Record<FormSlots, ClassValue>>;
 
 /** Props for the form description component. Used to display helper text or additional information about a form field. */
-export interface FormDescriptionProps extends StyledComponentProps<ComponentProps<'p'>> {}
+export interface FormDescriptionProps extends Omit<StyledComponentProps<ComponentProps<'p'>>, 'size'> {}
 
 /** Props for the form item wrapper component. Container that groups label, input, description, and error message. */
 export interface FormItemProps extends StyledComponentProps<ComponentProps<'div'>> {}
@@ -20,7 +20,7 @@ export interface FormLabelProps extends LabelProps {
 }
 
 /** Props for the form message component. Displays validation error messages or informational text. */
-export interface FormMessageProps extends StyledComponentProps<ComponentProps<'p'>> {
+export interface FormMessageProps extends Omit<StyledComponentProps<ComponentProps<'p'>>, 'size'> {
   /** Array of error messages to display. When present, the message component renders in error state. */
   error?: string[];
 }
