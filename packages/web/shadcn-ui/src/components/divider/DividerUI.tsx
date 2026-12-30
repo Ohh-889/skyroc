@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
+import type { RefAttributes } from 'react';
 import DividerLabel from './DividerLabel';
 import DividerRoot from './DividerRoot';
 import type { DividerProps } from './types';
 
-const DividerUI = React.forwardRef<HTMLDivElement, DividerProps>((props, ref) => {
-  const { align, children, className, classNames, leading, orientation, size, trailing, ...rest } = props;
+const DividerUI = (props: DividerProps & RefAttributes<HTMLDivElement>) => {
+  const { align, children, className, classNames, leading, orientation, ref, size, trailing, ...rest } = props;
 
   const hasLabel = Boolean(children || leading || trailing);
 
@@ -31,7 +31,7 @@ const DividerUI = React.forwardRef<HTMLDivElement, DividerProps>((props, ref) =>
       ) : null}
     </DividerRoot>
   );
-});
+};
 
 DividerUI.displayName = 'DividerUI';
 
