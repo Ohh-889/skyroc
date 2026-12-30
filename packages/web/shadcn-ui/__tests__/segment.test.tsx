@@ -1,3 +1,4 @@
+import { act, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Segment } from '../src/preset/segment';
 import { render, screen, setupUser } from './helpers/render';
@@ -90,5 +91,72 @@ describe('Segment', () => {
     expect(comfort).toBeDisabled();
     expect(document.querySelector('.disabled-segment-indicator-root')).not.toBeInTheDocument();
     expect(document.querySelector('.disabled-segment-indicator')).not.toBeInTheDocument();
+  });
+
+  it('moves the indicator when an uncontrolled selection or an option size changes', async () => {
+    const user = setupUser();
+    const resizeCallbacks: ResizeObserverCallback[] = [];
+    let weekOffset = 50;
+
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        disconnect = vi.fn();
+
+        observe = vi.fn();
+
+        unobserve = vi.fn();
+
+        constructor(callback: ResizeObserverCallback) {
+          resizeCallbacks.push(callback);
+        }
+      }
+    );
+
+    const offsetLeft = vi
+      .spyOn(HTMLElement.prototype, 'offsetLeft', 'get')
+      .mockImplementation(function getOffset(this: HTMLElement) {
+        return this.textContent === 'Week' ? weekOffset : 0;
+      });
+
+    try {
+      render(
+        <Segment
+          classNames={{ indicatorRoot: 'segment-indicator-root' }}
+          defaultValue="day"
+          items={[
+            { label: 'Day', value: 'day' },
+            { label: 'Week', value: 'week' }
+          ]}
+        />
+      );
+
+      const indicatorRoot = document.querySelector<HTMLElement>('.segment-indicator-root');
+      const getPosition = () => indicatorRoot?.style.getPropertyValue('--skyroc-tabs-indicator-position');
+
+      expect(getPosition()).toBe('0px');
+
+      await user.click(screen.getByRole('tab', { name: 'Week' }));
+      await waitFor(() => expect(getPosition()).toBe('50px'));
+
+      weekOffset = 80;
+      act(() => resizeCallbacks.forEach(callback => callback([], {} as ResizeObserver)));
+      expect(getPosition()).toBe('80px');
+    } finally {
+      offsetLeft.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('passes the line type to the options', () => {
+    render(
+      <Segment
+        defaultValue="day"
+        items={[{ label: 'Day', value: 'day' }]}
+        type="line"
+      />
+    );
+
+    expect(screen.getByRole('tab', { name: 'Day' })).toHaveClass('data-[state=active]:font-bold');
   });
 });
