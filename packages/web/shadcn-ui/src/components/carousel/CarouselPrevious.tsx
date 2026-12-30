@@ -2,18 +2,18 @@
 
 import { cn } from '@skyroc/utils';
 import { ChevronLeft } from 'lucide-react';
-import { forwardRef } from 'react';
 import { ButtonIcon } from '../button';
 import { carouselVariants } from './carousel-variants';
 import { useCarousel } from './context';
 import type { CarouselNextProps } from './types';
 
-const CarouselNext = forwardRef<HTMLButtonElement, CarouselNextProps>((props, ref) => {
+const CarouselNext = (props: CarouselNextProps) => {
   const {
     'aria-label': ariaLabel,
     children,
     className,
     disabled,
+    ref,
     shape = 'circle',
     size,
     variant = 'pure',
@@ -44,7 +44,7 @@ const CarouselNext = forwardRef<HTMLButtonElement, CarouselNextProps>((props, re
       {children || <ChevronLeft className={orientation === 'horizontal' ? 'rtl:rotate-180' : undefined} />}
     </ButtonIcon>
   );
-});
+};
 
 CarouselNext.displayName = 'CarouselNext';
 

@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import CarouselUI from '../../components/carousel/CarouselUI';
 import type { CarouselProps } from '../../components/carousel/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Carousel = forwardRef<HTMLDivElement, CarouselProps>((props, ref) => {
+const Carousel = (props: CarouselProps) => {
   const config = useComponentConfig('carousel');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <CarouselUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <CarouselUI {...mergedProps} />;
+};
 
 Carousel.displayName = 'Carousel';
 

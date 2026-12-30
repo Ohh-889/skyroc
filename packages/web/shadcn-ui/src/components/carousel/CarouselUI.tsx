@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, forwardRef } from 'react';
+import { Children } from 'react';
 import CarouselContent from './CarouselContent';
 import CarouselItem from './CarouselItem';
 import CarouselNext from './CarouselNext';
@@ -8,9 +8,20 @@ import CarouselPrevious from './CarouselPrevious';
 import CarouselRoot from './CarouselRoot';
 import type { CarouselProps } from './types';
 
-const CarouselUI = forwardRef<HTMLDivElement, CarouselProps>((props, ref) => {
-  const { children, className, classNames, contentProps, counts, itemProps, nextProps, previousProps, size, ...rest } =
-    props;
+const CarouselUI = (props: CarouselProps) => {
+  const {
+    children,
+    className,
+    classNames,
+    contentProps,
+    counts,
+    itemProps,
+    nextProps,
+    previousProps,
+    ref,
+    size,
+    ...rest
+  } = props;
 
   const childItems = typeof children === 'function' ? [] : Children.toArray(children);
   const itemCount = counts ?? childItems.length;
@@ -56,7 +67,7 @@ const CarouselUI = forwardRef<HTMLDivElement, CarouselProps>((props, ref) => {
       />
     </CarouselRoot>
   );
-});
+};
 
 CarouselUI.displayName = 'CarouselUI';
 

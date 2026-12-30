@@ -3,7 +3,7 @@
 import { cn } from '@skyroc/utils';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useDirection } from 'radix-ui/direction';
-import { forwardRef, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { carouselVariants } from './carousel-variants';
 import { CarouselContext } from './context';
@@ -17,8 +17,8 @@ const HORIZONTAL_KEYS = {
   rtl: { next: 'ArrowLeft', prev: 'ArrowRight' }
 };
 
-const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
-  const { children, className, dir, opts, orientation = 'horizontal', plugins, setApi, size, ...rest } = props;
+const Carousel = (props: CarouselRootProps) => {
+  const { children, className, dir, opts, orientation = 'horizontal', plugins, ref, setApi, size, ...rest } = props;
 
   // 组件自身的 dir 优先，其次取 ConfigProvider 下发的 DirectionProvider
   const direction = useDirection(dir === 'rtl' || dir === 'ltr' ? dir : undefined);
@@ -131,7 +131,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselRootProps>((props, ref) => {
       </div>
     </CarouselContext.Provider>
   );
-});
+};
 
 Carousel.displayName = 'Carousel';
 

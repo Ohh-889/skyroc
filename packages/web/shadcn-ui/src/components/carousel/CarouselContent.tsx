@@ -1,13 +1,12 @@
 'use client';
 
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { carouselVariants } from './carousel-variants';
 import { useCarousel } from './context';
 import type { CarouselContentProps } from './types';
 
-const CarouselContent = forwardRef<HTMLDivElement, CarouselContentProps>((props, ref) => {
-  const { className, classNames, size, ...rest } = props;
+const CarouselContent = (props: CarouselContentProps) => {
+  const { className, classNames, ref, size, ...rest } = props;
 
   const { carouselRef, orientation } = useCarousel();
 
@@ -29,7 +28,7 @@ const CarouselContent = forwardRef<HTMLDivElement, CarouselContentProps>((props,
       />
     </div>
   );
-});
+};
 CarouselContent.displayName = 'CarouselContent';
 
 export default CarouselContent;
