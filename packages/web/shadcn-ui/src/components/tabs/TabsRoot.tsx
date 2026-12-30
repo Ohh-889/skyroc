@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-tabs';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/tabs';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { tabsVariants } from './tabs-variants';
@@ -15,6 +15,7 @@ const TabRoot = forwardRef<ComponentRef<typeof Root>, TabsRootProps>((props, ref
   return (
     <Root
       className={mergedCls}
+      data-slot="tabs"
       orientation={orientation}
       {...rest}
       ref={ref}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useControllableState } from 'radix-ui/internal';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import TabsContent from './TabsContent';
@@ -13,12 +14,15 @@ const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>(
     className,
     classNames,
     contentProps,
+    defaultValue,
     dir,
+    disabled,
     enableIndicator = true,
     forceMountContent,
     items,
     listProps,
     loop,
+    onValueChange,
     orientation = 'horizontal',
     renderContent,
     renderTrigger,
@@ -26,18 +30,27 @@ const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>(
     size,
     triggerProps,
     type,
-    value,
+    value: valueProp,
     ...rest
   } = props;
 
+  // Own the selection here so render functions get the right `active` flag in uncontrolled mode too.
+  // 在这里持有选中值，让非受控模式下的渲染函数也能拿到正确的 `active`。
+  const [value, setValue] = useControllableState({
+    defaultProp: defaultValue ?? '',
+    onChange: onValueChange,
+    prop: valueProp
+  });
+
   return (
     <Root
-      className={[className, classNames?.root]}
+      className={[classNames?.root, className]}
       dir={dir}
       orientation={orientation}
       ref={ref}
       size={size}
       value={value}
+      onValueChange={setValue}
       {...rest}
     >
       <TabsList
@@ -60,7 +73,7 @@ const TabsUI = forwardRef<ComponentRef<typeof Root>, TabsProps<TabsOptionData>>(
           <TabsTrigger
             className={classNames?.trigger}
             dir={dir}
-            disabled={item.disabled}
+            disabled={disabled || item.disabled}
             enableIndicator={enableIndicator}
             key={item.value}
             size={size}

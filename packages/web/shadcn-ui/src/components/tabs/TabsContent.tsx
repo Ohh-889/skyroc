@@ -1,5 +1,5 @@
-import { TabsContent as Content } from '@radix-ui/react-tabs';
 import { cn } from '@skyroc/utils';
+import { TabsContent as Content } from 'radix-ui/tabs';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { tabsVariants } from './tabs-variants';
@@ -15,6 +15,7 @@ const TabsContent = forwardRef<ComponentRef<typeof Content>, TabsContentProps>((
   return (
     <Content
       className={mergedCls}
+      data-slot="tabs-content"
       {...rest}
       ref={ref}
     />

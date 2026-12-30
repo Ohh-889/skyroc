@@ -1,5 +1,5 @@
-import { Trigger } from '@radix-ui/react-tabs';
 import { cn } from '@skyroc/utils';
+import { Trigger } from 'radix-ui/tabs';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { tabsVariants } from './tabs-variants';
@@ -15,6 +15,7 @@ const TabsTrigger = forwardRef<ComponentRef<typeof Trigger>, TabsTriggerProps>((
   return (
     <Trigger
       className={mergedCls}
+      data-slot="tabs-trigger"
       {...rest}
       ref={ref}
     />

@@ -1,16 +1,27 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
-import { useComposedRefs } from '@radix-ui/react-compose-refs';
-import { List } from '@radix-ui/react-tabs';
 import { cn } from '@skyroc/utils';
+import { useComposedRefs } from 'radix-ui/internal';
+import { List } from 'radix-ui/tabs';
 import type { CSSProperties, ComponentRef } from 'react';
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { tabsVariants } from './tabs-variants';
 import type { IndicatorStyle, TabsListProps } from './types';
 
 const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, ref) => {
-  const { children, className, classNames, dir, enableIndicator, orientation, shape, size, type, value, ...rest } =
-    props;
+  const {
+    children,
+    className,
+    classNames,
+    dir,
+    enableIndicator = true,
+    orientation = 'horizontal',
+    shape,
+    size,
+    type = 'pill',
+    value,
+    ...rest
+  } = props;
 
   const tabsListRef = useRef<HTMLDivElement>(null);
 
@@ -34,26 +45,59 @@ const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, re
 
     if (!activeTab) return;
 
-    if (orientation === 'horizontal') {
-      setIndicatorStyle({
-        position: activeTab.offsetLeft,
-        size: activeTab.offsetWidth
-      });
-    } else {
-      setIndicatorStyle({
-        position: activeTab.offsetTop,
-        size: activeTab.offsetHeight
-      });
-    }
+    const isHorizontal = orientation === 'horizontal';
+    const nextPosition = isHorizontal ? activeTab.offsetLeft : activeTab.offsetTop;
+    const nextSize = isHorizontal ? activeTab.offsetWidth : activeTab.offsetHeight;
+
+    setIndicatorStyle(prev =>
+      prev.position === nextPosition && prev.size === nextSize ? prev : { position: nextPosition, size: nextSize }
+    );
   }
 
   // Indicator measurement is intentionally tied to active value and direction changes.
   useEffect(() => {
     updateIndicatorStyle();
   }, [value, dir]);
+
+  // Follow changes that do not go through props: uncontrolled selection, added or removed tabs, and size changes.
+  // 跟随不经过 props 的变化：非受控模式下的切换、标签的增减以及尺寸变化。
+  useEffect(() => {
+    const tabsList = tabsListRef.current;
+
+    if (!enableIndicator || !tabsList) return undefined;
+
+    const resizeObserver = new ResizeObserver(updateIndicatorStyle);
+
+    function observeSizes() {
+      resizeObserver.disconnect();
+      tabsList?.querySelectorAll('[role="tab"]').forEach(tab => resizeObserver.observe(tab));
+    }
+
+    const mutationObserver = new MutationObserver(records => {
+      if (records.some(record => record.type === 'childList')) observeSizes();
+
+      updateIndicatorStyle();
+    });
+
+    updateIndicatorStyle();
+    observeSizes();
+    mutationObserver.observe(tabsList, {
+      attributeFilter: ['data-state'],
+      childList: true,
+      subtree: true
+    });
+
+    return () => {
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, [enableIndicator, orientation]);
+
   return (
     <List
       className={mergedCls}
+      data-slot="tabs-list"
+      data-variant={type}
       dir={dir}
       {...rest}
       ref={mergedRef}
@@ -63,6 +107,7 @@ const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, re
       {enableIndicator ? (
         <div
           className={mergedRootCls}
+          data-slot="tabs-indicator-root"
           style={
             {
               '--skyroc-tabs-indicator-position': `${indicatorStyle.position}px`,
@@ -70,7 +115,10 @@ const TabsList = forwardRef<ComponentRef<typeof List>, TabsListProps>((props, re
             } as CSSProperties
           }
         >
-          <div className={mergedIndicatorCls} />
+          <div
+            className={mergedIndicatorCls}
+            data-slot="tabs-indicator"
+          />
         </div>
       ) : null}
     </List>

@@ -67,9 +67,9 @@ export interface TabsRootProps extends StyledComponentProps<_TabsRootProps> {
 export interface TabsListProps extends StyledComponentProps<_TabsListProps>, Pick<_TabsRootProps, 'value'> {
   /** Class names for customizing the indicator and its container. */
   classNames?: Pick<TabsUi, 'indicator' | 'indicatorRoot'>;
-  /** Whether to display an animated indicator under the active tab. Defaults to false. */
+  /** Whether to display an animated indicator under the active tab. Defaults to true. */
   enableIndicator?: boolean;
-  /** The direction of the tabs layout (horizontal or vertical). */
+  /** The direction of the tabs layout (horizontal or vertical). Defaults to horizontal. */
   orientation?: ThemeOrientation;
   /** The shape of the tabs list. */
   shape?: TabsShape;
@@ -159,14 +159,14 @@ export interface TabsProps<T extends TabsOptionData = TabsOptionData>
   /** Class names for customizing different slots of the tabs component. */
   classNames?: TabsUi;
   /** Props for the tabs content component. */
-  contentProps?: TabsContentProps;
+  contentProps?: Partial<TabsContentProps>;
   /** Whether to disable the tabs component. */
   disabled?: boolean;
   /** Whether to display an animated indicator under the active tab. */
   enableIndicator?: boolean;
   /**
-   * Whether to force mount all tab content even when inactive. Useful for preserving component state across tab
-   * switches.
+   * Whether to force mount all tab content even when inactive. Inactive panels stay in the DOM but are hidden. Useful
+   * for preserving component state across tab switches.
    */
   forceMountContent?: true;
   /** Array of tab items to render. Each item should have a unique `value` property. */
