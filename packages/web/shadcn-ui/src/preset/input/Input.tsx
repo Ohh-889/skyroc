@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import InputUI from '../../components/input/InputUI';
 import type { InputProps } from '../../components/input/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
+const Input = (props: InputProps) => {
   const config = useComponentConfig('input');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <InputUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <InputUI {...mergedProps} />;
+};
 
 Input.displayName = 'Input';
 

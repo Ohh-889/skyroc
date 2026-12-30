@@ -3,12 +3,12 @@
 import { cn } from '@skyroc/utils';
 import { X } from 'lucide-react';
 import { useComposedRefs } from 'radix-ui/internal';
-import { forwardRef, useRef } from 'react';
+import { useRef } from 'react';
 import { inputVariants } from './input-variants';
 import type { InputProps } from './types';
 
-const InputUI = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
-  const { className, classNames, clearable, disabled, leading, readOnly, size, trailing, ...rest } = props;
+const InputUI = (props: InputProps) => {
+  const { className, classNames, clearable, disabled, leading, readOnly, ref, size, trailing, ...rest } = props;
 
   const { clearable: clearableCls, control, root } = inputVariants({ size });
 
@@ -73,7 +73,7 @@ const InputUI = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
       {trailing}
     </div>
   );
-});
+};
 
 InputUI.displayName = 'InputUI';
 
