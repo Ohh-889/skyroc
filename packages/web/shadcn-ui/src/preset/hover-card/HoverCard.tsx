@@ -1,12 +1,11 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import HoverCardUI from '../../components/hover-card/HoverCardUI';
 import type { HoverCardProps } from '../../components/hover-card/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const HoverCard = forwardRef<ComponentRef<typeof HoverCardUI>, HoverCardProps>((props, ref) => {
+const HoverCard = (props: HoverCardProps & RefAttributes<ComponentRef<typeof HoverCardUI>>) => {
   const config = useComponentConfig('hoverCard');
 
   const mergedProps = {
@@ -14,13 +13,8 @@ const HoverCard = forwardRef<ComponentRef<typeof HoverCardUI>, HoverCardProps>((
     ...props
   };
 
-  return (
-    <HoverCardUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <HoverCardUI {...mergedProps} />;
+};
 
 HoverCard.displayName = 'HoverCard';
 
