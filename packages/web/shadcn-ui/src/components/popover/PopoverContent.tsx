@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content } from 'radix-ui/popover';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { popoverVariants } from './popover-variants';
 import type { PopoverContentProps } from './types';
 
-const PopoverContent = forwardRef<ComponentRef<typeof Content>, PopoverContentProps>((props, ref) => {
-  const { avoidCollisions = true, className, sideOffset = 5, size, ...rest } = props;
+const PopoverContent = (props: PopoverContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { avoidCollisions = true, className, ref, sideOffset = 5, size, ...rest } = props;
 
   const { content } = popoverVariants({ size });
 
@@ -22,7 +21,7 @@ const PopoverContent = forwardRef<ComponentRef<typeof Content>, PopoverContentPr
       ref={ref}
     />
   );
-});
+};
 
 PopoverContent.displayName = 'PopoverContent';
 

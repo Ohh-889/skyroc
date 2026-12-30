@@ -1,13 +1,12 @@
 'use client';
 
 import type { Content } from 'radix-ui/popover';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import PopoverUI from '../../components/popover/PopoverUI';
 import type { PopoverProps } from '../../components/popover/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Popover = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props, ref) => {
+const Popover = (props: PopoverProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const config = useComponentConfig('popover');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Popover = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props, r
     ...props
   };
 
-  return (
-    <PopoverUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <PopoverUI {...mergedProps} />;
+};
 
 Popover.displayName = 'Popover';
 

@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Title } from 'radix-ui/popover';
-import { forwardRef } from 'react';
 import { popoverVariants } from './popover-variants';
 import type { PopoverTitleProps } from './types';
 
-const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const PopoverTitle = (props: PopoverTitleProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { title } = popoverVariants({ size });
 
@@ -19,7 +18,7 @@ const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>((props, r
       ref={ref}
     />
   );
-});
+};
 
 PopoverTitle.displayName = 'PopoverTitle';
 

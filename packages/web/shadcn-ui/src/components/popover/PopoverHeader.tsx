@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { popoverVariants } from './popover-variants';
 import type { PopoverHeaderProps } from './types';
 
-const PopoverHeader = forwardRef<HTMLDivElement, PopoverHeaderProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const PopoverHeader = (props: PopoverHeaderProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { header } = popoverVariants({ size });
 
@@ -18,7 +17,7 @@ const PopoverHeader = forwardRef<HTMLDivElement, PopoverHeaderProps>((props, ref
       ref={ref}
     />
   );
-});
+};
 
 PopoverHeader.displayName = 'PopoverHeader';
 

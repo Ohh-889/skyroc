@@ -2,8 +2,7 @@
 
 import type { Content } from 'radix-ui/popover';
 import { Close, Portal, Root, Trigger } from 'radix-ui/popover';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import PopoverAnchor from './PopoverAnchor';
 import PopoverArrow from './PopoverArrow';
 import PopoverContent from './PopoverContent';
@@ -12,7 +11,7 @@ import PopoverHeader from './PopoverHeader';
 import PopoverTitle from './PopoverTitle';
 import type { PopoverProps } from './types';
 
-const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props, ref) => {
+const PopoverUI = (props: PopoverProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const {
     anchorProps,
     arrowHeight,
@@ -34,6 +33,7 @@ const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props,
     modal,
     onOpenChange,
     open,
+    ref,
     showArrow,
     size,
     title,
@@ -121,7 +121,7 @@ const PopoverUI = forwardRef<ComponentRef<typeof Content>, PopoverProps>((props,
       )}
     </Root>
   );
-});
+};
 
 PopoverUI.displayName = 'PopoverUI';
 

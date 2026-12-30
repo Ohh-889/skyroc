@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Description } from 'radix-ui/popover';
-import { forwardRef } from 'react';
 import { popoverVariants } from './popover-variants';
 import type { PopoverDescriptionProps } from './types';
 
-const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const PopoverDescription = (props: PopoverDescriptionProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { description } = popoverVariants({ size });
 
@@ -19,7 +18,7 @@ const PopoverDescription = forwardRef<HTMLParagraphElement, PopoverDescriptionPr
       ref={ref}
     />
   );
-});
+};
 
 PopoverDescription.displayName = 'PopoverDescription';
 
