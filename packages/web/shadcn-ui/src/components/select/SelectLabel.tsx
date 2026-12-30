@@ -1,5 +1,5 @@
-import { Label } from '@radix-ui/react-select';
 import { cn } from '@skyroc/utils';
+import { Label } from 'radix-ui/select';
 import { selectVariants } from './select-variants';
 import type { SelectLabelProps } from './types';
 

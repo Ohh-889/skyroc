@@ -6,7 +6,7 @@ import type {
   SelectSeparatorProps as _SelectSeparatorProps,
   SelectTriggerProps as _SelectTriggerProps,
   SelectValueProps as _SelectValueProps
-} from '@radix-ui/react-select';
+} from 'radix-ui/select';
 import type { ReactNode } from 'react';
 import type { ClassValue, SlotProps, StyledComponentProps, ThemeSize } from '../../types/shared';
 import type { SelectSlots } from './select-variants';
@@ -155,11 +155,20 @@ export interface SelectOptionProps extends Pick<SelectItemProps, 'indicatorIcon'
  *   ```;
  */
 export interface SelectProps
-  extends StyledComponentProps<Omit<_SelectProps, 'children'>>, Pick<SelectItemProps, 'indicatorIcon'> {
+  extends
+    StyledComponentProps<Omit<_SelectProps, 'children'>>,
+    Pick<SelectItemProps, 'indicatorIcon'>,
+    Pick<_SelectTriggerProps, 'aria-describedby' | 'aria-invalid'> {
   /** Class names for customizing different parts of the select component. */
   classNames?: SelectClassNames;
   /** Props for customizing the content/dropdown panel. */
   contentProps?: Omit<SelectContentProps, 'children'>;
+  /**
+   * Id of the trigger, so that a `<label>` can be linked to it. `FormField` sets it automatically.
+   *
+   * 触发器的 id，用于关联 `<label>`。`FormField` 会自动设置。
+   */
+  id?: string;
   /** Array of options to display in the dropdown. Can include individual items, groups, and separators. */
   items: SelectOptionData[];
   /** Size variant for the select component (affects spacing and typography). */

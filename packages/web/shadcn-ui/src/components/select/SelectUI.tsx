@@ -1,17 +1,40 @@
 'use client';
 
-import { Root } from '@radix-ui/react-select';
+import { composeEventHandlers } from 'radix-ui/internal';
+import { Root } from 'radix-ui/select';
 import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import SelectContent from './SelectContent';
 import SelectOption from './SelectOption';
 import SelectTrigger from './SelectTrigger';
 import type { SelectProps } from './types';
 
 const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((props, ref) => {
-  const { classNames, contentProps, indicatorIcon, items, size, triggerProps, ...rest } = props;
+  const {
+    'aria-describedby': ariaDescribedby,
+    'aria-invalid': ariaInvalid,
+    classNames,
+    contentProps,
+    id,
+    indicatorIcon,
+    items,
+    size,
+    triggerProps,
+    ...rest
+  } = props;
   const { classNames: contentClassNames, size: contentSize, ...restContentProps } = contentProps ?? {};
   const { classNames: triggerClassNames, size: triggerSize, ...restTriggerProps } = triggerProps ?? {};
+
+  // Radix 关闭菜单后会将焦点还给触发器，浏览器有时也会将鼠标选中后的回焦判为 :focus-visible。
+  const [pointerFocus, setPointerFocus] = useState(false);
+
+  function handlePointerClose() {
+    setPointerFocus(true);
+  }
+
+  function resetPointerFocus() {
+    setPointerFocus(false);
+  }
 
   return (
     <Root
@@ -19,14 +42,20 @@ const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((pr
       {...rest}
     >
       <SelectTrigger
+        aria-describedby={ariaDescribedby}
+        aria-invalid={ariaInvalid}
         classNames={{
           selectedValue: classNames?.selectedValue,
           trigger: classNames?.trigger,
           triggerIcon: classNames?.triggerIcon,
           ...triggerClassNames
         }}
+        id={id}
         size={triggerSize || size}
         {...restTriggerProps}
+        data-pointer-focus={pointerFocus ? '' : undefined}
+        onBlur={composeEventHandlers(triggerProps?.onBlur, resetPointerFocus)}
+        onKeyDown={composeEventHandlers(triggerProps?.onKeyDown, resetPointerFocus)}
       />
 
       <SelectContent
@@ -40,6 +69,9 @@ const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((pr
         ref={ref}
         size={contentSize || size}
         {...restContentProps}
+        onKeyDownCapture={composeEventHandlers(contentProps?.onKeyDownCapture, resetPointerFocus)}
+        onPointerDownOutside={composeEventHandlers(contentProps?.onPointerDownOutside, handlePointerClose)}
+        onPointerUpCapture={composeEventHandlers(contentProps?.onPointerUpCapture, handlePointerClose)}
       >
         {items.map((item, index) => (
           <SelectOption

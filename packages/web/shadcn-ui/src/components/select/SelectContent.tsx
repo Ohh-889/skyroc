@@ -1,6 +1,6 @@
-import { Content, Portal, ScrollDownButton, ScrollUpButton, Viewport } from '@radix-ui/react-select';
 import { cn } from '@skyroc/utils';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Content, Portal, ScrollDownButton, ScrollUpButton, Viewport } from 'radix-ui/select';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { selectVariants } from './select-variants';
@@ -11,7 +11,7 @@ const SelectContent = forwardRef<ComponentRef<typeof Content>, SelectContentProp
     children,
     className,
     classNames,
-    position = 'popper',
+    position = 'item-aligned',
     scrollDownButton,
     scrollUpButton,
     size,

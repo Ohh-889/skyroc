@@ -1,5 +1,5 @@
-import { Separator } from '@radix-ui/react-select';
 import { cn } from '@skyroc/utils';
+import { Separator } from 'radix-ui/select';
 import { selectVariants } from './select-variants';
 import type { SelectSeparatorProps } from './types';
 

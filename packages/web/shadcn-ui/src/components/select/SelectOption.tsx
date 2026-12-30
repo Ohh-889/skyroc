@@ -1,5 +1,5 @@
-import { Group } from '@radix-ui/react-select';
 import { cn } from '@skyroc/utils';
+import { Group } from 'radix-ui/select';
 import SelectItem from './SelectItem';
 import SelectLabel from './SelectLabel';
 import SelectSeparator from './SelectSeparator';
@@ -20,15 +20,16 @@ const SelectOption = (props: SelectOptionProps) => {
   }
 
   if (isGroup(item)) {
-    const { children, label, ...rest } = item;
+    const { children, className, label, ...rest } = item;
     return (
       <Group
         className={cn(classNames?.group)}
         data-slot="select-group"
       >
         <SelectLabel
+          size={size}
           {...rest}
-          className={classNames?.groupLabel}
+          className={className || classNames?.groupLabel}
         >
           {label}
         </SelectLabel>

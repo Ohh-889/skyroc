@@ -1,6 +1,6 @@
-import { Item, ItemIndicator, ItemText } from '@radix-ui/react-select';
 import { cn } from '@skyroc/utils';
 import { Check } from 'lucide-react';
+import { Item, ItemIndicator, ItemText } from 'radix-ui/select';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { selectVariants } from './select-variants';
@@ -25,12 +25,16 @@ const SelectItem = forwardRef<ComponentRef<typeof Item>, SelectItemProps>((props
       ref={ref}
     >
       {leading}
-      <ItemText
+
+      {/* Radix ignores className on ItemText, so style a wrapper instead. */}
+      {/* Radix 会忽略 ItemText 的 className，因此样式加在外层。 */}
+      <span
         className={mergedCls.itemTextCls}
         data-slot="select-item-text"
       >
-        {children}
-      </ItemText>
+        <ItemText>{children}</ItemText>
+      </span>
+
       {trailing}
 
       <ItemIndicator

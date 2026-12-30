@@ -3,7 +3,7 @@ import type { VariantProps } from 'tailwind-variants';
 
 export const selectVariants = tv({
   defaultVariants: {
-    position: 'popper',
+    position: 'item-aligned',
     size: 'md'
   },
   slots: {
@@ -20,7 +20,7 @@ export const selectVariants = tv({
       `focus:bg-accent focus:text-accent-foreground `,
       `data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed`
     ],
-    itemIndicator: `ml-auto shrink-0 text-muted-foreground`,
+    itemIndicator: `ms-auto shrink-0 text-muted-foreground`,
     itemText: '',
     scrollDownButton: `flex items-center justify-center cursor-default`,
     scrollUpButton: `flex items-center justify-center cursor-default`,
@@ -28,8 +28,7 @@ export const selectVariants = tv({
     separator: `-mx-1 my-1 h-px bg-muted`,
     trigger: [
       `flex items-center justify-between w-full rounded-md border border-input bg-background [&_span]:truncate`,
-      `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary`,
-      `focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-background focus:ring-primary`,
+      `outline-none not-data-pointer-focus:focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:ring-primary`,
       `disabled:cursor-not-allowed disabled:opacity-50 disabled:cursor-not-allowed`,
       `placeholder:text-muted-foreground data-[placeholder]:text-muted-foreground`
     ],
