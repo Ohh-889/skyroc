@@ -23,11 +23,12 @@ The card stays open while the pointer is on the trigger or on the card itself.
 
 ### Position
 
-The card appears below the trigger, centered. Set `side` and `align` in `contentProps` to change it. When there is not enough room, the card moves to the opposite side.
+The card appears below the trigger, centered. Use `side` to change the side, and `align` in `contentProps` to change the alignment. When there is not enough room, the card moves to the opposite side.
 
 ```tsx
 <HoverCard
-  contentProps={{ align: 'start', side: 'right' }}
+  contentProps={{ align: 'start' }}
+  side="right"
   trigger={<Button variant="link">@skyroc</Button>}
 >
   Profile details
@@ -121,21 +122,22 @@ To control the structure yourself, combine the parts. `size` is not shared throu
 
 ### HoverCard
 
-| Prop           | Type                                            | Default | Description                                                     |
-| -------------- | ----------------------------------------------- | ------- | --------------------------------------------------------------- |
-| `trigger`      | `ReactNode`                                     | -       | Element that opens the card; must be a single React element     |
-| `children`     | `ReactNode`                                     | -       | Card content                                                    |
-| `showArrow`    | `boolean`                                       | `false` | Show an arrow pointing to the trigger                           |
-| `size`         | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Width, padding, text and arrow size                             |
-| `openDelay`    | `number`                                        | `700`   | Delay before opening, in milliseconds                           |
-| `closeDelay`   | `number`                                        | `300`   | Delay before closing, in milliseconds                           |
-| `open`         | `boolean`                                       | -       | Open state, controlled                                          |
-| `defaultOpen`  | `boolean`                                       | `false` | Initial open state, uncontrolled                                |
-| `onOpenChange` | `(open: boolean) => void`                       | -       | Called when the open state changes                              |
-| `className`    | `ClassValue`                                    | -       | Card class; replaces `classNames.content` when both are set     |
-| `classNames`   | `HoverCardClassNames`                           | -       | Class for each slot                                             |
-| `contentProps` | `HoverCardContentProps`                         | -       | Props passed to `HoverCardContent`, such as `side` and `align`  |
-| `arrowProps`   | `HoverCardArrowProps`                           | -       | Props passed to the arrow; only used when `showArrow` is `true` |
+| Prop           | Type                                            | Default    | Description                                                                         |
+| -------------- | ----------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| `trigger`      | `ReactNode`                                     | -          | Element that opens the card; must be a single React element                         |
+| `children`     | `ReactNode`                                     | -          | Card content                                                                        |
+| `side`         | `'top' \| 'right' \| 'bottom' \| 'left'`        | `'bottom'` | Side of the trigger on which the card appears; `contentProps.side` takes precedence |
+| `showArrow`    | `boolean`                                       | `false`    | Show an arrow pointing to the trigger                                               |
+| `size`         | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`     | Width, padding, text and arrow size                                                 |
+| `openDelay`    | `number`                                        | `700`      | Delay before opening, in milliseconds                                               |
+| `closeDelay`   | `number`                                        | `300`      | Delay before closing, in milliseconds                                               |
+| `open`         | `boolean`                                       | -          | Open state, controlled                                                              |
+| `defaultOpen`  | `boolean`                                       | `false`    | Initial open state, uncontrolled                                                    |
+| `onOpenChange` | `(open: boolean) => void`                       | -          | Called when the open state changes                                                  |
+| `className`    | `ClassValue`                                    | -          | Card class; replaces `classNames.content` when both are set                         |
+| `classNames`   | `HoverCardClassNames`                           | -          | Class for each slot                                                                 |
+| `contentProps` | `HoverCardContentProps`                         | -          | Props passed to `HoverCardContent`, such as `align` and `sideOffset`                |
+| `arrowProps`   | `HoverCardArrowProps`                           | -          | Props passed to the arrow; only used when `showArrow` is `true`                     |
 
 `ref` points to the card element.
 

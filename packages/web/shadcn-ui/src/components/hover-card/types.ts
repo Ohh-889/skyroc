@@ -3,7 +3,7 @@ import type {
   HoverCardContentProps as _HoverCardContentProps,
   HoverCardProps as _HoverCardProps
 } from 'radix-ui/hover-card';
-import type { ClassValue, StyledComponentProps } from '../../types/shared';
+import type { ClassValue, StyledComponentProps, ThemeSide } from '../../types/shared';
 import type { HoverCardSlots } from './hover-card-variants';
 
 /**
@@ -20,7 +20,7 @@ export type HoverCardClassNames = Partial<Record<HoverCardSlots, ClassValue>>;
  *   <HoverCard
  *     trigger={<span>Hover me</span>}
  *     showArrow
- *     contentProps={{ side: 'right' }}
+ *     side="right"
  *   >
  *     <p>This content appears on hover</p>
  *   </HoverCard>;
@@ -38,6 +38,12 @@ export type HoverCardProps = StyledComponentProps<_HoverCardProps> & {
   contentProps?: Omit<HoverCardContentProps, 'children' | 'className'>;
   /** Whether to display the arrow indicator pointing to the trigger element. Defaults to false. */
   showArrow?: boolean;
+  /**
+   * The side of the trigger on which the card appears. Defaults to 'bottom'. `contentProps.side` takes precedence.
+   *
+   * 卡片出现在触发元素的哪一侧，默认为 'bottom'。`contentProps.side` 的优先级更高。
+   */
+  side?: ThemeSide;
   /** Element that triggers the hover card to appear. Can be any React element or component. */
   trigger?: React.ReactNode;
 };

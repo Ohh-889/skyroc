@@ -23,11 +23,12 @@ const Demo = () => (
 
 ### 位置
 
-默认在触发元素下方居中显示，可通过 `contentProps` 的 `side` 和 `align` 修改。空间不足时会移到相反的一侧。
+默认在触发元素下方居中显示，可通过 `side` 修改方向，通过 `contentProps` 的 `align` 修改对齐方式。空间不足时会移到相反的一侧。
 
 ```tsx
 <HoverCard
-  contentProps={{ align: 'start', side: 'right' }}
+  contentProps={{ align: 'start' }}
+  side="right"
   trigger={<Button variant="link">@skyroc</Button>}
 >
   资料详情
@@ -121,21 +122,22 @@ const [open, setOpen] = useState(false);
 
 ### HoverCard
 
-| 属性           | 类型                                            | 默认值  | 说明                                                   |
-| -------------- | ----------------------------------------------- | ------- | ------------------------------------------------------ |
-| `trigger`      | `ReactNode`                                     | -       | 打开卡片的元素，须为单个 React 元素                    |
-| `children`     | `ReactNode`                                     | -       | 卡片内容                                               |
-| `showArrow`    | `boolean`                                       | `false` | 是否显示指向触发元素的箭头                             |
-| `size`         | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | 宽度、内边距、字号和箭头大小                           |
-| `openDelay`    | `number`                                        | `700`   | 打开前的延迟，单位毫秒                                 |
-| `closeDelay`   | `number`                                        | `300`   | 关闭前的延迟，单位毫秒                                 |
-| `open`         | `boolean`                                       | -       | 打开状态（受控）                                       |
-| `defaultOpen`  | `boolean`                                       | `false` | 初始打开状态（非受控）                                 |
-| `onOpenChange` | `(open: boolean) => void`                       | -       | 打开状态变化时触发                                     |
-| `className`    | `ClassValue`                                    | -       | 卡片 class，与 `classNames.content` 同时设置时取代后者 |
-| `classNames`   | `HoverCardClassNames`                           | -       | 各插槽的 class                                         |
-| `contentProps` | `HoverCardContentProps`                         | -       | 传给 `HoverCardContent` 的属性，如 `side`、`align`     |
-| `arrowProps`   | `HoverCardArrowProps`                           | -       | 传给箭头的属性，仅在 `showArrow` 为 `true` 时使用      |
+| 属性           | 类型                                            | 默认值     | 说明                                                       |
+| -------------- | ----------------------------------------------- | ---------- | ---------------------------------------------------------- |
+| `trigger`      | `ReactNode`                                     | -          | 打开卡片的元素，须为单个 React 元素                        |
+| `children`     | `ReactNode`                                     | -          | 卡片内容                                                   |
+| `side`         | `'top' \| 'right' \| 'bottom' \| 'left'`        | `'bottom'` | 卡片出现在触发元素的哪一侧，`contentProps.side` 优先级更高 |
+| `showArrow`    | `boolean`                                       | `false`    | 是否显示指向触发元素的箭头                                 |
+| `size`         | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`     | 宽度、内边距、字号和箭头大小                               |
+| `openDelay`    | `number`                                        | `700`      | 打开前的延迟，单位毫秒                                     |
+| `closeDelay`   | `number`                                        | `300`      | 关闭前的延迟，单位毫秒                                     |
+| `open`         | `boolean`                                       | -          | 打开状态（受控）                                           |
+| `defaultOpen`  | `boolean`                                       | `false`    | 初始打开状态（非受控）                                     |
+| `onOpenChange` | `(open: boolean) => void`                       | -          | 打开状态变化时触发                                         |
+| `className`    | `ClassValue`                                    | -          | 卡片 class，与 `classNames.content` 同时设置时取代后者     |
+| `classNames`   | `HoverCardClassNames`                           | -          | 各插槽的 class                                             |
+| `contentProps` | `HoverCardContentProps`                         | -          | 传给 `HoverCardContent` 的属性，如 `align`、`sideOffset`   |
+| `arrowProps`   | `HoverCardArrowProps`                           | -          | 传给箭头的属性，仅在 `showArrow` 为 `true` 时使用          |
 
 `ref` 指向卡片元素。
 
