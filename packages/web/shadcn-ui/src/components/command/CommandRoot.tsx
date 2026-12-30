@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { CommandRoot as _CommandRoot } from 'cmdk';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { commandVariants } from './command-variants';
 import type { CommandRootProps } from './types';
 
-const CommandRoot = forwardRef<ComponentRef<typeof _CommandRoot>, CommandRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const CommandRoot = (props: CommandRootProps & RefAttributes<ComponentRef<typeof _CommandRoot>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = commandVariants({ size });
 
@@ -19,7 +18,7 @@ const CommandRoot = forwardRef<ComponentRef<typeof _CommandRoot>, CommandRootPro
       {...rest}
     />
   );
-});
+};
 
 CommandRoot.displayName = 'CommandRoot';
 

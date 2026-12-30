@@ -1,7 +1,6 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import CommandEmpty from './CommandEmpty';
 import CommandInput from './CommandInput';
 import CommandList from './CommandList';
@@ -9,8 +8,8 @@ import CommandOption from './CommandOption';
 import CommandRoot from './CommandRoot';
 import type { CommandProps } from './types';
 
-const CommandUI = forwardRef<ComponentRef<typeof CommandRoot>, CommandProps>((props, ref) => {
-  const { className, classNames, empty = 'No results.', inputProps, items, size, ...rest } = props;
+const CommandUI = (props: CommandProps & RefAttributes<ComponentRef<typeof CommandRoot>>) => {
+  const { className, classNames, empty = 'No results.', inputProps, items, ref, size, ...rest } = props;
 
   return (
     <CommandRoot
@@ -47,7 +46,7 @@ const CommandUI = forwardRef<ComponentRef<typeof CommandRoot>, CommandProps>((pr
       </CommandList>
     </CommandRoot>
   );
-});
+};
 
 CommandUI.displayName = 'CommandUI';
 
