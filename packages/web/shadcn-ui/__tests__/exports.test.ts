@@ -11,6 +11,11 @@ describe('public exports', () => {
     expect(WebUi.Dialog).toBeDefined();
     expect(WebUi.DropdownMenu).toBeDefined();
     expect(WebUi.Drawer).toBeDefined();
+    expect(WebUi.ButtonGroup).toBeDefined();
+    expect(WebUi.FormDescription).toBeDefined();
+    expect(WebUi.FormItem).toBeDefined();
+    expect(WebUi.FormLabel).toBeDefined();
+    expect(WebUi.FormMessage).toBeDefined();
     expect(WebUi.NumberInput).toBeDefined();
     expect(WebUi.Pagination).toBeDefined();
     expect(WebUi.Select).toBeDefined();
