@@ -1,14 +1,13 @@
 'use client';
 
 import type { Root } from 'radix-ui/tabs';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import SegmentList from '../tabs/TabsList';
 import SegmentRoot from '../tabs/TabsRoot';
 import SegmentTrigger from '../tabs/TabsTrigger';
 import type { SegmentOptionData, SegmentProps } from './types';
 
-const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOptionData>>((props, ref) => {
+const Segment = (props: SegmentProps<SegmentOptionData> & RefAttributes<ComponentRef<typeof Root>>) => {
   const {
     className,
     classNames,
@@ -19,6 +18,7 @@ const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOption
     listProps,
     loop,
     orientation = 'horizontal',
+    ref,
     shape = 'square',
     size,
     triggerProps,
@@ -74,7 +74,7 @@ const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOption
       </SegmentList>
     </SegmentRoot>
   );
-});
+};
 
 Segment.displayName = 'SegmentUI';
 

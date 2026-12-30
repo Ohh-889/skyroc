@@ -1,13 +1,12 @@
 'use client';
 
 import type { Root } from 'radix-ui/tabs';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import SegmentUI from '../../components/segment/SegmentUI';
 import type { SegmentOptionData, SegmentProps } from '../../components/segment/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOptionData>>((props, ref) => {
+const Segment = (props: SegmentProps<SegmentOptionData> & RefAttributes<ComponentRef<typeof Root>>) => {
   const config = useComponentConfig('segment');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOption
     ...props
   };
 
-  return (
-    <SegmentUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <SegmentUI {...mergedProps} />;
+};
 
 Segment.displayName = 'Segment';
 
