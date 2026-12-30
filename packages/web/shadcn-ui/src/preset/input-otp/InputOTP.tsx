@@ -1,12 +1,11 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import InputOTPUI from '../../components/input-otp/InputOTPUI';
 import type { InputOTPProps } from '../../components/input-otp/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const InputOTP = forwardRef<ComponentRef<typeof InputOTPUI>, InputOTPProps>((props, ref) => {
+const InputOTP = (props: InputOTPProps & RefAttributes<ComponentRef<typeof InputOTPUI>>) => {
   const config = useComponentConfig('inputOtp');
 
   const mergedProps = {
@@ -14,13 +13,8 @@ const InputOTP = forwardRef<ComponentRef<typeof InputOTPUI>, InputOTPProps>((pro
     ...props
   };
 
-  return (
-    <InputOTPUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <InputOTPUI {...mergedProps} />;
+};
 
 InputOTP.displayName = 'InputOTP';
 

@@ -1,14 +1,14 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { Fragment, forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { Fragment } from 'react';
 import InputOTPGroup from './InputOTPGroup';
 import InputOtpRoot from './InputOtpRoot';
 import InputOTPSeparator from './InputOTPSeparator';
 import InputOTPSlot from './InputOTPSlot';
 import type { InputOTPProps } from './types';
 
-const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>((props, ref) => {
+const InputOTPUI = (props: InputOTPProps & RefAttributes<ComponentRef<typeof InputOtpRoot>>) => {
   const {
     className,
     classNames,
@@ -16,6 +16,7 @@ const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>(
     inputCount = 6,
     mask,
     placeholder,
+    ref,
     separator,
     separatorProps,
     size,
@@ -68,7 +69,7 @@ const InputOTPUI = forwardRef<ComponentRef<typeof InputOtpRoot>, InputOTPProps>(
       </InputOTPGroup>
     </InputOtpRoot>
   );
-});
+};
 
 InputOTPUI.displayName = 'InputOTPUI';
 

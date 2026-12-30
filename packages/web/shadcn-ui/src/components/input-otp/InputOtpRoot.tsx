@@ -3,12 +3,12 @@
 import { cn } from '@skyroc/utils';
 import type { RenderProps } from 'input-otp';
 import { OTPInput, OTPInputContext } from 'input-otp';
-import { type ComponentRef, forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { inputOTPVariants } from './input-otp-variants';
 import type { InputOTPRootProps } from './types';
 
-const InputOtpRoot = forwardRef<ComponentRef<typeof OTPInput>, InputOTPRootProps>((props, ref) => {
-  const { children, className, containerClassName, render, size: _, ...rest } = props;
+const InputOtpRoot = (props: InputOTPRootProps & RefAttributes<ComponentRef<typeof OTPInput>>) => {
+  const { children, className, containerClassName, ref, render, size: _, ...rest } = props;
 
   const { root } = inputOTPVariants();
 
@@ -38,7 +38,7 @@ const InputOtpRoot = forwardRef<ComponentRef<typeof OTPInput>, InputOTPRootProps
   }
 
   return <OTPInput {...sharedProps}>{children}</OTPInput>;
-});
+};
 
 InputOtpRoot.displayName = 'InputOtpRoot';
 
