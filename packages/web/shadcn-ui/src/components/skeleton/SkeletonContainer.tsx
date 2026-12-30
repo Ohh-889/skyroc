@@ -4,6 +4,7 @@ import { cn } from '@skyroc/utils';
 import React, {
   type CSSProperties,
   Children,
+  Fragment,
   type ReactElement,
   type ReactNode,
   cloneElement,
@@ -204,6 +205,34 @@ function extractStyles(props: Record<string, any>): CSSProperties {
   return styles;
 }
 
+// Custom color and radius shared by every generated placeholder
+// 所有占位块共用的自定义颜色和圆角
+function getCustomStyles(skeletonColor?: string, skeletonRadius?: string): CSSProperties {
+  const style: CSSProperties = {};
+  if (skeletonColor) style.backgroundColor = skeletonColor;
+  if (skeletonRadius) style.borderRadius = skeletonRadius;
+
+  return style;
+}
+
+// Keep nodes as they are, marked so that the loading styles skip them
+// 保持节点原样，并添加标记让加载样式跳过它们
+function excludeChildren(children: ReactNode): ReactNode {
+  return Children.map(children, child => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) {
+      return child;
+    }
+
+    // Fragments cannot carry attributes, so mark their children instead
+    // Fragment 不能携带属性，改为标记其子节点
+    if (child.type === Fragment) {
+      return excludeChildren(child.props.children);
+    }
+
+    return cloneElement(child as ReactElement<any>, { 'data-skeleton-exclude': true });
+  });
+}
+
 // Estimate text width based on content length (rough calculation)
 function estimateTextWidth(text: string): string {
   const length = text.length;
@@ -222,9 +251,7 @@ function createTextSkeleton(
   extraClassName?: string,
   textContent?: string
 ): ReactElement {
-  const style: CSSProperties = {};
-  if (skeletonColor) style.backgroundColor = skeletonColor;
-  if (skeletonRadius) style.borderRadius = skeletonRadius;
+  const style = getCustomStyles(skeletonColor, skeletonRadius);
 
   // If we have text content, estimate width based on it
   if (textContent) {
@@ -250,11 +277,9 @@ function createMediaSkeleton(
 ): ReactElement {
   const extractedStyles = extractStyles(props);
   const style: CSSProperties = {
-    ...extractedStyles
+    ...extractedStyles,
+    ...getCustomStyles(skeletonColor, skeletonRadius)
   };
-
-  if (skeletonColor) style.backgroundColor = skeletonColor;
-  if (skeletonRadius) style.borderRadius = skeletonRadius;
 
   // For images, try to preserve aspect ratio
   const { className = '', height, width } = props;
@@ -284,10 +309,12 @@ interface SkeletonizeOptions {
 // Main function to convert children to skeleton
 function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): ReactNode {
   const { animation, currentDepth = 0, depth, excludeKeys, skeletonColor, skeletonRadius } = options;
+  const customStyles = getCustomStyles(skeletonColor, skeletonRadius);
 
-  // Depth limit reached
+  // Depth limit reached: deeper content stays visible
+  // 达到层级上限：更深的内容保持可见
   if (currentDepth > depth) {
-    return children;
+    return excludeChildren(children);
   }
 
   return Children.map(children, (child, index) => {
@@ -311,9 +338,7 @@ function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): 
       // Check if should be excluded by key
       if (shouldExclude(element, excludeKeys)) {
         // Return element with exclude marker so CSS doesn't affect it
-        return cloneElement(element as ReactElement<any>, {
-          'data-skeleton-exclude': true
-        });
+        return excludeChildren(element);
       }
 
       // Check if it's a React component (not native HTML tag)
@@ -332,7 +357,10 @@ function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): 
             className={cn(skeletonItemVariants({ animation, type: 'interactive' }), props.className)}
             data-slot="skeleton-component"
             key={index}
-            style={textContent ? { width: estimateTextWidth(textContent) } : extractStyles(props)}
+            style={{
+              ...(textContent ? { width: estimateTextWidth(textContent) } : extractStyles(props)),
+              ...customStyles
+            }}
           />
         );
       }
@@ -357,7 +385,10 @@ function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): 
             className={cn(skeletonItemVariants({ animation, type: 'interactive' }), props.className)}
             data-slot="skeleton-interactive"
             key={index}
-            style={textContent ? { width: estimateTextWidth(textContent) } : extractStyles(props)}
+            style={{
+              ...(textContent ? { width: estimateTextWidth(textContent) } : extractStyles(props)),
+              ...customStyles
+            }}
           />
         );
       }
@@ -404,7 +435,7 @@ function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): 
               className={cn(skeletonItemVariants({ animation, type: 'media' }), props.className)}
               data-slot="skeleton-media"
               key={index}
-              style={extractStyles(props)}
+              style={{ ...extractStyles(props), ...customStyles }}
             />
           );
         }
@@ -435,7 +466,7 @@ function skeletonizeChildren(children: ReactNode, options: SkeletonizeOptions): 
           className={cn(skeletonItemVariants({ animation, type: 'media' }), props.className)}
           data-slot="skeleton-block"
           key={index}
-          style={extractStyles(props)}
+          style={{ ...extractStyles(props), ...customStyles }}
         />
       );
     }

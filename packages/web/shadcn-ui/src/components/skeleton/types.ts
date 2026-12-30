@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import type { StyledComponentProps } from '../../types/shared';
+import type { WithClassName } from '../../types/shared';
 
 /**
  * Props for the Skeleton component. A placeholder component that displays an animated loading skeleton while content is
@@ -21,12 +21,13 @@ import type { StyledComponentProps } from '../../types/shared';
  *   <Skeleton className="h-32 w-32 rounded-lg" />
  *   ```;
  */
-export interface SkeletonProps extends StyledComponentProps<ComponentPropsWithoutRef<'div'>> {
+export interface SkeletonProps extends Omit<ComponentPropsWithoutRef<'div'>, 'className'>, WithClassName {
   /**
-   * Whether to show skeleton loading state if true, the component will be skeletonized we will hide the content and
-   * show the skeleton loading state
+   * Whether to show the placeholder. When `false`, `children` is rendered instead, without a wrapper.
    *
-   * @default false
+   * 是否显示占位块。为 `false` 时直接渲染 `children`，不带外层元素。
+   *
+   * @default true
    */
   loading?: boolean;
 }
@@ -52,12 +53,13 @@ export type SkeletonAnimation = 'none' | 'pulse' | 'wave';
  *   </SkeletonContainer>
  *
  *   // With custom animation
+ *   // React components become a single block, so put the container inside them
+ *   // React 组件会整体变成一个色块，因此要把容器放在组件内部
+ *   <Card title="Title">
  *   <SkeletonContainer loading={isLoading} animation="wave">
- *   <Card>
- *   <CardTitle>Title</CardTitle>
- *   <CardContent>Content</CardContent>
- *   </Card>
+ *   <p>Content</p>
  *   </SkeletonContainer>
+ *   </Card>
  *
  *   // Exclude specific elements from skeletonization using key
  *   <SkeletonContainer loading={isLoading} excludeKeys={['action-btn']}>
@@ -80,7 +82,9 @@ export interface SkeletonContainerProps extends SkeletonProps {
   children: ReactNode;
 
   /**
-   * Depth level for recursive skeletonization Set to 0 to only skeletonize direct text content
+   * How many levels of nesting to skeletonize, where the direct children are level 0. Deeper content stays visible.
+   *
+   * 骨架化的嵌套层级，直接子元素为第 0 层。更深的内容保持可见。
    *
    * @default Infinity
    */
@@ -113,9 +117,17 @@ export interface SkeletonContainerProps extends SkeletonProps {
    */
   loading?: boolean;
 
-  /** Custom skeleton color */
+  /**
+   * Background color of every generated placeholder
+   *
+   * 所有自动生成的占位块的背景色
+   */
   skeletonColor?: string;
 
-  /** Custom border radius for skeleton blocks */
+  /**
+   * Border radius of every generated placeholder
+   *
+   * 所有自动生成的占位块的圆角
+   */
   skeletonRadius?: string;
 }

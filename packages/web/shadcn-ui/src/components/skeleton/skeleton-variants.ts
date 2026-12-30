@@ -10,15 +10,10 @@ export const skeletonContainerVariants = tv({
     loading: {
       true: [
         'pointer-events-none select-none',
-        // Hide all text colors (except excluded elements and their children)
-        '[&_*:not([data-skeleton-exclude]):not([data-skeleton-exclude]_*)]:!text-transparent',
         // Hide all border colors (except excluded elements)
         '[&_*:not([data-skeleton-exclude]):not([data-skeleton-exclude]_*)]:!border-transparent',
         // Hide all background colors except skeleton items and excluded elements
-        '[&_*:not([data-slot^="skeleton"]):not([data-skeleton-exclude]):not([data-skeleton-exclude]_*)]:!bg-transparent',
-        // Hide all fill/stroke colors for SVG (except in excluded elements)
-        '[&_svg:not([data-skeleton-exclude]_svg)]:!fill-transparent',
-        '[&_svg:not([data-skeleton-exclude]_svg)]:!stroke-transparent'
+        '[&_*:not([data-slot^="skeleton"]):not([data-skeleton-exclude]):not([data-skeleton-exclude]_*)]:!bg-transparent'
       ],
       false: ''
     }
