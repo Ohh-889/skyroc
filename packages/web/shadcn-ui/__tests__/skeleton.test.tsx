@@ -80,14 +80,13 @@ const NamelessWidget = (props: CustomWidgetProps) => {
 Object.defineProperty(NamelessWidget, 'name', { value: '' });
 
 describe('Skeleton', () => {
-  it('renders the base skeleton element and only shows children while loading', () => {
+  it('shows the placeholder by default and renders children once loaded', () => {
     const { rerender } = render(
       <Skeleton
         className="custom-skeleton"
         data-testid="skeleton"
-        loading
       >
-        Loading content
+        Loaded content
       </Skeleton>
     );
 
@@ -95,11 +94,19 @@ describe('Skeleton', () => {
 
     expect(skeleton).toHaveAttribute('data-slot', 'skeleton');
     expect(skeleton).toHaveClass('animate-pulse', 'rounded-md', 'custom-skeleton');
-    expect(skeleton).toHaveTextContent('Loading content');
+    expect(skeleton).toBeEmptyDOMElement();
 
-    rerender(<Skeleton data-testid="skeleton">Hidden content</Skeleton>);
+    rerender(
+      <Skeleton
+        data-testid="skeleton"
+        loading={false}
+      >
+        Loaded content
+      </Skeleton>
+    );
 
-    expect(screen.getByTestId('skeleton')).not.toHaveTextContent('Hidden content');
+    expect(screen.getByText('Loaded content')).toBeInTheDocument();
+    expect(screen.queryByTestId('skeleton')).not.toBeInTheDocument();
   });
 
   it('returns children directly when the container is not loading', () => {
@@ -176,6 +183,13 @@ describe('Skeleton', () => {
       width: '32px'
     });
     expect(document.querySelector('[data-slot="skeleton-component"].custom-widget')).toBeInTheDocument();
+
+    const customStyles = { backgroundColor: 'rgb(1, 2, 3)', borderRadius: '12px' };
+
+    expect(document.querySelector('[data-slot="skeleton-text"]')).toHaveStyle(customStyles);
+    expect(document.querySelector('[data-slot="skeleton-interactive"]')).toHaveStyle(customStyles);
+    expect(document.querySelector('[data-slot="skeleton-media"].empty-block')).toHaveStyle(customStyles);
+    expect(document.querySelector('[data-slot="skeleton-component"].custom-widget')).toHaveStyle(customStyles);
   });
 
   it('covers fallback skeleton branches for component wrappers and unknown nodes', () => {
@@ -329,11 +343,17 @@ describe('Skeleton', () => {
       >
         <div>
           <p>Nested content stays visible</p>
+          <>
+            Fragment text
+            <em>Fragment content stays visible</em>
+          </>
         </div>
       </SkeletonContainer>
     );
 
-    expect(screen.getByText('Nested content stays visible')).toBeInTheDocument();
+    expect(screen.getByText('Nested content stays visible')).toHaveAttribute('data-skeleton-exclude', 'true');
+    expect(screen.getByText('Fragment content stays visible')).toHaveAttribute('data-skeleton-exclude', 'true');
+    expect(document.querySelector('[data-slot="skeleton-container"]')?.className).not.toContain('text-transparent');
     expect(document.querySelector('[data-slot="skeleton-text"]')).not.toBeInTheDocument();
   });
 });
