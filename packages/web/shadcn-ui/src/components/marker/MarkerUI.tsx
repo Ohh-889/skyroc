@@ -1,11 +1,10 @@
-import { forwardRef } from 'react';
 import MarkerContent from './MarkerContent';
 import MarkerIcon from './MarkerIcon';
 import MarkerRoot from './MarkerRoot';
 import type { MarkerProps } from './types';
 
-const MarkerUI = forwardRef<HTMLDivElement, MarkerProps>((props, ref) => {
-  const { children, className, classNames, contentProps, icon, iconProps, ...rest } = props;
+const MarkerUI = (props: MarkerProps) => {
+  const { children, className, classNames, contentProps, icon, iconProps, ref, ...rest } = props;
 
   return (
     <MarkerRoot
@@ -32,7 +31,7 @@ const MarkerUI = forwardRef<HTMLDivElement, MarkerProps>((props, ref) => {
       ) : null}
     </MarkerRoot>
   );
-});
+};
 
 MarkerUI.displayName = 'MarkerUI';
 

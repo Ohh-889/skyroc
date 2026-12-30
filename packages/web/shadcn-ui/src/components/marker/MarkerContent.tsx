@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { markerVariants } from './marker-variants';
 import type { MarkerContentProps } from './types';
 
-const MarkerContent = forwardRef<HTMLSpanElement, MarkerContentProps>((props, ref) => {
-  const { className, ...rest } = props;
+const MarkerContent = (props: MarkerContentProps) => {
+  const { className, ref, ...rest } = props;
 
   const { content } = markerVariants();
 
@@ -18,7 +17,7 @@ const MarkerContent = forwardRef<HTMLSpanElement, MarkerContentProps>((props, re
       ref={ref}
     />
   );
-});
+};
 
 MarkerContent.displayName = 'MarkerContent';
 

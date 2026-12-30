@@ -2,12 +2,11 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import { markerVariants } from './marker-variants';
 import type { MarkerRootProps } from './types';
 
-const MarkerRoot = forwardRef<HTMLDivElement, MarkerRootProps>((props, ref) => {
-  const { asChild, className, size, variant = 'default', ...rest } = props;
+const MarkerRoot = (props: MarkerRootProps) => {
+  const { asChild, className, ref, size, variant = 'default', ...rest } = props;
 
   const Comp = asChild ? Slot : 'div';
 
@@ -24,7 +23,7 @@ const MarkerRoot = forwardRef<HTMLDivElement, MarkerRootProps>((props, ref) => {
       ref={ref}
     />
   );
-});
+};
 
 MarkerRoot.displayName = 'MarkerRoot';
 

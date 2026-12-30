@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import MarkerUI from '../../components/marker/MarkerUI';
 import type { MarkerProps } from '../../components/marker/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Marker = forwardRef<HTMLDivElement, MarkerProps>((props, ref) => {
+const Marker = (props: MarkerProps) => {
   const config = useComponentConfig('marker');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Marker = forwardRef<HTMLDivElement, MarkerProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <MarkerUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <MarkerUI {...mergedProps} />;
+};
 
 Marker.displayName = 'Marker';
 

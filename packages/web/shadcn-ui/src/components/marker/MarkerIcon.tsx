@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { markerVariants } from './marker-variants';
 import type { MarkerIconProps } from './types';
 
-const MarkerIcon = forwardRef<HTMLSpanElement, MarkerIconProps>((props, ref) => {
-  const { className, ...rest } = props;
+const MarkerIcon = (props: MarkerIconProps) => {
+  const { className, ref, ...rest } = props;
 
   const { icon } = markerVariants();
 
@@ -19,7 +18,7 @@ const MarkerIcon = forwardRef<HTMLSpanElement, MarkerIconProps>((props, ref) => 
       ref={ref}
     />
   );
-});
+};
 
 MarkerIcon.displayName = 'MarkerIcon';
 
