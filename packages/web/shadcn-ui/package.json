@@ -2,7 +2,7 @@
   "name": "@skyroc/web-ui",
   "version": "0.4.0",
   "private": false,
-  "description": "Accessible, themeable React 19 components built on Radix UI and Tailwind CSS. Works with Next.js, Vite and any other React app.",
+  "description": "Accessible React components built on Radix UI and Tailwind CSS. Install the package, or add the source code to your project with the shadcn CLI.",
   "keywords": [
     "accessible",
     "component-library",
@@ -19,7 +19,7 @@
     "ui",
     "ui-library"
   ],
-  "homepage": "https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui",
+  "homepage": "https://web-ui-docs.skyroc.me/",
   "bugs": {
     "url": "https://github.com/Ohh-889/skyroc/issues"
   },

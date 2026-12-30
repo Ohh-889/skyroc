@@ -1,6 +1,8 @@
 # @skyroc/web-ui
 
-Accessible, themeable React 19 components built on [Radix UI](https://www.radix-ui.com/) and [Tailwind CSS](https://tailwindcss.com/) v4. Works with Next.js, Vite and any other React app.
+Accessible React components built on [Radix UI](https://www.radix-ui.com/) and [Tailwind CSS](https://tailwindcss.com/). Install the package, or add the source code to your project with the [shadcn CLI](https://ui.shadcn.com/docs/cli).
+
+Works with Next.js, Vite and any other React 19 app.
 
 [Documentation](https://web-ui-docs.skyroc.me/) · [Playground](https://ui-play.skyroc.me) · [Changelog](https://github.com/Ohh-889/skyroc/blob/master/packages/web/shadcn-ui/CHANGELOG.md)
 
@@ -66,6 +68,16 @@ The parts behind each component are exported from `@skyroc/web-ui/primitives`:
 ```tsx
 import { DialogContent, DialogRoot, DialogTrigger } from '@skyroc/web-ui/primitives';
 ```
+
+## Adding the source code
+
+To own and edit a component's code, add it with the shadcn CLI instead of installing the package:
+
+```bash
+pnpm dlx shadcn@latest add https://ui-play.skyroc.me/r/button.json
+```
+
+Replace `button` with the component you need.
 
 ## Theming
 
