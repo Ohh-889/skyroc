@@ -3,12 +3,11 @@
 import { cn } from '@skyroc/utils';
 import { Eye, EyeOff } from 'lucide-react';
 import { useControllableState } from 'radix-ui/internal';
-import { forwardRef } from 'react';
 import { inputVariants } from '../input/input-variants';
 import Input from '../input/InputUI';
 import type { PasswordProps } from './types';
 
-const PasswordUI = forwardRef<HTMLInputElement, PasswordProps>((props, ref) => {
+const PasswordUI = (props: PasswordProps) => {
   const {
     classNames,
     defaultVisible = false,
@@ -16,6 +15,7 @@ const PasswordUI = forwardRef<HTMLInputElement, PasswordProps>((props, ref) => {
     hiddenIcon,
     hideLabel = 'Hide password',
     onVisibleChange,
+    ref,
     showLabel = 'Show password',
     trailing,
     visible: visibleProp,
@@ -75,7 +75,7 @@ const PasswordUI = forwardRef<HTMLInputElement, PasswordProps>((props, ref) => {
       type={visible ? 'text' : 'password'}
     />
   );
-});
+};
 
 PasswordUI.displayName = 'PasswordUI';
 

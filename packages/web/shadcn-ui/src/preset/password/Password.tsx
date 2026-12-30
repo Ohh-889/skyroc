@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import PasswordUI from '../../components/password/PasswordUI';
 import type { PasswordProps } from '../../components/password/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Password = forwardRef<HTMLInputElement, PasswordProps>((props, ref) => {
+const Password = (props: PasswordProps) => {
   const config = useComponentConfig('password');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Password = forwardRef<HTMLInputElement, PasswordProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <PasswordUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <PasswordUI {...mergedProps} />;
+};
 
 Password.displayName = 'Password';
 
