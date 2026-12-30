@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import React from 'react';
+import type { RefAttributes } from 'react';
 import { cardVariants } from './card-variants';
 import type { CardFooterProps } from './types';
 
-export const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+export const CardFooter = (props: CardFooterProps & RefAttributes<HTMLDivElement>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { footer } = cardVariants({ size });
 
@@ -18,6 +18,6 @@ export const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>((pro
       ref={ref}
     />
   );
-});
+};
 
 CardFooter.displayName = 'CardFooter';

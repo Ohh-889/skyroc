@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import React from 'react';
+import type { RefAttributes } from 'react';
 import { cardVariants } from './card-variants';
 import type { CardTitleProps } from './types';
 
-export const CardTitle = React.forwardRef<HTMLDivElement, CardTitleProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+export const CardTitle = (props: CardTitleProps & RefAttributes<HTMLDivElement>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { title } = cardVariants({ size });
 
@@ -18,6 +18,6 @@ export const CardTitle = React.forwardRef<HTMLDivElement, CardTitleProps>((props
       ref={ref}
     />
   );
-});
+};
 
 CardTitle.displayName = 'CardTitle';

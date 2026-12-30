@@ -1,11 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { CardUI } from '../../components/card/CardUI';
 import type { CardProps } from '../../components/card/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Card = forwardRef<HTMLDivElement, CardProps>((props, ref) => {
+const Card = (props: CardProps & RefAttributes<HTMLDivElement>) => {
   const config = useComponentConfig('card');
 
   const mergedProps = {
@@ -13,13 +13,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <CardUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <CardUI {...mergedProps} />;
+};
 
 Card.displayName = 'Card';
 

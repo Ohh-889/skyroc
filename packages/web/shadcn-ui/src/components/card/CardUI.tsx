@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import type { RefAttributes } from 'react';
 import { CardContent } from './CardContent';
 import { CardFooter } from './CardFooter';
 import { CardHeader } from './CardHeader';
@@ -9,7 +9,7 @@ import { CardTitle } from './CardTitle';
 import { CardTitleRoot } from './CardTitleRoot';
 import type { CardProps } from './types';
 
-export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) => {
+export const CardUI = (props: CardProps & RefAttributes<HTMLDivElement>) => {
   const {
     children,
     className,
@@ -20,6 +20,7 @@ export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) =
     footerProps,
     header,
     headerProps,
+    ref,
     scrollable,
     size,
     split,
@@ -102,6 +103,6 @@ export const CardUI = React.forwardRef<HTMLDivElement, CardProps>((props, ref) =
       ) : null}
     </CardRoot>
   );
-});
+};
 
 CardUI.displayName = 'CardUI';
