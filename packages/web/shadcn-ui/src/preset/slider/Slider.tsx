@@ -1,13 +1,12 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type SliderRoot from '../../components/slider/SliderRoot';
 import SliderUI from '../../components/slider/SliderUI';
 import type { SliderProps } from '../../components/slider/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Slider = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props, ref) => {
+const Slider = (props: SliderProps & RefAttributes<ComponentRef<typeof SliderRoot>>) => {
   const config = useComponentConfig('slider');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Slider = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props, 
     ...props
   };
 
-  return (
-    <SliderUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <SliderUI {...mergedProps} />;
+};
 
 Slider.displayName = 'Slider';
 

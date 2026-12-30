@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/slider';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { sliderVariants } from './slider-variants';
 import type { SliderRootProps } from './types';
 
-const SliderRoot = forwardRef<ComponentRef<typeof Root>, SliderRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const SliderRoot = (props: SliderRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = sliderVariants({ size });
 
@@ -20,7 +19,7 @@ const SliderRoot = forwardRef<ComponentRef<typeof Root>, SliderRootProps>((props
       {...rest}
     />
   );
-});
+};
 
 SliderRoot.displayName = 'SliderRoot';
 

@@ -1,15 +1,14 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import SliderRange from './SliderRange';
 import SliderRoot from './SliderRoot';
 import { SliderThumb } from './SliderThumb';
 import SliderTrack from './SliderTrack';
 import type { SliderProps } from './types';
 
-const SliderUI = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props, ref) => {
-  const { className, classNames, color, defaultValue, rangeProps, size, thumbProps, trackProps, value, ...rest } =
+const SliderUI = (props: SliderProps & RefAttributes<ComponentRef<typeof SliderRoot>>) => {
+  const { className, classNames, color, defaultValue, rangeProps, ref, size, thumbProps, trackProps, value, ...rest } =
     props;
 
   // Match Radix's own default of `[min]`, so an uncontrolled slider without a value still renders its thumb.
@@ -55,7 +54,7 @@ const SliderUI = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props
       ))}
     </SliderRoot>
   );
-});
+};
 
 SliderUI.displayName = 'SliderUI';
 
