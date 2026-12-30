@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { Children, forwardRef } from 'react';
+import { Children } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockLineProps } from './types';
 
-const CodeBlockLine = forwardRef<HTMLSpanElement, CodeBlockLineProps>((props, ref) => {
-  const { children, className, variant = 'default', ...rest } = props;
+const CodeBlockLine = (props: CodeBlockLineProps) => {
+  const { children, className, ref, variant = 'default', ...rest } = props;
 
   const { line } = codeBlockVariants({ lineVariant: variant });
 
@@ -25,7 +25,7 @@ const CodeBlockLine = forwardRef<HTMLSpanElement, CodeBlockLineProps>((props, re
       <span className="min-w-0">{isEmpty ? '\n' : children}</span>
     </span>
   );
-});
+};
 
 CodeBlockLine.displayName = 'CodeBlockLine';
 

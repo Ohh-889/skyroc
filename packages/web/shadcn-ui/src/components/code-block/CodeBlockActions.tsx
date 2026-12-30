@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockActionsProps } from './types';
 
-const CodeBlockActions = forwardRef<HTMLDivElement, CodeBlockActionsProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CodeBlockActions = (props: CodeBlockActionsProps) => {
+  const { className, ref, ...rest } = props;
 
   const { actions } = codeBlockVariants();
 
@@ -18,7 +17,7 @@ const CodeBlockActions = forwardRef<HTMLDivElement, CodeBlockActionsProps>((prop
       ref={ref}
     />
   );
-});
+};
 
 CodeBlockActions.displayName = 'CodeBlockActions';
 

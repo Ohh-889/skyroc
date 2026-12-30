@@ -3,7 +3,7 @@
 import { cn } from '@skyroc/utils';
 import { Check, Copy } from 'lucide-react';
 import type { MouseEvent } from 'react';
-import { forwardRef, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../button';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockCopyButtonProps } from './types';
@@ -11,13 +11,14 @@ import type { CodeBlockCopyButtonProps } from './types';
 /** How long the copied state stays, in milliseconds. 「已复制」状态的持续时间（毫秒） */
 const COPIED_DURATION = 2000;
 
-const CodeBlockCopyButton = forwardRef<HTMLButtonElement, CodeBlockCopyButtonProps>((props, ref) => {
+const CodeBlockCopyButton = (props: CodeBlockCopyButtonProps) => {
   const {
     className,
     color = 'accent',
     copiedLabel = 'Copied',
     copyLabel = 'Copy',
     onClick,
+    ref,
     shadow = 'none',
     shape = 'square',
     size = 'xs',
@@ -84,7 +85,7 @@ const CodeBlockCopyButton = forwardRef<HTMLButtonElement, CodeBlockCopyButtonPro
       </span>
     </>
   );
-});
+};
 
 CodeBlockCopyButton.displayName = 'CodeBlockCopyButton';
 

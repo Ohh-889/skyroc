@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockTitleProps } from './types';
 
-const CodeBlockTitle = forwardRef<HTMLDivElement, CodeBlockTitleProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CodeBlockTitle = (props: CodeBlockTitleProps) => {
+  const { className, ref, ...rest } = props;
 
   const { title } = codeBlockVariants();
 
@@ -18,7 +17,7 @@ const CodeBlockTitle = forwardRef<HTMLDivElement, CodeBlockTitleProps>((props, r
       ref={ref}
     />
   );
-});
+};
 
 CodeBlockTitle.displayName = 'CodeBlockTitle';
 

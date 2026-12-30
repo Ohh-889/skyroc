@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import CodeBlockActions from './CodeBlockActions';
 import CodeBlockContent from './CodeBlockContent';
 import CodeBlockCopyButton from './CodeBlockCopyButton';
@@ -9,7 +8,7 @@ import CodeBlockRoot from './CodeBlockRoot';
 import CodeBlockTitle from './CodeBlockTitle';
 import type { CodeBlockProps } from './types';
 
-const CodeBlockUI = forwardRef<HTMLDivElement, CodeBlockProps>((props, ref) => {
+const CodeBlockUI = (props: CodeBlockProps) => {
   const {
     actions,
     actionsProps,
@@ -25,6 +24,7 @@ const CodeBlockUI = forwardRef<HTMLDivElement, CodeBlockProps>((props, ref) => {
     headerProps,
     language,
     lineNumbers,
+    ref,
     startLine,
     title,
     titleProps,
@@ -106,7 +106,7 @@ const CodeBlockUI = forwardRef<HTMLDivElement, CodeBlockProps>((props, ref) => {
       ) : null}
     </CodeBlockRoot>
   );
-});
+};
 
 CodeBlockUI.displayName = 'CodeBlockUI';
 

@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockFooterProps } from './types';
 
-const CodeBlockFooter = forwardRef<HTMLDivElement, CodeBlockFooterProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CodeBlockFooter = (props: CodeBlockFooterProps) => {
+  const { className, ref, ...rest } = props;
 
   const { footer } = codeBlockVariants();
 
@@ -18,7 +17,7 @@ const CodeBlockFooter = forwardRef<HTMLDivElement, CodeBlockFooterProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 CodeBlockFooter.displayName = 'CodeBlockFooter';
 

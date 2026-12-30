@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockRootProps } from './types';
 
-const CodeBlockRoot = forwardRef<HTMLDivElement, CodeBlockRootProps>((props, ref) => {
-  const { className, size, variant = 'default', ...rest } = props;
+const CodeBlockRoot = (props: CodeBlockRootProps) => {
+  const { className, ref, size, variant = 'default', ...rest } = props;
 
   const { root } = codeBlockVariants({ size, variant });
 
@@ -19,7 +18,7 @@ const CodeBlockRoot = forwardRef<HTMLDivElement, CodeBlockRootProps>((props, ref
       ref={ref}
     />
   );
-});
+};
 
 CodeBlockRoot.displayName = 'CodeBlockRoot';
 

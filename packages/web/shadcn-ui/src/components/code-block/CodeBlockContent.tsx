@@ -1,11 +1,20 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import CodeBlockLine from './CodeBlockLine';
 import type { CodeBlockContentProps } from './types';
 
-const CodeBlockContent = forwardRef<HTMLPreElement, CodeBlockContentProps>((props, ref) => {
-  const { children, className, lineNumbers = false, startLine = 1, style, tabIndex = 0, wrap = false, ...rest } = props;
+const CodeBlockContent = (props: CodeBlockContentProps) => {
+  const {
+    children,
+    className,
+    lineNumbers = false,
+    ref,
+    startLine = 1,
+    style,
+    tabIndex = 0,
+    wrap = false,
+    ...rest
+  } = props;
 
   const { code, content } = codeBlockVariants();
 
@@ -35,7 +44,7 @@ const CodeBlockContent = forwardRef<HTMLPreElement, CodeBlockContentProps>((prop
       </code>
     </pre>
   );
-});
+};
 
 CodeBlockContent.displayName = 'CodeBlockContent';
 

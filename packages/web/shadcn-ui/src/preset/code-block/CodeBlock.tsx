@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import CodeBlockUI from '../../components/code-block/CodeBlockUI';
 import type { CodeBlockProps } from '../../components/code-block/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>((props, ref) => {
+const CodeBlock = (props: CodeBlockProps) => {
   const config = useComponentConfig('codeBlock');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <CodeBlockUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <CodeBlockUI {...mergedProps} />;
+};
 
 CodeBlock.displayName = 'CodeBlock';
 

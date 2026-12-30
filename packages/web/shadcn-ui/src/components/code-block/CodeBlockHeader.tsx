@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { codeBlockVariants } from './code-block-variants';
 import type { CodeBlockHeaderProps } from './types';
 
-const CodeBlockHeader = forwardRef<HTMLDivElement, CodeBlockHeaderProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CodeBlockHeader = (props: CodeBlockHeaderProps) => {
+  const { className, ref, ...rest } = props;
 
   const { header } = codeBlockVariants();
 
@@ -18,7 +17,7 @@ const CodeBlockHeader = forwardRef<HTMLDivElement, CodeBlockHeaderProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 CodeBlockHeader.displayName = 'CodeBlockHeader';
 
