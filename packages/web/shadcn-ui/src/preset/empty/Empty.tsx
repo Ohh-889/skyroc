@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import EmptyUI from '../../components/empty/EmptyUI';
 import type { EmptyProps } from '../../components/empty/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Empty = forwardRef<HTMLDivElement, EmptyProps>((props, ref) => {
+const Empty = (props: EmptyProps) => {
   const config = useComponentConfig('empty');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <EmptyUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <EmptyUI {...mergedProps} />;
+};
 
 Empty.displayName = 'Empty';
 

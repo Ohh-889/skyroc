@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { emptyVariants } from './empty-variants';
 import type { EmptyDescriptionProps } from './types';
 
-const EmptyDescription = forwardRef<HTMLDivElement, EmptyDescriptionProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const EmptyDescription = (props: EmptyDescriptionProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { description } = emptyVariants({ size });
 
@@ -18,7 +17,7 @@ const EmptyDescription = forwardRef<HTMLDivElement, EmptyDescriptionProps>((prop
       ref={ref}
     />
   );
-});
+};
 
 EmptyDescription.displayName = 'EmptyDescription';
 

@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { emptyVariants } from './empty-variants';
 import type { EmptyHeaderProps } from './types';
 
-const EmptyHeader = forwardRef<HTMLDivElement, EmptyHeaderProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const EmptyHeader = (props: EmptyHeaderProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { header } = emptyVariants({ size });
 
@@ -18,7 +17,7 @@ const EmptyHeader = forwardRef<HTMLDivElement, EmptyHeaderProps>((props, ref) =>
       ref={ref}
     />
   );
-});
+};
 
 EmptyHeader.displayName = 'EmptyHeader';
 

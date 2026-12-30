@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import EmptyContent from './EmptyContent';
 import EmptyDescription from './EmptyDescription';
 import EmptyHeader from './EmptyHeader';
@@ -7,7 +6,7 @@ import EmptyRoot from './EmptyRoot';
 import EmptyTitle from './EmptyTitle';
 import type { EmptyProps } from './types';
 
-const EmptyUI = forwardRef<HTMLDivElement, EmptyProps>((props, ref) => {
+const EmptyUI = (props: EmptyProps) => {
   const {
     children,
     className,
@@ -19,6 +18,7 @@ const EmptyUI = forwardRef<HTMLDivElement, EmptyProps>((props, ref) => {
     media,
     mediaProps,
     mediaVariant,
+    ref,
     size,
     title,
     titleProps,
@@ -84,7 +84,7 @@ const EmptyUI = forwardRef<HTMLDivElement, EmptyProps>((props, ref) => {
       ) : null}
     </EmptyRoot>
   );
-});
+};
 
 EmptyUI.displayName = 'EmptyUI';
 
