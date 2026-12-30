@@ -195,6 +195,72 @@ describe('Pagination', () => {
     expect(onPageChange).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { current: 'page', name: 'Page 1' })).toBeInTheDocument();
   });
+
+  it('clamps the page when total shrinks', async () => {
+    const user = setupUser();
+    const onPageChange = vi.fn();
+
+    render(
+      <Pagination
+        page={12}
+        total={50}
+        onPageChange={onPageChange}
+      />
+    );
+
+    expect(screen.getByRole('button', { current: 'page', name: 'Page 5' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled();
+    expect(onPageChange).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Go to previous page' }));
+
+    expect(onPageChange).toHaveBeenLastCalledWith(4);
+  });
+
+  it('keeps paging when onClick is passed through part props', async () => {
+    const user = setupUser();
+    const onClick = vi.fn();
+    const onPageChange = vi.fn();
+
+    render(
+      <Pagination
+        firstProps={{ onClick }}
+        itemProps={{ onClick }}
+        lastProps={{ onClick }}
+        nextProps={{ onClick }}
+        previousProps={{ onClick }}
+        total={50}
+        onPageChange={onPageChange}
+      />
+    );
+
+    for (const name of ['Page 2', 'Go to next page', 'Go to previous page', 'Go to last page', 'Go to first page']) {
+      // oxlint-disable-next-line no-await-in-loop
+      await user.click(screen.getByRole('button', { name }));
+    }
+
+    expect(onPageChange.mock.calls).toEqual([[2], [3], [2], [5], [1]]);
+    expect(onClick).toHaveBeenCalledTimes(5);
+  });
+
+  it('applies classNames.root and shows default labels when labels are true', () => {
+    render(
+      <Pagination
+        firstLabel
+        lastLabel
+        nextLabel
+        previousLabel
+        classNames={{ root: 'custom-pagination-root' }}
+        total={50}
+      />
+    );
+
+    expect(screen.getByRole('navigation')).toHaveClass('custom-pagination-root');
+
+    for (const label of ['First', 'Previous', 'Next', 'Last']) {
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+  });
 });
 
 describe('pagination primitive branches', () => {

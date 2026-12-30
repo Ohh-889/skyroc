@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PaginationNext, PaginationPrevious } from '../src/components/pagination';
+import { PaginationFirst, PaginationLast, PaginationNext, PaginationPrevious } from '../src/components/pagination';
 import { Switch } from '../src/components/switch';
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from '../src/components/tabs';
 import { ConfigProvider } from '../src/preset/config-provider';
@@ -45,14 +45,16 @@ describe('RTL support', () => {
   it('flips the pagination arrows in RTL', () => {
     render(
       <>
+        <PaginationFirst />
         <PaginationPrevious />
         <PaginationNext />
+        <PaginationLast />
       </>
     );
 
     const icons = screen.getAllByRole('button').map(button => button.querySelector('svg'));
 
-    expect(icons).toHaveLength(2);
+    expect(icons).toHaveLength(4);
     icons.forEach(icon => expect(icon).toHaveClass('rtl:rotate-180'));
   });
 });
