@@ -2,8 +2,8 @@ import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { CircleSmall } from 'lucide-react';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef, isValidElement } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { isValidElement } from 'react';
 import MenuShortcut from '../menu/MenuShortcut';
 import { menuVariants } from './menu-variants';
 import MenuItemIndicator from './MenuItemIndicator';
@@ -11,7 +11,7 @@ import type { MenuRadioItemProps } from './types';
 
 const { RadioItem: _RadioItem } = Menu;
 
-const MenuRadioItem = forwardRef<ComponentRef<typeof _RadioItem>, MenuRadioItemProps>((props, ref) => {
+const MenuRadioItem = (props: MenuRadioItemProps & RefAttributes<ComponentRef<typeof _RadioItem>>) => {
   const {
     children,
     className,
@@ -20,6 +20,7 @@ const MenuRadioItem = forwardRef<ComponentRef<typeof _RadioItem>, MenuRadioItemP
     indicatorComponent: IndicatorComponent = MenuItemIndicator,
     indicatorIcon,
     leading,
+    ref,
     shortcut,
     size,
     trailing,
@@ -58,7 +59,7 @@ const MenuRadioItem = forwardRef<ComponentRef<typeof _RadioItem>, MenuRadioItemP
       ) : null}
     </RadioItem>
   );
-});
+};
 
 MenuRadioItem.displayName = 'MenuRadioItem';
 

@@ -1,14 +1,13 @@
 import { cn } from '@skyroc/utils';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuArrowProps } from './types';
 
 const { Arrow: _Arrow } = Menu;
 
-const MenuArrow = forwardRef<ComponentRef<typeof _Arrow>, MenuArrowProps>((props, ref) => {
-  const { className, component: Arrow = _Arrow, ...rest } = props;
+const MenuArrow = (props: MenuArrowProps & RefAttributes<ComponentRef<typeof _Arrow>>) => {
+  const { className, component: Arrow = _Arrow, ref, ...rest } = props;
 
   const { arrow } = menuVariants();
 
@@ -21,7 +20,7 @@ const MenuArrow = forwardRef<ComponentRef<typeof _Arrow>, MenuArrowProps>((props
       {...rest}
     />
   );
-});
+};
 
 MenuArrow.displayName = 'MenuArrow';
 

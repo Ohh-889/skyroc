@@ -1,15 +1,15 @@
 import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef, isValidElement } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { isValidElement } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuLabelProps } from './types';
 
 const { Label: _Label } = Menu;
 
-const MenuLabel = forwardRef<ComponentRef<typeof _Label>, MenuLabelProps>((props, ref) => {
-  const { children, className, classNames, component: Label = _Label, leading, size, trailing, ...rest } = props;
+const MenuLabel = (props: MenuLabelProps & RefAttributes<ComponentRef<typeof _Label>>) => {
+  const { children, className, classNames, component: Label = _Label, leading, ref, size, trailing, ...rest } = props;
 
   const { itemIcon, label } = menuVariants({ size });
 
@@ -26,7 +26,7 @@ const MenuLabel = forwardRef<ComponentRef<typeof _Label>, MenuLabelProps>((props
       {trailing}
     </Label>
   );
-});
+};
 
 MenuLabel.displayName = 'MenuLabel';
 

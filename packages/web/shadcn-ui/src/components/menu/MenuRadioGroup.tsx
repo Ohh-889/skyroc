@@ -2,8 +2,7 @@
 
 import { cn } from '@skyroc/utils';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import MenuLabel from './MenuLabel';
 import MenuRadioItem from './MenuRadioItem';
 import MenuSeparator from './MenuSeparator';
@@ -12,7 +11,7 @@ import type { MenuRadioGroupProps } from './types';
 
 const { RadioGroup: _RadioGroup } = Menu;
 
-const MenuRadioGroup = forwardRef<ComponentRef<typeof _RadioGroup>, MenuRadioGroupProps>((props, ref) => {
+const MenuRadioGroup = (props: MenuRadioGroupProps & RefAttributes<ComponentRef<typeof _RadioGroup>>) => {
   const {
     className,
     classNames,
@@ -20,6 +19,7 @@ const MenuRadioGroup = forwardRef<ComponentRef<typeof _RadioGroup>, MenuRadioGro
     groupComponent: RadioGroup = _RadioGroup,
     items,
     labelComponent: LabelComponent = MenuLabel,
+    ref,
     separatorComponent: SeparatorComponent = MenuSeparator,
     size,
     ...rest
@@ -69,7 +69,7 @@ const MenuRadioGroup = forwardRef<ComponentRef<typeof _RadioGroup>, MenuRadioGro
       })}
     </RadioGroup>
   );
-});
+};
 
 MenuRadioGroup.displayName = 'MenuRadioGroup';
 

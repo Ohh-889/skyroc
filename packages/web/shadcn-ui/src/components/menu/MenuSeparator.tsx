@@ -1,14 +1,13 @@
 import { cn } from '@skyroc/utils';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuSeparatorProps } from './types';
 
 const { Separator: _Separator } = Menu;
 
-const MenuSeparator = forwardRef<ComponentRef<typeof _Separator>, MenuSeparatorProps>((props, ref) => {
-  const { className, component: Separator = _Separator, size, ...rest } = props;
+const MenuSeparator = (props: MenuSeparatorProps & RefAttributes<ComponentRef<typeof _Separator>>) => {
+  const { className, component: Separator = _Separator, ref, size, ...rest } = props;
 
   const { separator } = menuVariants({ size });
 
@@ -21,7 +20,7 @@ const MenuSeparator = forwardRef<ComponentRef<typeof _Separator>, MenuSeparatorP
       {...rest}
     />
   );
-});
+};
 
 MenuSeparator.displayName = 'MenuSeparator';
 

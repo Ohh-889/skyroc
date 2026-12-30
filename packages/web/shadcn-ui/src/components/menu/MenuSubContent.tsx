@@ -1,18 +1,18 @@
 import { cn } from '@skyroc/utils';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { menuVariants } from './menu-variants';
 import type { MenuSubContentProps } from './types';
 
 const { Group: _Group, Portal: _Portal, SubContent: _SubContent } = Menu;
 
-const MenuSubContent = forwardRef<ComponentRef<typeof _SubContent>, MenuSubContentProps>((props, ref) => {
+const MenuSubContent = (props: MenuSubContentProps & RefAttributes<ComponentRef<typeof _SubContent>>) => {
   const {
     className,
     component: SubContent = _SubContent,
     groupComponent: Group = _Group,
     portalComponent: Portal = _Portal,
+    ref,
     size,
     ...rest
   } = props;
@@ -32,7 +32,7 @@ const MenuSubContent = forwardRef<ComponentRef<typeof _SubContent>, MenuSubConte
       </Portal>
     </Group>
   );
-});
+};
 
 MenuSubContent.displayName = 'MenuSubContent';
 

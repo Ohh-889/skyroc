@@ -2,8 +2,7 @@
 
 import { cn } from '@skyroc/utils';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import _MenuCheckboxItem from './MenuCheckboxItem';
 import MenuLabel from './MenuLabel';
 import MenuSeparator from './MenuSeparator';
@@ -12,7 +11,7 @@ import type { MenuCheckboxGroupProps } from './types';
 
 const { Group: _Group } = Menu;
 
-const MenuCheckboxGroup = forwardRef<ComponentRef<typeof _Group>, MenuCheckboxGroupProps>((props, ref) => {
+const MenuCheckboxGroup = (props: MenuCheckboxGroupProps & RefAttributes<ComponentRef<typeof _Group>>) => {
   const {
     checks,
     className,
@@ -22,6 +21,7 @@ const MenuCheckboxGroup = forwardRef<ComponentRef<typeof _Group>, MenuCheckboxGr
     items,
     labelComponent: Label = MenuLabel,
     onChecksChange,
+    ref,
     separatorComponent: Separator = MenuSeparator,
     size,
     ...rest
@@ -80,7 +80,7 @@ const MenuCheckboxGroup = forwardRef<ComponentRef<typeof _Group>, MenuCheckboxGr
       })}
     </Group>
   );
-});
+};
 
 MenuCheckboxGroup.displayName = 'MenuCheckboxGroup';
 

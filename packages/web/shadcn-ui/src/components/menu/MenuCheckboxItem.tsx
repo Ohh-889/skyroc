@@ -2,8 +2,8 @@ import { cn } from '@skyroc/utils';
 import { withClassName } from '@skyroc/utils/web';
 import { Check } from 'lucide-react';
 import { Menu } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef, isValidElement } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { isValidElement } from 'react';
 import MenuShortcut from '../menu/MenuShortcut';
 import { menuVariants } from './menu-variants';
 import MenuItemIndicator from './MenuItemIndicator';
@@ -11,7 +11,7 @@ import type { MenuCheckboxItemProps } from './types';
 
 const { CheckboxItem: _CheckboxItem } = Menu;
 
-const MenuCheckboxItem = forwardRef<ComponentRef<typeof _CheckboxItem>, MenuCheckboxItemProps>((props, ref) => {
+const MenuCheckboxItem = (props: MenuCheckboxItemProps & RefAttributes<ComponentRef<typeof _CheckboxItem>>) => {
   const {
     children,
     className,
@@ -20,6 +20,7 @@ const MenuCheckboxItem = forwardRef<ComponentRef<typeof _CheckboxItem>, MenuChec
     indicatorComponent: IndicatorComponent = MenuItemIndicator,
     indicatorIcon,
     leading,
+    ref,
     shortcut,
     size,
     trailing,
@@ -56,7 +57,7 @@ const MenuCheckboxItem = forwardRef<ComponentRef<typeof _CheckboxItem>, MenuChec
       ) : null}
     </CheckboxItem>
   );
-});
+};
 
 MenuCheckboxItem.displayName = 'MenuCheckboxItem';
 
