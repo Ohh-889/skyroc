@@ -16,6 +16,7 @@ import {
   MenubarTrigger
 } from '../src/components/menubar';
 import MenubarWrapper from '../src/components/menubar/Menubar';
+import type { MenubarOptionData } from '../src/index';
 import { render, screen, setupUser, waitFor, within } from './helpers/render';
 
 describe('Menubar', () => {
@@ -163,6 +164,62 @@ describe('Menubar', () => {
     await user.click(screen.getByRole('menuitemradio', { name: 'Dark' }));
 
     expect(onValueChange).toHaveBeenLastCalledWith('dark');
+  });
+
+  it('applies size to the bar, trigger, panel and items', async () => {
+    const user = setupUser();
+
+    render(
+      <Menubar
+        items={[{ children: [{ label: 'Open' }], label: 'File' }]}
+        size="xl"
+      />
+    );
+
+    const trigger = screen.getByRole('menuitem', { name: 'File' });
+
+    expect(screen.getByRole('menubar')).toHaveClass('text-lg', 'gap-2');
+    expect(trigger).toHaveClass('px-3', 'py-2');
+
+    await user.click(trigger);
+
+    expect(await screen.findByRole('menu')).toHaveClass('text-lg');
+    expect(screen.getByRole('menuitem', { name: 'Open' })).toHaveClass('px-3', 'py-2');
+  });
+
+  it('opens a radio menu by menuValue and passes contentProps to panels', async () => {
+    const items: MenubarOptionData[] = [
+      {
+        children: [{ label: 'Light', value: 'light' }],
+        label: 'Theme',
+        menuValue: 'theme',
+        type: 'radio',
+        value: 'light'
+      },
+      { children: [{ label: 'About' }], contentProps: { id: 'help-panel' }, label: 'Help', value: 'help' }
+    ];
+
+    const { rerender } = render(
+      <Menubar
+        contentProps={{ id: 'shared-panel' }}
+        items={items}
+        value="theme"
+      />
+    );
+
+    expect(await screen.findByRole('menuitemradio', { name: 'Light' })).toBeChecked();
+    expect(screen.getByRole('menu')).toHaveAttribute('id', 'shared-panel');
+
+    rerender(
+      <Menubar
+        contentProps={{ id: 'shared-panel' }}
+        items={items}
+        value="help"
+      />
+    );
+
+    expect(await screen.findByRole('menuitem', { name: 'About' })).toBeInTheDocument();
+    expect(screen.getByRole('menu')).toHaveAttribute('id', 'help-panel');
   });
 
   it('renders through the wrapper entry and supports menus without options', async () => {
