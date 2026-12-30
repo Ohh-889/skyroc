@@ -1,6 +1,8 @@
+import { Form } from '@skyroc/form';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfigProvider } from '../src/preset/config-provider';
+import { FormField } from '../src/preset/form';
 import { Slider } from '../src/preset/slider';
 import { render, screen, setupUser } from './helpers/render';
 
@@ -89,10 +91,83 @@ describe('Slider', () => {
 
     expect(controlledThumb).toHaveAttribute('aria-valuenow', '40');
 
-    const { container } = render(<Slider aria-label="Empty slider" />);
+    const { container } = render(<Slider min={10} />);
+    const thumbs = container.querySelectorAll('[data-slot="slider-thumb"]');
 
     expect(container.querySelector('[data-slot="slider-root"]')).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-slot="slider-thumb"]')).toHaveLength(0);
+    expect(thumbs).toHaveLength(1);
+    expect(thumbs[0]).toHaveAttribute('aria-valuenow', '10');
+  });
+
+  it('prefers value over defaultValue when deciding how many thumbs to render', () => {
+    render(
+      <Slider
+        defaultValue={[10]}
+        value={[20, 80]}
+      />
+    );
+
+    expect(screen.getAllByRole('slider')).toHaveLength(2);
+  });
+
+  it('exposes the disabled state that the root and thumb styles rely on', () => {
+    const { container } = render(
+      <Slider
+        defaultValue={[50]}
+        disabled
+      />
+    );
+
+    const root = container.querySelector('[data-slot="slider-root"]');
+
+    expect(root).toHaveAttribute('data-disabled');
+    expect(root).toHaveClass('data-[disabled]:opacity-50');
+    expect(screen.getByRole('slider')).toHaveAttribute('data-disabled');
+  });
+
+  it('shows an empty form field at min, keeps it empty until moved and stays controlled', async () => {
+    const user = setupUser();
+    const onFinish = vi.fn();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    render(
+      <Form onFinish={onFinish}>
+        <FormField
+          label="Volume"
+          name="volume"
+          trigger="onValueChange"
+        >
+          <Slider
+            min={10}
+            thumbProps={{ 'aria-label': 'Volume' }}
+          />
+        </FormField>
+        <button type="submit">Submit</button>
+      </Form>
+    );
+
+    const thumb = screen.getByRole('slider', { name: 'Volume' });
+    const submit = screen.getByRole('button', { name: 'Submit' });
+
+    expect(thumb).toHaveAttribute('aria-valuenow', '10');
+
+    await user.click(submit);
+    await vi.waitFor(() => expect(onFinish).toHaveBeenCalledTimes(1));
+    expect(onFinish.mock.calls[0][0]?.volume).toBeUndefined();
+
+    thumb.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(thumb).toHaveAttribute('aria-valuenow', '11');
+
+    await user.click(submit);
+    await vi.waitFor(() => expect(onFinish).toHaveBeenCalledTimes(2));
+    expect(onFinish.mock.calls[1][0]).toEqual({ volume: [11] });
+
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(consoleWarn).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+    consoleWarn.mockRestore();
   });
 
   it('uses ConfigProvider slider defaults and lets component props override them', () => {
