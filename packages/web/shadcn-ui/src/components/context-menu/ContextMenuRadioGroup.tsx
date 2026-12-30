@@ -1,24 +1,22 @@
 import { RadioGroup } from 'radix-ui/context-menu';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import MenuRadioGroup from '../menu/MenuRadioGroup';
 import ContextMenuLabel from './ContextMenuLabel';
 import ContextMenuRadioItem from './ContextMenuRadioItem';
 import ContextMenuSeparator from './ContextMenuSeparator';
 import type { ContextMenuRadioGroupProps } from './types';
 
-const ContextMenuRadioGroup = forwardRef<ComponentRef<typeof RadioGroup>, ContextMenuRadioGroupProps>((props, ref) => {
+const ContextMenuRadioGroup = (props: ContextMenuRadioGroupProps & RefAttributes<ComponentRef<typeof RadioGroup>>) => {
   return (
     <MenuRadioGroup
       component={ContextMenuRadioItem}
       groupComponent={RadioGroup}
       labelComponent={ContextMenuLabel}
-      ref={ref}
       separatorComponent={ContextMenuSeparator}
       {...props}
     />
   );
-});
+};
 
 ContextMenuRadioGroup.displayName = 'ContextMenuRadioGroup';
 
