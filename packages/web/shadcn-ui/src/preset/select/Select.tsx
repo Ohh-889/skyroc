@@ -1,13 +1,12 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type SelectContent from '../../components/select/SelectContent';
 import SelectUI from '../../components/select/SelectUI';
 import type { SelectProps } from '../../components/select/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Select = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((props, ref) => {
+const Select = (props: SelectProps & RefAttributes<ComponentRef<typeof SelectContent>>) => {
   const config = useComponentConfig('select');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Select = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((prop
     ...props
   };
 
-  return (
-    <SelectUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <SelectUI {...mergedProps} />;
+};
 
 Select.displayName = 'Select';
 

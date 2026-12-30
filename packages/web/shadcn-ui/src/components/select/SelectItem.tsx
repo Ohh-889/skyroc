@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Check } from 'lucide-react';
 import { Item, ItemIndicator, ItemText } from 'radix-ui/select';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { selectVariants } from './select-variants';
 import type { SelectItemProps } from './types';
 
-const SelectItem = forwardRef<ComponentRef<typeof Item>, SelectItemProps>((props, ref) => {
-  const { children, className, classNames, indicatorIcon, leading, size, trailing, ...rest } = props;
+const SelectItem = (props: SelectItemProps & RefAttributes<ComponentRef<typeof Item>>) => {
+  const { children, className, classNames, indicatorIcon, leading, ref, size, trailing, ...rest } = props;
 
   const { item, itemIndicator, itemText } = selectVariants({ size });
 
@@ -46,7 +45,7 @@ const SelectItem = forwardRef<ComponentRef<typeof Item>, SelectItemProps>((props
       </ItemIndicator>
     </Item>
   );
-});
+};
 
 SelectItem.displayName = 'SelectItem';
 

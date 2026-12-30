@@ -1,17 +1,17 @@
 import { cn } from '@skyroc/utils';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Content, Portal, ScrollDownButton, ScrollUpButton, Viewport } from 'radix-ui/select';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { selectVariants } from './select-variants';
 import type { SelectContentProps } from './types';
 
-const SelectContent = forwardRef<ComponentRef<typeof Content>, SelectContentProps>((props, ref) => {
+const SelectContent = (props: SelectContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const {
     children,
     className,
     classNames,
     position = 'item-aligned',
+    ref,
     scrollDownButton,
     scrollUpButton,
     size,
@@ -66,7 +66,7 @@ const SelectContent = forwardRef<ComponentRef<typeof Content>, SelectContentProp
       </Content>
     </Portal>
   );
-});
+};
 
 SelectContent.displayName = Content.displayName;
 

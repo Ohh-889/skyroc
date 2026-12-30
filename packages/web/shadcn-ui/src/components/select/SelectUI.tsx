@@ -2,14 +2,14 @@
 
 import { composeEventHandlers } from 'radix-ui/internal';
 import { Root } from 'radix-ui/select';
-import type { ComponentRef } from 'react';
-import { forwardRef, useState } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { useState } from 'react';
 import SelectContent from './SelectContent';
 import SelectOption from './SelectOption';
 import SelectTrigger from './SelectTrigger';
 import type { SelectProps } from './types';
 
-const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((props, ref) => {
+const SelectUI = (props: SelectProps & RefAttributes<ComponentRef<typeof SelectContent>>) => {
   const {
     'aria-describedby': ariaDescribedby,
     'aria-invalid': ariaInvalid,
@@ -18,6 +18,7 @@ const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((pr
     id,
     indicatorIcon,
     items,
+    ref,
     size,
     triggerProps,
     ...rest
@@ -85,7 +86,7 @@ const SelectUI = forwardRef<ComponentRef<typeof SelectContent>, SelectProps>((pr
       </SelectContent>
     </Root>
   );
-});
+};
 
 SelectUI.displayName = 'SelectUI';
 
