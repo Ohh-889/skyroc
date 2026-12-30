@@ -2,7 +2,7 @@ import type {
   TooltipArrowProps as _TooltipArrowProps,
   TooltipContentProps as _TooltipContentProps,
   TooltipProps as _TooltipProps
-} from '@radix-ui/react-tooltip';
+} from 'radix-ui/tooltip';
 
 import type { ClassValue, StyledComponentProps, ThemeAlign, ThemeSide } from '../../types/shared';
 

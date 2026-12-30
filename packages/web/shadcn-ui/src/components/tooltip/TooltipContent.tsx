@@ -1,5 +1,5 @@
-import { Content, Portal } from '@radix-ui/react-tooltip';
 import { cn } from '@skyroc/utils';
+import { Content, Portal } from 'radix-ui/tooltip';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 

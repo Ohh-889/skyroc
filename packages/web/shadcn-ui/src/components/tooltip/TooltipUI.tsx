@@ -1,6 +1,6 @@
 'use client';
 
-import { Root, Trigger } from '@radix-ui/react-tooltip';
+import { Root, Trigger } from 'radix-ui/tooltip';
 
 import TooltipArrow from './TooltipArrow';
 import TooltipContent from './TooltipContent';

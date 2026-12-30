@@ -1,5 +1,5 @@
-import { Arrow } from '@radix-ui/react-tooltip';
 import { cn } from '@skyroc/utils';
+import { Arrow } from 'radix-ui/tooltip';
 
 import { tooltipVariants } from './tooltip-variants';
 import type { TooltipArrowProps } from './types';

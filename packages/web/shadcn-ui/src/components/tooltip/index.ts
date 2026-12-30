@@ -1,4 +1,4 @@
-export { Tooltip as TooltipRoot, TooltipProvider, TooltipTrigger } from '@radix-ui/react-tooltip';
+export { Tooltip as TooltipRoot, TooltipProvider, TooltipTrigger } from 'radix-ui/tooltip';
 
 export { default as TooltipArrow } from './TooltipArrow';
 export { default as TooltipContent } from './TooltipContent';
