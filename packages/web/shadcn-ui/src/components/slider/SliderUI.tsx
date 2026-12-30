@@ -14,7 +14,13 @@ const SliderUI = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props
 
   // Match Radix's own default of `[min]`, so an uncontrolled slider without a value still renders its thumb.
   // 与 Radix 的默认值 `[min]` 保持一致，未传值的非受控滑动条也能渲染出滑块。
-  const thumbValues = value ?? defaultValue ?? [rest.min ?? 0];
+  const fallbackValue = [rest.min ?? 0];
+
+  // FormField passes '' for an empty field; treat it as `[min]` so the slider stays controlled.
+  // FormField 对空字段传入 ''，此时按 `[min]` 处理，使滑动条保持受控。
+  const currentValue = value === undefined || Array.isArray(value) ? value : fallbackValue;
+
+  const thumbValues = currentValue ?? defaultValue ?? fallbackValue;
 
   return (
     <SliderRoot
@@ -22,7 +28,7 @@ const SliderUI = forwardRef<ComponentRef<typeof SliderRoot>, SliderProps>((props
       defaultValue={defaultValue}
       ref={ref}
       size={size}
-      value={value}
+      value={currentValue}
       {...rest}
     >
       <SliderTrack

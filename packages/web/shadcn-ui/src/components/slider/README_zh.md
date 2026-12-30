@@ -76,7 +76,7 @@ const [value, setValue] = useState([35]);
 
 ### 在表单中使用
 
-放在 `FormField` 中时，需设置 `trigger="onValueChange"`，并通过 `initialValue` 或 `Form` 的 `initialValues` 提供初始值，否则组件会报错。字段标签不会与滑块关联，因此还需设置 `aria-label`。
+放在 `FormField` 中时，需设置 `trigger="onValueChange"`。字段标签不会与滑块关联，因此还需设置 `aria-label`。
 
 ```tsx
 <Form>
@@ -90,6 +90,8 @@ const [value, setValue] = useState([35]);
   </FormField>
 </Form>
 ```
+
+没有初始值时，滑块显示在 `min` 处，但在用户操作之前字段值仍为空，必填校验不会通过。需要默认提交 `min` 时，请将其设为 `initialValue`。
 
 在原生表单中，设置 `name` 后值会随表单提交。有多个滑块时，每个值都以 `name[]` 为字段名提交。
 

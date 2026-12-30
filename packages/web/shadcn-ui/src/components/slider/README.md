@@ -76,7 +76,7 @@ The slider fills the height of its container and is at least 160px tall.
 
 ### In a form
 
-Inside `FormField`, set `trigger="onValueChange"` and provide an initial value, either with `initialValue` or with `initialValues` on `Form`. Without one, the slider throws an error. The field label is not linked to the thumb, so set `aria-label` as well.
+Inside `FormField`, set `trigger="onValueChange"`. The field label is not linked to the thumb, so set `aria-label` as well.
 
 ```tsx
 <Form>
@@ -90,6 +90,8 @@ Inside `FormField`, set `trigger="onValueChange"` and provide an initial value, 
   </FormField>
 </Form>
 ```
+
+Without an initial value, the thumb is shown at `min` but the field stays empty until the user moves it, so a required field fails validation. To submit `min` by default, set it as `initialValue`.
 
 In a native form, set `name` to include the value in the submission. With several thumbs, each value is submitted as `name[]`.
 
