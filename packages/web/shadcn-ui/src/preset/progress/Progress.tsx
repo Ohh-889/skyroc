@@ -1,13 +1,12 @@
 'use client';
 
 import type { Root } from 'radix-ui/progress';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import ProgressUI from '../../components/progress/ProgressUI';
 import type { ProgressProps } from '../../components/progress/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Progress = forwardRef<ComponentRef<typeof Root>, ProgressProps>((props, ref) => {
+const Progress = (props: ProgressProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const config = useComponentConfig('progress');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Progress = forwardRef<ComponentRef<typeof Root>, ProgressProps>((props, re
     ...props
   };
 
-  return (
-    <ProgressUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <ProgressUI {...mergedProps} />;
+};
 
 Progress.displayName = 'Progress';
 

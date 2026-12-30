@@ -2,13 +2,12 @@
 
 import { cn } from '@skyroc/utils';
 import { Indicator, Root } from 'radix-ui/progress';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { progressVariants } from './progress-variants';
 import type { ProgressProps } from './types';
 
-const Progress = forwardRef<ComponentRef<typeof Root>, ProgressProps>((props, ref) => {
-  const { className, classNames, color, max = 100, size, value, ...rest } = props;
+const Progress = (props: ProgressProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, classNames, color, max = 100, ref, size, value, ...rest } = props;
 
   const { indicator, root } = progressVariants({ color, size });
 
@@ -37,7 +36,7 @@ const Progress = forwardRef<ComponentRef<typeof Root>, ProgressProps>((props, re
       />
     </Root>
   );
-});
+};
 
 Progress.displayName = 'ProgressUI';
 
