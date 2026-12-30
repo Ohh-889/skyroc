@@ -1,19 +1,13 @@
 import { RadioGroup } from 'radix-ui/menubar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type { MenubarRadioGroupPrimitiveProps } from './types';
 
 /** MenubarRadioGroupPrimitive - Simple wrapper for composable usage (shadcn style) */
-const MenubarRadioGroupPrimitive = forwardRef<ComponentRef<typeof RadioGroup>, MenubarRadioGroupPrimitiveProps>(
-  (props, ref) => {
-    return (
-      <RadioGroup
-        ref={ref}
-        {...props}
-      />
-    );
-  }
-);
+const MenubarRadioGroupPrimitive = (
+  props: MenubarRadioGroupPrimitiveProps & RefAttributes<ComponentRef<typeof RadioGroup>>
+) => {
+  return <RadioGroup {...props} />;
+};
 
 MenubarRadioGroupPrimitive.displayName = 'MenubarRadioGroupPrimitive';
 

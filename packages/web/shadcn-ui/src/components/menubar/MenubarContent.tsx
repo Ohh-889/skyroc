@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content, Portal } from 'radix-ui/menubar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { menuVariants } from '../menu/menu-variants';
 import type { MenubarContentProps } from './types';
 
-const MenubarContent = forwardRef<ComponentRef<typeof Content>, MenubarContentProps>((props, ref) => {
-  const { align = 'start', alignOffset = -4, children, className, sideOffset = 8, size, ...rest } = props;
+const MenubarContent = (props: MenubarContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { align = 'start', alignOffset = -4, children, className, ref, sideOffset = 8, size, ...rest } = props;
 
   const { content } = menuVariants({ size });
 
@@ -26,7 +25,7 @@ const MenubarContent = forwardRef<ComponentRef<typeof Content>, MenubarContentPr
       </Content>
     </Portal>
   );
-});
+};
 
 MenubarContent.displayName = 'MenubarContent';
 

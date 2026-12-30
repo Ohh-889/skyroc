@@ -1,16 +1,10 @@
 import { Group } from 'radix-ui/menubar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import type { MenubarGroupProps } from './types';
 
-const MenubarGroup = forwardRef<ComponentRef<typeof Group>, MenubarGroupProps>((props, ref) => {
-  return (
-    <Group
-      ref={ref}
-      {...props}
-    />
-  );
-});
+const MenubarGroup = (props: MenubarGroupProps & RefAttributes<ComponentRef<typeof Group>>) => {
+  return <Group {...props} />;
+};
 
 MenubarGroup.displayName = 'MenubarGroup';
 

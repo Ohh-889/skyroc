@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/menubar';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { menubarVariants } from './menubar-variants';
 import type { MenubarRootProps } from './types';
 
-const MenubarRoot = forwardRef<ComponentRef<typeof Root>, MenubarRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const MenubarRoot = (props: MenubarRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = menubarVariants({ size });
 
@@ -19,7 +18,7 @@ const MenubarRoot = forwardRef<ComponentRef<typeof Root>, MenubarRootProps>((pro
       {...rest}
     />
   );
-});
+};
 
 MenubarRoot.displayName = 'MenubarRoot';
 
