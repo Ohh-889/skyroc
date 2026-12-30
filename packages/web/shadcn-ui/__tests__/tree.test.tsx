@@ -528,8 +528,8 @@ describe('Tree', () => {
     expect(onMultiValueChange).toHaveBeenNthCalledWith(1, ['invoices', 'reports']);
     expect(onMultiValueChange).toHaveBeenNthCalledWith(2, ['reports']);
     expect(onBubbleValueChange).toHaveBeenLastCalledWith(['invoices', 'reports', 'documents']);
-    expect(onPropagateValueChange).toHaveBeenLastCalledWith(['documents']);
-    expect(onPropagateRemoveValueChange).toHaveBeenLastCalledWith(['invoices', 'reports']);
+    expect(onPropagateValueChange).toHaveBeenLastCalledWith(['documents', 'invoices', 'reports']);
+    expect(onPropagateRemoveValueChange).toHaveBeenLastCalledWith([]);
   });
 
   it('supports replace selection and single-branch expansion', async () => {
@@ -844,8 +844,8 @@ describe('Tree', () => {
     expect(onReplaceValueChange).toHaveBeenCalledWith(['reports']);
     expect(onBubbleAddValueChange).toHaveBeenCalledWith(['invoices', 'reports', 'documents']);
     expect(onBubbleRemoveValueChange).toHaveBeenCalledWith([]);
-    expect(onPropagateAddValueChange).toHaveBeenCalledWith(['documents']);
-    expect(onPropagateRemoveValueChange).toHaveBeenCalledWith(['invoices', 'reports']);
+    expect(onPropagateAddValueChange).toHaveBeenCalledWith(['documents', 'invoices', 'reports']);
+    expect(onPropagateRemoveValueChange).toHaveBeenCalledWith([]);
     expect(onDisabledExpandedChange).not.toHaveBeenCalled();
     expect(onDisabledValueChange).not.toHaveBeenCalled();
   });
@@ -871,7 +871,7 @@ describe('Tree', () => {
 
     treeVirtualizerMock.state.scrollOffset = undefined;
 
-    const { container } = render(
+    render(
       <>
         <TreeVirtualizer
           dynamic
@@ -907,7 +907,7 @@ describe('Tree', () => {
     await user.click(getTreeItemByValue(replaceTree, 'reports'));
     await user.click(getTreeItemByValue(singleToggleTree, 'reports'));
 
-    expect(container.querySelector('ul > div')).toHaveStyle({ transform: 'translateY(0px)' });
+    expect(getTreeItemByValue(dynamicDefaultTree, 'virtual-parent')).toHaveStyle({ transform: 'translateY(0px)' });
     expect(getTreeItemByValue(dynamicDefaultTree, 'virtual-parent')).toHaveTextContent('virtual-parent');
     expect(onEmptyScroll).toHaveBeenCalledWith(0);
     expect(onReplaceSingleValueChange).toHaveBeenCalledWith('reports');
@@ -935,5 +935,107 @@ describe('Tree', () => {
 
     expect(screen.getByRole('treeitem', { name: 'Documents idle' })).toHaveAttribute('data-index', '0');
     expect(screen.getByRole('treeitem', { name: 'Invoices idle' })).toHaveAttribute('data-index', '1');
+  });
+
+  it('moves focus and operates nodes with the keyboard', async () => {
+    const user = setupUser();
+    const onValueChange = vi.fn();
+    const items: TreeItemData[] = [...treeItems, { label: 'Notes', value: 'notes' }];
+
+    render(
+      <Tree
+        items={items}
+        onValueChange={onValueChange}
+      />
+    );
+
+    const tree = screen.getByRole('tree');
+
+    await user.tab();
+    expect(getTreeItemByValue(tree, 'documents')).toHaveFocus();
+    expect(tree.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+
+    await user.keyboard('{ArrowRight}');
+    expect(getTreeItemByValue(tree, 'documents')).toHaveAttribute('aria-expanded', 'true');
+
+    await user.keyboard('{ArrowRight}');
+    expect(getTreeItemByValue(tree, 'invoices')).toHaveFocus();
+
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith('reports');
+
+    await user.keyboard(' ');
+    expect(onValueChange).toHaveBeenLastCalledWith('');
+
+    // Skips the disabled `archive` node.
+    // 跳过禁用的 `archive` 节点。
+    await user.keyboard('{ArrowDown}');
+    expect(getTreeItemByValue(tree, 'notes')).toHaveFocus();
+
+    await user.keyboard('{ArrowUp}{ArrowLeft}');
+    expect(getTreeItemByValue(tree, 'documents')).toHaveFocus();
+
+    await user.keyboard('{End}');
+    expect(getTreeItemByValue(tree, 'notes')).toHaveFocus();
+
+    await user.keyboard('{Home}{ArrowLeft}');
+    expect(getTreeItemByValue(tree, 'documents')).toHaveFocus();
+    expect(getTreeItemByValue(tree, 'documents')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('leaves keys pressed inside node controls alone', async () => {
+    const user = setupUser();
+    const onSelect = vi.fn();
+
+    render(
+      <Tree
+        items={treeItems}
+        renderItem={({ item }) => <input aria-label={item.value} />}
+        onSelect={onSelect}
+      />
+    );
+
+    const input = screen.getByRole('textbox', { name: 'documents' });
+    input.focus();
+    await user.keyboard('a b{Enter}');
+
+    expect(input).toHaveValue('a b');
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it('applies size and the indicator class', () => {
+    render(
+      <Tree
+        classNames={{ itemIndicator: 'custom-indicator' }}
+        items={treeItems}
+        size="lg"
+      />
+    );
+
+    expect(screen.getByRole('tree')).toHaveClass('text-base');
+    expect(screen.getByRole('tree').querySelectorAll('.custom-indicator')).toHaveLength(1);
+  });
+
+  it('passes native attributes and ref to the virtual tree container', () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <TreeVirtualizer
+        aria-label="Files"
+        height={120}
+        id="files"
+        items={treeItems}
+        ref={ref}
+        size="sm"
+        style={{ maxHeight: 80 }}
+      />
+    );
+
+    const tree = screen.getByRole('tree', { name: 'Files' });
+
+    expect(ref.current).toBe(tree);
+    expect(tree).toHaveAttribute('id', 'files');
+    expect(tree).toHaveClass('text-xs');
+    expect(tree).toHaveStyle({ height: '120px', maxHeight: '80px' });
   });
 });
