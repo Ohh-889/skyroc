@@ -4,22 +4,28 @@ import type { AccordionProps } from '../../components/accordion/types';
 import type { AlertProps } from '../../components/alert';
 import type { AlertDialogProps } from '../../components/alert-dialog';
 import type { AspectRatioProps } from '../../components/aspect-ratio';
+import type { AttachmentProps } from '../../components/attachment/types';
 import type { AvatarProps } from '../../components/avatar/types';
 import type { BadgeProps } from '../../components/badge/types';
 import type { BottomSheetProps } from '../../components/bottom-sheet';
 import type { BreadcrumbItem, BreadcrumbProps } from '../../components/breadcrumb/types';
+import type { BubbleProps } from '../../components/bubble/types';
 import type { ButtonProps } from '../../components/button/types';
+import type { CalendarProps } from '../../components/calendar/types';
 import type { CardProps } from '../../components/card/types';
 import type { CarouselProps } from '../../components/carousel/types';
+import type { ChatMessageProps } from '../../components/chat-message/types';
 import type { CheckboxProps } from '../../components/checkbox/types';
 import type { CodeBlockProps } from '../../components/code-block/types';
 import type { CollapsibleProps } from '../../components/collapsible/types';
+import type { ComboboxProps } from '../../components/combobox/types';
 import type { CommandProps } from '../../components/command/types';
 import type { ContextMenuProps } from '../../components/context-menu/types';
 import type { DialogProps } from '../../components/dialog/types';
 import type { DividerProps } from '../../components/divider/types';
 import type { DrawerProps } from '../../components/drawer/types';
 import type { DropdownMenuProps } from '../../components/dropdown-menu/types';
+import type { EmptyProps } from '../../components/empty/types';
 import type { FormFieldProps } from '../../components/form/types';
 import type { HoverCardProps } from '../../components/hover-card/types';
 import type { IconProps } from '../../components/icon';
@@ -30,7 +36,9 @@ import type { KeyboardKeyProps } from '../../components/keyboard-key/types';
 import type { LabelProps } from '../../components/label/types';
 import type { LayoutProps } from '../../components/layout/types';
 import type { ListProps } from '../../components/list/types';
+import type { MarkerProps } from '../../components/marker/types';
 import type { MenuProps } from '../../components/menu/types';
+import type { MessageScrollerProps } from '../../components/message-scroller/types';
 import type { NumberInputProps } from '../../components/number-input/types';
 import type { PaginationProps } from '../../components/pagination/types';
 import type { PasswordProps } from '../../components/password/types';
@@ -41,6 +49,7 @@ import type { ScrollAreaProps } from '../../components/scroll-area/types';
 import type { SegmentOptionData, SegmentProps } from '../../components/segment/types';
 import type { SelectProps } from '../../components/select/types';
 import type { SliderProps } from '../../components/slider/types';
+import type { SpinnerProps } from '../../components/spinner/types';
 import type { SwitchProps } from '../../components/switch/types';
 import type { TabsOptionData, TabsProps } from '../../components/tabs/types';
 import type { TagProps } from '../../components/tag/types';
@@ -68,7 +77,12 @@ export interface ConfigProviderProps extends ConfigProps {
 /** Configuration options for the config provider. Controls global theme, direction, and default component sizes. */
 export interface ConfigProps extends ComponentConfig {
   /**
-   * Text direction for the entire application. Affects layout and text alignment for RTL languages.
+   * Text direction for the entire application. Passed to every Radix primitive through `DirectionProvider`, so menus,
+   * sliders, scroll areas and keyboard navigation follow it.
+   *
+   * Component styles use logical classes (`ms-*`, `ps-*`, `start-*`, `rtl:*`) that read the DOM `dir` attribute, so
+   * also set it on the document, e.g. `<html dir="rtl">`. Portalled content (popovers, dialogs) inherits it from
+   * there.
    *
    * @default 'ltr'
    */
@@ -95,6 +109,9 @@ export interface ComponentConfig {
   /** Default configuration for aspect ratio components. */
   aspectRatio?: AspectRatioConfig;
 
+  /** Default configuration for attachment components. */
+  attachment?: AttachmentConfig;
+
   /** Default configuration for avatar components. */
   avatar?: AvatarConfig;
 
@@ -107,14 +124,23 @@ export interface ComponentConfig {
   /** Default configuration for breadcrumb components. */
   breadcrumb?: BreadcrumbConfig;
 
+  /** Default configuration for bubble components. */
+  bubble?: BubbleConfig;
+
   /** Default configuration for button components. */
   button?: ButtonConfig;
+
+  /** Default configuration for calendar components. */
+  calendar?: CalendarConfig;
 
   /** Default configuration for card components. */
   card?: CardConfig;
 
   /** Default configuration for carousel components. */
   carousel?: CarouselConfig;
+
+  /** Default configuration for chat message components. */
+  chatMessage?: ChatMessageConfig;
 
   /** Default configuration for checkbox components. */
   checkbox?: CheckboxConfig;
@@ -124,6 +150,9 @@ export interface ComponentConfig {
 
   /** Default configuration for collapsible components. */
   collapsible?: CollapsibleConfig;
+
+  /** Default configuration for combobox components. */
+  combobox?: ComboboxConfig;
 
   /** Default configuration for command components. */
   command?: CommandConfig;
@@ -142,6 +171,9 @@ export interface ComponentConfig {
 
   /** Default configuration for dropdown menu components. */
   dropdownMenu?: DropdownMenuConfig;
+
+  /** Default configuration for empty state components. */
+  empty?: EmptyConfig;
 
   /** Default configuration for form field components. */
   formField?: FormFieldConfig;
@@ -173,8 +205,14 @@ export interface ComponentConfig {
   /** Default configuration for list components. */
   list?: ListConfig;
 
+  /** Default configuration for marker components. */
+  marker?: MarkerConfig;
+
   /** Default configuration for menu components. */
   menu?: MenuConfig;
+
+  /** Default configuration for message scroller components. */
+  messageScroller?: MessageScrollerConfig;
 
   /** Default configuration for number input components. */
   numberInput?: NumberInputConfig;
@@ -208,6 +246,9 @@ export interface ComponentConfig {
 
   /** Default configuration for sonner/toast components. */
   sonner?: SonnerConfig;
+
+  /** Default configuration for spinner components. */
+  spinner?: SpinnerConfig;
 
   /** Default configuration for switch components. */
   switch?: SwitchConfig;
@@ -315,6 +356,12 @@ export type AlertDialogConfig = Pick<
  */
 export type AspectRatioConfig = Pick<AspectRatioProps, 'className'>;
 
+/** Configuration options for attachment components. Selects specific props that can be set globally for all attachments. */
+export type AttachmentConfig = Pick<
+  AttachmentProps,
+  'className' | 'classNames' | 'mediaVariant' | 'orientation' | 'size'
+>;
+
 /** Configuration options for code block components. Selects specific props that can be set globally for all code blocks. */
 export type CodeBlockConfig = Pick<
   CodeBlockProps,
@@ -411,7 +458,7 @@ export type TagConfig = Pick<TagProps, 'className' | 'color' | 'shape' | 'size' 
 export type RadioConfig = Pick<RadioGroupProps, 'className' | 'classNames' | 'color' | 'size'>;
 
 /** Configuration options for switch components. Selects specific props that can be set globally for all switches. */
-export type SwitchConfig = Pick<SwitchProps, 'className' | 'classNames' | 'color' | 'size'>;
+export type SwitchConfig = Pick<SwitchProps, 'className' | 'classNames' | 'color' | 'shape' | 'size'>;
 
 /** Configuration options for slider components. Selects specific props that can be set globally for all sliders. */
 export type SliderConfig = Pick<SliderProps, 'className' | 'classNames' | 'color' | 'size'>;
@@ -449,8 +496,17 @@ export type SelectConfig = Pick<SelectProps, 'classNames' | 'size'>;
 /** Configuration options for breadcrumb components. Selects specific props that can be set globally for all breadcrumbs. */
 export type BreadcrumbConfig = Pick<BreadcrumbProps<BreadcrumbItem>, 'className' | 'classNames' | 'separator'>;
 
+/** Configuration options for bubble components. Selects specific props that can be set globally for all bubbles. */
+export type BubbleConfig = Pick<BubbleProps, 'className' | 'classNames' | 'size' | 'variant'>;
+
 /** Configuration options for carousel components. Selects specific props that can be set globally for all carousels. */
 export type CarouselConfig = Pick<CarouselProps, 'classNames' | 'orientation'>;
+
+/**
+ * Configuration options for chat message components. Selects specific props that can be set globally for all chat
+ * messages.
+ */
+export type ChatMessageConfig = Pick<ChatMessageProps, 'className' | 'classNames' | 'size'>;
 
 /** Configuration options for segment components. Selects specific props that can be set globally for all segments. */
 export type SegmentConfig = Pick<
@@ -481,7 +537,28 @@ export type LayoutConfig = Pick<LayoutProps, 'collapsible' | 'side' | 'size' | '
  *   }
  *   ```;
  */
-export type ListConfig = Pick<ListProps, 'className' | 'classNames' | 'size'>;
+export type ListConfig = Pick<ListProps, 'className' | 'classNames' | 'size' | 'variant'>;
+
+/** Configuration options for marker components. Selects specific props that can be set globally for all markers. */
+export type MarkerConfig = Pick<MarkerProps, 'className' | 'classNames' | 'size' | 'variant'>;
+
+/**
+ * Configuration options for message scroller components. Selects specific props that can be set globally for all
+ * message scrollers.
+ */
+export type MessageScrollerConfig = Pick<
+  MessageScrollerProps,
+  | 'autoScroll'
+  | 'buttonProps'
+  | 'className'
+  | 'classNames'
+  | 'defaultScrollPosition'
+  | 'scrollEdgeThreshold'
+  | 'scrollMargin'
+  | 'scrollPreviousItemPeek'
+  | 'showButton'
+  | 'size'
+>;
 
 /** Configuration options for label components. Selects specific props that can be set globally for all labels. */
 export type LabelConfig = Pick<LabelProps, 'className' | 'size'>;
@@ -522,7 +599,7 @@ export type PaginationConfig = Pick<
  */
 export type PasswordConfig = Pick<
   PasswordProps,
-  'className' | 'classNames' | 'clearable' | 'hiddenIcon' | 'size' | 'visibleIcon'
+  'className' | 'classNames' | 'clearable' | 'hiddenIcon' | 'hideLabel' | 'showLabel' | 'size' | 'visibleIcon'
 >;
 
 /** Configuration options for sonner/toast components. Selects specific props that can be set globally for all toasters. */
@@ -544,8 +621,29 @@ export type TreeConfig = Pick<
   | 'toggleBehavior'
 >;
 
+/** Configuration options for combobox components. Selects specific props that can be set globally for all comboboxes. */
+export type ComboboxConfig = Pick<
+  ComboboxProps,
+  'className' | 'classNames' | 'empty' | 'placeholder' | 'searchPlaceholder' | 'size'
+>;
+
+/**
+ * Configuration options for empty state components. Selects specific props that can be set globally for all empty
+ * states.
+ */
+export type EmptyConfig = Pick<EmptyProps, 'className' | 'classNames' | 'mediaVariant' | 'size'>;
+
 /**
  * Configuration options for input group components. Selects specific props that can be set globally for all input
  * groups.
  */
 export type InputGroupConfig = Pick<InputGroupProps, 'className' | 'size'>;
+
+/** Configuration options for spinner components. Selects specific props that can be set globally for all spinners. */
+export type SpinnerConfig = Pick<SpinnerProps, 'className' | 'size'>;
+
+/**
+ * Configuration options for calendar components. Selects specific props that can be set globally for all calendars,
+ * such as the locale and the first day of the week.
+ */
+export type CalendarConfig = Pick<CalendarProps, 'buttonVariant' | 'dir' | 'locale' | 'size' | 'weekStartsOn'>;
