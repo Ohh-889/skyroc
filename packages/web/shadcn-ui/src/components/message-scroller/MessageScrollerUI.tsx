@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import MessageScrollerButton from './MessageScrollerButton';
 import MessageScrollerContent from './MessageScrollerContent';
 import MessageScrollerProvider from './MessageScrollerProvider';
@@ -6,7 +5,7 @@ import MessageScrollerRoot from './MessageScrollerRoot';
 import MessageScrollerViewport from './MessageScrollerViewport';
 import type { MessageScrollerProps } from './types';
 
-const MessageScrollerUI = forwardRef<HTMLDivElement, MessageScrollerProps>((props, ref) => {
+const MessageScrollerUI = (props: MessageScrollerProps) => {
   const {
     autoScroll,
     buttonProps,
@@ -15,6 +14,7 @@ const MessageScrollerUI = forwardRef<HTMLDivElement, MessageScrollerProps>((prop
     classNames,
     contentProps,
     defaultScrollPosition,
+    ref,
     scrollEdgeThreshold,
     scrollMargin,
     scrollPreviousItemPeek,
@@ -60,7 +60,7 @@ const MessageScrollerUI = forwardRef<HTMLDivElement, MessageScrollerProps>((prop
       </MessageScrollerRoot>
     </MessageScrollerProvider>
   );
-});
+};
 
 MessageScrollerUI.displayName = 'MessageScrollerUI';
 

@@ -3,12 +3,11 @@
 import { MessageScroller } from '@shadcn/react/message-scroller';
 import { cn } from '@skyroc/utils';
 import { ArrowDown } from 'lucide-react';
-import { forwardRef } from 'react';
 import { ButtonIcon } from '../button';
 import { messageScrollerVariants } from './message-scroller-variants';
 import type { MessageScrollerButtonProps } from './types';
 
-const MessageScrollerButton = forwardRef<HTMLButtonElement, MessageScrollerButtonProps>((props, ref) => {
+const MessageScrollerButton = (props: MessageScrollerButtonProps) => {
   const {
     'aria-label': ariaLabel,
     behavior,
@@ -21,6 +20,7 @@ const MessageScrollerButton = forwardRef<HTMLButtonElement, MessageScrollerButto
     iconProps,
     leading,
     loading,
+    ref,
     shadow,
     shape = 'circle',
     size,
@@ -65,7 +65,7 @@ const MessageScrollerButton = forwardRef<HTMLButtonElement, MessageScrollerButto
       }
     />
   );
-});
+};
 
 MessageScrollerButton.displayName = 'MessageScrollerButton';
 

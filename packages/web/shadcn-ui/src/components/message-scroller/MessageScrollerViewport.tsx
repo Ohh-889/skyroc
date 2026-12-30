@@ -2,12 +2,11 @@
 
 import { MessageScroller } from '@shadcn/react/message-scroller';
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { messageScrollerVariants } from './message-scroller-variants';
 import type { MessageScrollerViewportProps } from './types';
 
-const MessageScrollerViewport = forwardRef<HTMLDivElement, MessageScrollerViewportProps>((props, ref) => {
-  const { className, ...rest } = props;
+const MessageScrollerViewport = (props: MessageScrollerViewportProps) => {
+  const { className, ref, ...rest } = props;
 
   const { viewport } = messageScrollerVariants();
 
@@ -21,7 +20,7 @@ const MessageScrollerViewport = forwardRef<HTMLDivElement, MessageScrollerViewpo
       ref={ref}
     />
   );
-});
+};
 
 MessageScrollerViewport.displayName = 'MessageScrollerViewport';
 
