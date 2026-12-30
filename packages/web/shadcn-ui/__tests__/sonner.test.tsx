@@ -33,6 +33,7 @@ const sonnerMock = vi.hoisted(() => {
 
   const toast = Object.assign(createToastMethod('toast-id'), {
     dismiss: vi.fn((id?: string | number) => id),
+    getToasts: vi.fn(() => []),
     error: createToastMethod('error-id'),
     info: createToastMethod('info-id'),
     loading: createToastMethod('loading-id'),
@@ -44,7 +45,7 @@ const sonnerMock = vi.hoisted(() => {
   return {
     toast,
     toasterProps: [] as Record<string, unknown>[],
-    useSonner: vi.fn()
+    useSonner: vi.fn(() => ({ toasts: [] }))
   };
 });
 
@@ -61,7 +62,7 @@ vi.mock('sonner', () => ({
         data-expand={String(props.expand)}
         data-position={String(props.position)}
         data-rich-colors={String(props.richColors)}
-        data-testid="sonner-toaster"
+        data-testid={props.id ? String(props.id) : 'sonner-toaster'}
         data-theme={String(props.theme)}
       />
     );
@@ -96,7 +97,7 @@ describe('Sonner', () => {
     );
 
     const toaster = screen.getByTestId('sonner-toaster');
-    const props = sonnerMock.toasterProps.at(-1);
+    const props = sonnerMock.toasterProps.find(item => !item.id);
     const toastOptions = props?.toastOptions as { classNames: Record<string, string> };
 
     expect(toaster).toHaveAttribute('data-theme', 'dark');
@@ -107,6 +108,11 @@ describe('Sonner', () => {
     expect(toastOptions.classNames.toast).toContain('custom-toast-root');
     expect(toastOptions.classNames.title).toContain('text-sm font-medium');
     expect(toastOptions.classNames.title).toContain('custom-toast-title');
+
+    // Notifications stack like toasts, messages always stay expanded.
+    // 通知与 toast 一样折叠，message 始终展开。
+    expect(screen.getByTestId('skyroc-notification')).toHaveAttribute('data-expand', 'false');
+    expect(screen.getByTestId('skyroc-message')).toHaveAttribute('data-expand', 'true');
   });
 
   it('routes message calls through sonner toast methods with global defaults and max count handling', () => {
@@ -157,11 +163,11 @@ describe('Sonner', () => {
 
     const loadingOptions = sonnerMock.toast.loading.mock.calls[0]?.[1] as ToastOptions;
 
-    expect(warningId).toBe('warning-id');
-    expect(infoId).toBe('info-id');
+    expect(warningId).toMatch(/^message-\d+$/);
+    expect(infoId).toMatch(/^message-\d+$/);
     expect(loadingId).toBe('loading-message');
-    expect(openId).toBe('info-id');
-    expect(defaultId).toBe('toast-id');
+    expect(openId).toMatch(/^message-\d+$/);
+    expect(defaultId).toMatch(/^message-\d+$/);
     expect(sonnerMock.toast.warning).toHaveBeenCalledWith('Warning', expect.any(Object));
     expect(sonnerMock.toast.info).toHaveBeenCalledWith('Opened', expect.any(Object));
     expect(sonnerMock.toast.loading).toHaveBeenCalledWith(
@@ -276,7 +282,7 @@ describe('Sonner', () => {
         position: 'bottom-right'
       })
     );
-    expect(warningOptions.className).toContain('!min-w-[320px]');
+    expect(warningOptions.className).toContain('!flex-wrap');
     expect(warningOptions.className).toContain('custom-notification');
     expect(warningOptions.classNames).toMatchObject({
       description: '!mt-1.5',
@@ -311,9 +317,9 @@ describe('Sonner', () => {
     const errorOptions = sonnerMock.toast.error.mock.calls[0]?.[1] as ToastOptions;
 
     expect(errorId).toBe('error-notification');
-    expect(infoId).toBe('info-id');
-    expect(warningId).toBe('warning-id');
-    expect(defaultId).toBe('toast-id');
+    expect(infoId).toMatch(/^notification-\d+$/);
+    expect(warningId).toMatch(/^notification-\d+$/);
+    expect(defaultId).toMatch(/^notification-\d+$/);
     expect(sonnerMock.toast.error).toHaveBeenCalledWith(
       'Error title',
       expect.objectContaining({ id: 'error-notification' })
@@ -345,5 +351,76 @@ describe('Sonner', () => {
 
     expect(onClose).toHaveBeenCalledTimes(2);
     expect(sonnerMock.toast.dismiss).not.toHaveBeenCalled();
+  });
+
+  it('keeps toasts open when duration is 0', () => {
+    message.success('Sticky', 0);
+    notification.success({ duration: 0, title: 'Sticky' });
+
+    const [messageCall, notificationCall] = sonnerMock.toast.success.mock.calls;
+
+    expect(messageCall?.[1]).toMatchObject({ duration: Infinity });
+    expect(notificationCall?.[1]).toMatchObject({ duration: Infinity });
+  });
+
+  it('destroys only the toasts of its own form', () => {
+    message.success({ content: 'Message', key: 'own-message' });
+    message.promise(requestDone, { loading: 'Loading' }, { key: 'own-promise' });
+    notification.info({ key: 'other-notification', title: 'Notification' });
+
+    message.destroy();
+
+    expect(sonnerMock.toast.dismiss.mock.calls).toEqual([['own-message'], ['own-promise']]);
+  });
+
+  it('releases the slot of keyless messages once they close', () => {
+    message.config({ maxCount: 1 });
+    message.success('First');
+
+    const options = sonnerMock.toast.success.mock.calls[0]?.[1] as ToastOptions;
+
+    options.onAutoClose?.();
+    message.error('Second');
+
+    expect(sonnerMock.toast.dismiss).not.toHaveBeenCalled();
+  });
+
+  it('updates a keyed notification in place without evicting it', () => {
+    notification.config({ maxCount: 1 });
+    notification.loading({ key: 'upload', title: 'Uploading' });
+    notification.success({ key: 'upload', title: 'Uploaded' });
+
+    expect(sonnerMock.toast.loading).toHaveBeenCalledWith('Uploading', expect.objectContaining({ id: 'upload' }));
+    expect(sonnerMock.toast.dismiss).not.toHaveBeenCalled();
+  });
+
+  it('maps promise notification states to sonner results', () => {
+    notification.promise(
+      requestDone,
+      {
+        error: { title: 'Failed' },
+        loading: { description: 'Please wait', title: 'Exporting' },
+        success: data => ({ description: data, title: 'Exported' })
+      },
+      { key: 'export' }
+    );
+
+    const options = sonnerMock.toast.promise.mock.calls[0]?.[1] as unknown as Record<
+      string,
+      (value: unknown) => unknown
+    >;
+
+    expect(options).toMatchObject({ description: 'Please wait', id: 'export', loading: 'Exporting' });
+    expect(options.success?.('done')).toEqual({ description: 'done', message: 'Exported' });
+    expect(options.error?.(new Error('x'))).toEqual({ description: undefined, message: 'Failed' });
+  });
+
+  it('supports destructured destroy calls', () => {
+    const { destroy } = message;
+
+    message.success({ content: 'Message', key: 'destructured' });
+    destroy();
+
+    expect(sonnerMock.toast.dismiss).toHaveBeenCalledWith('destructured');
   });
 });
