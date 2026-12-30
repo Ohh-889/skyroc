@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { attachmentVariants } from './attachment-variants';
 import type { AttachmentRootProps } from './types';
 
-const AttachmentRoot = forwardRef<HTMLDivElement, AttachmentRootProps>((props, ref) => {
-  const { className, orientation = 'horizontal', size, state = 'done', ...rest } = props;
+const AttachmentRoot = (props: AttachmentRootProps) => {
+  const { className, orientation = 'horizontal', ref, size, state = 'done', ...rest } = props;
 
   const { root } = attachmentVariants({ orientation, size });
 
@@ -20,7 +19,7 @@ const AttachmentRoot = forwardRef<HTMLDivElement, AttachmentRootProps>((props, r
       ref={ref}
     />
   );
-});
+};
 
 AttachmentRoot.displayName = 'AttachmentRoot';
 

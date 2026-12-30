@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { attachmentVariants } from './attachment-variants';
 import type { AttachmentDescriptionProps } from './types';
 
-const AttachmentDescription = forwardRef<HTMLSpanElement, AttachmentDescriptionProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AttachmentDescription = (props: AttachmentDescriptionProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { description } = attachmentVariants({ size });
 
@@ -18,7 +17,7 @@ const AttachmentDescription = forwardRef<HTMLSpanElement, AttachmentDescriptionP
       ref={ref}
     />
   );
-});
+};
 
 AttachmentDescription.displayName = 'AttachmentDescription';
 

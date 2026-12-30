@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { attachmentVariants } from './attachment-variants';
 import type { AttachmentMediaProps } from './types';
 
-const AttachmentMedia = forwardRef<HTMLDivElement, AttachmentMediaProps>((props, ref) => {
-  const { className, size, variant = 'icon', ...rest } = props;
+const AttachmentMedia = (props: AttachmentMediaProps) => {
+  const { className, ref, size, variant = 'icon', ...rest } = props;
 
   const { media } = attachmentVariants({ mediaVariant: variant, size });
 
@@ -19,7 +18,7 @@ const AttachmentMedia = forwardRef<HTMLDivElement, AttachmentMediaProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 AttachmentMedia.displayName = 'AttachmentMedia';
 

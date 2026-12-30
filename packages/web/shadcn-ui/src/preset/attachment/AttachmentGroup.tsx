@@ -1,12 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
 import AttachmentGroupUI from '../../components/attachment/AttachmentGroup';
 import type { AttachmentGroupProps } from '../../components/attachment/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>((props, ref) => {
-  const { items, ...rest } = props;
+const AttachmentGroup = (props: AttachmentGroupProps) => {
+  const { items, ref, ...rest } = props;
 
   const config = useComponentConfig('attachment');
 
@@ -21,7 +20,7 @@ const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 AttachmentGroup.displayName = 'AttachmentGroup';
 

@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { attachmentVariants } from './attachment-variants';
 import type { AttachmentContentProps } from './types';
 
-const AttachmentContent = forwardRef<HTMLDivElement, AttachmentContentProps>((props, ref) => {
-  const { className, ...rest } = props;
+const AttachmentContent = (props: AttachmentContentProps) => {
+  const { className, ref, ...rest } = props;
 
   const { content } = attachmentVariants();
 
@@ -18,7 +17,7 @@ const AttachmentContent = forwardRef<HTMLDivElement, AttachmentContentProps>((pr
       ref={ref}
     />
   );
-});
+};
 
 AttachmentContent.displayName = 'AttachmentContent';
 

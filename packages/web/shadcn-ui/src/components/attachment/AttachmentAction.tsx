@@ -1,13 +1,13 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { Button } from '../button';
 import { attachmentVariants } from './attachment-variants';
 import type { AttachmentActionProps } from './types';
 
-const AttachmentAction = forwardRef<HTMLButtonElement, AttachmentActionProps>((props, ref) => {
+const AttachmentAction = (props: AttachmentActionProps) => {
   const {
     className,
     color = 'accent',
+    ref,
     shadow = 'none',
     shape = 'square',
     size = 'xs',
@@ -34,7 +34,7 @@ const AttachmentAction = forwardRef<HTMLButtonElement, AttachmentActionProps>((p
       variant={variant}
     />
   );
-});
+};
 
 AttachmentAction.displayName = 'AttachmentAction';
 

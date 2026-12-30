@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import AttachmentAction from './AttachmentAction';
 import AttachmentActions from './AttachmentActions';
 import AttachmentContent from './AttachmentContent';
@@ -9,7 +8,7 @@ import AttachmentTitle from './AttachmentTitle';
 import AttachmentTrigger from './AttachmentTrigger';
 import type { AttachmentProps } from './types';
 
-const AttachmentUI = forwardRef<HTMLDivElement, AttachmentProps>((props, ref) => {
+const AttachmentUI = (props: AttachmentProps) => {
   const {
     actions,
     actionsProps,
@@ -22,6 +21,7 @@ const AttachmentUI = forwardRef<HTMLDivElement, AttachmentProps>((props, ref) =>
     media,
     mediaProps,
     mediaVariant,
+    ref,
     size,
     title,
     titleProps,
@@ -100,7 +100,7 @@ const AttachmentUI = forwardRef<HTMLDivElement, AttachmentProps>((props, ref) =>
       ) : null}
     </AttachmentRoot>
   );
-});
+};
 
 AttachmentUI.displayName = 'AttachmentUI';
 

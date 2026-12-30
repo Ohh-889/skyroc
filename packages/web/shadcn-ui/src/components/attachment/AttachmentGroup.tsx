@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { attachmentVariants } from './attachment-variants';
 import AttachmentUI from './AttachmentUI';
 import type { AttachmentGroupProps } from './types';
 
-const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>((props, ref) => {
-  const { children, className, items, ...rest } = props;
+const AttachmentGroup = (props: AttachmentGroupProps) => {
+  const { children, className, items, ref, ...rest } = props;
 
   const { group } = attachmentVariants();
 
@@ -28,7 +27,7 @@ const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>((props,
       {children}
     </div>
   );
-});
+};
 
 AttachmentGroup.displayName = 'AttachmentGroup';
 
