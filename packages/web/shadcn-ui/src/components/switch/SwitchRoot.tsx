@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Switch } from 'radix-ui/switch';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { switchVariants } from './switch-variants';
 import type { SwitchRootProps } from './types';
 
-const SwitchRoot = forwardRef<ComponentRef<typeof Switch>, SwitchRootProps>((props, ref) => {
-  const { className, color, shape, size, ...rest } = props;
+const SwitchRoot = (props: SwitchRootProps & RefAttributes<ComponentRef<typeof Switch>>) => {
+  const { className, color, ref, shape, size, ...rest } = props;
 
   const { root } = switchVariants({ color, shape, size });
 
@@ -19,7 +18,7 @@ const SwitchRoot = forwardRef<ComponentRef<typeof Switch>, SwitchRootProps>((pro
       {...rest}
     />
   );
-});
+};
 
 SwitchRoot.displayName = 'SwitchRoot';
 

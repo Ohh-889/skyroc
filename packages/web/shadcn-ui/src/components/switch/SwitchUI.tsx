@@ -1,14 +1,13 @@
 'use client';
 
 import { cn } from '@skyroc/utils';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import SwitchRoot from './SwitchRoot';
 import SwitchThumb from './SwitchThumb';
 import type { SwitchProps } from './types';
 
-const SwitchUI = forwardRef<ComponentRef<typeof SwitchRoot>, SwitchProps>((props, ref) => {
-  const { children, className, classNames, shape, size, ...rest } = props;
+const SwitchUI = (props: SwitchProps & RefAttributes<ComponentRef<typeof SwitchRoot>>) => {
+  const { children, className, classNames, ref, shape, size, ...rest } = props;
 
   return (
     <SwitchRoot
@@ -27,7 +26,7 @@ const SwitchUI = forwardRef<ComponentRef<typeof SwitchRoot>, SwitchProps>((props
       </SwitchThumb>
     </SwitchRoot>
   );
-});
+};
 
 SwitchUI.displayName = 'SwitchUI';
 

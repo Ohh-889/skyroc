@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Thumb } from 'radix-ui/switch';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { switchVariants } from './switch-variants';
 import type { SwitchThumbProps } from './types';
 
-const SwitchThumb = forwardRef<ComponentRef<typeof Thumb>, SwitchThumbProps>((props, ref) => {
-  const { className, shape, size, ...rest } = props;
+const SwitchThumb = (props: SwitchThumbProps & RefAttributes<ComponentRef<typeof Thumb>>) => {
+  const { className, ref, shape, size, ...rest } = props;
 
   const { thumb } = switchVariants({ shape, size });
 
@@ -20,7 +19,7 @@ const SwitchThumb = forwardRef<ComponentRef<typeof Thumb>, SwitchThumbProps>((pr
       {...rest}
     />
   );
-});
+};
 
 SwitchThumb.displayName = 'SwitchThumb';
 
