@@ -1,13 +1,13 @@
 // oxlint-disable complexity
 'use client';
 
-import { useComposedRefs } from '@radix-ui/react-compose-refs';
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
+import { useComposedRefs, useControllableState } from 'radix-ui/internal';
 import { useCallback, useMemo, useRef } from 'react';
 import { TreeRootProvider } from './context';
-import { useAutoAnimate } from './hooks';
+import { useAutoAnimate, useTreeTabStop } from './hooks';
 import { findParentPath, flattenChildren, flattenItems } from './shared';
+import { treeVariants } from './tree-variants';
 import type { FlattenedItem, TreeItemData, TreeRootProps } from './types';
 
 const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>) => {
@@ -64,6 +64,10 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
 
   const expandedItems = flattenItems(items, expanded);
 
+  const [tabStopValue, setActiveValue] = useTreeTabStop(expandedItems, selectedKeys, disabled);
+
+  const { root } = treeVariants({ size });
+
   // eslint-disable-next-line complexity
   const onSelect = useCallback(
     (value: string) => {
@@ -106,7 +110,7 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
           }
           const isAllSelected = parentItem.data.children?.every(child => (newValue as string[]).includes(child.value));
           if (isAllSelected) {
-            newValue = [...(newValue as string[]), parentItem.data.value];
+            newValue = [...new Set([...(newValue as string[]), parentItem.data.value])];
           } else {
             newValue = (newValue as string[]).filter(v => v !== parentItem.data.value);
           }
@@ -118,10 +122,12 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
       if (propagateSelect && multiple && Array.isArray(newValue) && item) {
         const childItems = flattenChildren(item.data.children);
         const isSelected = newValue.includes(value);
+        // `newValue` already includes the click, so a parent found in it has just been selected.
+        // `newValue` 已包含本次点击的结果，父节点在其中即表示刚被选中。
         if (isSelected) {
-          newValue = newValue.filter(v => !childItems.some(child => child.value === v));
+          newValue = [...new Set([...newValue, ...childItems.map(child => child.value)])];
         } else {
-          newValue = [...newValue, ...childItems.map(child => child.value)];
+          newValue = newValue.filter(v => !childItems.some(child => child.value === v));
         }
       }
 
@@ -176,6 +182,8 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
       propagateSelect,
       bubbleSelect,
       allowParentSelect,
+      tabStopValue,
+      onActiveChange: setActiveValue,
       isVirtual: false,
       size,
       onSelect,
@@ -193,6 +201,8 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
       propagateSelect,
       bubbleSelect,
       allowParentSelect,
+      tabStopValue,
+      setActiveValue,
       size,
       onSelect,
       onToggle
@@ -204,7 +214,7 @@ const TreeRoot = <T extends TreeItemData = TreeItemData>(props: TreeRootProps<T>
       <ul
         aria-disabled={disabled || undefined}
         aria-multiselectable={multiple || undefined}
-        className={cn(className)}
+        className={cn(root(), className)}
         data-disabled={disabled ? '' : undefined}
         ref={interRef}
         role="tree"

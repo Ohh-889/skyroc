@@ -1,7 +1,10 @@
+// oxlint-disable complexity
 'use client';
 
 import { cn } from '@skyroc/utils';
 import { useMemo } from 'react';
+import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { useTreeRootContext } from './context';
 import { flattenChildren, handleAndDispatchCustomEvent, recurseCheckChildren } from './shared';
 import { getIndentStyle } from './tree-variants';
@@ -19,6 +22,8 @@ const TreeItem = (props: TreeItemProps) => {
     disabledToggle,
     indentSize,
     level,
+    onFocus,
+    onKeyDown,
     onSelect,
     onToggle,
     style,
@@ -32,10 +37,13 @@ const TreeItem = (props: TreeItemProps) => {
     expanded,
     expandedItems,
     modelValue,
+    onActiveChange,
     onSelect: contextOnSelect,
     onToggle: contextOnToggle,
     propagateSelect,
-    selectedKeys
+    scrollToItem,
+    selectedKeys,
+    tabStopValue
   } = useTreeRootContext('TreeItem');
 
   const currentItem = useMemo(() => expandedItems.find(item => item.value === value), [expandedItems, value]);
@@ -80,7 +88,7 @@ const TreeItem = (props: TreeItemProps) => {
     }
   };
 
-  function handleToggleCustomEvent(event?: MouseEvent) {
+  function handleToggleCustomEvent(event?: KeyboardEvent | MouseEvent) {
     if (disabledToggle || !event) return;
 
     const eventDetail = {
@@ -92,7 +100,7 @@ const TreeItem = (props: TreeItemProps) => {
     handleAndDispatchCustomEvent(TREE_TOGGLE, handleToggle, eventDetail);
   }
 
-  function handleSelectCustomEvent(event?: MouseEvent) {
+  function handleSelectCustomEvent(event?: KeyboardEvent | MouseEvent) {
     if (disabledSelect || !event) return;
 
     const eventDetail = {
@@ -115,6 +123,88 @@ const TreeItem = (props: TreeItemProps) => {
     handleToggleCustomEvent(event.nativeEvent);
   };
 
+  function handleFocus(event: FocusEvent<HTMLLIElement>) {
+    onFocus?.(event);
+
+    if (event.target === event.currentTarget) {
+      onActiveChange(value);
+    }
+  }
+
+  function focusItem(element: HTMLLIElement, targetValue?: string) {
+    if (!targetValue) return;
+
+    // Look up the tree before committing, which may unmount this row.
+    // 提交可能卸载当前行，因此要先取到树容器。
+    const tree = element.closest('[role="tree"]');
+
+    // Commit first: a virtualized tree only renders the target row once it becomes the tab stop.
+    // 先同步提交：虚拟树要等目标行成为 Tab 停靠点后才会渲染它。
+    flushSync(() => onActiveChange(targetValue));
+
+    tree?.querySelector<HTMLElement>(`[role="treeitem"][data-value="${CSS.escape(targetValue)}"]`)?.focus();
+
+    // Rows measured while scrolling can push the target out of view; the virtualizer corrects for that.
+    // 滚动过程中测量的行可能把目标行挤出可视区，由虚拟器负责校正。
+    scrollToItem?.(targetValue);
+  }
+
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLLIElement>) {
+    onKeyDown?.(event);
+
+    const hasModifier = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+
+    // Keys pressed in a control inside the node belong to that control.
+    // 节点内部控件上的按键由控件自己处理。
+    if (event.defaultPrevented || event.target !== event.currentTarget || disabled || hasModifier) return;
+
+    const element = event.currentTarget;
+    const isRtl = getComputedStyle(element).direction === 'rtl';
+    const expandKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+    const collapseKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+
+    const enabledItems = expandedItems.filter(item => !item.data.disabled);
+    const index = enabledItems.findIndex(item => item.value === value);
+
+    switch (event.key) {
+      case 'ArrowDown':
+        focusItem(element, enabledItems[index + 1]?.value);
+        break;
+      case 'ArrowUp':
+        focusItem(element, enabledItems[index - 1]?.value);
+        break;
+      case 'Home':
+        focusItem(element, enabledItems[0]?.value);
+        break;
+      case 'End':
+        focusItem(element, enabledItems.at(-1)?.value);
+        break;
+      case expandKey:
+        if (hasChildren && !isExpanded) {
+          handleToggleCustomEvent(event.nativeEvent);
+        } else {
+          focusItem(element, enabledItems.find(item => item.parent?.value === value)?.value);
+        }
+        break;
+      case collapseKey:
+        if (hasChildren && isExpanded) {
+          handleToggleCustomEvent(event.nativeEvent);
+        } else {
+          focusItem(element, enabledItems.find(item => item.value === currentItem?.parent?.value)?.value);
+        }
+        break;
+      case 'Enter':
+      case ' ':
+        handleSelectCustomEvent(event.nativeEvent);
+        handleToggleCustomEvent(event.nativeEvent);
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+  }
+
   const renderProps: TreeItemRenderProps = { isExpanded, isSelected, isIndeterminate, hasChildren };
 
   const indentStyle = getIndentStyle(level, indentSize);
@@ -134,8 +224,10 @@ const TreeItem = (props: TreeItemProps) => {
       data-value={value}
       role="treeitem"
       style={{ ...indentStyle, ...style }}
-      tabIndex={isSelected ? 0 : -1}
+      tabIndex={!disabled && value === tabStopValue ? 0 : -1}
       onClick={handleClick}
+      onFocus={handleFocus}
+      onKeyDown={handleKeyDown}
       {...rest}
     >
       {typeof children === 'function' ? children(renderProps) : children}

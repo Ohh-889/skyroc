@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { ClassValue, MaybeArray, StyledComponentProps } from '../../types/shared';
 import type { TreeSlots } from './tree-variants';
 
@@ -92,6 +92,8 @@ export interface TreeRootContextValue<T extends TreeItemData = TreeItemData> {
   modelValue?: MaybeArray<string>;
   /** Controls the selection mode of the tree. Set to `true` to allow multiple items to be selected. */
   multiple: boolean | undefined;
+  /** Records the item that received focus */
+  onActiveChange: (value: string) => void;
   /** Callback function when an item is selected */
   onSelect: (value: string) => void;
   /** Callback function when an item is toggled (expanded/collapsed) */
@@ -101,10 +103,14 @@ export interface TreeRootContextValue<T extends TreeItemData = TreeItemData> {
    * propagation.
    */
   propagateSelect: boolean | undefined;
+  /** Scrolls to an item, provided only by `TreeVirtualizer` */
+  scrollToItem?: (value: string) => void;
   /** Array of currently selected item keys */
   selectedKeys: string[];
   /** How multiple selection should behave in the collection */
   selectionBehavior: TreeSelectBehavior | undefined;
+  /** Value of the only item that can be reached with `Tab` */
+  tabStopValue: string | undefined;
 }
 
 /**
@@ -162,7 +168,7 @@ export interface TreeItemRenderProps {
 
 /** Props for the TreeItem component */
 export interface TreeItemProps extends StyledComponentProps<
-  Omit<ComponentPropsWithoutRef<'li'>, 'children' | 'onSelect' | 'onToggle'>
+  Omit<ComponentPropsWithRef<'li'>, 'children' | 'onSelect' | 'onToggle'>
 > {
   /** Content of the tree item, can be a ReactNode or a render function */
   children?: ReactNode | ((props: TreeItemRenderProps) => ReactNode);

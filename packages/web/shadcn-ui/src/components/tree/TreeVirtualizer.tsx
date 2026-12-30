@@ -2,13 +2,21 @@
 'use client';
 /* eslint-disable react-hooks/incompatible-library */
 
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
-import { type Virtualizer, useVirtualizer } from '@tanstack/react-virtual';
-import type { CSSProperties, ReactNode, Ref } from 'react';
+import {
+  type Range,
+  type VirtualItem,
+  type Virtualizer,
+  defaultRangeExtractor,
+  useVirtualizer
+} from '@tanstack/react-virtual';
+import { useComposedRefs, useControllableState } from 'radix-ui/internal';
+import type { CSSProperties, ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import { useCallback, useImperativeHandle, useMemo, useRef } from 'react';
+import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import { Icon } from '../icon';
 import { TreeRootProvider } from './context';
+import { useTreeTabStop } from './hooks';
 import { findParentPath, flattenChildren, flattenItems } from './shared';
 import { treeVariants } from './tree-variants';
 import TreeItem from './TreeItem';
@@ -24,14 +32,19 @@ import type {
 
 export interface TreeVirtualizerProps<T extends TreeItemData = TreeItemData>
   extends
-    Omit<TreeRootProps<T>, 'children' | 'onScroll' | 'onSelect' | 'onToggle'>,
+    StyledComponentProps<
+      Omit<ComponentPropsWithRef<'div'>, 'children' | 'defaultValue' | 'onScroll' | 'onSelect' | 'onToggle'>
+    >,
+    // The root is a `div`, so the `ul` attributes and `ref` of `TreeRoot` do not apply.
+    // 根元素为 `div`，因此不沿用 `TreeRoot` 中 `ul` 的属性和 `ref`。
+    Omit<TreeRootProps<T>, 'children' | Exclude<keyof ComponentPropsWithRef<'ul'>, 'defaultValue'>>,
     Pick<TreeItemProps, 'disabledSelect' | 'disabledToggle' | 'indentSize' | 'onSelect' | 'onToggle'> {
   /** Custom class names for component slots */
   classNames?: TreeClassNames & {
     virtualContainer?: string;
     virtualContent?: string;
   };
-  /** Whether to use dynamic item size measurement */
+  /** Let rows take their natural height and measure it, using `itemSize` as the estimate */
   dynamic?: boolean;
   /** Height of the virtual container */
   height: number | string;
@@ -57,35 +70,38 @@ export interface TreeVirtualizerRef<T extends TreeItemData = TreeItemData> {
   virtualizer: Virtualizer<HTMLDivElement, Element>;
 }
 
-const DefaultIndicator = ({ isExpanded }: { isExpanded: boolean }) => {
-  return (
-    <span
-      className="flex shrink-0 items-center justify-center transition-transform duration-200"
-      data-expanded={isExpanded ? '' : undefined}
-    >
-      <Icon
-        className="size-full transition-transform duration-200"
-        icon="lucide:chevron-right"
-        style={{ transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)' }}
-      />
-    </span>
-  );
-};
+interface DefaultItemContentProps {
+  /** Whether to show the arrow */
+  hasChildren: boolean;
+  /** Class of the arrow wrapper */
+  indicatorClassName?: ClassValue;
+  /** Whether the arrow points down */
+  isExpanded: boolean;
+  /** Text of the node */
+  label: ReactNode;
+}
 
-function defaultRenderItemContent<T extends TreeItemData>(
-  item: FlattenedItem<T>,
-  isExpanded: boolean,
-  hasChildren: boolean
-) {
-  const indicator = hasChildren ? <DefaultIndicator isExpanded={isExpanded} /> : <span className="w-4" />;
-  const label = 'label' in item.data ? item.data.label : item.value;
+const DefaultItemContent = (props: DefaultItemContentProps) => {
+  const { hasChildren, indicatorClassName, isExpanded, label } = props;
+
+  const { itemIndicator } = treeVariants();
+
   return (
     <>
-      {indicator}
+      {hasChildren ? (
+        <span
+          className={cn(itemIndicator(), indicatorClassName)}
+          data-expanded={isExpanded ? '' : undefined}
+        >
+          <Icon icon="lucide:chevron-right" />
+        </span>
+      ) : (
+        <span className="w-[1em] shrink-0" />
+      )}
       <span className="flex-1 truncate">{label}</span>
     </>
   );
-}
+};
 
 const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtualizerProps<T>) => {
   const {
@@ -115,20 +131,25 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
     onValueChange,
     overscan = 5,
     propagateSelect,
+    ref,
     renderItem,
     selectionBehavior = 'toggle',
     size,
+    style,
     toggleBehavior = 'multiple',
     top,
     value: controlledValue,
     virtualizerRef,
-    width
+    width,
+    ...rest
   } = props;
 
-  const { virtualContainer, virtualContent } = treeVariants();
+  const { root, virtualContainer, virtualContent } = treeVariants({ size });
 
   const rootRef = useRef<HTMLDivElement>(null);
   const firstValue = useRef<string>('');
+
+  const containerRef = useComposedRefs(rootRef, ref);
 
   const [modelValue, setModelValue] = useControllableState({
     caller: 'tree-virtualizer',
@@ -152,6 +173,10 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
   }, [multiple, modelValue]);
 
   const expandedItems = useMemo(() => flattenItems(items, expanded), [items, expanded]);
+
+  const [tabStopValue, setActiveValue] = useTreeTabStop(expandedItems, selectedKeys, disabled);
+
+  const tabStopIndex = expandedItems.findIndex(item => item.value === tabStopValue);
 
   // eslint-disable-next-line complexity
   const handleSelect = useCallback(
@@ -195,7 +220,7 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
           }
           const isAllSelected = parentItem.data.children?.every(child => (newValue as string[]).includes(child.value));
           if (isAllSelected) {
-            newValue = [...(newValue as string[]), parentItem.data.value];
+            newValue = [...new Set([...(newValue as string[]), parentItem.data.value])];
           } else {
             newValue = (newValue as string[]).filter(v => v !== parentItem.data.value);
           }
@@ -207,10 +232,12 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
       if (propagateSelect && multiple && Array.isArray(newValue) && item) {
         const children = flattenChildren(item.data.children);
         const isSelected = newValue.includes(value);
+        // `newValue` already includes the click, so a parent found in it has just been selected.
+        // `newValue` 已包含本次点击的结果，父节点在其中即表示刚被选中。
         if (isSelected) {
-          newValue = newValue.filter(v => !children.some(child => child.value === v));
+          newValue = [...new Set([...newValue, ...children.map(child => child.value)])];
         } else {
-          newValue = [...newValue, ...children.map(child => child.value)];
+          newValue = newValue.filter(v => !children.some(child => child.value === v));
         }
       }
 
@@ -259,10 +286,26 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
     return itemSize;
   }
 
-  const virtualizer = useVirtualizer({
+  // Must be stable: a new `getItemKey` makes the virtualizer recompute every row.
+  // 必须保持引用稳定：`getItemKey` 变化会让虚拟器重新计算所有行。
+  const getItemKey = useCallback((index: number) => expandedItems[index]._id, [expandedItems]);
+
+  // Keep the tab stop rendered so the tree stays reachable and focus survives scrolling.
+  // 始终渲染 Tab 停靠点，保证树可被聚焦，且滚动时不丢失焦点。
+  function extractRange(range: Range) {
+    const indexes = defaultRangeExtractor(range);
+
+    if (tabStopIndex === -1 || indexes.includes(tabStopIndex)) return indexes;
+
+    return tabStopIndex < indexes[0] ? [tabStopIndex, ...indexes] : [...indexes, tabStopIndex];
+  }
+
+  const virtualizer = useVirtualizer<HTMLDivElement, Element>({
     getScrollElement: () => rootRef.current,
     count: expandedItems.length,
     estimateSize: getEstimateSize,
+    getItemKey,
+    rangeExtractor: extractRange,
     overscan,
     onChange: instance => {
       onScroll?.(instance.scrollOffset ?? 0);
@@ -314,6 +357,9 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
       propagateSelect,
       bubbleSelect,
       allowParentSelect,
+      tabStopValue,
+      onActiveChange: setActiveValue,
+      scrollToItem: scrollToValue,
       isVirtual: true,
       size,
       onSelect: handleSelect,
@@ -331,6 +377,9 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
       propagateSelect,
       bubbleSelect,
       allowParentSelect,
+      tabStopValue,
+      setActiveValue,
+      scrollToValue,
       size,
       handleSelect,
       handleToggle
@@ -341,7 +390,8 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
     height,
     width: width ?? '100%',
     overflow: 'auto',
-    contain: 'strict'
+    contain: 'strict',
+    ...style
   };
 
   const contentStyle: CSSProperties = {
@@ -358,93 +408,61 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
     toggle: handleToggle
   };
 
-  const renderContent = () => {
-    if (dynamic) {
-      return (
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            transform: `translateY(${virtualItems[0]?.start ?? 0}px)`
-          }}
-        >
-          {virtualItems.map(virtualItem => {
-            const item = expandedItems[virtualItem.index];
+  function renderRow(virtualItem: VirtualItem) {
+    const item = expandedItems[virtualItem.index];
 
-            return (
-              <TreeItem
-                className={classNames?.item}
-                data-index={virtualItem.index}
-                disabled={item.data.disabled}
-                disabledSelect={disabledSelect}
-                disabledToggle={disabledToggle}
-                indentSize={indentSize}
-                key={item._id}
-                level={item.level}
-                value={item.value}
-                onSelect={onSelect}
-                onToggle={onToggle}
-              >
-                {({ hasChildren, isExpanded, isIndeterminate, isSelected }: TreeItemRenderProps) => {
-                  return renderItem
-                    ? renderItem({ item, isExpanded, isSelected, isIndeterminate, hasChildren, ...renderProps })
-                    : defaultRenderItemContent(item, isExpanded, hasChildren);
-                }}
-              </TreeItem>
-            );
-          })}
-        </div>
-      );
-    }
+    const itemStyle: CSSProperties = {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: dynamic ? undefined : `${virtualItem.size}px`,
+      transform: `translateY(${virtualItem.start}px)`
+    };
 
-    return virtualItems.map(virtualItem => {
-      const item = expandedItems[virtualItem.index];
-
-      const itemStyle: CSSProperties = {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: `${virtualItem.size}px`,
-        transform: `translateY(${virtualItem.start}px)`
-      };
-
-      return (
-        <TreeItem
-          className={classNames?.item}
-          disabled={item.data.disabled}
-          disabledSelect={disabledSelect}
-          disabledToggle={disabledToggle}
-          indentSize={indentSize}
-          key={item._id}
-          level={item.level}
-          style={itemStyle}
-          value={item.value}
-          onSelect={onSelect}
-          onToggle={onToggle}
-        >
-          {({ hasChildren, isExpanded, isIndeterminate, isSelected }: TreeItemRenderProps) => {
-            return renderItem
-              ? renderItem({ item, isExpanded, isSelected, isIndeterminate, hasChildren, ...renderProps })
-              : defaultRenderItemContent(item, isExpanded, hasChildren);
-          }}
-        </TreeItem>
-      );
-    });
-  };
+    return (
+      <TreeItem
+        className={classNames?.item}
+        data-index={virtualItem.index}
+        disabled={item.data.disabled}
+        disabledSelect={disabledSelect}
+        disabledToggle={disabledToggle}
+        indentSize={indentSize}
+        key={item._id}
+        level={item.level}
+        ref={dynamic ? virtualizer.measureElement : undefined}
+        style={itemStyle}
+        value={item.value}
+        onSelect={onSelect}
+        onToggle={onToggle}
+      >
+        {({ hasChildren, isExpanded, isIndeterminate, isSelected }: TreeItemRenderProps) =>
+          renderItem ? (
+            renderItem({ item, isExpanded, isSelected, isIndeterminate, hasChildren, ...renderProps })
+          ) : (
+            <DefaultItemContent
+              hasChildren={hasChildren}
+              indicatorClassName={classNames?.itemIndicator}
+              isExpanded={isExpanded}
+              label={'label' in item.data ? item.data.label : item.value}
+            />
+          )
+        }
+      </TreeItem>
+    );
+  }
 
   return (
     <TreeRootProvider value={contextValue}>
       <div
         aria-disabled={disabled || undefined}
         aria-multiselectable={multiple || undefined}
-        className={cn(virtualContainer(), className, classNames?.virtualContainer)}
+        className={cn(root(), virtualContainer(), className, classNames?.virtualContainer)}
         data-disabled={disabled ? '' : undefined}
-        ref={rootRef}
+        ref={containerRef}
         role="tree"
         style={containerStyle}
+        {...rest}
       >
         {top}
 
@@ -452,7 +470,7 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
           className={cn(virtualContent(), classNames?.root, classNames?.virtualContent)}
           style={contentStyle}
         >
-          {renderContent()}
+          {virtualItems.map(renderRow)}
         </ul>
 
         {bottom}
