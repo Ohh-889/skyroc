@@ -14,7 +14,7 @@ import {
   NavigationMenuTrigger,
   NavigationMenuViewport
 } from '../src/components/navigation-menu';
-import NavigationMenuWrapper from '../src/components/navigation-menu/NavigationMenu';
+import { NavigationMenu as NavigationMenuPreset } from '../src/preset/navigation-menu';
 import { render, screen, setupUser, waitFor, within } from './helpers/render';
 
 describe('NavigationMenu', () => {
@@ -146,9 +146,9 @@ describe('NavigationMenu', () => {
     expect(within(submenu as HTMLElement).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('renders through the wrapper entry and supports disabled top-level links', () => {
+  it('renders through the preset entry and supports disabled top-level links', () => {
     render(
-      <NavigationMenuWrapper
+      <NavigationMenuPreset
         aria-label="Wrapper navigation"
         items={[
           {
