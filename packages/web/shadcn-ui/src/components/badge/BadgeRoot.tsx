@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { badgeVariants } from './badge-variants';
 import type { BadgeRootProps } from './types';
 
-const BadgeRoot = forwardRef<HTMLDivElement, BadgeRootProps>((props, ref) => {
-  const { className, ...rest } = props;
+const BadgeRoot = (props: BadgeRootProps) => {
+  const { className, ref, ...rest } = props;
 
   const { root } = badgeVariants();
 
@@ -18,7 +17,7 @@ const BadgeRoot = forwardRef<HTMLDivElement, BadgeRootProps>((props, ref) => {
       {...rest}
     />
   );
-});
+};
 
 BadgeRoot.displayName = 'BadgeRoot';
 

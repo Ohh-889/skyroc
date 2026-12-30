@@ -1,12 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
 import BadgeContent from './BadgeContent';
 import BadgeRoot from './BadgeRoot';
 import type { BadgeProps } from './types';
 
-const BadgeUI = forwardRef<HTMLDivElement, BadgeProps>((props, ref) => {
-  const { children, className, classNames, color, content, open = true, position, size, ...rest } = props;
+const BadgeUI = (props: BadgeProps) => {
+  const { children, className, classNames, color, content, open = true, position, ref, size, ...rest } = props;
 
   return (
     <BadgeRoot
@@ -28,7 +27,7 @@ const BadgeUI = forwardRef<HTMLDivElement, BadgeProps>((props, ref) => {
       ) : null}
     </BadgeRoot>
   );
-});
+};
 
 BadgeUI.displayName = 'BadgeUI';
 

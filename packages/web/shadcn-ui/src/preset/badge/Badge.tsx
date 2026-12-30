@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import BadgeUI from '../../components/badge/BadgeUI';
 import type { BadgeProps } from '../../components/badge/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Badge = forwardRef<HTMLDivElement, BadgeProps>((props, ref) => {
+const Badge = (props: BadgeProps) => {
   const config = useComponentConfig('badge');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Badge = forwardRef<HTMLDivElement, BadgeProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <BadgeUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <BadgeUI {...mergedProps} />;
+};
 
 Badge.displayName = 'Badge';
 

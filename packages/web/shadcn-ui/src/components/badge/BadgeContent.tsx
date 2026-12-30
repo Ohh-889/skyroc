@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { badgeVariants } from './badge-variants';
 import type { BadgeContentProps } from './types';
 
-const BadgeContent = forwardRef<HTMLSpanElement, BadgeContentProps>((props, ref) => {
-  const { className, color, position, size, ...rest } = props;
+const BadgeContent = (props: BadgeContentProps) => {
+  const { className, color, position, ref, size, ...rest } = props;
 
   const { content } = badgeVariants({ color, position, size });
 
@@ -18,7 +17,7 @@ const BadgeContent = forwardRef<HTMLSpanElement, BadgeContentProps>((props, ref)
       {...rest}
     />
   );
-});
+};
 
 BadgeContent.displayName = 'BadgeContent';
 
