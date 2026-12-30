@@ -35,12 +35,7 @@ Add the following to your main CSS file:
 @import '@skyroc/web-ui/tailwind.css';
 
 @plugin '@skyroc/tailwind-plugin';
-
-/* Generate the classes used inside the components. */
-@source '../node_modules/@skyroc/web-ui/dist/**/*.js';
 ```
-
-The `@source` path is relative to the CSS file, so adjust it to reach your `node_modules`.
 
 ## Usage
 
