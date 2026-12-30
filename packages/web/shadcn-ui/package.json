@@ -92,9 +92,8 @@
     "@formkit/auto-animate": "catalog:web-ui",
     "@iconify/react": "catalog:ui-shared",
     "@shadcn/react": "catalog:web-ui",
-    "@skyroc/color": "workspace:*",
-    "@skyroc/form": "workspace:*",
-    "@skyroc/utils": "workspace:*",
+    "@skyroc/form": "workspace:^",
+    "@skyroc/utils": "workspace:^",
     "@tanstack/react-virtual": "catalog:web-ui",
     "clsx": "catalog:utils",
     "cmdk": "catalog:web-ui",
@@ -115,7 +114,6 @@
     "@skyroc/config": "workspace:*",
     "@skyroc/tailwind-plugin": "workspace:*",
     "@skyroc/tsconfig": "workspace:*",
-    "@soybeanjs/eslint-config": "catalog:dev",
     "@tailwindcss/cli": "catalog:css",
     "@testing-library/jest-dom": "catalog:dev",
     "@testing-library/react": "catalog:dev",
@@ -129,11 +127,19 @@
     "rimraf": "catalog:dev",
     "tailwindcss": "catalog:css",
     "tsdown": "catalog:dev",
-    "typescript": "catalog:core"
+    "typescript": "catalog:core",
+    "vitest": "catalog:dev"
   },
   "peerDependencies": {
-    "@skyroc/tailwind-plugin": "workspace:*",
+    "@skyroc/tailwind-plugin": "workspace:^",
+    "@types/react": "^19.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
   }
 }
