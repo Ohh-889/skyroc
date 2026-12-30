@@ -25,7 +25,7 @@ describe('Password', () => {
 
     const input = screen.getByLabelText('Account password');
     const root = input.closest('[data-slot="input-root"]');
-    const visibleToggle = screen.getByRole('button', { name: '显示密码' });
+    const visibleToggle = screen.getByRole('button', { name: 'Show password' });
     const clearable = container.querySelector('[data-slot="input-clearable"]');
 
     expect(ref.current).toBe(input);
@@ -40,7 +40,7 @@ describe('Password', () => {
 
     expect(input).toHaveAttribute('type', 'text');
     expect(onVisibleChange).toHaveBeenLastCalledWith(true);
-    expect(visibleToggle).toHaveAccessibleName('隐藏密码');
+    expect(visibleToggle).toHaveAccessibleName('Hide password');
     expect(visibleToggle.querySelector('.lucide-eye')).toBeInTheDocument();
 
     await user.clear(input);
@@ -103,12 +103,67 @@ describe('Password', () => {
         aria-label="Configured password"
         classNames={{
           control: 'configured-password-control',
-          root: 'configured-password-root'
+          root: 'configured-password-root',
+          visible: 'configured-password-visible'
         }}
       />
     );
 
     expect(screen.getByLabelText('Configured password')).toHaveClass('configured-password-control');
     expect(container.querySelector('[data-slot="input-root"]')).toHaveClass('configured-password-root');
+    expect(container.querySelector('[data-slot="password-visible"]')).toHaveClass('configured-password-visible');
+  });
+
+  it('uses custom labels for the visibility toggle', async () => {
+    const user = setupUser();
+
+    render(
+      <Password
+        aria-label="Labeled password"
+        hideLabel="隐藏密码"
+        showLabel="显示密码"
+      />
+    );
+
+    await user.click(screen.getByRole('button', { name: '显示密码' }));
+
+    expect(screen.getByRole('button', { name: '隐藏密码' })).toBeInTheDocument();
+  });
+
+  it('disables the visibility toggle when disabled but not when read-only', async () => {
+    const user = setupUser();
+
+    const { rerender } = render(
+      <Password
+        disabled
+        aria-label="Locked password"
+      />
+    );
+
+    expect(screen.getByRole('button', { name: 'Show password' })).toBeDisabled();
+
+    rerender(
+      <Password
+        readOnly
+        aria-label="Locked password"
+      />
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Show password' }));
+
+    expect(screen.getByLabelText('Locked password')).toHaveAttribute('type', 'text');
+  });
+
+  it('ignores a native type passed at runtime', () => {
+    const nativeProps = { type: 'text' };
+
+    render(
+      <Password
+        aria-label="Typed password"
+        {...nativeProps}
+      />
+    );
+
+    expect(screen.getByLabelText('Typed password')).toHaveAttribute('type', 'password');
   });
 });
