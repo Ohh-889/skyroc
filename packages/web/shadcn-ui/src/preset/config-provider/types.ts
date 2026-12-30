@@ -37,23 +37,27 @@ import type { LabelProps } from '../../components/label/types';
 import type { LayoutProps } from '../../components/layout/types';
 import type { ListProps } from '../../components/list/types';
 import type { MarkerProps } from '../../components/marker/types';
-import type { MenuProps } from '../../components/menu/types';
+import type { MenubarProps } from '../../components/menubar/types';
 import type { MessageScrollerProps } from '../../components/message-scroller/types';
+import type { NavigationMenuProps } from '../../components/navigation-menu/types';
 import type { NumberInputProps } from '../../components/number-input/types';
 import type { PaginationProps } from '../../components/pagination/types';
 import type { PasswordProps } from '../../components/password/types';
 import type { PopoverProps } from '../../components/popover/types';
 import type { ProgressProps } from '../../components/progress/types';
 import type { RadioGroupProps } from '../../components/radio/types';
+import type { ResizableHandleProps } from '../../components/resizable/types';
 import type { ScrollAreaProps } from '../../components/scroll-area/types';
 import type { SegmentOptionData, SegmentProps } from '../../components/segment/types';
 import type { SelectProps } from '../../components/select/types';
+import type { SkeletonContainerProps } from '../../components/skeleton/types';
 import type { SliderProps } from '../../components/slider/types';
 import type { SpinnerProps } from '../../components/spinner/types';
 import type { SwitchProps } from '../../components/switch/types';
 import type { TabsOptionData, TabsProps } from '../../components/tabs/types';
 import type { TagProps } from '../../components/tag/types';
 import type { TextareaProps } from '../../components/textarea/types';
+import type { ToggleGroupProps } from '../../components/toggle-group/types';
 import type { ToggleProps } from '../../components/toggle/types';
 import type { TooltipProps } from '../../components/tooltip/types';
 import type { TreeProps } from '../../components/tree/types';
@@ -64,7 +68,7 @@ import type { ThemeSize } from '../../types/shared';
  *
  * @example
  *   ```tsx
- *   <ConfigProvider theme={{ primary: 'blue' }} direction="ltr" size="md">
+ *   <ConfigProvider theme={{ color: 'blue' }} direction="ltr" size="md">
  *     <App />
  *   </ConfigProvider>;
  *   ```;
@@ -91,7 +95,16 @@ export interface ConfigProps extends ComponentConfig {
   /** Default size variant for components. Can be overridden on individual components. */
   size?: ThemeSize;
 
-  /** Theme configuration object. Defines colors, spacing, typography, and other design tokens. */
+  /**
+   * Theme applied at runtime: colors and radius. Overrides the theme built by the Tailwind plugin; options left out
+   * keep their built value. It applies to the whole page, so set it on a single, outermost provider.
+   *
+   * If the plugin uses a custom `darkSelector`, pass the same one here.
+   *
+   * 运行时应用的主题：配色与圆角。会覆盖 Tailwind 插件构建时的主题，未设置的选项保持构建时的值。作用于整个页面， 因此只应在最外层的一个 Provider 上设置。
+   *
+   * 如果插件使用了自定义的 `darkSelector`，这里需要传入相同的值。
+   */
   theme?: ThemeOptions;
 }
 
@@ -208,11 +221,14 @@ export interface ComponentConfig {
   /** Default configuration for marker components. */
   marker?: MarkerConfig;
 
-  /** Default configuration for menu components. */
-  menu?: MenuConfig;
+  /** Default configuration for menubar components. */
+  menubar?: MenubarConfig;
 
   /** Default configuration for message scroller components. */
   messageScroller?: MessageScrollerConfig;
+
+  /** Default configuration for navigation menu components. */
+  navigationMenu?: NavigationMenuConfig;
 
   /** Default configuration for number input components. */
   numberInput?: NumberInputConfig;
@@ -232,6 +248,9 @@ export interface ComponentConfig {
   /** Default configuration for radio components. */
   radio?: RadioConfig;
 
+  /** Default configuration for resizable components. */
+  resizable?: ResizableConfig;
+
   /** Default configuration for scroll area components. */
   scrollArea?: ScrollAreaConfig;
 
@@ -240,6 +259,9 @@ export interface ComponentConfig {
 
   /** Default configuration for select components. */
   select?: SelectConfig;
+
+  /** Default configuration for skeleton container components. */
+  skeleton?: SkeletonConfig;
 
   /** Default configuration for slider components. */
   slider?: SliderConfig;
@@ -264,6 +286,9 @@ export interface ComponentConfig {
 
   /** Default configuration for toggle components. */
   toggle?: ToggleConfig;
+
+  /** Default configuration for toggle group components. */
+  toggleGroup?: ToggleGroupConfig;
 
   /** Default configuration for tooltip components. */
   tooltip?: TooltipConfig;
@@ -402,7 +427,7 @@ export type DividerConfig = Pick<DividerProps, 'className' | 'classNames' | 'ori
  * Configuration options for drawer components. Selects specific props that can be set globally for all drawer
  * instances.
  */
-export type DrawerConfig = Pick<DrawerProps, 'classNames' | 'size'>;
+export type DrawerConfig = Pick<DrawerProps, 'className' | 'classNames' | 'size'>;
 
 /**
  * Configuration options for dropdown menu components. Selects specific props that can be set globally for all dropdown
@@ -431,7 +456,7 @@ export type FormFieldConfig = Pick<FormFieldProps, 'className' | 'classNames' | 
 export type IconConfig = Pick<IconProps, 'className' | 'color' | 'height' | 'inline' | 'width'>;
 
 /** Configuration options for input components. Selects specific props that can be set globally for all inputs. */
-export type InputConfig = Pick<InputProps, 'className' | 'size'>;
+export type InputConfig = Pick<InputProps, 'className' | 'classNames' | 'size'>;
 
 /**
  * Configuration options for button components. Selects specific props that can be set globally for all buttons.
@@ -455,7 +480,7 @@ export type BadgeConfig = Pick<BadgeProps, 'className' | 'classNames' | 'color' 
 export type TagConfig = Pick<TagProps, 'className' | 'color' | 'shape' | 'size' | 'variant'>;
 
 /** Configuration options for radio components. Selects specific props that can be set globally for all radio groups. */
-export type RadioConfig = Pick<RadioGroupProps, 'className' | 'classNames' | 'color' | 'size'>;
+export type RadioConfig = Pick<RadioGroupProps, 'className' | 'classNames' | 'color' | 'size' | 'variant'>;
 
 /** Configuration options for switch components. Selects specific props that can be set globally for all switches. */
 export type SwitchConfig = Pick<SwitchProps, 'className' | 'classNames' | 'color' | 'shape' | 'size'>;
@@ -473,7 +498,7 @@ export type AvatarConfig = Pick<AvatarProps, 'className' | 'classNames' | 'size'
 export type CardConfig = Pick<CardProps, 'className' | 'classNames' | 'size'>;
 
 /** Configuration options for checkbox components. Selects specific props that can be set globally for all checkboxes. */
-export type CheckboxConfig = Pick<CheckboxProps, 'className' | 'classNames' | 'color' | 'size'>;
+export type CheckboxConfig = Pick<CheckboxProps, 'className' | 'classNames' | 'color' | 'shape' | 'size'>;
 
 /** Configuration options for textarea components. Selects specific props that can be set globally for all textareas. */
 export type TextareaConfig = Pick<TextareaProps, 'className' | 'classNames' | 'size'>;
@@ -482,7 +507,10 @@ export type TextareaConfig = Pick<TextareaProps, 'className' | 'classNames' | 's
 export type TooltipConfig = Pick<TooltipProps, 'className' | 'classNames' | 'showArrow' | 'size'>;
 
 /** Configuration options for tabs components. Selects specific props that can be set globally for all tabs. */
-export type TabsConfig = Pick<TabsProps<TabsOptionData>, 'classNames' | 'enableIndicator' | 'orientation' | 'size'>;
+export type TabsConfig = Pick<
+  TabsProps<TabsOptionData>,
+  'className' | 'classNames' | 'enableIndicator' | 'orientation' | 'shape' | 'size'
+>;
 
 /** Configuration options for toggle components. Selects specific props that can be set globally for all toggles. */
 export type ToggleConfig = Pick<ToggleProps, 'className' | 'size' | 'variant'>;
@@ -494,13 +522,13 @@ export type PopoverConfig = Pick<PopoverProps, 'className' | 'classNames' | 'sho
 export type SelectConfig = Pick<SelectProps, 'classNames' | 'size'>;
 
 /** Configuration options for breadcrumb components. Selects specific props that can be set globally for all breadcrumbs. */
-export type BreadcrumbConfig = Pick<BreadcrumbProps<BreadcrumbItem>, 'className' | 'classNames' | 'separator'>;
+export type BreadcrumbConfig = Pick<BreadcrumbProps<BreadcrumbItem>, 'className' | 'classNames' | 'separator' | 'size'>;
 
 /** Configuration options for bubble components. Selects specific props that can be set globally for all bubbles. */
 export type BubbleConfig = Pick<BubbleProps, 'className' | 'classNames' | 'size' | 'variant'>;
 
 /** Configuration options for carousel components. Selects specific props that can be set globally for all carousels. */
-export type CarouselConfig = Pick<CarouselProps, 'classNames' | 'orientation'>;
+export type CarouselConfig = Pick<CarouselProps, 'className' | 'classNames' | 'orientation' | 'size'>;
 
 /**
  * Configuration options for chat message components. Selects specific props that can be set globally for all chat
@@ -511,17 +539,17 @@ export type ChatMessageConfig = Pick<ChatMessageProps, 'className' | 'classNames
 /** Configuration options for segment components. Selects specific props that can be set globally for all segments. */
 export type SegmentConfig = Pick<
   SegmentProps<SegmentOptionData>,
-  'classNames' | 'enableIndicator' | 'orientation' | 'size'
+  'className' | 'classNames' | 'enableIndicator' | 'orientation' | 'shape' | 'size'
 >;
 
 /**
  * Configuration options for scroll area components. Selects specific props that can be set globally for all scroll
  * areas.
  */
-export type ScrollAreaConfig = Pick<ScrollAreaProps, 'className' | 'classNames'>;
+export type ScrollAreaConfig = Pick<ScrollAreaProps, 'className' | 'classNames' | 'size'>;
 
 /** Configuration options for layout components. Selects specific props that can be set globally for all layouts. */
-export type LayoutConfig = Pick<LayoutProps, 'collapsible' | 'side' | 'size' | 'variant'>;
+export type LayoutConfig = Pick<LayoutProps, 'collapsible' | 'side' | 'size' | 'ui' | 'variant'>;
 
 /**
  * Configuration options for list components. Selects specific props that can be set globally for all lists.
@@ -567,7 +595,7 @@ export type LabelConfig = Pick<LabelProps, 'className' | 'size'>;
  * Configuration options for keyboard key components. Selects specific props that can be set globally for all keyboard
  * keys.
  */
-export type KeyboardKeyConfig = Pick<KeyboardKeyProps, 'className' | 'variant'>;
+export type KeyboardKeyConfig = Pick<KeyboardKeyProps, 'className' | 'size' | 'variant'>;
 
 /** Configuration options for sheet components. Selects specific props that can be set globally for all sheets. */
 export type BottomSheetConfig = Pick<BottomSheetProps, 'classNames' | 'size'>;
@@ -578,8 +606,32 @@ export type InputOtpConfig = Pick<InputOTPProps, 'className' | 'classNames' | 's
 /** Configuration options for hover card components. Selects specific props that can be set globally for all hover cards. */
 export type HoverCardConfig = Pick<HoverCardProps, 'className' | 'classNames' | 'showArrow' | 'size'>;
 
-/** Configuration options for menu components. Selects specific props that can be set globally for all menus. */
-export type MenuConfig = Pick<MenuProps, 'classNames' | 'size'>;
+/** Configuration options for menubar components. Selects specific props that can be set globally for all menubars. */
+export type MenubarConfig = Pick<MenubarProps, 'className' | 'classNames' | 'contentProps' | 'size'>;
+
+/**
+ * Configuration options for navigation menu components. Selects specific props that can be set globally for all
+ * navigation menus.
+ */
+export type NavigationMenuConfig = Pick<NavigationMenuProps, 'className' | 'classNames' | 'showArrow' | 'size'>;
+
+/**
+ * Configuration options for resizable components. Panel groups only read `size`; the other props apply to the resize
+ * handles.
+ */
+export type ResizableConfig = Pick<ResizableHandleProps, 'classNames' | 'size' | 'withHandle'>;
+
+/**
+ * Configuration options for skeleton containers. Selects specific props that can be set globally for all skeleton
+ * containers.
+ */
+export type SkeletonConfig = Pick<SkeletonContainerProps, 'animation' | 'skeletonColor' | 'skeletonRadius'>;
+
+/**
+ * Configuration options for toggle group components. Selects specific props that can be set globally for all toggle
+ * groups.
+ */
+export type ToggleGroupConfig = Pick<ToggleGroupProps, 'className' | 'classNames' | 'size' | 'variant'>;
 
 /**
  * Configuration options for number input components. Selects specific props that can be set globally for all number
@@ -646,4 +698,7 @@ export type SpinnerConfig = Pick<SpinnerProps, 'className' | 'size'>;
  * Configuration options for calendar components. Selects specific props that can be set globally for all calendars,
  * such as the locale and the first day of the week.
  */
-export type CalendarConfig = Pick<CalendarProps, 'buttonVariant' | 'dir' | 'locale' | 'size' | 'weekStartsOn'>;
+export type CalendarConfig = Pick<
+  CalendarProps,
+  'buttonVariant' | 'className' | 'classNames' | 'dir' | 'locale' | 'size' | 'weekStartsOn'
+>;
