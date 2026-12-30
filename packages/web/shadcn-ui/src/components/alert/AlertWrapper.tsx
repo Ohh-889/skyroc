@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { alertVariants } from './alert-variants';
 import type { AlertWrapperProps } from './types';
 
-const AlertWrapper = forwardRef<HTMLDivElement, AlertWrapperProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertWrapper = (props: AlertWrapperProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { wrapper } = alertVariants({ size });
 
@@ -18,7 +17,7 @@ const AlertWrapper = forwardRef<HTMLDivElement, AlertWrapperProps>((props, ref) 
       ref={ref}
     />
   );
-});
+};
 
 AlertWrapper.displayName = 'AlertWrapper';
 

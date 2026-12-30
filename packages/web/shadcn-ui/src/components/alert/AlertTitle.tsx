@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { alertVariants } from './alert-variants';
 import type { AlertTitleProps } from './types';
 
-const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertTitle = (props: AlertTitleProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { title } = alertVariants({ size });
 
@@ -18,7 +17,7 @@ const AlertTitle = forwardRef<HTMLDivElement, AlertTitleProps>((props, ref) => {
       ref={ref}
     />
   );
-});
+};
 
 AlertTitle.displayName = 'AlertTitle';
 

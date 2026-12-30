@@ -2,7 +2,7 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef, isValidElement } from 'react';
+import { isValidElement } from 'react';
 import { alertVariants } from './alert-variants';
 import AlertDescription from './AlertDescription';
 import AlertRoot from './AlertRoot';
@@ -10,7 +10,7 @@ import AlertTitle from './AlertTitle';
 import AlertWrapper from './AlertWrapper';
 import type { AlertProps } from './types';
 
-const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
+const Alert = (props: AlertProps) => {
   const {
     children,
     className,
@@ -20,6 +20,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
     descriptionProps,
     icon,
     leading,
+    ref,
     size,
     title,
     titleProps,
@@ -75,7 +76,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
       {trailing}
     </AlertRoot>
   );
-});
+};
 
 Alert.displayName = 'Alert';
 

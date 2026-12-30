@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import AlertUI from '../../components/alert/AlertUI';
 import type { AlertProps } from '../../components/alert/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
+const Alert = (props: AlertProps) => {
   const config = useComponentConfig('alert');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <AlertUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <AlertUI {...mergedProps} />;
+};
 
 Alert.displayName = 'Alert';
 
