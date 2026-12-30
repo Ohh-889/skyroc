@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ToggleGroup } from '../src/components/toggle-group';
 import { render, screen, setupUser } from './helpers/render';
@@ -11,8 +12,8 @@ describe('ToggleGroup', () => {
       <ToggleGroup
         className="custom-toggle-group"
         classNames={{
-          groupRoot: 'custom-toggle-group-root',
-          toggle: 'custom-toggle-group-item'
+          root: 'custom-toggle-group-root',
+          item: 'custom-toggle-group-item'
         }}
         defaultValue={['bold']}
         items={[
@@ -48,14 +49,17 @@ describe('ToggleGroup', () => {
     expect(italic).toHaveAttribute('data-state', 'on');
   });
 
-  it('supports single selection and per-item class names', async () => {
+  it('supports single selection, refs and per-item class names', async () => {
     const user = setupUser();
+    const ref = createRef<HTMLDivElement>();
+    const itemRef = createRef<HTMLButtonElement>();
     const onValueChange = vi.fn();
 
     render(
       <ToggleGroup
+        ref={ref}
         items={[
-          { className: 'left-align-toggle', label: 'Left', value: 'left' },
+          { className: 'left-align-toggle', label: 'Left', ref: itemRef, value: 'left' },
           { label: 'Center', value: 'center' }
         ]}
         type="single"
@@ -66,6 +70,8 @@ describe('ToggleGroup', () => {
     const left = screen.getByRole('radio', { name: 'Left' });
     const center = screen.getByRole('radio', { name: 'Center' });
 
+    expect(ref.current).toBe(screen.getByRole('radiogroup'));
+    expect(itemRef.current).toBe(left);
     expect(left).toHaveClass('left-align-toggle');
 
     await user.click(center);
