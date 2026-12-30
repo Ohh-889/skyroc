@@ -1,6 +1,8 @@
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import {
   ScrollArea,
+  ScrollAreaCorner,
   ScrollAreaRoot,
   ScrollAreaScrollbar,
   ScrollAreaThumb,
@@ -91,5 +93,48 @@ describe('ScrollArea', () => {
     expect(screen.getByText('Root slot content').closest('[data-slot="scroll-area-root"]')).toHaveClass(
       'configured-root-from-slots'
     );
+  });
+
+  it('forwards refs to the root, viewport, scrollbar and parts', () => {
+    const root = createRef<HTMLDivElement>();
+    const viewport = createRef<HTMLDivElement>();
+    const scrollbar = createRef<HTMLDivElement>();
+    const partViewport = createRef<HTMLDivElement>();
+
+    render(
+      <>
+        <ScrollArea
+          ref={root}
+          scrollbarProps={{ ref: scrollbar }}
+          type="always"
+          viewportProps={{ ref: viewport }}
+        >
+          Content
+        </ScrollArea>
+        <ScrollAreaRoot>
+          <ScrollAreaViewport ref={partViewport}>Part content</ScrollAreaViewport>
+        </ScrollAreaRoot>
+      </>
+    );
+
+    expect(root.current).toHaveAttribute('data-slot', 'scroll-area-root');
+    expect(viewport.current).toHaveAttribute('data-slot', 'scroll-area-viewport');
+    expect(scrollbar.current).toHaveAttribute('data-slot', 'scroll-area-scrollbar');
+    expect(partViewport.current).toHaveTextContent('Part content');
+  });
+
+  it('exposes a corner part and matching display names', () => {
+    render(
+      <ScrollAreaRoot type="always">
+        <ScrollAreaViewport>Both directions</ScrollAreaViewport>
+        <ScrollAreaScrollbar orientation="vertical" />
+        <ScrollAreaScrollbar orientation="horizontal" />
+        <ScrollAreaCorner />
+      </ScrollAreaRoot>
+    );
+
+    expect(document.querySelectorAll('[data-slot="scroll-area-scrollbar"]')).toHaveLength(2);
+    expect(ScrollAreaCorner.displayName).toBe('ScrollAreaCorner');
+    expect(ScrollAreaThumb.displayName).toBe('ScrollAreaThumb');
   });
 });
