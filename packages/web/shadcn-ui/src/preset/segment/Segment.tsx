@@ -1,6 +1,6 @@
 'use client';
 
-import type { Root } from '@radix-ui/react-tabs';
+import type { Root } from 'radix-ui/tabs';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import SegmentUI from '../../components/segment/SegmentUI';

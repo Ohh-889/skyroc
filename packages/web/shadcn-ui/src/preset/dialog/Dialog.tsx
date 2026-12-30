@@ -1,6 +1,6 @@
 'use client';
 
-import type { Content } from '@radix-ui/react-dialog';
+import type { Content } from 'radix-ui/dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import DialogUI from '../../components/dialog/DialogUI';

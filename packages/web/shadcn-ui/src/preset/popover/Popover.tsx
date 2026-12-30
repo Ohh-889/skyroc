@@ -1,6 +1,6 @@
 'use client';
 
-import type { Content } from '@radix-ui/react-popover';
+import type { Content } from 'radix-ui/popover';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import PopoverUI from '../../components/popover/PopoverUI';

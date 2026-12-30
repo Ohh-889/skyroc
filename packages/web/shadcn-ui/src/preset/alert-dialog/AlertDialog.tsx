@@ -1,6 +1,6 @@
 'use client';
 
-import type { Content } from '@radix-ui/react-alert-dialog';
+import type { Content } from 'radix-ui/alert-dialog';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import AlertDialogUI from '../../components/alert-dialog/AlertDialogUI';

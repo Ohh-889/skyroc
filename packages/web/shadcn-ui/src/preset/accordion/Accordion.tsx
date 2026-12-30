@@ -1,6 +1,6 @@
 'use client';
 
-import type { Root } from '@radix-ui/react-accordion';
+import type { Root } from 'radix-ui/accordion';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import AccordionUI from '../../components/accordion/AccordionUI';

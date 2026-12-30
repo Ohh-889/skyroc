@@ -1,6 +1,6 @@
 'use client';
 
-import type { Root } from '@radix-ui/react-progress';
+import type { Root } from 'radix-ui/progress';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import ProgressUI from '../../components/progress/ProgressUI';

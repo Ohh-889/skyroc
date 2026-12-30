@@ -1,6 +1,6 @@
 'use client';
 
-import type { Root } from '@radix-ui/react-label';
+import type { Root } from 'radix-ui/label';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import LabelUI from '../../components/label/LabelUI';

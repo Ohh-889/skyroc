@@ -1,7 +1,7 @@
 'use client';
 
-import { useControllableState } from '@radix-ui/react-use-controllable-state';
 import { cn } from '@skyroc/utils';
+import { useControllableState } from 'radix-ui/internal';
 import type { CSSProperties } from 'react';
 import { useMemo, useState } from 'react';
 import { themeSizeRatio } from '../../constants/theme';
