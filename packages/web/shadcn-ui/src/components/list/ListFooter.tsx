@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { listVariants } from './list-variants';
 import type { ListFooterProps } from './types';
 
-export const ListFooter = forwardRef<HTMLDivElement, ListFooterProps>((props, ref) => {
-  const { className, ...rest } = props;
+export const ListFooter = (props: ListFooterProps) => {
+  const { className, ref, ...rest } = props;
 
   const { footer } = listVariants();
 
@@ -16,6 +15,6 @@ export const ListFooter = forwardRef<HTMLDivElement, ListFooterProps>((props, re
       {...rest}
     />
   );
-});
+};
 
 ListFooter.displayName = 'ListFooter';

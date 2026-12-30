@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { listVariants } from './list-variants';
 import type { ListHeaderProps } from './types';
 
-export const ListHeader = forwardRef<HTMLDivElement, ListHeaderProps>((props, ref) => {
-  const { className, ...rest } = props;
+export const ListHeader = (props: ListHeaderProps) => {
+  const { className, ref, ...rest } = props;
 
   const { header } = listVariants();
 
@@ -16,6 +15,6 @@ export const ListHeader = forwardRef<HTMLDivElement, ListHeaderProps>((props, re
       {...rest}
     />
   );
-});
+};
 
 ListHeader.displayName = 'ListHeader';

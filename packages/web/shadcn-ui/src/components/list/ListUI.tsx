@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { ListItemUI } from './ListItemUI';
 import { ListRoot } from './ListRoot';
 import type { ListItemVariant, ListProps } from './types';
@@ -11,7 +10,7 @@ function hasOwnBoundary(variant?: ListItemVariant) {
   return variant === 'muted' || variant === 'outline';
 }
 
-export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref) => {
+export const ListUI = (props: ListProps) => {
   const {
     children: _children,
     className,
@@ -20,6 +19,7 @@ export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref)
     descriptionProps,
     items,
     leading,
+    ref,
     size,
     titleProps,
     trailing,
@@ -53,6 +53,6 @@ export const ListUI = React.forwardRef<HTMLUListElement, ListProps>((props, ref)
       ))}
     </ListRoot>
   );
-});
+};
 
 ListUI.displayName = 'ListUI';

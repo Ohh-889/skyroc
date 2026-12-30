@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { listVariants } from './list-variants';
 import type { ListActionsProps } from './types';
 
-export const ListActions = forwardRef<HTMLDivElement, ListActionsProps>((props, ref) => {
-  const { className, ...rest } = props;
+export const ListActions = (props: ListActionsProps) => {
+  const { className, ref, ...rest } = props;
 
   const { actions } = listVariants();
 
@@ -16,6 +15,6 @@ export const ListActions = forwardRef<HTMLDivElement, ListActionsProps>((props, 
       {...rest}
     />
   );
-});
+};
 
 ListActions.displayName = 'ListActions';

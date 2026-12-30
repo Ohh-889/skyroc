@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { listVariants } from './list-variants';
 import type { ListMediaProps } from './types';
 
-export const ListMedia = forwardRef<HTMLDivElement, ListMediaProps>((props, ref) => {
-  const { className, size, variant, ...rest } = props;
+export const ListMedia = (props: ListMediaProps) => {
+  const { className, ref, size, variant, ...rest } = props;
 
   const { media } = listVariants({ mediaVariant: variant, size });
 
@@ -17,6 +16,6 @@ export const ListMedia = forwardRef<HTMLDivElement, ListMediaProps>((props, ref)
       {...rest}
     />
   );
-});
+};
 
 ListMedia.displayName = 'ListMedia';

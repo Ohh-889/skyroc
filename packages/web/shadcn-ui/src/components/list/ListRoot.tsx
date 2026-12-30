@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import React from 'react';
 import { listVariants } from './list-variants';
 import type { ListRootProps } from './types';
 
-export const ListRoot = React.forwardRef<HTMLUListElement, ListRootProps>((props, ref) => {
-  const { children, className, size, ...rest } = props;
+export const ListRoot = (props: ListRootProps) => {
+  const { children, className, ref, size, ...rest } = props;
 
   const { root } = listVariants({ size });
 
@@ -18,6 +17,6 @@ export const ListRoot = React.forwardRef<HTMLUListElement, ListRootProps>((props
       {children}
     </ul>
   );
-});
+};
 
 ListRoot.displayName = 'ListRoot';

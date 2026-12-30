@@ -2,12 +2,11 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import { listVariants } from './list-variants';
 import type { ListItemProps } from './types';
 
-export const ListItem = forwardRef<HTMLLIElement, ListItemProps>((props, ref) => {
-  const { asChild, children, className, size, variant, ...rest } = props;
+export const ListItem = (props: ListItemProps) => {
+  const { asChild, children, className, ref, size, variant, ...rest } = props;
 
   const Comp = asChild ? Slot : 'li';
 
@@ -24,6 +23,6 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>((props, ref) =>
       {children}
     </Comp>
   );
-});
+};
 
 ListItem.displayName = 'ListItem';
