@@ -1,6 +1,6 @@
-import { Root as RadioGroupRoot } from 'radix-ui/radio-group';
 import { describe, expect, it, vi } from 'vitest';
-import { Radio, RadioCardGroup, RadioGroup } from '../src/preset/radio';
+import { ConfigProvider } from '../src/preset/config-provider';
+import { Radio, RadioCard, RadioCardGroup, RadioGroup, RadioGroupRoot } from '../src/preset/radio';
 import { render, screen, setupUser, within } from './helpers/render';
 
 describe('Radio', () => {
@@ -269,5 +269,77 @@ describe('RadioCardGroup', () => {
 
     expect(screen.getByRole('radio', { name: /Light: idle/ })).not.toBeChecked();
     expect(screen.getByRole('radio', { name: /Dark: selected/ })).toBeChecked();
+  });
+});
+
+describe('RadioCard', () => {
+  it('leaves data-state to the radio unless checked is provided', () => {
+    render(
+      <RadioGroupRoot
+        aria-label="Plan"
+        defaultValue="basic"
+      >
+        <RadioCard
+          label="Basic"
+          value="basic"
+        />
+        <RadioCard
+          checked={false}
+          label="Team"
+          value="team"
+        />
+      </RadioGroupRoot>
+    );
+
+    const basicCard = screen.getByText('Basic').closest('[data-slot="radio-card"]')!;
+
+    expect(basicCard).not.toHaveAttribute('data-state');
+    expect(basicCard.matches(':not([data-state]):has([role=radio][data-state=checked])')).toBe(true);
+    expect(screen.getByText('Team').closest('[data-slot="radio-card"]')).toHaveAttribute('data-state', 'unchecked');
+  });
+
+  it('scales the title with size', () => {
+    render(
+      <RadioCardGroup
+        aria-label="Plan"
+        items={[{ description: 'Details', label: 'Basic', value: 'basic' }]}
+        size="2xl"
+      />
+    );
+
+    expect(screen.getByText('Basic')).toHaveClass('text-xl');
+    expect(screen.getByText('Details')).toHaveClass('text-lg');
+  });
+});
+
+describe('Radio config', () => {
+  it('applies the radio config to both groups and lets props override it', () => {
+    const items = [{ label: 'A', value: 'a' }];
+
+    render(
+      <ConfigProvider radio={{ classNames: { group: 'configured-group' }, color: 'success' }}>
+        <RadioGroup
+          aria-label="Plain"
+          items={items}
+        />
+        <RadioCardGroup
+          aria-label="Cards"
+          items={items}
+        />
+        <RadioGroup
+          aria-label="Override"
+          color="info"
+          items={items}
+        />
+      </ConfigProvider>
+    );
+
+    const getRadio = (name: string) => within(screen.getByRole('radiogroup', { name })).getByRole('radio');
+
+    expect(screen.getByRole('radiogroup', { name: 'Plain' })).toHaveClass('configured-group');
+    expect(screen.getByRole('radiogroup', { name: 'Cards' })).toHaveClass('configured-group');
+    expect(getRadio('Plain')).toHaveClass('border-success');
+    expect(getRadio('Cards')).toHaveClass('border-success');
+    expect(getRadio('Override')).toHaveClass('border-info');
   });
 });
