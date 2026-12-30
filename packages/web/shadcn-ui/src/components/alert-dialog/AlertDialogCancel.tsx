@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Cancel } from 'radix-ui/alert-dialog';
-import { forwardRef } from 'react';
 import { Button, type ButtonProps } from '../button';
 import { ALERT_DIALOG_BUTTON_CLASS } from './alert-dialog-variants';
 
-const AlertDialogCancel = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
-  const { className, variant = 'plain', ...rest } = props;
+const AlertDialogCancel = (props: ButtonProps) => {
+  const { className, ref, variant = 'plain', ...rest } = props;
 
   return (
     <Cancel asChild>
@@ -19,7 +18,7 @@ const AlertDialogCancel = forwardRef<HTMLButtonElement, ButtonProps>((props, ref
       />
     </Cancel>
   );
-});
+};
 
 AlertDialogCancel.displayName = 'AlertDialogCancel';
 

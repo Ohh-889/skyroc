@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
 import { Action } from 'radix-ui/alert-dialog';
-import { forwardRef } from 'react';
 import { Button, type ButtonProps } from '../button';
 import { ALERT_DIALOG_BUTTON_CLASS } from './alert-dialog-variants';
 
-const AlertDialogAction = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
-  const { className, ...rest } = props;
+const AlertDialogAction = (props: ButtonProps) => {
+  const { className, ref, ...rest } = props;
 
   return (
     <Action asChild>
@@ -18,7 +17,7 @@ const AlertDialogAction = forwardRef<HTMLButtonElement, ButtonProps>((props, ref
       />
     </Action>
   );
-});
+};
 
 AlertDialogAction.displayName = 'AlertDialogAction';
 

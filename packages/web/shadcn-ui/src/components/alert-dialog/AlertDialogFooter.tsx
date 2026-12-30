@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { dialogVariants } from './alert-dialog-variants';
 import type { AlertDialogFooterProps } from './types';
 
-const AlertDialogFooter = forwardRef<HTMLDivElement, AlertDialogFooterProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertDialogFooter = (props: AlertDialogFooterProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { footer } = dialogVariants({ size });
 
@@ -17,7 +16,7 @@ const AlertDialogFooter = forwardRef<HTMLDivElement, AlertDialogFooterProps>((pr
       ref={ref}
     />
   );
-});
+};
 
 AlertDialogFooter.displayName = 'AlertDialogFooter';
 

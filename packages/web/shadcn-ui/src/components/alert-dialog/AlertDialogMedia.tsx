@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { dialogVariants } from './alert-dialog-variants';
 import type { AlertDialogMediaProps } from './types';
 
-const AlertDialogMedia = forwardRef<HTMLDivElement, AlertDialogMediaProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertDialogMedia = (props: AlertDialogMediaProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { media } = dialogVariants({ size });
 
@@ -17,7 +16,7 @@ const AlertDialogMedia = forwardRef<HTMLDivElement, AlertDialogMediaProps>((prop
       ref={ref}
     />
   );
-});
+};
 
 AlertDialogMedia.displayName = 'AlertDialogMedia';
 

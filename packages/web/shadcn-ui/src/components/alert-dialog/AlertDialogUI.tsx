@@ -5,8 +5,8 @@ import { CircleAlert, CircleCheck, CircleX, Info } from 'lucide-react';
 import type { Content } from 'radix-ui/alert-dialog';
 import { AlertDialog as AlertDialogRoot, Portal, Trigger } from 'radix-ui/alert-dialog';
 import { Slot } from 'radix-ui/slot';
-import type { ComponentRef } from 'react';
-import { forwardRef, isValidElement } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
+import { isValidElement } from 'react';
 import AlertDialogAction from './AlertDialogAction';
 import AlertDialogCancel from './AlertDialogCancel';
 import AlertDialogContent from './AlertDialogContent';
@@ -44,7 +44,7 @@ function getHeaderClasses(props: AlertDialogProps) {
   };
 }
 
-const AlertDialogUI = forwardRef<ComponentRef<typeof Content>, AlertDialogProps>((props, ref) => {
+const AlertDialogUI = (props: AlertDialogProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const {
     cancelButtonProps,
     cancelText = 'Cancel',
@@ -73,6 +73,7 @@ const AlertDialogUI = forwardRef<ComponentRef<typeof Content>, AlertDialogProps>
     onOpenChange,
     open,
     overlayProps,
+    ref,
     showCancel = true,
     size,
     title,
@@ -191,7 +192,7 @@ const AlertDialogUI = forwardRef<ComponentRef<typeof Content>, AlertDialogProps>
       )}
     </AlertDialogRoot>
   );
-});
+};
 
 AlertDialogUI.displayName = 'AlertDialogUI';
 

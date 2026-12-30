@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content } from 'radix-ui/alert-dialog';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { dialogVariants } from './alert-dialog-variants';
 import type { AlertDialogContentProps } from './types';
 
-const AlertDialogContent = forwardRef<ComponentRef<typeof Content>, AlertDialogContentProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertDialogContent = (props: AlertDialogContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { content } = dialogVariants({ size });
 
@@ -19,7 +18,7 @@ const AlertDialogContent = forwardRef<ComponentRef<typeof Content>, AlertDialogC
       ref={ref}
     />
   );
-});
+};
 
 AlertDialogContent.displayName = 'AlertDialogContent';
 

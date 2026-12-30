@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Overlay } from 'radix-ui/alert-dialog';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { dialogVariants } from './alert-dialog-variants';
 import type { AlertDialogOverlayProps } from './types';
 
-const AlertDialogOverlay = forwardRef<ComponentRef<typeof Overlay>, AlertDialogOverlayProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AlertDialogOverlay = (props: AlertDialogOverlayProps & RefAttributes<ComponentRef<typeof Overlay>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { overlay } = dialogVariants({ size });
 
@@ -19,7 +18,7 @@ const AlertDialogOverlay = forwardRef<ComponentRef<typeof Overlay>, AlertDialogO
       ref={ref}
     />
   );
-});
+};
 
 AlertDialogOverlay.displayName = 'AlertDialogOverlay';
 
