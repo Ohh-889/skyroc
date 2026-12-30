@@ -1,11 +1,9 @@
 import { cn } from '@skyroc/utils';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
 import { paginationVariants } from './pagination-variants';
 import type { PaginationRootProps } from './types';
 
-const PaginationRoot = forwardRef<ComponentRef<'nav'>, PaginationRootProps>((props, ref) => {
-  const { children, className, size, ...rest } = props;
+const PaginationRoot = (props: PaginationRootProps) => {
+  const { children, className, ref, size, ...rest } = props;
 
   const { root } = paginationVariants({ size });
 
@@ -23,7 +21,7 @@ const PaginationRoot = forwardRef<ComponentRef<'nav'>, PaginationRootProps>((pro
       {children}
     </nav>
   );
-});
+};
 
 PaginationRoot.displayName = 'PaginationRoot';
 

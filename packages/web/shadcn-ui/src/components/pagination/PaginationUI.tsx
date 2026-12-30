@@ -1,8 +1,6 @@
 'use client';
 
 import { composeEventHandlers, useControllableState } from 'radix-ui/internal';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
 import PaginationContent from './PaginationContent';
 import PaginationEllipsis from './PaginationEllipsis';
 import PaginationFirst from './PaginationFirst';
@@ -20,7 +18,7 @@ function withClick(partProps: Pick<PaginationItemProps, 'onClick'> | undefined, 
   return composeEventHandlers(partProps?.onClick, onPage);
 }
 
-const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, ref) => {
+const PaginationUI = (props: PaginationProps) => {
   const {
     actionAsSelected = false,
     className,
@@ -46,6 +44,7 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
     previousIcon,
     previousLabel,
     previousProps,
+    ref,
     shape,
     showEdges = false,
     showFirstLast = true,
@@ -193,7 +192,7 @@ const PaginationUI = forwardRef<ComponentRef<'nav'>, PaginationProps>((props, re
       </PaginationContent>
     </PaginationRoot>
   );
-});
+};
 
 PaginationUI.displayName = 'PaginationUI';
 
