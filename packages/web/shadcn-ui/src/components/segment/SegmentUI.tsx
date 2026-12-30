@@ -29,7 +29,7 @@ const Segment = forwardRef<ComponentRef<typeof Root>, SegmentProps<SegmentOption
 
   return (
     <SegmentRoot
-      className={[className, classNames?.root]}
+      className={[classNames?.root, className]}
       data-slot="segment-root"
       dir={dir}
       orientation={orientation}

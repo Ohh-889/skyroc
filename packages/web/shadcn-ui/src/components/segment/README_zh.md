@@ -188,7 +188,7 @@ const Demo = () => {
 | `activationMode`  | `'automatic' \| 'manual'`                       | `'automatic'`  | 按方向键时直接选中，或需要按 `Enter` 或 `Space` 才选中 |
 | `loop`            | `boolean`                                       | `true`         | 按方向键时是否首尾循环                                 |
 | `dir`             | `'ltr' \| 'rtl'`                                | `'ltr'`        | 阅读方向                                               |
-| `className`       | `ClassValue`                                    | -              | 根元素 class，与 `classNames.root` 合并                |
+| `className`       | `ClassValue`                                    | -              | 根元素 class，与 `classNames.root` 冲突时以此为准      |
 | `classNames`      | `TabsUi`                                        | -              | 各 slot 的 class                                       |
 | `listProps`       | `TabsListProps`                                 | -              | 传给轨道的属性                                         |
 | `triggerProps`    | `Partial<TabsTriggerProps>`                     | -              | 传给每个选项的属性                                     |

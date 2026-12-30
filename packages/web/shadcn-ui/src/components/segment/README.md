@@ -188,7 +188,7 @@ Also accepts the other Radix `Tabs.Root` props and native `div` attributes. They
 | `activationMode`  | `'automatic' \| 'manual'`                       | `'automatic'`  | Select with the arrow keys, or only with `Enter` or `Space`          |
 | `loop`            | `boolean`                                       | `true`         | Move from the last option to the first with the arrow keys, and back |
 | `dir`             | `'ltr' \| 'rtl'`                                | `'ltr'`        | Reading direction                                                    |
-| `className`       | `ClassValue`                                    | -              | Root class; merged with `classNames.root`                            |
+| `className`       | `ClassValue`                                    | -              | Root class; wins over `classNames.root` when the two conflict        |
 | `classNames`      | `TabsUi`                                        | -              | Class for each slot                                                  |
 | `listProps`       | `TabsListProps`                                 | -              | Props passed to the track                                            |
 | `triggerProps`    | `Partial<TabsTriggerProps>`                     | -              | Props passed to every option                                         |
