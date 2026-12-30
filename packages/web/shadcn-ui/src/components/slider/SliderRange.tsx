@@ -1,5 +1,5 @@
-import { Range } from '@radix-ui/react-slider';
 import { cn } from '@skyroc/utils';
+import { Range } from 'radix-ui/slider';
 import { sliderVariants } from './slider-variants';
 import type { SliderRangeProps } from './types';
 

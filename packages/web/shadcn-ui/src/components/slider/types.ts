@@ -3,7 +3,7 @@ import type {
   SliderRangeProps as _SliderRangeProps,
   SliderThumbProps as _SliderThumbProps,
   SliderTrackProps as _SliderTrackProps
-} from '@radix-ui/react-slider';
+} from 'radix-ui/slider';
 import type { ClassValue, StyledComponentProps, ThemeColor } from '../../types/shared';
 import type { SliderSlots } from './slider-variants';
 

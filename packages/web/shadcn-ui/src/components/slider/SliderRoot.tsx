@@ -1,5 +1,5 @@
-import { Root } from '@radix-ui/react-slider';
 import { cn } from '@skyroc/utils';
+import { Root } from 'radix-ui/slider';
 import type { ComponentRef } from 'react';
 import { forwardRef } from 'react';
 import { sliderVariants } from './slider-variants';

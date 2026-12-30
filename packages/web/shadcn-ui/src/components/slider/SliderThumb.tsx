@@ -1,5 +1,5 @@
-import { Thumb } from '@radix-ui/react-slider';
 import { cn } from '@skyroc/utils';
+import { Thumb } from 'radix-ui/slider';
 import { sliderVariants } from './slider-variants';
 import type { SliderThumbProps } from './types';
 
