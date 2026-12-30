@@ -1,6 +1,16 @@
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
-import { ListContent, ListDescription, ListItem, ListRoot, ListTitle } from '../src/components/list';
+import {
+  ListActions,
+  ListContent,
+  ListDescription,
+  ListFooter,
+  ListHeader,
+  ListItem,
+  ListMedia,
+  ListRoot,
+  ListTitle
+} from '../src/components/list';
 import { ConfigProvider } from '../src/preset/config-provider';
 import { List } from '../src/preset/list';
 import { render, screen } from './helpers/render';
@@ -59,6 +69,8 @@ describe('List', () => {
     expect(screen.getByLabelText('profile leading')).toHaveTextContent('P');
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
     expect(screen.getAllByRole('separator')).toHaveLength(1);
+    expect(Array.from(list.children).every(child => child.tagName === 'LI')).toBe(true);
+    expect(list).not.toHaveClass('cursor-pointer');
   });
 
   it('supports item-level props and custom dividers', () => {
@@ -106,7 +118,7 @@ describe('List', () => {
     expect(screen.getByLabelText('Task content')).toHaveClass('custom-content-prop');
     expect(screen.getByText('Description only')).toHaveAttribute('data-slot', 'list-description');
     expect(screen.getByText('Rendered without a title')).toBeInTheDocument();
-    expect(screen.getByTestId('custom-divider')).toBeInTheDocument();
+    expect(screen.getByTestId('custom-divider').parentElement).toHaveAttribute('data-slot', 'list-divider');
     expect(screen.getAllByRole('separator')).toHaveLength(1);
   });
 
@@ -200,5 +212,85 @@ describe('List', () => {
     expect(configuredItem).toHaveClass('configured-list-item');
     expect(overriddenList).toHaveClass('override-list-root', 'text-xs');
     expect(overriddenList).not.toHaveClass('configured-list-root', 'text-base');
+  });
+
+  it('keeps items unstyled by default and applies variants with item-level overrides', () => {
+    const items = [{ title: 'First' }, { title: 'Second', variant: 'plain' as const }, { title: 'Third' }];
+
+    const { rerender } = render(<List items={items.map(({ title }) => ({ title }))} />);
+
+    const first = () => screen.getByText('First').closest('[data-slot="list-item"]');
+
+    expect(first()).not.toHaveAttribute('data-variant');
+    expect(first()).not.toHaveClass('border', 'p-4');
+    expect(screen.getAllByRole('separator')).toHaveLength(2);
+
+    rerender(
+      <List
+        items={items}
+        variant="outline"
+      />
+    );
+
+    expect(first()).toHaveAttribute('data-variant', 'outline');
+    expect(first()).toHaveClass('border-border', 'p-4');
+    expect(first()).not.toHaveClass('border-transparent');
+    expect(screen.getByText('Second').closest('[data-slot="list-item"]')).toHaveAttribute('data-variant', 'plain');
+    // Only the plain item gets an automatic divider.
+    // 只有 plain 列表项会自动添加分隔线。
+    expect(screen.getAllByRole('separator')).toHaveLength(1);
+  });
+
+  it('renders the item, title and description as their child elements', () => {
+    const ref = createRef<HTMLLIElement>();
+
+    render(
+      <ListItem
+        asChild
+        ref={ref}
+        variant="muted"
+      >
+        <a href="/settings">
+          <ListTitle asChild>
+            <h2>Settings</h2>
+          </ListTitle>
+          <ListDescription asChild>
+            <span>Manage your account</span>
+          </ListDescription>
+        </a>
+      </ListItem>
+    );
+
+    const link = screen.getByRole('link');
+
+    expect(ref.current).toBe(link);
+    expect(link).toHaveAttribute('data-slot', 'list-item');
+    expect(link).toHaveClass('bg-muted/50');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveAttribute('data-slot', 'list-title');
+    expect(screen.getByText('Manage your account').tagName).toBe('SPAN');
+  });
+
+  it('renders media, actions, header and footer parts', () => {
+    render(
+      <ListRoot>
+        <ListItem variant="outline">
+          <ListHeader>Header</ListHeader>
+          <ListMedia
+            size="lg"
+            variant="icon"
+          >
+            Media
+          </ListMedia>
+          <ListActions className="custom-actions">Actions</ListActions>
+          <ListFooter>Footer</ListFooter>
+        </ListItem>
+      </ListRoot>
+    );
+
+    expect(screen.getByText('Header')).toHaveAttribute('data-slot', 'list-header');
+    expect(screen.getByText('Media')).toHaveAttribute('data-variant', 'icon');
+    expect(screen.getByText('Media')).toHaveClass('size-9', 'border');
+    expect(screen.getByText('Actions')).toHaveClass('custom-actions');
+    expect(screen.getByText('Footer')).toHaveAttribute('data-slot', 'list-footer');
   });
 });
