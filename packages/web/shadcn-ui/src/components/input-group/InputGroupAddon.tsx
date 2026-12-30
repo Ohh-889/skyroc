@@ -1,6 +1,5 @@
 import { cn } from '@skyroc/utils';
 import type { MouseEvent } from 'react';
-import { forwardRef } from 'react';
 import { inputGroupVariants } from './input-group-variants';
 import type { InputGroupAddonProps } from './types';
 
@@ -11,8 +10,8 @@ const focusControl = (event: MouseEvent<HTMLDivElement>) => {
   event.currentTarget.parentElement?.querySelector<HTMLElement>('[data-slot=input-group-control]')?.focus();
 };
 
-const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>((props, ref) => {
-  const { align = 'inline-start', className, onClick, size, ...rest } = props;
+const InputGroupAddon = (props: InputGroupAddonProps) => {
+  const { align = 'inline-start', className, onClick, ref, size, ...rest } = props;
 
   const { addon } = inputGroupVariants({ align, size });
 
@@ -34,7 +33,7 @@ const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>((props,
       onClick={handleClick}
     />
   );
-});
+};
 
 InputGroupAddon.displayName = 'InputGroupAddon';
 

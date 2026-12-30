@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import InputGroupUI from '../../components/input-group/InputGroupUI';
 import type { InputGroupProps } from '../../components/input-group/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>((props, ref) => {
+const InputGroup = (props: InputGroupProps) => {
   const config = useComponentConfig('inputGroup');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <InputGroupUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <InputGroupUI {...mergedProps} />;
+};
 
 InputGroup.displayName = 'InputGroup';
 

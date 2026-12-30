@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { inputGroupVariants } from './input-group-variants';
 import type { InputGroupTextareaProps } from './types';
 
-const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const InputGroupTextarea = (props: InputGroupTextareaProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { control, textarea } = inputGroupVariants({ size });
 
@@ -18,7 +17,7 @@ const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaPro
       ref={ref}
     />
   );
-});
+};
 
 InputGroupTextarea.displayName = 'InputGroupTextarea';
 

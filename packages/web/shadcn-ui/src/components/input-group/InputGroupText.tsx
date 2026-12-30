@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { inputGroupVariants } from './input-group-variants';
 import type { InputGroupTextProps } from './types';
 
-const InputGroupText = forwardRef<HTMLSpanElement, InputGroupTextProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const InputGroupText = (props: InputGroupTextProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { text } = inputGroupVariants({ size });
 
@@ -18,7 +17,7 @@ const InputGroupText = forwardRef<HTMLSpanElement, InputGroupTextProps>((props, 
       ref={ref}
     />
   );
-});
+};
 
 InputGroupText.displayName = 'InputGroupText';
 
