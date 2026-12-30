@@ -1,11 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Loader2 } from 'lucide-react';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { spinnerVariants } from './spinner-variants';
 import type { SpinnerProps } from './types';
 
-const SpinnerUI = forwardRef<SVGSVGElement, SpinnerProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const SpinnerUI = (props: SpinnerProps & RefAttributes<SVGSVGElement>) => {
+  const { className, ref, size, ...rest } = props;
 
   const mergedCls = cn(spinnerVariants({ size }), className);
 
@@ -19,7 +19,7 @@ const SpinnerUI = forwardRef<SVGSVGElement, SpinnerProps>((props, ref) => {
       ref={ref}
     />
   );
-});
+};
 
 SpinnerUI.displayName = 'SpinnerUI';
 
