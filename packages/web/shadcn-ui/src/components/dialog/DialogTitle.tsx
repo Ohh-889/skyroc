@@ -1,11 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Title as _Title } from 'radix-ui/dialog';
-import { type ComponentRef, forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { dialogVariants } from './dialog-variants';
 import type { DialogTitleProps } from './types';
 
-const DialogTitle = forwardRef<ComponentRef<typeof _Title>, DialogTitleProps>((props, ref) => {
-  const { className, component: Title = _Title, size, ...rest } = props;
+const DialogTitle = (props: DialogTitleProps & RefAttributes<ComponentRef<typeof _Title>>) => {
+  const { className, component: Title = _Title, ref, size, ...rest } = props;
 
   const { title } = dialogVariants({ size });
 
@@ -18,7 +18,7 @@ const DialogTitle = forwardRef<ComponentRef<typeof _Title>, DialogTitleProps>((p
       ref={ref}
     />
   );
-});
+};
 
 DialogTitle.displayName = 'DialogTitle';
 

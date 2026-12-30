@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Close as _Close } from 'radix-ui/dialog';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { ButtonIcon } from '../button';
 import { dialogVariants } from './dialog-variants';
 import type { DialogCloseProps } from './types';
 
-const DialogClose = forwardRef<ComponentRef<typeof _Close>, DialogCloseProps>((props, ref) => {
-  const { children, className, component: Close = _Close, size, ...rest } = props;
+const DialogClose = (props: DialogCloseProps & RefAttributes<ComponentRef<typeof _Close>>) => {
+  const { children, className, component: Close = _Close, ref, size, ...rest } = props;
 
   const { close } = dialogVariants({ size });
 
@@ -33,7 +32,7 @@ const DialogClose = forwardRef<ComponentRef<typeof _Close>, DialogCloseProps>((p
       )}
     </Close>
   );
-});
+};
 
 DialogClose.displayName = 'DialogClose';
 

@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content as _Content } from 'radix-ui/dialog';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { dialogVariants } from './dialog-variants';
 import type { DialogContentProps } from './types';
 
-const DialogContent = forwardRef<ComponentRef<typeof _Content>, DialogContentProps>((props, ref) => {
-  const { className, component: Content = _Content, size, ...rest } = props;
+const DialogContent = (props: DialogContentProps & RefAttributes<ComponentRef<typeof _Content>>) => {
+  const { className, component: Content = _Content, ref, size, ...rest } = props;
 
   const { content } = dialogVariants({ size });
 
@@ -19,7 +18,7 @@ const DialogContent = forwardRef<ComponentRef<typeof _Content>, DialogContentPro
       {...rest}
     />
   );
-});
+};
 
 DialogContent.displayName = 'DialogContent';
 

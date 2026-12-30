@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { dialogVariants } from './dialog-variants';
 import type { DialogHeaderProps } from './types';
 
-const DialogHeader = forwardRef<HTMLHeadingElement, DialogHeaderProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const DialogHeader = (props: DialogHeaderProps & RefAttributes<HTMLHeadingElement>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { header } = dialogVariants({ size });
 
@@ -17,7 +17,7 @@ const DialogHeader = forwardRef<HTMLHeadingElement, DialogHeaderProps>((props, r
       ref={ref}
     />
   );
-});
+};
 
 DialogHeader.displayName = 'DialogHeader';
 

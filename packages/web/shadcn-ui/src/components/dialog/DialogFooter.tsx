@@ -1,12 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Close } from 'radix-ui/dialog';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { Button } from '../button';
 import { dialogVariants } from './dialog-variants';
 import type { DialogFooterProps } from './types';
 
-const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>((props, ref) => {
-  const { children, className, closeText = 'Close', showCloseButton = false, size, ...rest } = props;
+const DialogFooter = (props: DialogFooterProps & RefAttributes<HTMLDivElement>) => {
+  const { children, className, closeText = 'Close', ref, showCloseButton = false, size, ...rest } = props;
 
   const { footer } = dialogVariants({ size });
 
@@ -32,7 +32,7 @@ const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>((props, ref) 
       ) : null}
     </footer>
   );
-});
+};
 
 DialogFooter.displayName = 'DialogFooter';
 

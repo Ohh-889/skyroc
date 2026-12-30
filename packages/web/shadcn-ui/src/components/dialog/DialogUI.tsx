@@ -2,8 +2,7 @@
 
 import type { Content } from 'radix-ui/dialog';
 import { Close, Portal, Root, Trigger } from 'radix-ui/dialog';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import DialogAction from './DialogAction';
 import DialogClose from './DialogClose';
 import DialogContent from './DialogContent';
@@ -14,7 +13,7 @@ import DialogOverlay from './DialogOverlay';
 import DialogTitle from './DialogTitle';
 import type { DialogProps } from './types';
 
-const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, ref) => {
+const DialogUI = (props: DialogProps & RefAttributes<ComponentRef<typeof Content>>) => {
   const {
     children,
     className,
@@ -35,6 +34,7 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
     onOpenChange,
     open,
     overlayProps,
+    ref,
     showCloseButton = true,
     size,
     title,
@@ -125,7 +125,7 @@ const DialogUI = forwardRef<ComponentRef<typeof Content>, DialogProps>((props, r
       </Portal>
     </Root>
   );
-});
+};
 
 DialogUI.displayName = 'DialogUI';
 
