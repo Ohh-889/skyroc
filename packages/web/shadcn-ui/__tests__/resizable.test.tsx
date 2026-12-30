@@ -11,13 +11,13 @@ describe('Resizable', () => {
         orientation="horizontal"
         size="lg"
       >
-        <ResizablePanel defaultSize={40}>Left panel</ResizablePanel>
+        <ResizablePanel defaultSize="40%">Left panel</ResizablePanel>
         <ResizableHandle
           withHandle
           aria-label="Resize columns"
           className="configured-resize-handle"
         />
-        <ResizablePanel defaultSize={60}>Right panel</ResizablePanel>
+        <ResizablePanel defaultSize="60%">Right panel</ResizablePanel>
       </ResizablePanelGroup>
     );
 
@@ -39,7 +39,7 @@ describe('Resizable', () => {
         orientation="vertical"
         size="sm"
       >
-        <ResizablePanel defaultSize={30}>Top panel</ResizablePanel>
+        <ResizablePanel defaultSize="30%">Top panel</ResizablePanel>
         <ResizableHandle
           withHandle
           aria-label="Resize rows"
@@ -50,12 +50,12 @@ describe('Resizable', () => {
         >
           <span aria-label="Custom grip">G</span>
         </ResizableHandle>
-        <ResizablePanel defaultSize={40}>Middle panel</ResizablePanel>
+        <ResizablePanel defaultSize="40%">Middle panel</ResizablePanel>
         <ResizableHandle
           aria-label="Plain resize handle"
           className="plain-resize-handle"
         />
-        <ResizablePanel defaultSize={30}>Bottom panel</ResizablePanel>
+        <ResizablePanel defaultSize="30%">Bottom panel</ResizablePanel>
       </ResizablePanelGroup>
     );
 
@@ -68,6 +68,9 @@ describe('Resizable', () => {
     expect(customGrip).toHaveClass('configured-handle-icon');
     expect(customGrip.parentElement).toHaveClass('configured-handle-icon-root');
     expect(customHandle).toContainElement(customGrip);
+    // The vertical styles of the handle depend on this attribute.
+    // 分隔条的纵向样式依赖该属性
+    expect(plainHandle).toHaveAttribute('aria-orientation', 'horizontal');
     expect(plainHandle).toHaveClass('plain-resize-handle');
     expect(plainHandle).toBeEmptyDOMElement();
   });
