@@ -1,8 +1,7 @@
 'use client';
 
 import type { Root } from 'radix-ui/accordion';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import AccordionContent from './AccordionContent';
 import AccordionHeader from './AccordionHeader';
 import AccordionItem from './AccordionItem';
@@ -10,7 +9,7 @@ import AccordionRoot from './AccordionRoot';
 import AccordionTrigger from './AccordionTrigger';
 import type { AccordionProps } from './types';
 
-const AccordionUI = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props, ref) => {
+const AccordionUI = (props: AccordionProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const {
     className,
     classNames,
@@ -19,6 +18,7 @@ const AccordionUI = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props
     headerProps,
     itemProps,
     items,
+    ref,
     size,
     triggerIcon,
     triggerLeading,
@@ -74,7 +74,7 @@ const AccordionUI = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props
       ))}
     </AccordionRoot>
   );
-});
+};
 AccordionUI.displayName = 'AccordionUI';
 
 export default AccordionUI;

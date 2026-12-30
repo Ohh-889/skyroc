@@ -1,13 +1,12 @@
 'use client';
 
 import type { Root } from 'radix-ui/accordion';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import AccordionUI from '../../components/accordion/AccordionUI';
 import type { AccordionProps } from '../../components/accordion/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Accordion = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props, ref) => {
+const Accordion = (props: AccordionProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const config = useComponentConfig('accordion');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Accordion = forwardRef<ComponentRef<typeof Root>, AccordionProps>((props, 
     ...props
   };
 
-  return (
-    <AccordionUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <AccordionUI {...mergedProps} />;
+};
 
 Accordion.displayName = 'Accordion';
 

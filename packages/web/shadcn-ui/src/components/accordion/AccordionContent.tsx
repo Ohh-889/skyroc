@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content } from 'radix-ui/accordion';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { accordionVariants } from './accordion-variants';
 import type { AccordionContentProps } from './types';
 
-const AccordionContent = forwardRef<ComponentRef<typeof Content>, AccordionContentProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const AccordionContent = (props: AccordionContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { content } = accordionVariants({ size });
 
@@ -20,7 +19,7 @@ const AccordionContent = forwardRef<ComponentRef<typeof Content>, AccordionConte
       {...rest}
     />
   );
-});
+};
 AccordionContent.displayName = Content.displayName;
 
 export default AccordionContent;
