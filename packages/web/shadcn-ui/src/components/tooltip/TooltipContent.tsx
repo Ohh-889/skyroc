@@ -1,13 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { Content, Portal } from 'radix-ui/tooltip';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 
 import { tooltipVariants } from './tooltip-variants';
 import type { TooltipContentProps } from './types';
 
-const TooltipContent = forwardRef<ComponentRef<typeof Content>, TooltipContentProps>((props, ref) => {
-  const { avoidCollisions = true, className, sideOffset = 8, size, ...rest } = props;
+const TooltipContent = (props: TooltipContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { avoidCollisions = true, className, ref, sideOffset = 8, size, ...rest } = props;
 
   const { content } = tooltipVariants({ size });
 
@@ -24,7 +23,7 @@ const TooltipContent = forwardRef<ComponentRef<typeof Content>, TooltipContentPr
       />
     </Portal>
   );
-});
+};
 
 TooltipContent.displayName = 'TooltipContent';
 
