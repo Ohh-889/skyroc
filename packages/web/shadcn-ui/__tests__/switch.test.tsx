@@ -28,11 +28,10 @@ describe('Switch', () => {
     );
 
     const control = screen.getByRole('switch', { name: 'Airplane mode' });
-    const thumb = document.querySelector('#switch-thumb');
+    const thumb = document.querySelector('[data-slot="switch-thumb"]');
 
     expect(ref.current).toBe(control);
-    expect(control).toHaveClass('custom-switch-root', 'h-5.5', 'w-10');
-    expect(control).not.toHaveClass('configured-switch-root');
+    expect(control).toHaveClass('custom-switch-root', 'configured-switch-root', 'h-5.5', 'w-10');
     expect(control).toHaveAttribute('data-state', 'unchecked');
     expect(thumb).toHaveClass('custom-switch-thumb', 'size-4.5');
     expect(thumb).toHaveTextContent('On');
@@ -41,6 +40,22 @@ describe('Switch', () => {
 
     expect(onCheckedChange).toHaveBeenCalledWith(true);
     expect(control).toHaveAttribute('data-state', 'checked');
+  });
+
+  it('applies the shape to both the track and the thumb', () => {
+    render(
+      <Switch
+        aria-label="Square switch"
+        shape="square"
+      />
+    );
+
+    const control = screen.getByRole('switch', { name: 'Square switch' });
+
+    expect(control).toHaveClass('rounded-md');
+    expect(control).not.toHaveClass('rounded-full');
+    expect(control.querySelector('[data-slot="switch-thumb"]')).toHaveClass('rounded-sm');
+    expect(control.querySelector('[data-slot="switch-thumb"]')).not.toHaveClass('rounded-full');
   });
 
   it('uses ConfigProvider switch defaults and lets component props override them', () => {
@@ -67,8 +82,8 @@ describe('Switch', () => {
 
     const configured = screen.getByRole('switch', { name: 'Configured switch' });
     const overridden = screen.getByRole('switch', { name: 'Overridden switch' });
-    const configuredThumb = configured.querySelector('#switch-thumb');
-    const overriddenThumb = overridden.querySelector('#switch-thumb');
+    const configuredThumb = configured.querySelector('[data-slot="switch-thumb"]');
+    const overriddenThumb = overridden.querySelector('[data-slot="switch-thumb"]');
 
     expect(configured).toHaveClass('configured-switch-root', 'h-4', 'w-7');
     expect(configured).toHaveClass('data-[state=checked]:bg-warning');
