@@ -49,6 +49,20 @@ describe('MessageScroller', () => {
     expect(buttonRef.current).toHaveAttribute('data-slot', 'message-scroller-button');
   });
 
+  it('merges the scroll area into one scroll container without losing its own slots', () => {
+    const { container } = render(<MessageScroller dir="rtl">Hello</MessageScroller>);
+
+    const viewports = container.querySelectorAll('[data-radix-scroll-area-viewport]');
+
+    expect(viewports).toHaveLength(1);
+    expect(viewports[0]).toBe(screen.getByRole('region'));
+    expect(viewports[0]).toHaveAttribute('data-slot', 'message-scroller-viewport');
+    expect(viewports[0].parentElement).toHaveAttribute('data-slot', 'message-scroller-root');
+    expect(viewports[0].parentElement).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByRole('log').parentElement).toBe(viewports[0]);
+    expect(screen.getByRole('log')).toHaveStyle({ display: 'flex' });
+  });
+
   it('keeps the button inert while there is nothing to scroll to', () => {
     const { container } = render(<MessageScroller>Hello</MessageScroller>);
 

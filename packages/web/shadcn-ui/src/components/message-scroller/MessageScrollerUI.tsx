@@ -1,3 +1,5 @@
+import { Content } from 'radix-ui/scroll-area';
+import { ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from '../scroll-area';
 import MessageScrollerButton from './MessageScrollerButton';
 import MessageScrollerContent from './MessageScrollerContent';
 import MessageScrollerProvider from './MessageScrollerProvider';
@@ -14,6 +16,7 @@ const MessageScrollerUI = (props: MessageScrollerProps) => {
     classNames,
     contentProps,
     defaultScrollPosition,
+    dir,
     ref,
     scrollEdgeThreshold,
     scrollMargin,
@@ -32,32 +35,58 @@ const MessageScrollerUI = (props: MessageScrollerProps) => {
       scrollMargin={scrollMargin}
       scrollPreviousItemPeek={scrollPreviousItemPeek}
     >
-      <MessageScrollerRoot
-        {...rest}
-        className={className || classNames?.root}
-        ref={ref}
+      {/* asChild merges both roots and both viewports, so there is a single scroll container.
+          通过 asChild 合并两套 root 和 viewport，保证只有一个滚动容器 */}
+      <ScrollAreaRoot
+        asChild
+        dir={dir as 'ltr' | 'rtl' | undefined}
       >
-        <MessageScrollerViewport
-          className={classNames?.viewport}
-          {...viewportProps}
+        <MessageScrollerRoot
+          {...rest}
+          className={className || classNames?.root}
+          ref={ref}
         >
-          <MessageScrollerContent
-            className={classNames?.content}
-            size={size}
-            {...contentProps}
+          <ScrollAreaViewport
+            asChild
+            disableImplicitContentElement
+            className="[scrollbar-gutter:auto] [scrollbar-width:none]"
           >
-            {children}
-          </MessageScrollerContent>
-        </MessageScrollerViewport>
+            <MessageScrollerViewport
+              className={classNames?.viewport}
+              {...viewportProps}
+            >
+              {/* Radix defaults to role="presentation" and display: table, which would silence new messages and let long
+                  lines widen the list.
+                  Radix 默认的 role="presentation" 会让新消息不再播报，display: table 会让长内容撑宽列表 */}
+              <Content
+                asChild
+                role="log"
+                style={{ display: 'flex' }}
+              >
+                <MessageScrollerContent
+                  className={classNames?.content}
+                  size={size}
+                  {...contentProps}
+                >
+                  {children}
+                </MessageScrollerContent>
+              </Content>
+            </MessageScrollerViewport>
+          </ScrollAreaViewport>
 
-        {showButton ? (
-          <MessageScrollerButton
-            className={classNames?.button}
-            size={size}
-            {...buttonProps}
-          />
-        ) : null}
-      </MessageScrollerRoot>
+          <ScrollAreaScrollbar size="sm">
+            <ScrollAreaThumb />
+          </ScrollAreaScrollbar>
+
+          {showButton ? (
+            <MessageScrollerButton
+              className={classNames?.button}
+              size={size}
+              {...buttonProps}
+            />
+          ) : null}
+        </MessageScrollerRoot>
+      </ScrollAreaRoot>
     </MessageScrollerProvider>
   );
 };

@@ -112,6 +112,8 @@ Also accepts `ButtonIcon` props.
 
 ## Notes
 
+- `MessageScroller` uses the [`ScrollArea`](../scroll-area/README.md) scrollbar, shown on hover. Parts composed by hand use the native scrollbar.
+- For RTL, set `dir="rtl"` or wrap it in the Radix `DirectionProvider`; otherwise it defaults to `ltr`.
 - Requires React 19. `@shadcn/react` does not support React 18.
 - Give every message a stable `messageId`; loading history depends on it.
 - The default labels are in English. Set `aria-label` through `viewportProps` and `buttonProps` for other languages.

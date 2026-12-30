@@ -112,6 +112,8 @@ const Toolbar = () => {
 
 ## 注意事项
 
+- `MessageScroller` 使用 [`ScrollArea`](../scroll-area/README_zh.md) 的滚动条，悬停时显示；自行组合各部分时使用浏览器原生滚动条。
+- 使用 RTL 时，请设置 `dir="rtl"` 或在外层使用 Radix 的 `DirectionProvider`，否则默认为 `ltr`。
 - 需要 React 19，`@shadcn/react` 不支持 React 18。
 - 为每条消息设置稳定的 `messageId`，加载历史消息时依赖它保持位置。
 - 默认的无障碍名称为英文，请通过 `viewportProps` 和 `buttonProps` 的 `aria-label` 设置中文名称。
