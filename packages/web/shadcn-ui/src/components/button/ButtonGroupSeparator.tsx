@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { DividerRoot } from '../divider';
 import type { ButtonGroupSeparatorProps } from './types';
 
-const ButtonGroupSeparator = forwardRef<HTMLDivElement, ButtonGroupSeparatorProps>((props, ref) => {
-  const { className, decorative = true, orientation = 'vertical', ...rest } = props;
+const ButtonGroupSeparator = (props: ButtonGroupSeparatorProps & RefAttributes<HTMLDivElement>) => {
+  const { className, decorative = true, orientation = 'vertical', ref, ...rest } = props;
 
   return (
     <DividerRoot
@@ -16,7 +16,7 @@ const ButtonGroupSeparator = forwardRef<HTMLDivElement, ButtonGroupSeparatorProp
       ref={ref}
     />
   );
-});
+};
 
 ButtonGroupSeparator.displayName = 'ButtonGroupSeparator';
 

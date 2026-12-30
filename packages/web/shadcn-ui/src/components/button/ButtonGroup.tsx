@@ -1,10 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { buttonGroupVariants } from './button-group-variants';
 import type { ButtonGroupProps } from './types';
 
-const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>((props, ref) => {
-  const { children, className, orientation = 'horizontal', size: _, ...rest } = props;
+const ButtonGroup = (props: ButtonGroupProps & RefAttributes<HTMLDivElement>) => {
+  const { children, className, orientation = 'horizontal', ref, size: _, ...rest } = props;
 
   const mergedCls = cn(buttonGroupVariants({ orientation }), className);
 
@@ -20,7 +20,7 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>((props, ref) =>
       {children}
     </div>
   );
-});
+};
 
 ButtonGroup.displayName = 'ButtonGroup';
 

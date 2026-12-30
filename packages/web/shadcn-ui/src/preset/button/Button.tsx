@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import ButtonUI from '../../components/button/ButtonUI';
 import type { ButtonProps } from '../../components/button/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+const Button = (props: ButtonProps) => {
   const config = useComponentConfig('button');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <ButtonUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <ButtonUI {...mergedProps} />;
+};
 
 Button.displayName = 'Button';
 

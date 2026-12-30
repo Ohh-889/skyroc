@@ -4,11 +4,10 @@ import { cn } from '@skyroc/utils';
 import { Loader2 } from 'lucide-react';
 import { Slot } from 'radix-ui/slot';
 import type { MouseEvent } from 'react';
-import { forwardRef } from 'react';
 import { buttonVariants } from './button-variants';
 import type { ButtonProps } from './types';
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+const Button = (props: ButtonProps) => {
   const {
     asChild = false,
     children,
@@ -18,6 +17,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
     fitContent,
     leading,
     loading,
+    ref,
     shadow,
     shape,
     size,
@@ -71,7 +71,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
       {trailing}
     </Comp>
   );
-});
+};
 
 Button.displayName = 'ButtonUI';
 

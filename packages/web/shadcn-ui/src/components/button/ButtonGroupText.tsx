@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import type { ButtonGroupTextProps } from './types';
 
-const ButtonGroupText = forwardRef<HTMLDivElement, ButtonGroupTextProps>((props, ref) => {
-  const { asChild, className, ...rest } = props;
+const ButtonGroupText = (props: ButtonGroupTextProps) => {
+  const { asChild, className, ref, ...rest } = props;
 
   const Comp = asChild ? Slot : 'div';
   const mergedCls = cn(
@@ -21,7 +20,7 @@ const ButtonGroupText = forwardRef<HTMLDivElement, ButtonGroupTextProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 ButtonGroupText.displayName = 'ButtonGroupText';
 
