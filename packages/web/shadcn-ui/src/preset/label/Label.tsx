@@ -1,13 +1,12 @@
 'use client';
 
 import type { Root } from 'radix-ui/label';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import LabelUI from '../../components/label/LabelUI';
 import type { LabelProps } from '../../components/label/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Label = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) => {
+const Label = (props: LabelProps & RefAttributes<ComponentRef<typeof Root>>) => {
   const config = useComponentConfig('label');
 
   const mergedProps = {
@@ -15,13 +14,8 @@ const Label = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) => 
     ...props
   };
 
-  return (
-    <LabelUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <LabelUI {...mergedProps} />;
+};
 
 Label.displayName = 'Label';
 

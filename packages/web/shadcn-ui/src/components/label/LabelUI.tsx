@@ -2,13 +2,12 @@
 
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/label';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { labelVariants } from './label-variants';
 import type { LabelProps } from './types';
 
-const LabelUI = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const LabelUI = (props: LabelProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const mergedCls = cn(labelVariants({ size }), className);
 
@@ -19,7 +18,7 @@ const LabelUI = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) =
       {...rest}
     />
   );
-});
+};
 
 LabelUI.displayName = 'LabelUI';
 
