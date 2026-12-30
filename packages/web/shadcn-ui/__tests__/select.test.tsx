@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfigProvider } from '../src/preset/config-provider';
+import { Form, FormField } from '../src/preset/form';
 import { Select } from '../src/preset/select';
 import { render, screen, setupUser, waitFor } from './helpers/render';
 
@@ -149,6 +150,118 @@ describe('Select', () => {
     await user.click(trigger);
 
     expect(await screen.findByRole('listbox')).toHaveClass('max-h-80');
+  });
+
+  it('aligns the selected item with the trigger by default and supports popper positioning', async () => {
+    const user = setupUser();
+    const items = [{ label: 'Apple', value: 'apple' }];
+
+    const { unmount } = render(
+      <Select
+        defaultValue="apple"
+        items={items}
+      />
+    );
+
+    await user.click(screen.getByRole('combobox'));
+    await screen.findByRole('listbox');
+
+    expect(document.querySelector('[data-radix-popper-content-wrapper]')).not.toBeInTheDocument();
+
+    unmount();
+
+    render(
+      <Select
+        contentProps={{ position: 'popper' }}
+        defaultValue="apple"
+        items={items}
+      />
+    );
+
+    await user.click(screen.getByRole('combobox'));
+    await screen.findByRole('listbox');
+
+    expect(document.querySelector('[data-radix-popper-content-wrapper]')).toBeInTheDocument();
+  });
+
+  it('aligns the list with custom trigger content', async () => {
+    const user = setupUser();
+
+    render(
+      <Select
+        defaultValue="apple"
+        items={[{ label: 'Apple', value: 'apple' }]}
+        triggerProps={{ children: <b>Custom apple</b> }}
+      />
+    );
+
+    const trigger = screen.getByRole('combobox');
+
+    expect(trigger).toHaveTextContent('Custom apple');
+
+    await user.click(trigger);
+
+    const listbox = await screen.findByRole('listbox');
+
+    // Radix only writes these styles once it has measured the value node.
+    // 只有测量到 value 节点后，Radix 才会写入这些样式。
+    expect(listbox.parentElement?.style.left).not.toBe('');
+    expect(listbox.parentElement?.style.maxHeight).not.toBe('');
+  });
+
+  it('applies text classes, and size and className to group headings', async () => {
+    const user = setupUser();
+
+    render(
+      <Select
+        classNames={{ groupLabel: 'shared-label', itemText: 'custom-item-text', selectedValue: 'custom-value' }}
+        defaultValue="apple"
+        items={[
+          { children: [{ label: 'Apple', value: 'apple' }], label: 'Fruits' },
+          { children: [{ label: 'Carrot', value: 'carrot' }], className: 'own-label', label: 'Vegetables' }
+        ]}
+        size="2xl"
+      />
+    );
+
+    const trigger = screen.getByRole('combobox');
+
+    expect(trigger.querySelector('.custom-value')).toHaveTextContent('Apple');
+
+    await user.click(trigger);
+
+    const option = await screen.findByRole('option', { name: 'Apple' });
+
+    expect(option.querySelector('.custom-item-text')).toHaveTextContent('Apple');
+    expect(screen.getByText('Fruits')).toHaveClass('shared-label', 'p-3');
+    expect(screen.getByText('Vegetables')).toHaveClass('own-label', 'p-3');
+    expect(screen.getByText('Vegetables')).not.toHaveClass('shared-label');
+  });
+
+  it('links the FormField label and state to the trigger', async () => {
+    const user = setupUser();
+
+    render(
+      <Form>
+        <FormField
+          label="Fruit"
+          name="fruit"
+          trigger="onValueChange"
+        >
+          <Select items={[{ label: 'Apple', value: 'apple' }]} />
+        </FormField>
+      </Form>
+    );
+
+    const trigger = screen.getByRole('combobox', { name: 'Fruit' });
+
+    expect(trigger).toHaveAttribute('aria-invalid', 'false');
+    expect(trigger).toHaveAttribute('aria-describedby');
+
+    await user.click(trigger);
+    await user.click(await screen.findByRole('option', { name: 'Apple' }));
+
+    expect(trigger).toHaveTextContent('Apple');
   });
 
   it('uses ConfigProvider select defaults and lets props override them', () => {
