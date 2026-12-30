@@ -56,6 +56,12 @@ export interface TooltipProps extends StyledComponentProps<_TooltipProps> {
    * edge of the tooltip. Defaults to false.
    */
   showArrow?: boolean;
+  /**
+   * The side of the trigger on which the tooltip appears. Defaults to 'top'. `contentProps.side` takes precedence.
+   *
+   * 提示框出现在触发元素的哪一侧，默认为 'top'。`contentProps.side` 的优先级更高。
+   */
+  side?: TooltipSide;
 }
 
 /**

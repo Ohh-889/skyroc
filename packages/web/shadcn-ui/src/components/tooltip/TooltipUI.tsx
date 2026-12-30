@@ -7,7 +7,7 @@ import TooltipContent from './TooltipContent';
 import type { TooltipProps } from './types';
 
 const TooltipUI = (props: TooltipProps) => {
-  const { arrowProps, children, className, classNames, content, contentProps, showArrow, size, ...rest } = props;
+  const { arrowProps, children, className, classNames, content, contentProps, showArrow, side, size, ...rest } = props;
 
   return (
     <Root {...rest}>
@@ -15,6 +15,7 @@ const TooltipUI = (props: TooltipProps) => {
 
       <TooltipContent
         className={className || classNames?.content}
+        side={side}
         size={size}
         {...contentProps}
       >

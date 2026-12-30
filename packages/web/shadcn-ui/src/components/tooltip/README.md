@@ -36,12 +36,13 @@ The trigger must be a single React element that accepts a `ref` and passes its p
 
 ### Position
 
-The tooltip appears above the trigger, centered. Set `side` and `align` in `contentProps` to change it. When there is not enough room, the tooltip moves to the opposite side.
+The tooltip appears above the trigger, centered. Use `side` to change the side, and `align` in `contentProps` to change the alignment. When there is not enough room, the tooltip moves to the opposite side.
 
 ```tsx
 <Tooltip
   content="Save your changes"
-  contentProps={{ align: 'start', side: 'right' }}
+  contentProps={{ align: 'start' }}
+  side="right"
 >
   <Button>Save</Button>
 </Tooltip>
@@ -157,21 +158,22 @@ To control the structure yourself, combine the parts. `size` is not shared throu
 
 ### Tooltip
 
-| Prop                      | Type                                            | Default | Description                                                                                |
-| ------------------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------ |
-| `content`                 | `ReactNode`                                     | -       | Tooltip content, required                                                                  |
-| `children`                | `ReactNode`                                     | -       | Trigger; must be a single React element                                                    |
-| `showArrow`               | `boolean`                                       | `false` | Show an arrow pointing to the trigger                                                      |
-| `size`                    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Padding, text and arrow size                                                               |
-| `delayDuration`           | `number`                                        | -       | Delay before opening on hover, in milliseconds; follows the provider when omitted          |
-| `disableHoverableContent` | `boolean`                                       | -       | Close as soon as the pointer leaves the trigger; follows the provider when omitted         |
-| `open`                    | `boolean`                                       | -       | Open state, controlled                                                                     |
-| `defaultOpen`             | `boolean`                                       | `false` | Initial open state, uncontrolled                                                           |
-| `onOpenChange`            | `(open: boolean) => void`                       | -       | Called when the open state changes                                                         |
-| `className`               | `ClassValue`                                    | -       | Tooltip class; replaces `classNames.content` when both are set                             |
-| `classNames`              | `TooltipClassNames`                             | -       | Class for each slot                                                                        |
-| `contentProps`            | `TooltipContentProps`                           | -       | Props passed to `TooltipContent`, such as `side` and `align`; `className` is not supported |
-| `arrowProps`              | `TooltipArrowProps`                             | -       | Props passed to the arrow; only used when `showArrow` is `true`                            |
+| Prop                      | Type                                            | Default | Description                                                                                      |
+| ------------------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `content`                 | `ReactNode`                                     | -       | Tooltip content, required                                                                        |
+| `children`                | `ReactNode`                                     | -       | Trigger; must be a single React element                                                          |
+| `side`                    | `'top' \| 'right' \| 'bottom' \| 'left'`        | `'top'` | Side of the trigger on which the tooltip appears; `contentProps.side` takes precedence           |
+| `showArrow`               | `boolean`                                       | `false` | Show an arrow pointing to the trigger                                                            |
+| `size`                    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | Padding, text and arrow size                                                                     |
+| `delayDuration`           | `number`                                        | -       | Delay before opening on hover, in milliseconds; follows the provider when omitted                |
+| `disableHoverableContent` | `boolean`                                       | -       | Close as soon as the pointer leaves the trigger; follows the provider when omitted               |
+| `open`                    | `boolean`                                       | -       | Open state, controlled                                                                           |
+| `defaultOpen`             | `boolean`                                       | `false` | Initial open state, uncontrolled                                                                 |
+| `onOpenChange`            | `(open: boolean) => void`                       | -       | Called when the open state changes                                                               |
+| `className`               | `ClassValue`                                    | -       | Tooltip class; replaces `classNames.content` when both are set                                   |
+| `classNames`              | `TooltipClassNames`                             | -       | Class for each slot                                                                              |
+| `contentProps`            | `TooltipContentProps`                           | -       | Props passed to `TooltipContent`, such as `align` and `sideOffset`; `className` is not supported |
+| `arrowProps`              | `TooltipArrowProps`                             | -       | Props passed to the arrow; only used when `showArrow` is `true`                                  |
 
 ### TooltipProvider
 

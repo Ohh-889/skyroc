@@ -36,12 +36,13 @@ const Demo = () => (
 
 ### 位置
 
-默认在触发元素上方居中显示，可通过 `contentProps` 的 `side` 和 `align` 修改。空间不足时会移到相反的一侧。
+默认在触发元素上方居中显示，可通过 `side` 修改方向，通过 `contentProps` 的 `align` 修改对齐方式。空间不足时会移到相反的一侧。
 
 ```tsx
 <Tooltip
   content="保存更改"
-  contentProps={{ align: 'start', side: 'right' }}
+  contentProps={{ align: 'start' }}
+  side="right"
 >
   <Button>保存</Button>
 </Tooltip>
@@ -157,21 +158,22 @@ const [open, setOpen] = useState(false);
 
 ### Tooltip
 
-| 属性                      | 类型                                            | 默认值  | 说明                                                                 |
-| ------------------------- | ----------------------------------------------- | ------- | -------------------------------------------------------------------- |
-| `content`                 | `ReactNode`                                     | -       | 提示内容，必填                                                       |
-| `children`                | `ReactNode`                                     | -       | 触发元素，须为单个 React 元素                                        |
-| `showArrow`               | `boolean`                                       | `false` | 是否显示指向触发元素的箭头                                           |
-| `size`                    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | 内边距、字号和箭头大小                                               |
-| `delayDuration`           | `number`                                        | -       | 悬停后打开的延迟，单位毫秒，不设置时跟随 `TooltipProvider`           |
-| `disableHoverableContent` | `boolean`                                       | -       | 指针离开触发元素时是否立即关闭，不设置时跟随 `TooltipProvider`       |
-| `open`                    | `boolean`                                       | -       | 打开状态（受控）                                                     |
-| `defaultOpen`             | `boolean`                                       | `false` | 初始打开状态（非受控）                                               |
-| `onOpenChange`            | `(open: boolean) => void`                       | -       | 打开状态变化时触发                                                   |
-| `className`               | `ClassValue`                                    | -       | 提示框 class，与 `classNames.content` 同时设置时取代后者             |
-| `classNames`              | `TooltipClassNames`                             | -       | 各插槽的 class                                                       |
-| `contentProps`            | `TooltipContentProps`                           | -       | 传给 `TooltipContent` 的属性，如 `side`、`align`，不支持 `className` |
-| `arrowProps`              | `TooltipArrowProps`                             | -       | 传给箭头的属性，仅在 `showArrow` 为 `true` 时使用                    |
+| 属性                      | 类型                                            | 默认值  | 说明                                                                       |
+| ------------------------- | ----------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `content`                 | `ReactNode`                                     | -       | 提示内容，必填                                                             |
+| `children`                | `ReactNode`                                     | -       | 触发元素，须为单个 React 元素                                              |
+| `side`                    | `'top' \| 'right' \| 'bottom' \| 'left'`        | `'top'` | 提示框出现在触发元素的哪一侧，`contentProps.side` 优先级更高               |
+| `showArrow`               | `boolean`                                       | `false` | 是否显示指向触发元素的箭头                                                 |
+| `size`                    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'`  | 内边距、字号和箭头大小                                                     |
+| `delayDuration`           | `number`                                        | -       | 悬停后打开的延迟，单位毫秒，不设置时跟随 `TooltipProvider`                 |
+| `disableHoverableContent` | `boolean`                                       | -       | 指针离开触发元素时是否立即关闭，不设置时跟随 `TooltipProvider`             |
+| `open`                    | `boolean`                                       | -       | 打开状态（受控）                                                           |
+| `defaultOpen`             | `boolean`                                       | `false` | 初始打开状态（非受控）                                                     |
+| `onOpenChange`            | `(open: boolean) => void`                       | -       | 打开状态变化时触发                                                         |
+| `className`               | `ClassValue`                                    | -       | 提示框 class，与 `classNames.content` 同时设置时取代后者                   |
+| `classNames`              | `TooltipClassNames`                             | -       | 各插槽的 class                                                             |
+| `contentProps`            | `TooltipContentProps`                           | -       | 传给 `TooltipContent` 的属性，如 `align`、`sideOffset`，不支持 `className` |
+| `arrowProps`              | `TooltipArrowProps`                             | -       | 传给箭头的属性，仅在 `showArrow` 为 `true` 时使用                          |
 
 ### TooltipProvider
 
