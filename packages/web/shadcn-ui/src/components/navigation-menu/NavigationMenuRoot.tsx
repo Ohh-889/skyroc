@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/navigation-menu';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { navigationMenuVariants } from './navigation-menu';
 import type { NavigationMenuRootProps } from './types';
 
-const NavigationMenuRoot = forwardRef<ComponentRef<typeof Root>, NavigationMenuRootProps>((props, ref) => {
-  const { className, ...rest } = props;
+const NavigationMenuRoot = (props: NavigationMenuRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, ...rest } = props;
 
   const { root } = navigationMenuVariants();
 
@@ -20,7 +19,7 @@ const NavigationMenuRoot = forwardRef<ComponentRef<typeof Root>, NavigationMenuR
       {...rest}
     />
   );
-});
+};
 
 NavigationMenuRoot.displayName = 'NavigationMenuRoot';
 
