@@ -1,7 +1,7 @@
 'use client';
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { Slot } from 'radix-ui/slot';
 /* eslint-disable react-hooks/incompatible-library */
 import type { CSSProperties, Ref } from 'react';
 import { Fragment, useImperativeHandle, useRef } from 'react';
@@ -122,10 +122,11 @@ const VirtualList = <
       };
 
   useImperativeHandle(ref, () => {
-    return {
-      containerRef: rootRef.current as TScrollElement,
-      ...elementVirtualizer
-    } as unknown as VirtualizerList<TScrollElement, TItemElement>;
+    // Extend the instance instead of copying it, so state such as `scrollOffset` stays live
+    // 直接扩展实例而不是复制，保证 `scrollOffset` 等状态始终是最新值
+    return Object.assign(elementVirtualizer, {
+      containerRef: rootRef.current as TScrollElement
+    }) as unknown as VirtualizerList<TScrollElement, TItemElement>;
   }, [elementVirtualizer, rootRef]);
 
   const content = () => {
@@ -142,6 +143,11 @@ const VirtualList = <
                   top: 0,
                   left: 0,
                   width: '100%',
+                  // Items are in normal flow here, so the gap has to be rendered by the wrapper
+                  // 此处列表项处于正常文档流，间距需要由外层容器渲染
+                  display: 'flex',
+                  flexDirection: 'column' as const,
+                  rowGap: rest.gap,
                   transform: `translateY(${items[0]?.start ?? 0}px)`
                 }
               })}

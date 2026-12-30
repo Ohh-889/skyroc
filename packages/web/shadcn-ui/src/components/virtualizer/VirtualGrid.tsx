@@ -1,9 +1,9 @@
 'use client';
 /* eslint-disable react-hooks/incompatible-library */
 
-import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@skyroc/utils';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { Slot } from 'radix-ui/slot';
 import type { CSSProperties } from 'react';
 import { Fragment, useImperativeHandle, useRef } from 'react';
 import type { VirtualGridProps, VirtualizerGrid } from './types';
@@ -81,12 +81,13 @@ const VirtualGrid = <T, TScrollElement extends HTMLDivElement = HTMLDivElement, 
   };
 
   useImperativeHandle(ref, () => {
-    return {
+    // Extend the instance instead of copying it, so state such as `scrollOffset` stays live
+    // 直接扩展实例而不是复制，保证 `scrollOffset` 等状态始终是最新值
+    return Object.assign(rowVirtualizer, {
       containerRef: rootRef.current as TScrollElement,
       rowVirtualizer,
-      columnVirtualizer,
-      ...rowVirtualizer
-    } as unknown as VirtualizerGrid<TScrollElement, TItemElement>;
+      columnVirtualizer
+    }) as unknown as VirtualizerGrid<TScrollElement, TItemElement>;
   }, [rowVirtualizer, columnVirtualizer, rootRef]);
 
   return (
@@ -123,7 +124,7 @@ const VirtualGrid = <T, TScrollElement extends HTMLDivElement = HTMLDivElement, 
               // eslint-disable-next-line no-nested-ternary
               const key = keyExtractor
                 ? typeof keyExtractor === 'function'
-                  ? keyExtractor(item, rowIndex * colIndex)
+                  ? keyExtractor(item, dataIndex)
                   : (item as any)[keyExtractor]
                 : `${rowIndex}-${colIndex}`;
 

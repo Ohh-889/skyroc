@@ -87,7 +87,7 @@ export interface VirtualGridProps<
 > extends VirtualizerProps<T, TScrollElement, TItemElement> {
   /** Additional props for the column virtualizer */
   columnProps?: Omit<
-    VirtualizerOptions<TScrollElement, TItemElement>,
+    VirtualizerBaseOptions<TScrollElement, TItemElement>,
     'count' | 'estimateSize' | 'getScrollElement' | 'horizontal'
   >;
   /** Number of columns per row */
