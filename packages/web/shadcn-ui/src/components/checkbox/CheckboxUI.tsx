@@ -2,14 +2,15 @@
 
 import { Check, Minus } from 'lucide-react';
 import { useControllableState } from 'radix-ui/internal';
-import { forwardRef, useId } from 'react';
+import type { RefAttributes } from 'react';
+import { useId } from 'react';
 import CheckboxLabel from '../label/LabelUI';
 import CheckboxControl from './CheckboxControl';
 import CheckboxIndicator from './CheckboxIndicator';
 import CheckboxRoot from './CheckboxRoot';
 import type { CheckboxProps, CheckedState } from './types';
 
-const CheckboxUI = forwardRef<HTMLDivElement, CheckboxProps>((props, ref) => {
+const CheckboxUI = (props: CheckboxProps & RefAttributes<HTMLDivElement>) => {
   const {
     checked: checkedProp,
     checkedIcon = <Check className="size-full" />,
@@ -22,6 +23,7 @@ const CheckboxUI = forwardRef<HTMLDivElement, CheckboxProps>((props, ref) => {
     indeterminateIcon = <Minus className="size-full" />,
     indicatorProps,
     onCheckedChange,
+    ref,
     rootProps,
     size,
     ...rest
@@ -77,7 +79,7 @@ const CheckboxUI = forwardRef<HTMLDivElement, CheckboxProps>((props, ref) => {
       ) : null}
     </CheckboxRoot>
   );
-});
+};
 
 CheckboxUI.displayName = 'CheckboxUI';
 

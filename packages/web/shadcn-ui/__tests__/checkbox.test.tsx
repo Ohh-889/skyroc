@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createRef, forwardRef } from 'react';
-import type { ReactNode } from 'react';
+import { createRef } from 'react';
+import type { ReactNode, RefAttributes } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CheckboxGroupProvider, useCheckboxGroup } from '../src/components/checkbox/CheckboxGroupContext';
 import type { CheckboxCardProps, CheckboxProps } from '../src/components/checkbox/types';
@@ -31,7 +31,7 @@ vi.mock('../src/components/checkbox/CheckboxUI', async importOriginal => {
   const actual = await importOriginal<typeof import('../src/components/checkbox/CheckboxUI')>();
   const ActualCheckbox = actual.default;
 
-  const MockCheckbox = forwardRef<HTMLDivElement, MockCheckboxProps>((props, ref) => {
+  const MockCheckbox = (props: MockCheckboxProps & RefAttributes<HTMLDivElement>) => {
     const { children, onCheckedChange } = props;
 
     if (checkboxMocks.emitControlIndeterminate) {
@@ -45,13 +45,8 @@ vi.mock('../src/components/checkbox/CheckboxUI', async importOriginal => {
       );
     }
 
-    return (
-      <ActualCheckbox
-        {...props}
-        ref={ref}
-      />
-    );
-  });
+    return <ActualCheckbox {...props} />;
+  };
 
   return {
     ...actual,
@@ -63,7 +58,7 @@ vi.mock('../src/components/checkbox/CheckboxCard', async importOriginal => {
   const actual = await importOriginal<typeof import('../src/components/checkbox/CheckboxCard')>();
   const ActualCheckboxCard = actual.default;
 
-  const MockCheckboxCard = forwardRef<HTMLLabelElement, MockCheckboxCardProps>((props, ref) => {
+  const MockCheckboxCard = (props: MockCheckboxCardProps & RefAttributes<HTMLLabelElement>) => {
     const { label, onCheckedChange } = props;
 
     if (checkboxMocks.emitCardIndeterminate) {
@@ -77,13 +72,8 @@ vi.mock('../src/components/checkbox/CheckboxCard', async importOriginal => {
       );
     }
 
-    return (
-      <ActualCheckboxCard
-        {...props}
-        ref={ref}
-      />
-    );
-  });
+    return <ActualCheckboxCard {...props} />;
+  };
 
   return {
     ...actual,

@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Indicator } from 'radix-ui/checkbox';
-import type { ComponentRef } from 'react';
-import React from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { checkboxVariants } from './checkbox-variants';
 import type { CheckboxIndicatorProps } from './types';
 
-const CheckboxIndicator = React.forwardRef<ComponentRef<typeof Indicator>, CheckboxIndicatorProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CheckboxIndicator = (props: CheckboxIndicatorProps & RefAttributes<ComponentRef<typeof Indicator>>) => {
+  const { className, ref, ...rest } = props;
 
   const { indicator } = checkboxVariants();
 
@@ -20,7 +19,7 @@ const CheckboxIndicator = React.forwardRef<ComponentRef<typeof Indicator>, Check
       ref={ref}
     />
   );
-});
+};
 
 CheckboxIndicator.displayName = 'CheckboxIndicator';
 

@@ -1,11 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import CheckboxUI from '../../components/checkbox/CheckboxUI';
 import type { CheckboxProps } from '../../components/checkbox/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>((props, ref) => {
+const Checkbox = (props: CheckboxProps & RefAttributes<HTMLDivElement>) => {
   const config = useComponentConfig('checkbox');
 
   const mergedProps = {
@@ -13,13 +13,8 @@ const Checkbox = forwardRef<HTMLDivElement, CheckboxProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <CheckboxUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <CheckboxUI {...mergedProps} />;
+};
 
 Checkbox.displayName = 'Checkbox';
 

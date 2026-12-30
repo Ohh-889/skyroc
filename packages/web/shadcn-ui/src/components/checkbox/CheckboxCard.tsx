@@ -4,7 +4,8 @@ import { cn } from '@skyroc/utils';
 import { Check, Minus } from 'lucide-react';
 import { useControllableState } from 'radix-ui/internal';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef, useId } from 'react';
+import type { RefAttributes } from 'react';
+import { useId } from 'react';
 import CheckboxLabel from '../label/LabelUI';
 import { checkboxVariants } from './checkbox-variants';
 import CheckboxControl from './CheckboxControl';
@@ -12,7 +13,7 @@ import CheckboxIndicator from './CheckboxIndicator';
 import type { CheckboxCardProps, CheckedState } from './types';
 
 // eslint-disable-next-line complexity
-const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref) => {
+const CheckboxCard = (props: CheckboxCardProps & RefAttributes<HTMLLabelElement>) => {
   const {
     checkboxPosition = 'left',
     checked: checkedProp,
@@ -29,6 +30,7 @@ const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref
     indeterminateIcon = <Minus className="size-full" />,
     label,
     onCheckedChange,
+    ref,
     shape,
     size,
     ...rest
@@ -107,7 +109,7 @@ const CheckboxCard = forwardRef<HTMLLabelElement, CheckboxCardProps>((props, ref
       {checkboxPosition === 'right' && checkboxElement}
     </CheckboxLabel>
   );
-});
+};
 
 CheckboxCard.displayName = 'CheckboxCard';
 

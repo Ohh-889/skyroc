@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import React from 'react';
 import { checkboxVariants } from './checkbox-variants';
 import type { CheckboxRootProps } from './types';
 
-const CheckboxRoot = React.forwardRef<HTMLDivElement, CheckboxRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const CheckboxRoot = (props: CheckboxRootProps) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = checkboxVariants({ size });
 
@@ -18,7 +17,7 @@ const CheckboxRoot = React.forwardRef<HTMLDivElement, CheckboxRootProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 CheckboxRoot.displayName = 'CheckboxRoot';
 
