@@ -3,7 +3,7 @@ import type {
   TabsListProps as _TabsListProps,
   TabsProps as _TabsRootProps,
   TabsTriggerProps as _TabsTriggerProps
-} from '@radix-ui/react-tabs';
+} from 'radix-ui/tabs';
 import type { ClassValue, StyledComponentProps, ThemeOrientation } from '../../types/shared';
 import type { TabsFill, TabsSlots, TabsType } from './tabs-variants';
 
