@@ -2,12 +2,11 @@
 
 import { cn } from '@skyroc/utils';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef } from 'react';
 import { bubbleVariants } from './bubble-variants';
 import type { BubbleContentProps } from './types';
 
-const BubbleContent = forwardRef<HTMLDivElement, BubbleContentProps>((props, ref) => {
-  const { asChild, className, size, ...rest } = props;
+const BubbleContent = (props: BubbleContentProps) => {
+  const { asChild, className, ref, size, ...rest } = props;
 
   const Comp = asChild ? Slot : 'div';
 
@@ -23,7 +22,7 @@ const BubbleContent = forwardRef<HTMLDivElement, BubbleContentProps>((props, ref
       ref={ref}
     />
   );
-});
+};
 
 BubbleContent.displayName = 'BubbleContent';
 

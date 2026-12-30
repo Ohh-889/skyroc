@@ -1,12 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
 import BubbleGroupUI from '../../components/bubble/BubbleGroup';
 import type { BubbleGroupProps } from '../../components/bubble/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>((props, ref) => {
-  const { items, ...rest } = props;
+const BubbleGroup = (props: BubbleGroupProps) => {
+  const { items, ref, ...rest } = props;
 
   const config = useComponentConfig('bubble');
 
@@ -20,7 +19,7 @@ const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>((props, ref) =>
       ref={ref}
     />
   );
-});
+};
 
 BubbleGroup.displayName = 'BubbleGroup';
 

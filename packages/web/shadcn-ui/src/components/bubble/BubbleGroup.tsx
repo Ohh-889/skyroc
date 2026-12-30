@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { bubbleVariants } from './bubble-variants';
 import BubbleUI from './BubbleUI';
 import type { BubbleGroupProps } from './types';
 
-const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>((props, ref) => {
-  const { children, className, items, ...rest } = props;
+const BubbleGroup = (props: BubbleGroupProps) => {
+  const { children, className, items, ref, ...rest } = props;
 
   const { group } = bubbleVariants();
 
@@ -28,7 +27,7 @@ const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>((props, ref) =>
       {children}
     </div>
   );
-});
+};
 
 BubbleGroup.displayName = 'BubbleGroup';
 

@@ -1,11 +1,10 @@
-import { forwardRef } from 'react';
 import BubbleContent from './BubbleContent';
 import BubbleReactions from './BubbleReactions';
 import BubbleRoot from './BubbleRoot';
 import type { BubbleProps } from './types';
 
-const BubbleUI = forwardRef<HTMLDivElement, BubbleProps>((props, ref) => {
-  const { children, className, classNames, contentProps, reactions, reactionsProps, size, ...rest } = props;
+const BubbleUI = (props: BubbleProps) => {
+  const { children, className, classNames, contentProps, reactions, reactionsProps, ref, size, ...rest } = props;
 
   return (
     <BubbleRoot
@@ -32,7 +31,7 @@ const BubbleUI = forwardRef<HTMLDivElement, BubbleProps>((props, ref) => {
       ) : null}
     </BubbleRoot>
   );
-});
+};
 
 BubbleUI.displayName = 'BubbleUI';
 

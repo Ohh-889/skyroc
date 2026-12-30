@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { bubbleVariants } from './bubble-variants';
 import type { BubbleRootProps } from './types';
 
-const BubbleRoot = forwardRef<HTMLDivElement, BubbleRootProps>((props, ref) => {
-  const { align = 'start', className, variant = 'default', ...rest } = props;
+const BubbleRoot = (props: BubbleRootProps) => {
+  const { align = 'start', className, ref, variant = 'default', ...rest } = props;
 
   const { root } = bubbleVariants();
 
@@ -20,7 +19,7 @@ const BubbleRoot = forwardRef<HTMLDivElement, BubbleRootProps>((props, ref) => {
       ref={ref}
     />
   );
-});
+};
 
 BubbleRoot.displayName = 'BubbleRoot';
 

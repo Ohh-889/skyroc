@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import BubbleUI from '../../components/bubble/BubbleUI';
 import type { BubbleProps } from '../../components/bubble/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Bubble = forwardRef<HTMLDivElement, BubbleProps>((props, ref) => {
+const Bubble = (props: BubbleProps) => {
   const config = useComponentConfig('bubble');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const Bubble = forwardRef<HTMLDivElement, BubbleProps>((props, ref) => {
     ...props
   };
 
-  return (
-    <BubbleUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <BubbleUI {...mergedProps} />;
+};
 
 Bubble.displayName = 'Bubble';
 
