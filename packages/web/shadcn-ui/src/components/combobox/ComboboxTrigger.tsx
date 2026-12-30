@@ -1,12 +1,12 @@
 import { cn } from '@skyroc/utils';
 import { ChevronsUpDown } from 'lucide-react';
 import { Trigger } from 'radix-ui/popover';
-import { forwardRef } from 'react';
+import type { RefAttributes } from 'react';
 import { selectVariants } from '../select/select-variants';
 import type { ComboboxTriggerProps } from './types';
 
-const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>((props, ref) => {
-  const { className, classNames, placeholder, selected, size, ...rest } = props;
+const ComboboxTrigger = (props: ComboboxTriggerProps & RefAttributes<HTMLButtonElement>) => {
+  const { className, classNames, placeholder, ref, selected, size, ...rest } = props;
 
   const { trigger, triggerIcon } = selectVariants({ size });
 
@@ -37,7 +37,7 @@ const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>((pro
       />
     </Trigger>
   );
-});
+};
 
 ComboboxTrigger.displayName = 'ComboboxTrigger';
 

@@ -3,7 +3,8 @@
 import { cn } from '@skyroc/utils';
 import { composeEventHandlers, useControllableState } from 'radix-ui/internal';
 import { Portal, Root } from 'radix-ui/popover';
-import { forwardRef, useState } from 'react';
+import type { RefAttributes } from 'react';
+import { useState } from 'react';
 import { CommandEmpty, CommandInput, CommandList, CommandRoot } from '../command';
 import { PopoverContent } from '../popover';
 import ComboboxOption from './ComboboxOption';
@@ -11,7 +12,7 @@ import ComboboxTrigger from './ComboboxTrigger';
 import { findOption, isGroup } from './shared';
 import type { ComboboxProps } from './types';
 
-const ComboboxUI = forwardRef<HTMLButtonElement, ComboboxProps>((props, ref) => {
+const ComboboxUI = (props: ComboboxProps & RefAttributes<HTMLButtonElement>) => {
   const {
     classNames,
     contentProps,
@@ -25,6 +26,7 @@ const ComboboxUI = forwardRef<HTMLButtonElement, ComboboxProps>((props, ref) => 
     onValueChange,
     open: openProp,
     placeholder = 'Select...',
+    ref,
     searchPlaceholder = 'Search...',
     size,
     value: valueProp,
@@ -123,7 +125,7 @@ const ComboboxUI = forwardRef<HTMLButtonElement, ComboboxProps>((props, ref) => 
       </Portal>
     </Root>
   );
-});
+};
 
 ComboboxUI.displayName = 'ComboboxUI';
 
