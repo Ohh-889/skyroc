@@ -3,7 +3,8 @@
 import { cn, isNil } from '@skyroc/utils';
 import { Item } from 'radix-ui/radio-group';
 import { Slot } from 'radix-ui/slot';
-import { forwardRef, useId } from 'react';
+import type { RefAttributes } from 'react';
+import { useId } from 'react';
 import RadioLabel from '../label/LabelUI';
 import { radioVariants } from './radio-variants';
 import RadioIndicator from './RadioIndicator';
@@ -15,7 +16,7 @@ function getCardState(checked?: boolean) {
   return checked ? 'checked' : 'unchecked';
 }
 
-const RadioCard = forwardRef<HTMLButtonElement, RadioCardProps>((props, ref) => {
+const RadioCard = (props: RadioCardProps & RefAttributes<HTMLButtonElement>) => {
   const {
     checked,
     children,
@@ -28,6 +29,7 @@ const RadioCard = forwardRef<HTMLButtonElement, RadioCardProps>((props, ref) => 
     id: controlId,
     label,
     radioPosition = 'right',
+    ref,
     size,
     value,
     variant,
@@ -99,7 +101,7 @@ const RadioCard = forwardRef<HTMLButtonElement, RadioCardProps>((props, ref) => 
       {radioPosition === 'right' && radioElement}
     </RadioLabel>
   );
-});
+};
 
 RadioCard.displayName = 'RadioCard';
 
