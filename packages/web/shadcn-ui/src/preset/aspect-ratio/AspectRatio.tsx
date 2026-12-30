@@ -1,12 +1,11 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import AspectRatioUI from '../../components/aspect-ratio/AspectRatioUI';
 import type { AspectRatioProps } from '../../components/aspect-ratio/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const AspectRatio = forwardRef<ComponentRef<typeof AspectRatioUI>, AspectRatioProps>((props, ref) => {
+const AspectRatio = (props: AspectRatioProps & RefAttributes<ComponentRef<typeof AspectRatioUI>>) => {
   const config = useComponentConfig('aspectRatio');
 
   const mergedProps = {
@@ -14,13 +13,8 @@ const AspectRatio = forwardRef<ComponentRef<typeof AspectRatioUI>, AspectRatioPr
     ...props
   };
 
-  return (
-    <AspectRatioUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <AspectRatioUI {...mergedProps} />;
+};
 
 AspectRatio.displayName = 'AspectRatio';
 

@@ -2,11 +2,11 @@
 
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/aspect-ratio';
-import React from 'react';
+import type { RefAttributes } from 'react';
 import type { AspectRatioProps } from './types';
 
-const AspectRatioUI = React.forwardRef<HTMLDivElement, AspectRatioProps>((props, ref) => {
-  const { className, ...rest } = props;
+const AspectRatioUI = (props: AspectRatioProps & RefAttributes<HTMLDivElement>) => {
+  const { className, ref, ...rest } = props;
 
   const mergedCls = cn(className);
 
@@ -18,7 +18,7 @@ const AspectRatioUI = React.forwardRef<HTMLDivElement, AspectRatioProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 AspectRatioUI.displayName = 'AspectRatioUI';
 
