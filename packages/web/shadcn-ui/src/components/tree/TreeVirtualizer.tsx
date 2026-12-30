@@ -16,7 +16,7 @@ import { useCallback, useImperativeHandle, useMemo, useRef } from 'react';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import { Icon } from '../icon';
 import { TreeRootProvider } from './context';
-import { useTreeTabStop } from './hooks';
+import { useTreeRowAnimation, useTreeTabStop } from './hooks';
 import { findParentPath, flattenChildren, flattenItems } from './shared';
 import { treeVariants } from './tree-variants';
 import TreeItem from './TreeItem';
@@ -147,6 +147,7 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
   const { root, virtualContainer, virtualContent } = treeVariants({ size });
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLUListElement>(null);
   const firstValue = useRef<string>('');
 
   const containerRef = useComposedRefs(rootRef, ref);
@@ -312,6 +313,8 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
     }
   });
 
+  useTreeRowAnimation(contentRef, expandedItems, virtualizer);
+
   const virtualItems = virtualizer.getVirtualItems();
   const totalSize = virtualizer.getTotalSize();
 
@@ -468,6 +471,7 @@ const TreeVirtualizer = <T extends TreeItemData = TreeItemData>(props: TreeVirtu
 
         <ul
           className={cn(virtualContent(), classNames?.root, classNames?.virtualContent)}
+          ref={contentRef}
           style={contentStyle}
         >
           {virtualItems.map(renderRow)}
