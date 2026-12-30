@@ -6,7 +6,6 @@ import type {
 import type { ReactNode, Ref } from 'react';
 import type { ClassValue, StyledComponentProps } from '../../types/shared';
 import type { ToggleProps } from '../toggle';
-import type { ToggleSlots } from '../toggle/toggle-variants';
 
 /**
  * Props for the toggle group root component. Can be either single or multiple selection mode. Single mode allows only
@@ -55,12 +54,12 @@ export type ToggleGroupItemProps = StyledComponentProps<_ToggleGroupItemProps> &
  * @example
  *   ```tsx
  *   const classNames: ToggleGroupClassNames = {
- *     groupRoot: 'custom-group',
- *     toggle: 'custom-toggle-item'
+ *     root: 'custom-group',
+ *     item: 'custom-toggle-item'
  *   };
  *   ```;
  */
-export type ToggleGroupClassNames = Partial<Record<ToggleSlots, ClassValue>>;
+export type ToggleGroupClassNames = Partial<Record<'item' | 'root', ClassValue>>;
 
 /**
  * Data structure for a single toggle group item when using the data-driven approach. Use this type to define items
@@ -95,7 +94,7 @@ export type ToggleGroupItemData = Omit<ToggleGroupItemProps, 'children'> & {
  *   type="single"
  *   defaultValue="bold"
  *   variant="outline"
- *   classNames={{ toggle: 'custom-toggle' }}
+ *   classNames={{ item: 'custom-toggle' }}
  *   />
  *   ```;
  *

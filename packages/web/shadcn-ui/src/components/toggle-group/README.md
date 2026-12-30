@@ -96,7 +96,7 @@ const [formats, setFormats] = useState<string[]>(['bold']);
 ```tsx
 <ToggleGroup
   aria-label="Text formatting"
-  classNames={{ toggle: 'gap-2' }}
+  classNames={{ item: 'gap-2' }}
   items={items}
   type="multiple"
   itemRender={item => (
@@ -193,28 +193,28 @@ Also accepts native `div` attributes. They are passed to the container, and so i
 | `loop`          | `boolean`                                              | `true`    | Whether the focus wraps around at the ends                                   |
 | `rovingFocus`   | `boolean`                                              | `true`    | Move the focus with the arrow keys; when `false`, every button is a tab stop |
 | `dir`           | `'ltr' \| 'rtl'`                                       | Inherited | Reading direction                                                            |
-| `className`     | `ClassValue`                                           | -         | Container class; wins over `classNames.groupRoot` when the two conflict      |
+| `className`     | `ClassValue`                                           | -         | Container class; wins over `classNames.root` when the two conflict           |
 | `classNames`    | `ToggleGroupClassNames`                                | -         | Class for each slot                                                          |
 
 ### ToggleGroupItemData
 
 Also accepts native `button` attributes, such as `aria-label`, and `ref`.
 
-| Field       | Type                                            | Default        | Description                                                    |
-| ----------- | ----------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| `value`     | `string`                                        | -              | Required. Unique, non-empty value                              |
-| `label`     | `ReactNode`                                     | -              | Required. Content of the button                                |
-| `disabled`  | `boolean`                                       | `false`        | Disable the button                                             |
-| `variant`   | `'ghost' \| 'outline'`                          | From the group | Visual style                                                   |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | From the group | Size                                                           |
-| `className` | `ClassValue`                                    | -              | Button class; wins over `classNames.toggle` when they conflict |
+| Field       | Type                                            | Default        | Description                                                  |
+| ----------- | ----------------------------------------------- | -------------- | ------------------------------------------------------------ |
+| `value`     | `string`                                        | -              | Required. Unique, non-empty value                            |
+| `label`     | `ReactNode`                                     | -              | Required. Content of the button                              |
+| `disabled`  | `boolean`                                       | `false`        | Disable the button                                           |
+| `variant`   | `'ghost' \| 'outline'`                          | From the group | Visual style                                                 |
+| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | From the group | Size                                                         |
+| `className` | `ClassValue`                                    | -              | Button class; wins over `classNames.item` when they conflict |
 
 ### classNames slots
 
-| Slot        | Element     |
-| ----------- | ----------- |
-| `groupRoot` | Container   |
-| `toggle`    | Each button |
+| Slot   | Element     |
+| ------ | ----------- |
+| `root` | Container   |
+| `item` | Each button |
 
 ### ToggleGroupRoot
 

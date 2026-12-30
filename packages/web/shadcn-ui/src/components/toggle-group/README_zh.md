@@ -96,7 +96,7 @@ const [formats, setFormats] = useState<string[]>(['bold']);
 ```tsx
 <ToggleGroup
   aria-label="文字格式"
-  classNames={{ toggle: 'gap-2' }}
+  classNames={{ item: 'gap-2' }}
   items={items}
   type="multiple"
   itemRender={item => (
@@ -193,28 +193,28 @@ import { ToggleGroupItem, ToggleGroupRoot } from '@skyroc/web-ui/primitives';
 | `loop`          | `boolean`                                              | `true`    | 焦点到达两端后是否循环                                     |
 | `rovingFocus`   | `boolean`                                              | `true`    | 是否用方向键移动焦点，为 `false` 时每个按钮都可用 Tab 聚焦 |
 | `dir`           | `'ltr' \| 'rtl'`                                       | 继承      | 阅读方向                                                   |
-| `className`     | `ClassValue`                                           | -         | 容器 class，与 `classNames.groupRoot` 冲突时以此为准       |
+| `className`     | `ClassValue`                                           | -         | 容器 class，与 `classNames.root` 冲突时以此为准            |
 | `classNames`    | `ToggleGroupClassNames`                                | -         | 各 slot 的 class                                           |
 
 ### ToggleGroupItemData
 
 同时支持 `aria-label` 等原生 `button` 的属性和 `ref`。
 
-| 字段        | 类型                                            | 默认值     | 说明                                              |
-| ----------- | ----------------------------------------------- | ---------- | ------------------------------------------------- |
-| `value`     | `string`                                        | -          | 必填，唯一且不能为空字符串                        |
-| `label`     | `ReactNode`                                     | -          | 必填，按钮内容                                    |
-| `disabled`  | `boolean`                                       | `false`    | 是否禁用                                          |
-| `variant`   | `'ghost' \| 'outline'`                          | 与整组相同 | 视觉样式                                          |
-| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | 与整组相同 | 尺寸                                              |
-| `className` | `ClassValue`                                    | -          | 按钮 class，与 `classNames.toggle` 冲突时以此为准 |
+| 字段        | 类型                                            | 默认值     | 说明                                            |
+| ----------- | ----------------------------------------------- | ---------- | ----------------------------------------------- |
+| `value`     | `string`                                        | -          | 必填，唯一且不能为空字符串                      |
+| `label`     | `ReactNode`                                     | -          | 必填，按钮内容                                  |
+| `disabled`  | `boolean`                                       | `false`    | 是否禁用                                        |
+| `variant`   | `'ghost' \| 'outline'`                          | 与整组相同 | 视觉样式                                        |
+| `size`      | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | 与整组相同 | 尺寸                                            |
+| `className` | `ClassValue`                                    | -          | 按钮 class，与 `classNames.item` 冲突时以此为准 |
 
 ### classNames 插槽
 
-| Slot        | 对应元素 |
-| ----------- | -------- |
-| `groupRoot` | 容器     |
-| `toggle`    | 每个按钮 |
+| Slot   | 对应元素 |
+| ------ | -------- |
+| `root` | 容器     |
+| `item` | 每个按钮 |
 
 ### ToggleGroupRoot
 

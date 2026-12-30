@@ -9,7 +9,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
   return (
     <ToggleGroupRoot
       {...rest}
-      className={[classNames?.groupRoot, className]}
+      className={[classNames?.root, className]}
       size={size}
     >
       {items.map(item => {
@@ -18,7 +18,7 @@ const ToggleGroup = (props: ToggleGroupProps) => {
         return (
           <ToggleGroupItem
             key={item.value}
-            className={[classNames?.toggle, itemClassName]}
+            className={[classNames?.item, itemClassName]}
             size={size}
             variant={variant}
             {...restItem}
