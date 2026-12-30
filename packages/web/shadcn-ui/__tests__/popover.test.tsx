@@ -1,6 +1,13 @@
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { PopoverAnchor, PopoverArrow, PopoverContent, PopoverRoot, PopoverTrigger } from '../src/components/popover';
+import {
+  PopoverAnchor,
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverRoot,
+  PopoverTrigger
+} from '../src/components/popover';
 import { Popover } from '../src/preset/popover';
 import { render, screen, setupUser, waitFor } from './helpers/render';
 
@@ -44,6 +51,7 @@ describe('Popover', () => {
     expect(contentRoot).not.toHaveClass('configured-popover-content', 'content-props-popover-content');
     expect(ref.current).toBe(contentRoot);
     expect(screen.getByLabelText('Popover arrow')).toHaveClass('custom-popover-arrow');
+    expect(screen.getByLabelText('Popover arrow')).toHaveStyle({ height: '6px', width: '12px' });
     expect(onOpenChange).toHaveBeenCalledWith(true);
 
     await user.click(screen.getByRole('button', { name: 'Close popover' }));
@@ -120,5 +128,53 @@ describe('Popover', () => {
     expect(await screen.findByText('Primitive details')).toBeInTheDocument();
     expect(document.querySelector('[data-slot="popover-content"]')).toHaveClass('primitive-popover-content');
     expect(document.querySelector('[data-slot="popover-arrow"]')).toHaveClass('primitive-popover-arrow');
+  });
+
+  it('names and describes the panel with its title and description', () => {
+    render(
+      <Popover
+        defaultOpen
+        description="Set the dimensions for the layer."
+        title="Dimensions"
+        trigger={<button type="button">Edit size</button>}
+      >
+        Content
+      </Popover>
+    );
+
+    const panel = screen.getByRole('dialog', { name: 'Dimensions' });
+
+    expect(panel).toHaveAccessibleDescription('Set the dimensions for the layer.');
+  });
+
+  it('applies the anchor slot class', () => {
+    render(
+      <Popover
+        anchorProps={{ children: 'Anchor' }}
+        classNames={{ anchor: 'slot-anchor' }}
+        trigger={<button type="button">Open</button>}
+      />
+    );
+
+    expect(screen.getByText('Anchor')).toHaveClass('slot-anchor');
+  });
+
+  it('closes from PopoverClose when composing the parts', async () => {
+    const user = setupUser();
+
+    render(
+      <PopoverRoot defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent aria-label="Panel">
+          <PopoverClose>Done</PopoverClose>
+        </PopoverContent>
+      </PopoverRoot>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Done' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 });
