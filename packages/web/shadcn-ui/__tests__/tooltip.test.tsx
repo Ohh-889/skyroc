@@ -138,4 +138,31 @@ describe('Tooltip', () => {
     expect(tooltip).toHaveClass('slot-tooltip-content');
     expect(document.querySelector('[data-slot="tooltip-arrow"]')).not.toBeInTheDocument();
   });
+
+  it('passes side to the content and lets contentProps.side override it', () => {
+    render(
+      <TooltipProvider>
+        <Tooltip
+          open
+          className="side-tooltip"
+          content="Side tip"
+          side="right"
+        >
+          <button type="button">Side</button>
+        </Tooltip>
+        <Tooltip
+          open
+          className="override-side-tooltip"
+          content="Override side tip"
+          contentProps={{ side: 'left' }}
+          side="right"
+        >
+          <button type="button">Override side</button>
+        </Tooltip>
+      </TooltipProvider>
+    );
+
+    expect(document.querySelector('.side-tooltip')).toHaveAttribute('data-side', 'right');
+    expect(document.querySelector('.override-side-tooltip')).toHaveAttribute('data-side', 'left');
+  });
 });
