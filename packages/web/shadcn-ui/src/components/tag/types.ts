@@ -9,7 +9,7 @@ import type { TagShape, TagVariant } from './tag-variants';
  *   <Tag
  *     color="primary"
  *     variant="solid"
- *     shape="pill"
+ *     shape="rounded"
  *   >
  *     New
  *   </Tag>;
@@ -18,9 +18,9 @@ import type { TagShape, TagVariant } from './tag-variants';
 export interface TagProps extends StyledComponentProps<React.ComponentProps<'div'>> {
   /** The color theme of the tag (e.g., primary, secondary, destructive, success, etc.). */
   color?: ThemeColor;
-  /** The shape variant of the tag (e.g., square, rounded, pill). */
+  /** The shape variant of the tag (auto or rounded). */
   shape?: TagShape;
-  /** The visual style variant of the tag (e.g., solid, outline, subtle, ghost). */
+  /** The visual style variant of the tag (solid, pure, outline, soft, ghost, or raw). */
   variant?: TagVariant;
 }
 
