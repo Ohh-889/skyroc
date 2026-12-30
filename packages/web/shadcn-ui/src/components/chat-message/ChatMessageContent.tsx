@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { chatMessageVariants } from './chat-message-variants';
 import type { ChatMessageContentProps } from './types';
 
-const ChatMessageContent = forwardRef<HTMLDivElement, ChatMessageContentProps>((props, ref) => {
-  const { className, ...rest } = props;
+const ChatMessageContent = (props: ChatMessageContentProps) => {
+  const { className, ref, ...rest } = props;
 
   const { content } = chatMessageVariants();
 
@@ -18,7 +17,7 @@ const ChatMessageContent = forwardRef<HTMLDivElement, ChatMessageContentProps>((
       ref={ref}
     />
   );
-});
+};
 
 ChatMessageContent.displayName = 'ChatMessageContent';
 

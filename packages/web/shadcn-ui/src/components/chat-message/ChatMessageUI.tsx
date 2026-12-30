@@ -1,4 +1,3 @@
-import { forwardRef } from 'react';
 import ChatMessageAvatar from './ChatMessageAvatar';
 import ChatMessageContent from './ChatMessageContent';
 import ChatMessageFooter from './ChatMessageFooter';
@@ -6,7 +5,7 @@ import ChatMessageHeader from './ChatMessageHeader';
 import ChatMessageRoot from './ChatMessageRoot';
 import type { ChatMessageProps } from './types';
 
-const ChatMessageUI = forwardRef<HTMLDivElement, ChatMessageProps>((props, ref) => {
+const ChatMessageUI = (props: ChatMessageProps) => {
   const {
     avatar,
     avatarProps,
@@ -18,6 +17,7 @@ const ChatMessageUI = forwardRef<HTMLDivElement, ChatMessageProps>((props, ref) 
     footerProps,
     header,
     headerProps,
+    ref,
     ...rest
   } = props;
 
@@ -66,7 +66,7 @@ const ChatMessageUI = forwardRef<HTMLDivElement, ChatMessageProps>((props, ref) 
       </ChatMessageContent>
     </ChatMessageRoot>
   );
-});
+};
 
 ChatMessageUI.displayName = 'ChatMessageUI';
 

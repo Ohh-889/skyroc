@@ -1,11 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
 import ChatMessageUI from '../../components/chat-message/ChatMessageUI';
 import type { ChatMessageProps } from '../../components/chat-message/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>((props, ref) => {
+const ChatMessage = (props: ChatMessageProps) => {
   const config = useComponentConfig('chatMessage');
 
   const mergedProps = {
@@ -13,13 +12,8 @@ const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>((props, ref) =>
     ...props
   };
 
-  return (
-    <ChatMessageUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <ChatMessageUI {...mergedProps} />;
+};
 
 ChatMessage.displayName = 'ChatMessage';
 

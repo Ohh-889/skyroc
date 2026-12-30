@@ -1,11 +1,10 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { chatMessageVariants } from './chat-message-variants';
 import ChatMessageUI from './ChatMessageUI';
 import type { ChatMessageGroupProps } from './types';
 
-const ChatMessageGroup = forwardRef<HTMLDivElement, ChatMessageGroupProps>((props, ref) => {
-  const { children, className, items, ...rest } = props;
+const ChatMessageGroup = (props: ChatMessageGroupProps) => {
+  const { children, className, items, ref, ...rest } = props;
 
   const { group } = chatMessageVariants();
 
@@ -28,7 +27,7 @@ const ChatMessageGroup = forwardRef<HTMLDivElement, ChatMessageGroupProps>((prop
       {children}
     </div>
   );
-});
+};
 
 ChatMessageGroup.displayName = 'ChatMessageGroup';
 

@@ -1,12 +1,11 @@
 'use client';
 
-import { forwardRef } from 'react';
 import ChatMessageGroupUI from '../../components/chat-message/ChatMessageGroup';
 import type { ChatMessageGroupProps } from '../../components/chat-message/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const ChatMessageGroup = forwardRef<HTMLDivElement, ChatMessageGroupProps>((props, ref) => {
-  const { items, ...rest } = props;
+const ChatMessageGroup = (props: ChatMessageGroupProps) => {
+  const { items, ref, ...rest } = props;
 
   const config = useComponentConfig('chatMessage');
 
@@ -21,7 +20,7 @@ const ChatMessageGroup = forwardRef<HTMLDivElement, ChatMessageGroupProps>((prop
       ref={ref}
     />
   );
-});
+};
 
 ChatMessageGroup.displayName = 'ChatMessageGroup';
 

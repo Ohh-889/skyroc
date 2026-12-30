@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { chatMessageVariants } from './chat-message-variants';
 import type { ChatMessageHeaderProps } from './types';
 
-const ChatMessageHeader = forwardRef<HTMLDivElement, ChatMessageHeaderProps>((props, ref) => {
-  const { className, ...rest } = props;
+const ChatMessageHeader = (props: ChatMessageHeaderProps) => {
+  const { className, ref, ...rest } = props;
 
   const { header } = chatMessageVariants();
 
@@ -18,7 +17,7 @@ const ChatMessageHeader = forwardRef<HTMLDivElement, ChatMessageHeaderProps>((pr
       ref={ref}
     />
   );
-});
+};
 
 ChatMessageHeader.displayName = 'ChatMessageHeader';
 

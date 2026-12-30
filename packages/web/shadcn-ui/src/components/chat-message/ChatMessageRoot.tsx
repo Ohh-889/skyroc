@@ -1,10 +1,9 @@
 import { cn } from '@skyroc/utils';
-import { forwardRef } from 'react';
 import { chatMessageVariants } from './chat-message-variants';
 import type { ChatMessageRootProps } from './types';
 
-const ChatMessageRoot = forwardRef<HTMLDivElement, ChatMessageRootProps>((props, ref) => {
-  const { align = 'start', className, size, ...rest } = props;
+const ChatMessageRoot = (props: ChatMessageRootProps) => {
+  const { align = 'start', className, ref, size, ...rest } = props;
 
   const { root } = chatMessageVariants({ size });
 
@@ -19,7 +18,7 @@ const ChatMessageRoot = forwardRef<HTMLDivElement, ChatMessageRootProps>((props,
       ref={ref}
     />
   );
-});
+};
 
 ChatMessageRoot.displayName = 'ChatMessageRoot';
 
