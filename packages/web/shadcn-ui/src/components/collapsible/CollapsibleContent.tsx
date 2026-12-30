@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Content } from 'radix-ui/collapsible';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { collapsibleVariants } from './collapsible-variants';
 import type { CollapsibleContentProps } from './types';
 
-const CollapsibleContent = forwardRef<ComponentRef<typeof Content>, CollapsibleContentProps>((props, ref) => {
-  const { className, ...rest } = props;
+const CollapsibleContent = (props: CollapsibleContentProps & RefAttributes<ComponentRef<typeof Content>>) => {
+  const { className, ref, ...rest } = props;
 
   const { content } = collapsibleVariants();
 
@@ -20,7 +19,7 @@ const CollapsibleContent = forwardRef<ComponentRef<typeof Content>, CollapsibleC
       {...rest}
     />
   );
-});
+};
 
 CollapsibleContent.displayName = 'CollapsibleContent';
 

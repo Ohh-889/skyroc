@@ -1,13 +1,12 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import CollapsibleContent from './CollapsibleContent';
 import CollapsibleRoot from './CollapsibleRoot';
 import type { CollapsibleProps } from './types';
 
-const CollapsibleUI = forwardRef<ComponentRef<typeof CollapsibleRoot>, CollapsibleProps>((props, ref) => {
-  const { children, className, classNames, content, forceMountContent, ...rest } = props;
+const CollapsibleUI = (props: CollapsibleProps & RefAttributes<ComponentRef<typeof CollapsibleRoot>>) => {
+  const { children, className, classNames, content, forceMountContent, ref, ...rest } = props;
 
   return (
     <CollapsibleRoot
@@ -25,7 +24,7 @@ const CollapsibleUI = forwardRef<ComponentRef<typeof CollapsibleRoot>, Collapsib
       </CollapsibleContent>
     </CollapsibleRoot>
   );
-});
+};
 
 CollapsibleUI.displayName = 'CollapsibleUI';
 

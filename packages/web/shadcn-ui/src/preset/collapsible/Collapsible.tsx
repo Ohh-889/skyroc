@@ -1,12 +1,11 @@
 'use client';
 
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import CollapsibleUI from '../../components/collapsible/CollapsibleUI';
 import type { CollapsibleProps } from '../../components/collapsible/types';
 import { useComponentConfig } from '../config-provider/context';
 
-const Collapsible = forwardRef<ComponentRef<typeof CollapsibleUI>, CollapsibleProps>((props, ref) => {
+const Collapsible = (props: CollapsibleProps & RefAttributes<ComponentRef<typeof CollapsibleUI>>) => {
   const config = useComponentConfig('collapsible');
 
   const mergedProps = {
@@ -14,13 +13,8 @@ const Collapsible = forwardRef<ComponentRef<typeof CollapsibleUI>, CollapsiblePr
     ...props
   };
 
-  return (
-    <CollapsibleUI
-      {...mergedProps}
-      ref={ref}
-    />
-  );
-});
+  return <CollapsibleUI {...mergedProps} />;
+};
 
 Collapsible.displayName = 'Collapsible';
 

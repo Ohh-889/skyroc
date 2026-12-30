@@ -1,12 +1,11 @@
 import { cn } from '@skyroc/utils';
 import { Root } from 'radix-ui/collapsible';
-import type { ComponentRef } from 'react';
-import { forwardRef } from 'react';
+import type { ComponentRef, RefAttributes } from 'react';
 import { collapsibleVariants } from './collapsible-variants';
 import type { CollapsibleRootProps } from './types';
 
-const CollapsibleRoot = forwardRef<ComponentRef<typeof Root>, CollapsibleRootProps>((props, ref) => {
-  const { className, size, ...rest } = props;
+const CollapsibleRoot = (props: CollapsibleRootProps & RefAttributes<ComponentRef<typeof Root>>) => {
+  const { className, ref, size, ...rest } = props;
 
   const { root } = collapsibleVariants({ size });
 
@@ -20,7 +19,7 @@ const CollapsibleRoot = forwardRef<ComponentRef<typeof Root>, CollapsibleRootPro
       {...rest}
     />
   );
-});
+};
 
 CollapsibleRoot.displayName = 'CollapsibleRoot';
 
