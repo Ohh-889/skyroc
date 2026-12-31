@@ -19,7 +19,13 @@ description: 表单、弹层、导航和反馈组件的组合原则
 ```tsx
 <Form>
   <Input placeholder="项目名称" />
-  <Select placeholder="状态" />
+  <Select
+    items={[
+      { value: 'active', label: '进行中' },
+      { value: 'archived', label: '已归档' }
+    ]}
+    triggerProps={{ 'aria-label': '状态', placeholder: '状态' }}
+  />
   <Button color="primary">保存</Button>
 </Form>
 ```

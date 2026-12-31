@@ -25,8 +25,21 @@ description: 常见组件在真实业务中的选择边界
 示例：
 
 ```tsx
-<Segment items={['列表', '卡片']} />
-<Tabs items={['基础信息', '成员', '权限']} />
+<Segment
+  defaultValue="list"
+  items={[
+    { value: 'list', label: '列表' },
+    { value: 'card', label: '卡片' }
+  ]}
+/>
+
+<Tabs
+  defaultValue="profile"
+  items={[
+    { value: 'profile', label: '基础信息', children: <Profile /> },
+    { value: 'members', label: '成员', children: <Members /> }
+  ]}
+/>
 ```
 
 ## Dropdown Menu、Context Menu、Command

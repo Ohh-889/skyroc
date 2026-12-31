@@ -65,7 +65,13 @@ const App = () => {
     >
       <Button color="primary">按钮</Button>
       <Input placeholder="输入框" />
-      <Select placeholder="选择器" />
+      <Select
+        items={[
+          { value: 'a', label: '选项 A' },
+          { value: 'b', label: '选项 B' }
+        ]}
+        triggerProps={{ 'aria-label': '选择器', placeholder: '选择器' }}
+      />
     </ConfigProvider>
   );
 };

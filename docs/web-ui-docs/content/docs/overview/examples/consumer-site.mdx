@@ -58,10 +58,20 @@ Next.js 的 C 端业务和官网页面通常同时关注品牌表达、转化效
     size="sm"
   />
   <Select
-    placeholder="分类"
+    items={[
+      { value: 'news', label: '新闻' },
+      { value: 'guide', label: '教程' }
+    ]}
     size="sm"
+    triggerProps={{ 'aria-label': '分类', placeholder: '分类' }}
   />
-  <Segment items={['最新', '热门']} />
+  <Segment
+    defaultValue="latest"
+    items={[
+      { value: 'latest', label: '最新' },
+      { value: 'popular', label: '热门' }
+    ]}
+  />
 </div>
 ```
 
