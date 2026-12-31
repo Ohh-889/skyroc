@@ -12,10 +12,10 @@ const Default = () => {
     >
       <ResizablePanel
         collapsible
-        collapsedSize={10}
-        defaultSize={50}
+        collapsedSize="10%"
+        defaultSize="50%"
         id="demo-panel-1"
-        minSize={20}
+        minSize="20%"
       >
         <div className="flex h-[200px] items-center justify-center p-6">
           <span className="font-semibold">One</span>
@@ -28,18 +28,18 @@ const Default = () => {
       />
 
       <ResizablePanel
-        defaultSize={50}
+        defaultSize="50%"
         id="demo-panel-2"
-        minSize={20}
+        minSize="20%"
       >
         <ResizablePanelGroup
           id="demo-group-2"
           orientation="vertical"
         >
           <ResizablePanel
-            defaultSize={25}
+            defaultSize="25%"
             id="demo-panel-3"
-            minSize={25}
+            minSize="25%"
           >
             <div className="flex h-full items-center justify-center p-6">
               <span className="font-semibold">Two</span>
@@ -54,9 +54,9 @@ const Default = () => {
           </ResizableHandle>
 
           <ResizablePanel
-            defaultSize={75}
+            defaultSize="75%"
             id="demo-panel-4"
-            minSize={25}
+            minSize="25%"
           >
             <div className="flex h-full items-center justify-center p-6">
               <span className="font-semibold">Three</span>

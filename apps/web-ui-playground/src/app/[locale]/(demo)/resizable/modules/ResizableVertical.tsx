@@ -10,8 +10,8 @@ const ResizableVertical = () => {
       orientation="vertical"
     >
       <ResizablePanel
-        defaultSize={50}
-        minSize={30}
+        defaultSize="50%"
+        minSize="30%"
       >
         <div className="flex h-full items-center justify-center p-6">
           <span className="font-semibold">Header</span>
@@ -21,8 +21,8 @@ const ResizableVertical = () => {
       <ResizableHandle />
 
       <ResizablePanel
-        defaultSize={50}
-        minSize={30}
+        defaultSize="50%"
+        minSize="30%"
       >
         <div className="flex h-full items-center justify-center p-6">
           <span className="font-semibold">Content</span>
