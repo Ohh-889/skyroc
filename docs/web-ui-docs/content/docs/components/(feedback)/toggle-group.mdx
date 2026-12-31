@@ -99,7 +99,7 @@ import { ToggleGroup, ToggleGroupItem, ToggleGroupRoot } from '@skyroc/web-ui';
 
 ## 自定义渲染
 
-通过 `itemRender` 自定义每个 item 的内容。`classNames.groupRoot` 控制根节点，`classNames.toggle` 会合并到每个 item。
+通过 `itemRender` 自定义每个 item 的内容。`classNames.root` 控制根节点，`classNames.item` 会合并到每个 item。
 
 <Demo src="@playground/toggle-group/modules/ToggleGroupCustom" />
 
@@ -107,7 +107,7 @@ import { ToggleGroup, ToggleGroupItem, ToggleGroupRoot } from '@skyroc/web-ui';
 <ToggleGroup
   type="multiple"
   items={items}
-  classNames={{ groupRoot: 'justify-start', toggle: 'gap-2' }}
+  classNames={{ root: 'justify-start', item: 'gap-2' }}
   itemRender={item => (
     <>
       <span>{item.label}</span>
@@ -176,7 +176,7 @@ import { ToggleGroup, ToggleGroupItem, ToggleGroupRoot } from '@skyroc/web-ui';
     },
     {
       name: 'classNames',
-      description: '各 slot 的自定义 class（groupRoot / toggle）',
+      description: '各 slot 的自定义 class（root / item）',
       type: 'ToggleGroupClassNames'
     },
     {
@@ -335,8 +335,8 @@ import { ToggleGroup, ToggleGroupItem, ToggleGroupRoot } from '@skyroc/web-ui';
       name: 'ToggleGroupClassNames',
       description: '各 slot 的自定义 class，用于精细化控制 ToggleGroup 样式。',
       fields: [
-        { name: 'groupRoot', type: 'ClassValue', description: '根节点的 class。' },
-        { name: 'toggle', type: 'ClassValue', description: '每个 item 的 class。' }
+        { name: 'root', type: 'ClassValue', description: '根节点的 class。' },
+        { name: 'item', type: 'ClassValue', description: '每个 item 的 class。' }
       ]
     },
     {

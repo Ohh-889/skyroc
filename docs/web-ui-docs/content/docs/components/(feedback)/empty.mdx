@@ -1,0 +1,257 @@
+---
+title: Empty
+description: 没有数据时的占位内容，可附带图标、说明和操作
+---
+
+空状态（Empty）用于在列表、表格或页面没有内容时说明情况，并引导用户进行下一步操作。
+
+```tsx
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyRoot, EmptyTitle } from '@skyroc/web-ui';
+```
+
+## 何时使用
+
+- 列表、表格或搜索结果为空时。
+- 首次使用某个功能，需要引导用户创建内容时。
+- 内容仍在加载时使用 Skeleton 或 Spinner；操作出错时使用 Alert。
+
+## 基础用法
+
+通过 `title` 和 `description` 说明当前状态。组件默认没有边框，需要时加上 `className="border"`，会显示为虚线。
+
+<Demo src="@playground/empty/modules/EmptyBasic" />
+
+```tsx
+<Empty
+  title="No messages"
+  description="Messages you receive will show up here."
+/>
+```
+
+## 图标
+
+通过 `media` 在标题上方放置图标、头像或插图。`mediaVariant` 控制展示方式：
+
+| 取值      | 效果                                |
+| --------- | ----------------------------------- |
+| `default` | 原样显示，大小由内容决定（默认）    |
+| `icon`    | 放在浅色方块中，图标大小跟随 `size` |
+
+<Demo src="@playground/empty/modules/EmptyIcon" />
+
+```tsx
+<Empty
+  media={<Inbox />}
+  mediaVariant="icon"
+  title="Inbox is empty"
+/>
+```
+
+## 操作按钮
+
+`children` 显示在说明文字下方，适合放按钮、链接或搜索框。
+
+<Demo src="@playground/empty/modules/EmptyActions" />
+
+## 尺寸
+
+通过 `size` 调整字号、间距和图标大小，从 `xs` 到 `2xl` 共 6 个尺寸。
+
+<Demo src="@playground/empty/modules/EmptySize" />
+
+## API
+
+### Empty
+
+通用属性参考：支持原生 `div` 元素的属性（`title` 除外，它表示标题内容）。
+
+<PropsTable
+  data={[
+    {
+      name: 'title',
+      description: '标题',
+      type: 'ReactNode'
+    },
+    {
+      name: 'description',
+      description: '标题下方的说明文字',
+      type: 'ReactNode'
+    },
+    {
+      name: 'media',
+      description: '标题上方的图标、头像或插图',
+      type: 'ReactNode'
+    },
+    {
+      name: 'mediaVariant',
+      description: 'media 的展示方式',
+      type: "'default' | 'icon'",
+      default: "'default'"
+    },
+    {
+      name: 'children',
+      description: '说明文字下方的内容，通常是操作按钮',
+      type: 'ReactNode'
+    },
+    {
+      name: 'size',
+      description: '尺寸，影响字号、间距和图标大小',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'"
+    },
+    {
+      name: 'className',
+      description: '根容器的 class，传入后 classNames.root 不生效',
+      type: 'ClassValue'
+    },
+    {
+      name: 'classNames',
+      description: '各 slot 的自定义 class',
+      type: 'EmptyClassNames'
+    },
+    {
+      name: 'headerProps',
+      description: '传递给 EmptyHeader 的额外 props',
+      type: 'EmptyHeaderProps'
+    },
+    {
+      name: 'mediaProps',
+      description: '传递给 EmptyMedia 的额外 props',
+      type: 'EmptyMediaProps'
+    },
+    {
+      name: 'titleProps',
+      description: '传递给 EmptyTitle 的额外 props',
+      type: 'EmptyTitleProps'
+    },
+    {
+      name: 'descriptionProps',
+      description: '传递给 EmptyDescription 的额外 props',
+      type: 'EmptyDescriptionProps'
+    },
+    {
+      name: 'contentProps',
+      description: '传递给 EmptyContent 的额外 props',
+      type: 'EmptyContentProps'
+    }
+  ]}
+/>
+
+### 子组件
+
+需要自行安排结构时，可以直接使用子组件。`size` 需要逐个传入。
+
+<PropsTable
+  data={[
+    {
+      name: 'EmptyRoot',
+      description: '根容器，负责居中',
+      type: 'EmptyRootProps'
+    },
+    {
+      name: 'EmptyHeader',
+      description: '包裹图标、标题和说明',
+      type: 'EmptyHeaderProps'
+    },
+    {
+      name: 'EmptyMedia',
+      description: '图标或插图区域',
+      type: 'EmptyMediaProps'
+    },
+    {
+      name: 'EmptyTitle',
+      description: '标题',
+      type: 'EmptyTitleProps'
+    },
+    {
+      name: 'EmptyDescription',
+      description: '说明文字，其中的链接带下划线',
+      type: 'EmptyDescriptionProps'
+    },
+    {
+      name: 'EmptyContent',
+      description: '操作区域',
+      type: 'EmptyContentProps'
+    }
+  ]}
+/>
+
+## 类型
+
+<TypeTable
+  data={[
+    {
+      name: 'EmptyClassNames',
+      description: 'Empty 各 slot 的自定义 class。',
+      fields: [
+        { name: 'root', type: 'ClassValue', description: '根容器。' },
+        { name: 'header', type: 'ClassValue', description: '头部区域。' },
+        { name: 'media', type: 'ClassValue', description: '图标区域。' },
+        { name: 'title', type: 'ClassValue', description: '标题。' },
+        { name: 'description', type: 'ClassValue', description: '说明文字。' },
+        { name: 'content', type: 'ClassValue', description: '操作区域。' }
+      ]
+    },
+    {
+      name: 'EmptyRootProps',
+      description: '根容器属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '空状态内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'EmptyHeaderProps',
+      description: '头部属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '头部内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'EmptyMediaProps',
+      description: '图标区域属性，继承 div 元素属性。',
+      fields: [
+        { name: 'variant', type: "'default' | 'icon'", description: '展示方式。默认 default。' },
+        { name: 'children', type: 'ReactNode', description: '图标、头像或插图。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'EmptyTitleProps',
+      description: '标题属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标题内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'EmptyDescriptionProps',
+      description: '说明文字属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '说明内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'EmptyContentProps',
+      description: '操作区域属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '操作内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    }
+  ]}
+/>
+
+<UnionType
+  name="ClassValue"
+  description="CSS 类名类型"
+  type="string | null | undefined | Record<string, boolean> | ClassValue[]"
+/>
