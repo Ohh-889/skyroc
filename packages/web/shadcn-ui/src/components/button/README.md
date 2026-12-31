@@ -8,6 +8,8 @@ Triggers an action such as submitting a form or opening a dialog. Styled with `t
 - **`ButtonIcon`**: a button that shows only an icon.
 - **`ButtonGroup` / `ButtonGroupText` / `ButtonGroupSeparator`**: join related buttons and inputs together.
 
+For a button that stays pressed, use [`Toggle`](../toggle). To collect several actions in one place, use [`DropdownMenu`](../dropdown-menu).
+
 ## Usage
 
 ```tsx
@@ -203,6 +205,10 @@ Also accepts the other `DividerRoot` props, except `size`.
 ## Notes
 
 - `type` is not set by default, so a `Button` inside a form submits it. Pass `type="button"` for other actions.
+- With `asChild`, `leading`, `trailing` and the loading icon are not rendered; put icons inside the child.
 - With `asChild`, `disabled` and `loading` block clicks and set `aria-disabled`, but a link can still receive keyboard focus.
+- `loading` does not replace a `leading` you have set; pass an animated icon yourself.
+- `loading` on `ButtonIcon` shows the loading icon next to the original one. Use `disabled` instead, and swap in an animated icon yourself.
+- `ButtonIcon` has no text, so always set `aria-label`.
 - `ButtonGroup` does not pass `size` to its children; set it on each button.
 - `ButtonIcon` also uses the `button` defaults from `ConfigProvider`, except `shape`.

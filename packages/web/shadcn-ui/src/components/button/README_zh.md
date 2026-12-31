@@ -8,6 +8,8 @@
 - **`ButtonIcon`**：只显示图标的按钮。
 - **`ButtonGroup` / `ButtonGroupText` / `ButtonGroupSeparator`**：将相关的按钮和输入框拼接在一起。
 
+需要保持按下状态时，请使用 [`Toggle`](../toggle)；需要收纳多个操作时，请使用 [`DropdownMenu`](../dropdown-menu)。
+
 ## 使用
 
 ```tsx
@@ -203,6 +205,10 @@ const Demo = () => (
 ## 注意事项
 
 - 默认不设置 `type`，因此表单内的 `Button` 会提交表单。用于其他操作时请传入 `type="button"`。
+- 使用 `asChild` 时，`leading`、`trailing` 和加载图标不会渲染，图标需要写在子元素内。
 - 使用 `asChild` 时，`disabled` 和 `loading` 会拦截点击并设置 `aria-disabled`，但链接仍可通过键盘聚焦。
+- `loading` 不会替换已设置的 `leading`，此时需要自行传入带动画的图标。
+- `ButtonIcon` 的 `loading` 会同时显示加载图标和原图标。请改用 `disabled`，并自行将图标换成带动画的图标。
+- `ButtonIcon` 没有文字，必须设置 `aria-label`。
 - `ButtonGroup` 不会将 `size` 传给子元素，需要在每个按钮上单独设置。
 - `ButtonIcon` 也会读取 `ConfigProvider` 中的 `button` 默认配置，但 `shape` 除外。
