@@ -9,7 +9,7 @@ const BottomSheetBasic = () => {
       title="BottomSheet Title"
       trigger={<Button variant="outline">Open BottomSheet</Button>}
       classNames={{
-        contentBody: 'mx-auto max-w-sm w-full'
+        contentBody: 'max-w-sm'
       }}
       footer={
         <>
