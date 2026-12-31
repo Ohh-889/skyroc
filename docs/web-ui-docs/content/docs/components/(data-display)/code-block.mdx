@@ -1,0 +1,409 @@
+---
+title: CodeBlock
+description: 展示代码、终端输出和 diff，支持语法高亮、行号和复制
+---
+
+代码块（CodeBlock）用于展示代码、日志和 diff，可带标题、操作按钮和底部内容。
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockFooter,
+  CodeBlockHeader,
+  CodeBlockHighlight,
+  CodeBlockLine,
+  CodeBlockRoot,
+  CodeBlockTitle,
+  useHighlightedCode
+} from '@skyroc/web-ui';
+```
+
+## 何时使用
+
+- 展示代码片段、命令、配置文件或接口返回内容时。
+- 展示日志、终端输出或代码改动时。
+- 行内的短代码直接使用 `code` 元素；按键使用 KeyboardKey。
+
+## 基础用法
+
+通过 `code` 传入源文本，`title` 通常是文件名。右侧的复制按钮默认显示，可用 `copyable={false}` 隐藏。
+
+<Demo src="@playground/code-block/modules/CodeBlockBasic" />
+
+```tsx
+<CodeBlock
+  code={code}
+  language="ts"
+  title="greet.ts"
+/>
+```
+
+## 语法高亮
+
+设置 `language` 后使用 [Shiki](https://shiki.style) 高亮，颜色跟随明暗主题。Shiki 和对应语言在首次使用时才加载，加载完成前显示纯文本；不设置 `language` 则不会加载。
+
+| 语言 | 可用名称                                                                                        |
+| ---- | ----------------------------------------------------------------------------------------------- |
+| 脚本 | `javascript`（`js`）、`typescript`（`ts`）、`jsx`、`tsx`、`vue`、`bash`（`sh`、`shell`、`zsh`） |
+| 后端 | `go`、`java`、`python`（`py`）、`sql`                                                           |
+| 标记 | `html`、`css`、`markdown`（`md`）                                                               |
+| 数据 | `json`、`yaml`（`yml`）、`diff`                                                                 |
+| 终端 | `ansi`                                                                                          |
+
+其他语言显示为纯文本。需要同时使用高亮和行样式时，用 `useHighlightedCode` 取得每一行的节点：
+
+```tsx
+const lines = useHighlightedCode(code, 'ts');
+
+<CodeBlock code={code}>
+  {lines.map((line, index) => (
+    <CodeBlockLine
+      key={index}
+      variant={index === 2 ? 'highlighted' : 'default'}
+    >
+      {line}
+    </CodeBlockLine>
+  ))}
+</CodeBlock>;
+```
+
+## 无标题
+
+不传 `title` 时没有头部，操作按钮浮动在右上角，悬停或聚焦时显示，触屏设备上始终显示。
+
+<Demo src="@playground/code-block/modules/CodeBlockFloating" />
+
+## 行号
+
+`lineNumbers` 显示行号，`startLine` 设置起始行号。选中代码复制时不会带上行号。
+
+<Demo src="@playground/code-block/modules/CodeBlockLineNumbers" />
+
+## 操作按钮
+
+`actions` 显示在复制按钮之前。长行默认横向滚动，下面用按钮切换 `wrap`。复制按钮的文案可通过 `copyButtonProps` 修改。
+
+<Demo src="@playground/code-block/modules/CodeBlockActionsDemo" />
+
+## Diff 与高亮行
+
+用 `children` 传入 `CodeBlockLine`，会代替 `code` 显示，`code` 仍是复制的内容。
+
+| 取值          | 效果                  |
+| ------------- | --------------------- |
+| `default`     | 普通行（默认）        |
+| `added`       | 绿色背景，带 `+` 标记 |
+| `removed`     | 红色背景，带 `−` 标记 |
+| `highlighted` | 灰色背景              |
+
+<Demo src="@playground/code-block/modules/CodeBlockDiff" />
+
+## 终端输出与错误
+
+`language="ansi"` 会还原终端输出的颜色，`variant="destructive"` 用于错误信息。
+
+<Demo src="@playground/code-block/modules/CodeBlockTerminal" />
+
+## 展开与收起
+
+用 `max-h-*` 限制代码区的高度，再在 `footer` 中放置展开按钮。
+
+<Demo src="@playground/code-block/modules/CodeBlockShowMore" />
+
+## 尺寸
+
+通过 `size` 调整字号和内边距，从 `xs` 到 `2xl` 共 6 个尺寸。
+
+<Demo src="@playground/code-block/modules/CodeBlockSize" />
+
+## API
+
+### CodeBlock
+
+通用属性参考：支持原生 `div` 元素的属性（`title` 除外，它表示标题内容）。
+
+<PropsTable
+  data={[
+    {
+      name: 'code',
+      description: '源文本，也是复制的内容',
+      type: 'string'
+    },
+    {
+      name: 'language',
+      description: 'code 的语言，设置后启用语法高亮',
+      type: 'string'
+    },
+    {
+      name: 'children',
+      description: '代替 code 显示的 CodeBlockLine',
+      type: 'ReactNode'
+    },
+    {
+      name: 'title',
+      description: '标题，过长时截断',
+      type: 'ReactNode'
+    },
+    {
+      name: 'actions',
+      description: '复制按钮之前的其他操作按钮',
+      type: 'ReactNode'
+    },
+    {
+      name: 'footer',
+      description: '代码下方的内容',
+      type: 'ReactNode'
+    },
+    {
+      name: 'copyable',
+      description: '是否显示复制按钮，需要有 code',
+      type: 'boolean',
+      default: 'true'
+    },
+    {
+      name: 'lineNumbers',
+      description: '是否显示行号',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'startLine',
+      description: '起始行号',
+      type: 'number',
+      default: '1'
+    },
+    {
+      name: 'wrap',
+      description: '长行是否自动换行',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'variant',
+      description: '外观，destructive 用于错误输出',
+      type: "'default' | 'destructive'",
+      default: "'default'"
+    },
+    {
+      name: 'size',
+      description: '尺寸，影响字号和内边距',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'"
+    },
+    {
+      name: 'className',
+      description: '根容器的 class，传入后 classNames.root 不生效',
+      type: 'ClassValue'
+    },
+    {
+      name: 'classNames',
+      description: '各 slot 的自定义 class',
+      type: 'CodeBlockClassNames'
+    },
+    {
+      name: 'headerProps',
+      description: '传递给 CodeBlockHeader 的额外 props',
+      type: 'CodeBlockHeaderProps'
+    },
+    {
+      name: 'titleProps',
+      description: '传递给 CodeBlockTitle 的额外 props',
+      type: 'CodeBlockTitleProps'
+    },
+    {
+      name: 'actionsProps',
+      description: '传递给 CodeBlockActions 的额外 props',
+      type: 'CodeBlockActionsProps'
+    },
+    {
+      name: 'copyButtonProps',
+      description: '传递给 CodeBlockCopyButton 的额外 props',
+      type: 'Partial<CodeBlockCopyButtonProps>'
+    },
+    {
+      name: 'contentProps',
+      description: '传递给 CodeBlockContent 的额外 props',
+      type: 'CodeBlockContentProps'
+    },
+    {
+      name: 'footerProps',
+      description: '传递给 CodeBlockFooter 的额外 props',
+      type: 'CodeBlockFooterProps'
+    }
+  ]}
+/>
+
+### 子组件
+
+需要自行安排结构时，可以直接使用子组件。`size` 和 `variant` 只需设置在 `CodeBlockRoot` 上。
+
+<PropsTable
+  data={[
+    {
+      name: 'CodeBlockRoot',
+      description: '根容器',
+      type: 'CodeBlockRootProps'
+    },
+    {
+      name: 'CodeBlockHeader',
+      description: '包裹标题和操作按钮',
+      type: 'CodeBlockHeaderProps'
+    },
+    {
+      name: 'CodeBlockTitle',
+      description: '标题',
+      type: 'CodeBlockTitleProps'
+    },
+    {
+      name: 'CodeBlockActions',
+      description: '操作按钮区域，直接放在根容器下时浮动显示',
+      type: 'CodeBlockActionsProps'
+    },
+    {
+      name: 'CodeBlockCopyButton',
+      description: '复制按钮',
+      type: 'CodeBlockCopyButtonProps'
+    },
+    {
+      name: 'CodeBlockContent',
+      description: '可滚动的代码区',
+      type: 'CodeBlockContentProps'
+    },
+    {
+      name: 'CodeBlockHighlight',
+      description: '语法高亮后的代码，放在代码区内',
+      type: 'CodeBlockHighlightProps'
+    },
+    {
+      name: 'CodeBlockLine',
+      description: '一行代码',
+      type: 'CodeBlockLineProps'
+    },
+    {
+      name: 'CodeBlockFooter',
+      description: '底部区域',
+      type: 'CodeBlockFooterProps'
+    }
+  ]}
+/>
+
+### useHighlightedCode
+
+`useHighlightedCode(code, language)` 返回 `ReactNode[]`，每一项对应一行。流式输出时只解析新增的行。
+
+## 注意事项
+
+- 复制依赖 `navigator.clipboard`，只在 HTTPS 或 localhost 下可用，其他环境点击后没有反应。
+- 代码区可聚焦，便于用键盘滚动；代码始终从左到右排列。
+
+## 类型
+
+<TypeTable
+  data={[
+    {
+      name: 'CodeBlockClassNames',
+      description: 'CodeBlock 各 slot 的自定义 class。',
+      fields: [
+        { name: 'root', type: 'ClassValue', description: '根容器。' },
+        { name: 'header', type: 'ClassValue', description: '头部区域。' },
+        { name: 'title', type: 'ClassValue', description: '标题。' },
+        { name: 'actions', type: 'ClassValue', description: '操作按钮区域。' },
+        { name: 'copyButton', type: 'ClassValue', description: '复制按钮。' },
+        { name: 'content', type: 'ClassValue', description: '代码区。' },
+        { name: 'footer', type: 'ClassValue', description: '底部区域。' }
+      ]
+    },
+    {
+      name: 'CodeBlockRootProps',
+      description: '根容器属性，继承 div 元素属性。',
+      fields: [
+        { name: 'variant', type: "'default' | 'destructive'", description: '外观。默认 default。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' },
+        { name: 'children', type: 'ReactNode', description: '代码块内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockHeaderProps',
+      description: '头部属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标题和操作按钮。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockTitleProps',
+      description: '标题属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标题内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockActionsProps',
+      description: '操作按钮区域属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '操作按钮。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockCopyButtonProps',
+      description: '复制按钮属性，继承 ButtonProps（asChild 和 children 除外）。',
+      fields: [
+        { name: 'value', type: 'string', description: '复制的文本，必填。' },
+        { name: 'copyLabel', type: 'string', description: '复制前的无障碍名称。默认 Copy。' },
+        { name: 'copiedLabel', type: 'string', description: '复制后的无障碍名称，也会由读屏播报。默认 Copied。' }
+      ]
+    },
+    {
+      name: 'CodeBlockContentProps',
+      description: '代码区属性，继承 pre 元素属性。',
+      fields: [
+        { name: 'lineNumbers', type: 'boolean', description: '是否显示行号。' },
+        { name: 'startLine', type: 'number', description: '起始行号。默认 1。' },
+        { name: 'wrap', type: 'boolean', description: '长行是否自动换行。' },
+        { name: 'children', type: 'ReactNode', description: '文本或 CodeBlockLine。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockHighlightProps',
+      description: '语法高亮属性。',
+      fields: [
+        { name: 'code', type: 'string', description: '源文本，必填。' },
+        { name: 'language', type: 'string', description: '语言名称或别名，必填。' }
+      ]
+    },
+    {
+      name: 'CodeBlockLineProps',
+      description: '代码行属性，继承 span 元素属性。',
+      fields: [
+        {
+          name: 'variant',
+          type: "'default' | 'added' | 'removed' | 'highlighted'",
+          description: '行样式。默认 default。'
+        },
+        { name: 'children', type: 'ReactNode', description: '一行代码。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    },
+    {
+      name: 'CodeBlockFooterProps',
+      description: '底部区域属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '底部内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' }
+      ]
+    }
+  ]}
+/>
+
+<UnionType
+  name="ClassValue"
+  description="CSS 类名类型"
+  type="string | null | undefined | Record<string, boolean> | ClassValue[]"
+/>

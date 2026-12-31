@@ -84,7 +84,7 @@ Tree 支持父子节点选择联动：
 | 属性                | 说明                                        |
 | ------------------- | ------------------------------------------- |
 | `allowParentSelect` | 允许选中有子节点的父节点                    |
-| `propagateSelect`   | 多选时选中父节点会向下联动选择子节点        |
+| `propagateSelect`   | 多选时选中或取消父节点会同步所有下级节点    |
 | `bubbleSelect`      | 多选时子节点全选后向上联动选择父节点        |
 | `selectionBehavior` | `toggle` 可取消已选节点，`replace` 替换选择 |
 
@@ -109,6 +109,16 @@ Tree 支持父子节点选择联动：
   onExpandedChange={setExpanded}
 />
 ```
+
+## 键盘操作
+
+| 按键              | 说明                       |
+| ----------------- | -------------------------- |
+| `↑` / `↓`         | 在可见节点间移动           |
+| `Home` / `End`    | 移到首个或末个可见节点     |
+| `→`               | 展开节点，或移到首个子节点 |
+| `←`               | 收起节点，或移到父节点     |
+| `Enter` / `Space` | 与点击节点效果相同         |
 
 ## API
 
@@ -210,6 +220,11 @@ Tree 支持父子节点选择联动：
       default: 'false'
     },
     {
+      name: 'size',
+      description: '字号与间距；不设置时沿用外层字号',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'"
+    },
+    {
       name: 'indentSize',
       description: '每级缩进宽度，单位 px',
       type: 'number',
@@ -227,7 +242,7 @@ Tree 支持父子节点选择联动：
     },
     {
       name: 'classNames',
-      description: '各 slot 的自定义 class（root / item / virtualContainer / virtualContent）',
+      description: '各 slot 的自定义 class（root / item / itemIndicator）',
       type: 'TreeClassNames'
     },
     {
@@ -465,7 +480,6 @@ Tree 支持父子节点选择联动：
         { name: 'root', type: 'ClassValue', description: '根节点 class。' },
         { name: 'item', type: 'ClassValue', description: '节点 class。' },
         { name: 'itemIndicator', type: 'ClassValue', description: '节点指示器 class。' },
-        { name: 'itemChildren', type: 'ClassValue', description: '子节点容器 class。' },
         { name: 'virtualContainer', type: 'ClassValue', description: '虚拟滚动容器 class。' },
         { name: 'virtualContent', type: 'ClassValue', description: '虚拟滚动内容层 class。' }
       ]

@@ -35,7 +35,7 @@ Card 由一组可独立使用的子组件组成，主组件负责把这些区域
 
 ## 仅内容
 
-不传 `title`、`header` 或 `extra` 时，Card 不会渲染头部，只保留内容区。
+不传 `header`、`extra` 以及任何标题相关内容（`title`、`titleRoot`、`titleLeading`、`titleTrailing`）时，Card 不会渲染头部，只保留内容区。
 
 <Demo src="@playground/card/modules/CardOnlyContent" />
 
@@ -53,7 +53,7 @@ Card 由一组可独立使用的子组件组成，主组件负责把这些区域
 
 ## 底部区域
 
-`footer` 传入字符串或数字时，主组件会自动使用 `CardFooter` 包裹；传入 React 元素时会直接渲染该元素，适合完全自定义底部结构。
+`footer` 会自动使用 `CardFooter` 包裹，有多个元素时默认分布在两端。可通过 `classNames.footer` 或 `footerProps` 调整布局；需要完全自定义底部结构时，使用子组件自行组合。
 
 <Demo src="@playground/card/modules/CardWithFooter" />
 
@@ -113,12 +113,12 @@ Card 由一组可独立使用的子组件组成，主组件负责把这些区域
     },
     {
       name: 'footer',
-      description: '底部内容；字符串或数字会自动包裹为 CardFooter，React 元素会直接渲染',
+      description: '底部内容，会自动用 CardFooter 包裹',
       type: 'ReactNode'
     },
     {
       name: 'footerProps',
-      description: '传递给自动生成的 CardFooter 的额外 props',
+      description: '传递给 CardFooter 的额外 props',
       type: 'CardFooterProps'
     },
     {

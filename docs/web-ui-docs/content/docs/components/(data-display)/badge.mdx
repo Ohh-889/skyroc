@@ -19,6 +19,8 @@ import { Badge, BadgeRoot, BadgeContent } from '@skyroc/web-ui';
 
 Badge 支持三种展示形态：不传 `content` 时显示为小红点，传入数字或文本时显示为计数徽标。
 
+根容器的宽度与目标元素一致；目标元素需要撑满宽度时，传入 `className="w-full"`。
+
 <Demo src="@playground/badge/modules/BadgeBasic" />
 
 ## 颜色
@@ -54,6 +56,8 @@ Badge 提供 8 种主题颜色，每种颜色都有其语义含义：
 | `top-left`     | 左上角         |
 | `bottom-right` | 右下角         |
 | `bottom-left`  | 左下角         |
+
+在从右到左（RTL）的布局中，位置会左右镜像。
 
 <Demo src="@playground/badge/modules/BadgePosition" />
 

@@ -6,18 +6,29 @@ description: 展示用户头像、图片回退内容和头像组合的组件
 头像（Avatar）用于展示用户、团队、组织或对象的视觉标识。组件基于 Radix Avatar 封装，内置图片加载失败时的回退内容，并通过 `size` 控制头像尺寸。
 
 ```tsx
-import { Avatar, AvatarFallback, AvatarImage, AvatarRoot } from '@skyroc/web-ui';
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+  AvatarRoot
+} from '@skyroc/web-ui';
 ```
 
 ## 架构说明
 
-Avatar 由三个结构组件组成：
+Avatar 由四个结构组件组成：
 
-- `AvatarRoot`：头像根容器，负责尺寸、圆角和裁切。
-- `AvatarImage`：头像图片，负责渲染 `src` 和 `alt`。
-- `AvatarFallback`：图片加载失败或延迟显示时的回退内容。
+- `AvatarRoot`：头像根容器，负责尺寸和圆角，不裁切内容。
+- `AvatarImage`：头像图片，负责渲染 `src` 和 `alt`，自身为圆形。
+- `AvatarFallback`：图片加载失败或延迟显示时的回退内容，自身为圆形。
+- `AvatarBadge`：右下角的状态标记，传入 `badge` 时显示。
 
-`Avatar` 主组件会自动组合这三个结构组件，常规使用时只需要传入 `src`、`alt` 和 `fallback`。
+多个头像叠放时使用 `AvatarGroup` 和 `AvatarGroupCount`。
+
+`Avatar` 主组件会自动组合前四个结构组件，常规使用时只需要传入 `src`、`alt` 和 `fallback`。
 
 ## 何时使用
 
@@ -34,7 +45,7 @@ Avatar 由三个结构组件组成：
 
 ## 尺寸
 
-通过 `size` 控制头像根容器大小，从 `xs` 到 `2xl` 共 6 个尺寸。
+通过 `size` 控制头像大小，回退文字的字号随之变化，从 `xs` 到 `2xl` 共 6 个尺寸。
 
 | 尺寸  | 容器尺寸 | 适用场景             |
 | ----- | -------- | -------------------- |
@@ -59,17 +70,80 @@ Avatar 由三个结构组件组成：
 
 <Demo src="@playground/avatar/modules/AvatarCustomFallback" />
 
+## 状态标记
+
+通过 `badge` 在头像右下角显示标记：传 `true` 显示圆点，传图标等节点则显示在标记内。颜色通过 `badgeProps` 或 `classNames.badge` 修改，大小跟随 `size`。`xs` 和 `sm` 的标记太小，不显示其中的图标。
+
+标记表示在线等状态时，用 `badgeProps` 补充 `role` 和 `aria-label`，让读屏软件也能获知。
+
+<Demo src="@playground/avatar/modules/AvatarStatus" />
+
+```tsx
+<Avatar
+  badge
+  badgeProps={{ 'aria-label': 'Online', className: 'bg-success', role: 'img' }}
+  src="..."
+/>
+```
+
 ## 头像组
 
-多个 Avatar 可以通过布局 class 组合成头像组。需要重叠展示时，可在外层使用负间距，并通过 `className` 或 `classNames.root` 添加描边。
+用 `AvatarGroup` 叠放多个头像，重叠间距和描边由组件处理。`AvatarGroupCount` 放在末尾，显示未展示的人数。
+
+在 `AvatarGroup` 上设置 `size`，组内的头像和数量标记会自动继承；头像自身的 `size` 优先。
 
 <Demo src="@playground/avatar/modules/AvatarGroup" />
 
+```tsx
+<AvatarGroup size="lg">
+  <Avatar
+    src="..."
+    fallback="AL"
+  />
+  <Avatar
+    src="..."
+    fallback="BO"
+  />
+  <AvatarGroupCount>+5</AvatarGroupCount>
+</AvatarGroup>
+```
+
+需要查看全部成员时，用 `asChild` 把数量标记渲染为按钮，并作为 `Popover` 的触发器。弹窗内的头像同样会继承头像组的 `size`，需要其他尺寸时请单独设置。
+
+```tsx
+<AvatarGroup>
+  {users.slice(0, 4).map(user => (
+    <Avatar
+      alt={user.name}
+      fallback={user.name.slice(0, 2)}
+      key={user.name}
+      src={user.src}
+    />
+  ))}
+
+  <Popover
+    title="全部成员"
+    trigger={
+      <AvatarGroupCount asChild>
+        <button
+          aria-label={`查看全部 ${users.length} 位成员`}
+          type="button"
+        >
+          +{users.length - 4}
+        </button>
+      </AvatarGroupCount>
+    }
+  >
+    {/* 完整名单 */}
+  </Popover>
+</AvatarGroup>
+```
+
 ## 自定义样式
 
-通过 `classNames` 精细控制 `root`、`image`、`fallback` 三个 slot 的 class。
+通过 `classNames` 精细控制 `root`、`image`、`fallback`、`badge` 四个 slot 的 class。
 
-也可以通过 `rootProps`、`fallbackProps` 分别向根容器和回退内容传入额外属性；主组件自身继承图片属性，`className` 默认作用在 `AvatarImage` 上。
+也可以通过 `rootProps`、`fallbackProps`、`badgeProps` 分别向根容器、回退内容和状态标记传入额外属性；主组件的 `className` 和 `ref` 作用于根容器，其余图片属性传给 `AvatarImage`。
 
 ## API
 
@@ -86,7 +160,7 @@ Avatar 由三个结构组件组成：
     },
     {
       name: 'alt',
-      description: '头像图片替代文本',
+      description: '替代文本；图片未加载时用作回退内容的标签',
       type: 'string'
     },
     {
@@ -96,9 +170,19 @@ Avatar 由三个结构组件组成：
     },
     {
       name: 'size',
-      description: '头像尺寸，作用于根容器',
+      description: '头像尺寸，在 AvatarGroup 内默认继承头像组的尺寸',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
       default: "'md'"
+    },
+    {
+      name: 'badge',
+      description: '右下角的状态标记；传 true 显示圆点，传节点则显示在标记内',
+      type: 'ReactNode'
+    },
+    {
+      name: 'badgeProps',
+      description: '传递给 AvatarBadge 的额外 props',
+      type: 'AvatarBadgeProps'
     },
     {
       name: 'delayMs',
@@ -107,12 +191,12 @@ Avatar 由三个结构组件组成：
     },
     {
       name: 'className',
-      description: '头像图片的 class',
+      description: '根容器的 class，与 classNames.root 同时设置时取代后者',
       type: 'ClassValue'
     },
     {
       name: 'classNames',
-      description: '各 slot 的自定义 class（root / image / fallback）',
+      description: '各 slot 的自定义 class（root / image / fallback / badge）',
       type: 'AvatarUi'
     },
     {
@@ -132,15 +216,15 @@ Avatar 由三个结构组件组成：
     },
     {
       name: 'ref',
-      description: '指向底层 img 元素的 ref',
-      type: 'Ref<HTMLImageElement>'
+      description: '指向根容器 span 元素的 ref',
+      type: 'Ref<HTMLSpanElement>'
     }
   ]}
 />
 
 ### 子组件
 
-Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fallback 的场景。
+Avatar 也导出基础结构组件，适合需要手动组合或叠放头像的场景。
 
 <PropsTable
   data={[
@@ -158,6 +242,21 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
       name: 'AvatarFallback',
       description: '回退内容，支持 Radix Avatar Fallback props、delayMs、size 和 className',
       type: 'AvatarFallbackProps'
+    },
+    {
+      name: 'AvatarBadge',
+      description: '右下角的状态标记，size 默认继承头像',
+      type: 'AvatarBadgeProps'
+    },
+    {
+      name: 'AvatarGroup',
+      description: '头像组容器，叠放头像并添加描边',
+      type: 'AvatarGroupProps'
+    },
+    {
+      name: 'AvatarGroupCount',
+      description: '头像组末尾的数量标记',
+      type: 'AvatarGroupCountProps'
     }
   ]}
 />
@@ -169,10 +268,12 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
     {
       name: 'AvatarProps',
       description:
-        '主组件属性。继承 AvatarImageProps 和 AvatarFallbackProps 中的 delayMs，并额外提供 fallback、classNames、rootProps 和 fallbackProps。',
+        '主组件属性。继承 AvatarImageProps 和 AvatarFallbackProps 中的 delayMs，并额外提供 fallback、badge、classNames、rootProps、fallbackProps 和 badgeProps。',
       fields: [
         { name: 'alt', type: 'string', description: '头像图片替代文本。来自 img 元素属性。' },
-        { name: 'className', type: 'ClassValue', description: '图片元素的 class。来自 StyledComponentProps。' },
+        { name: 'badge', type: 'ReactNode', description: '右下角的状态标记，true 表示圆点。' },
+        { name: 'badgeProps', type: 'AvatarBadgeProps', description: '传递给 AvatarBadge 的额外属性。' },
+        { name: 'className', type: 'ClassValue', description: '根容器的 class。来自 StyledComponentProps。' },
         { name: 'classNames', type: 'AvatarUi', description: '各 slot 的自定义 class。' },
         { name: 'delayMs', type: 'number', description: '延迟显示 fallback 的毫秒数。来自 AvatarFallbackProps。' },
         { name: 'fallback', type: 'React.ReactNode', description: '图片不可用时展示的回退内容。' },
@@ -182,7 +283,7 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
           type: `(status: 'idle' | 'loading' | 'loaded' | 'error') => void`,
           description: '图片加载状态变化回调。来自 Radix Avatar Image props。'
         },
-        { name: 'ref', type: 'Ref<HTMLImageElement>', description: '转发到底层图片元素的 ref。' },
+        { name: 'ref', type: 'Ref<HTMLSpanElement>', description: '转发到根容器 span 元素的 ref。' },
         { name: 'rootProps', type: 'AvatarRootProps', description: '传递给 AvatarRoot 的额外属性。' },
         {
           name: 'size',
@@ -203,7 +304,40 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
       fields: [
         { name: 'root', type: 'ClassValue', description: '根容器的 class。' },
         { name: 'image', type: 'ClassValue', description: '图片元素的 class。' },
-        { name: 'fallback', type: 'ClassValue', description: '回退内容的 class。' }
+        { name: 'fallback', type: 'ClassValue', description: '回退内容的 class。' },
+        { name: 'badge', type: 'ClassValue', description: '状态标记的 class。' }
+      ]
+    },
+    {
+      name: 'AvatarBadgeProps',
+      description: '状态标记属性，继承 span 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标记内的图标。' },
+        { name: 'className', type: 'ClassValue', description: '标记的 class，可用 bg-* 修改颜色。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '标记尺寸，默认继承头像。' }
+      ]
+    },
+    {
+      name: 'AvatarGroupProps',
+      description: '头像组属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '头像和数量标记。' },
+        { name: 'className', type: 'ClassValue', description: '容器的 class。' },
+        {
+          name: 'size',
+          type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+          description: '重叠间距，同时作为组内头像的默认尺寸。'
+        }
+      ]
+    },
+    {
+      name: 'AvatarGroupCountProps',
+      description: '数量标记属性，继承 div 元素属性。',
+      fields: [
+        { name: 'asChild', type: 'boolean', description: '渲染为子元素，如 button。' },
+        { name: 'children', type: 'ReactNode', description: '显示的数量，如 +5。' },
+        { name: 'className', type: 'ClassValue', description: '数量标记的 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '圆形尺寸，默认继承头像组。' }
       ]
     },
     {
@@ -264,7 +398,7 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
         {
           name: 'size',
           type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-          description: '尺寸属性会被接收；当前回退内容样式主要依赖根容器尺寸。'
+          description: '回退文字的字号，默认继承头像。'
         }
       ]
     },
@@ -343,8 +477,8 @@ Avatar 也导出基础结构组件，适合需要手动组合 Root、Image、Fal
 
 <UnionType
   name="AvatarSlots"
-  description="Avatar 可配置 classNames 的 slot"
-  type="'fallback' | 'image' | 'root'"
+  description="Avatar 样式 slot；其中 group 和 groupCount 供头像组组件使用，在 Avatar 的 classNames 中不生效"
+  type="'badge' | 'fallback' | 'group' | 'groupCount' | 'image' | 'root'"
 />
 
 <UnionType
