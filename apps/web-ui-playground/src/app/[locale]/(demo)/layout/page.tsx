@@ -1,7 +1,7 @@
 'use client';
 
 import type { BreadcrumbItem, SelectProps, ThemeSize } from '@skyroc/web-ui';
-import { Breadcrumb, Button, ButtonGroup, Layout, LayoutTrigger, Select } from '@skyroc/web-ui';
+import { Breadcrumb, ButtonGroup, ButtonGroupText, Layout, LayoutTrigger, Select } from '@skyroc/web-ui';
 import { Component, Dock, Home } from 'lucide-react';
 import { useState } from 'react';
 import type { LayoutCollapsible, LayoutSide, LayoutVariant } from '@/components/layout/layout-variants';
@@ -100,56 +100,68 @@ const DemoLayout = () => {
   return (
     <>
       <div className="flex-y-center justify-end gap-2">
-        <ButtonGroup>
-          <Button variant="pure">side</Button>
+        <ButtonGroup aria-label="侧栏位置">
+          <ButtonGroupText asChild>
+            <label htmlFor="layout-side">side</label>
+          </ButtonGroupText>
 
           <Select
             items={sides}
             value={side}
             triggerProps={{
               className: 'w-30 cursor-pointer',
+              id: 'layout-side',
               placeholder: 'Select side'
             }}
             onValueChange={setSide}
           />
         </ButtonGroup>
 
-        <ButtonGroup>
-          <Button variant="pure">variant</Button>
+        <ButtonGroup aria-label="侧栏样式">
+          <ButtonGroupText asChild>
+            <label htmlFor="layout-variant">variant</label>
+          </ButtonGroupText>
 
           <Select
             items={variants}
             value={variant}
             triggerProps={{
               className: 'w-30',
+              id: 'layout-variant',
               placeholder: 'Select variant'
             }}
             onValueChange={setVariant}
           />
         </ButtonGroup>
 
-        <ButtonGroup>
-          <Button variant="pure">collapsible</Button>
+        <ButtonGroup aria-label="折叠方式">
+          <ButtonGroupText asChild>
+            <label htmlFor="layout-collapsible">collapsible</label>
+          </ButtonGroupText>
 
           <Select
             items={collapsibles}
             value={collapsible}
             triggerProps={{
               className: 'w-30',
+              id: 'layout-collapsible',
               placeholder: 'Select collapsible'
             }}
             onValueChange={setCollapsible}
           />
         </ButtonGroup>
 
-        <ButtonGroup>
-          <Button variant="pure">size</Button>
+        <ButtonGroup aria-label="侧栏尺寸">
+          <ButtonGroupText asChild>
+            <label htmlFor="layout-size">size</label>
+          </ButtonGroupText>
 
           <Select
             items={sizes}
             value={size}
             triggerProps={{
               className: 'w-30',
+              id: 'layout-size',
               placeholder: 'Select size'
             }}
             onValueChange={setSize}

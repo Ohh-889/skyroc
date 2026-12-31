@@ -19,7 +19,7 @@ const CollapsibleBasic = () => {
         <h4 className="text-sm font-semibold">@skyroc starred 3 repositories</h4>
 
         <CollapsibleTrigger asChild>
-          <ButtonIcon>
+          <ButtonIcon aria-label="Toggle repositories">
             <ChevronsUpDown />
           </ButtonIcon>
         </CollapsibleTrigger>
