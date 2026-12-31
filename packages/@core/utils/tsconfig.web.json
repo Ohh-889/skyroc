@@ -3,7 +3,8 @@
   "compilerOptions": {
     "declaration": false,
     "noEmit": true,
-    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.web.json"
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.web.json",
+    "types": ["vitest/globals"]
   },
   "include": ["src", "__tests__", "vitest.config.ts", "vitest.setup.ts"]
 }

@@ -130,9 +130,19 @@
     "@skyroc/config": "workspace:*",
     "@skyroc/tsconfig": "workspace:*",
     "@types/crypto-js": "catalog:dev",
+    "@types/react": "catalog:dev",
     "oxlint": "catalog:dev",
+    "react": "catalog:core",
     "rimraf": "catalog:dev",
     "tsdown": "catalog:dev",
     "typescript": "catalog:core"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }
