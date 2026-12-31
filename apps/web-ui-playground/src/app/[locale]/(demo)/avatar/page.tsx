@@ -6,6 +6,7 @@ import AvatarCustomFallback from './modules/AvatarCustomFallback';
 import AvatarFallback from './modules/AvatarFallback';
 import AvatarGroup from './modules/AvatarGroup';
 import AvatarSize from './modules/AvatarSize';
+import AvatarStatus from './modules/AvatarStatus';
 
 export async function generateMetadata(): Promise<Metadata> {
   return await generateComponentMetadata('avatar');
@@ -40,6 +41,13 @@ const AvatarPage = () => {
         title="Custom Fallback"
       >
         <AvatarCustomFallback />
+      </Card>
+
+      <Card
+        split
+        title="Badge"
+      >
+        <AvatarStatus />
       </Card>
 
       <Card
