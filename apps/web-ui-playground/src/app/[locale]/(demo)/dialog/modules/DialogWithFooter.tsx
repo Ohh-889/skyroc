@@ -1,24 +1,32 @@
 'use client';
 
-import { Button, Dialog, DialogClose } from '@skyroc/web-ui';
+import { Button, Dialog, DialogAction, DialogClose, Input, Label } from '@skyroc/web-ui';
 
 const DialogWithFooter = () => {
   return (
     <Dialog
-      description="Dialog with footer buttons"
-      title="Confirm Action"
-      trigger={<Button variant="plain">With Footer</Button>}
+      description="They will receive an email with a link to join the project."
+      title="Invite member"
+      trigger={<Button variant="plain">Invite member</Button>}
       footer={
         <>
-          <DialogClose asChild>
+          <DialogClose>
             <Button variant="plain">Cancel</Button>
           </DialogClose>
 
-          <Button>Confirm</Button>
+          <DialogAction>Send invite</DialogAction>
         </>
       }
     >
-      <div>Are you sure you want to proceed?</div>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="invite-email">Email</Label>
+
+        <Input
+          id="invite-email"
+          placeholder="name@example.com"
+          type="email"
+        />
+      </div>
     </Dialog>
   );
 };

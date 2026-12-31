@@ -6,10 +6,10 @@ test.describe('overlay demos', () => {
     const pageErrors = watchPageErrors(page);
 
     await gotoDemo(page, 'dialog');
-    await demoCardContent(page, 'Default').getByRole('button', { name: 'Open' }).click();
-    await expect(page.getByRole('dialog', { name: 'Dialog Title' })).toBeVisible();
+    await demoCardContent(page, 'Default').getByRole('button', { name: 'Edit profile' }).click();
+    await expect(page.getByRole('dialog', { name: 'Edit profile' })).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog', { name: 'Dialog Title' })).toBeHidden();
+    await expect(page.getByRole('dialog', { name: 'Edit profile' })).toBeHidden();
 
     await gotoDemo(page, 'drawer');
     await demoCardContent(page, 'Side').getByRole('button', { name: 'left' }).click();
