@@ -4,6 +4,9 @@ import { generateComponentMetadata } from '../components-meta';
 import ButtonColor from './modules/ButtonColor';
 import ButtonDisabled from './modules/ButtonDisabled';
 import ButtonGroupHorizontal from './modules/ButtonGroupHorizontal';
+import ButtonGroupPopover from './modules/ButtonGroupPopover';
+import ButtonGroupQuantity from './modules/ButtonGroupQuantity';
+import ButtonGroupSelect from './modules/ButtonGroupSelect';
 import ButtonGroupVertical from './modules/ButtonGroupVertical';
 import ButtonIconBasic from './modules/ButtonIconBasic';
 import ButtonIconFitContent from './modules/ButtonIconFitContent';
@@ -20,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const ButtonPage = () => {
   return (
-    <div className="flex-c gap-4">
+    <div className="flex-c gap-4 max-sm:contain-inline-size">
       <Card
         split
         title="Color"
@@ -89,6 +92,27 @@ const ButtonPage = () => {
         title="Button Group Vertical"
       >
         <ButtonGroupVertical />
+      </Card>
+
+      <Card
+        split
+        title="Button Group with Select"
+      >
+        <ButtonGroupSelect />
+      </Card>
+
+      <Card
+        split
+        title="Button Group with Popover"
+      >
+        <ButtonGroupPopover />
+      </Card>
+
+      <Card
+        split
+        title="Button Group Text & Separator"
+      >
+        <ButtonGroupQuantity />
       </Card>
 
       <Card
