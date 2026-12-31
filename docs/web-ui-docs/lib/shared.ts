@@ -1,4 +1,5 @@
 export const appName = 'Skyroc UI';
+export const siteUrl = 'https://web-ui-docs.skyroc.me';
 export const docsRoute = '';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';

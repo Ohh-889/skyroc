@@ -3,7 +3,7 @@ import type { Folder } from 'fumadocs-core/page-tree';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import type { LayoutTab } from 'fumadocs-ui/layouts/shared';
-import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
+import { docsContentRoute, docsImageRoute, docsRoute, siteUrl } from './shared';
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
@@ -73,10 +73,37 @@ export function getPageMarkdownUrl(page: (typeof source)['$inferPage']) {
   };
 }
 
-export async function getLLMText(page: (typeof source)['$inferPage']) {
+type DocsPage = (typeof source)['$inferPage'];
+
+/** Public Markdown address of a page. 页面的 Markdown 公开地址 */
+export function getPublicMarkdownUrl(page: DocsPage) {
+  return `${siteUrl}${page.url}.md`;
+}
+
+const markdownUrls = new Map(source.getPages().map(page => [page.url, getPublicMarkdownUrl(page)]));
+
+/**
+ * Point links between pages at their absolute Markdown address, so an AI reader can follow them.
+ *
+ * 把站内链接改成 Markdown 的绝对地址，方便 AI 继续读取。
+ */
+function resolveLinks(markdown: string) {
+  return markdown.replaceAll(/\]\((\/[^)#\s]*)(#[^)\s]*)?\)/g, (link, url: string) => {
+    const target = markdownUrls.get(url);
+
+    return target ? `](${target})` : link;
+  });
+}
+
+export async function getLLMText(page: DocsPage) {
   const processed = await page.data.getText('processed');
 
-  return `# ${page.data.title} (${page.url})
-
-${processed}`;
+  return [
+    `# ${page.data.title}`,
+    page.data.description && `> ${page.data.description}`,
+    `Source: ${siteUrl}${page.url}`,
+    resolveLinks(processed).trim()
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 }
