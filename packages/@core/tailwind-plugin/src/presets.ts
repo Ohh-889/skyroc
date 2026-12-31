@@ -12,6 +12,9 @@ export function presetSkyrocUI() {
     '.animate-collapsible-up': {
       animation: 'shadcn-collapsible-up 0.2s ease-out'
     },
+    '.animate-skeleton-wave': {
+      animation: 'shadcn-skeleton-wave 1.5s linear infinite'
+    },
     '.flex-1-hidden': {
       '@apply flex-1 overflow-hidden': {}
     },

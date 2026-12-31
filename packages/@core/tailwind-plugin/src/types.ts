@@ -111,7 +111,9 @@ export interface ThemeOptions {
    */
   color?: ColorOptions | false;
   /**
-   * Dark theme selector
+   * Dark theme selector. Switches the theme variables and decides when `dark:` utilities apply.
+   *
+   * 暗色主题选择器，同时决定主题变量的切换和 `dark:` 工具类的生效时机。
    *
    * @default '.dark'
    */

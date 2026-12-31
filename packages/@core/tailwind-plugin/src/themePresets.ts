@@ -31,6 +31,10 @@ export function skyrocUITheme(options: SkyrocUIPluginOptions) {
       from: { height: '0' },
       to: { height: 'var(--radix-accordion-content-height)' }
     },
+    '@keyframes shadcn-skeleton-wave': {
+      from: { backgroundPosition: '200% 0' },
+      to: { backgroundPosition: '0% 0' }
+    },
     '@keyframes shadcn-up': {
       from: { height: 'var(--radix-accordion-content-height)' },
       to: { height: '0' }

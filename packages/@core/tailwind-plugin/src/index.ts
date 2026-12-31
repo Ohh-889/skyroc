@@ -73,6 +73,17 @@ export const skyrocUIPlugin: SkyrocUIPlugin = plugin.withOptions(
       return isNative ? `var(--${name})` : `hsl(var(--${name}))`;
     }
 
+    /**
+     * Web follows `--radius` at runtime; native, and web with `radius: false`, use fixed values.
+     *
+     * Web 端在运行时跟随 `--radius`；原生端以及 `radius: false` 时使用固定值。
+     */
+    function radius(offset: number) {
+      if (isNative || options.radius === false) return toRem(r + offset);
+
+      return `max(0rem, calc(var(--radius, ${toRem(r)}) + ${offset}rem))`;
+    }
+
     function colorScale(name: string) {
       return {
         50: c(`${name}-50`),
@@ -92,13 +103,16 @@ export const skyrocUIPlugin: SkyrocUIPlugin = plugin.withOptions(
     }
 
     return {
+      // Keep `dark:` in step with the selector that switches the theme variables.
+      // 让 `dark:` 与切换主题变量的选择器保持一致。
+      darkMode: ['selector', options.darkSelector ?? '.dark'],
       theme: {
         extend: {
           borderRadius: {
-            lg: toRem(r),
-            md: toRem(r - 0.125),
-            sm: toRem(r - 0.25),
-            xl: toRem(r + 0.25)
+            lg: radius(0),
+            md: radius(-0.125),
+            sm: radius(-0.25),
+            xl: radius(0.25)
           },
           colors: {
             accent: c('accent'),

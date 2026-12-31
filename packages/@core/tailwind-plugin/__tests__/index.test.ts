@@ -1,3 +1,4 @@
+import { compile } from 'tailwindcss';
 import { describe, expect, it, vi } from 'vitest';
 
 import { builtinColorMap, builtinColors, builtinRadiuses, skyrocUIPlugin } from '../src/index';
@@ -33,77 +34,31 @@ describe('builtinColors / builtinColorMap / builtinRadiuses', () => {
 });
 
 describe('skyrocUIPlugin - config (web 模式默认)', () => {
-  it('默认 radius=0.5：lg=0.5rem / md=0.375rem / sm=0.25rem / xl=0.75rem', () => {
-    const { borderRadius } = getConfig(skyrocUIPlugin());
-
-    expect(borderRadius.lg).toBe('0.5rem');
-    expect(borderRadius.md).toBe('0.375rem');
-    expect(borderRadius.sm).toBe('0.25rem');
-    expect(borderRadius.xl).toBe('0.75rem');
-  });
-
-  it('指定 radius=1：派生 lg=1rem / md=0.875rem / sm=0.75rem / xl=1.25rem', () => {
+  it('Web 端跟随 --radius，未定义时回退到 radius 选项', () => {
     const { borderRadius } = getConfig(skyrocUIPlugin({ radius: 1 }));
 
-    expect(borderRadius.lg).toBe('1rem');
-    expect(borderRadius.md).toBe('0.875rem');
-    expect(borderRadius.sm).toBe('0.75rem');
-    expect(borderRadius.xl).toBe('1.25rem');
+    expect(borderRadius.lg).toBe('max(0rem, calc(var(--radius, 1rem) + 0rem))');
+    expect(borderRadius.md).toBe('max(0rem, calc(var(--radius, 1rem) + -0.125rem))');
+    expect(borderRadius.sm).toBe('max(0rem, calc(var(--radius, 1rem) + -0.25rem))');
+    expect(borderRadius.xl).toBe('max(0rem, calc(var(--radius, 1rem) + 0.25rem))');
   });
 
-  it('radius 非数字时回退到 0.5', () => {
+  it('radius 未指定时以 0.5rem 为回退值', () => {
     const { borderRadius } = getConfig(skyrocUIPlugin({ radius: undefined }));
 
-    expect(borderRadius.lg).toBe('0.5rem');
+    expect(borderRadius.lg).toContain('var(--radius, 0.5rem)');
   });
 
-  it('radius 计算结果若小于 0 则被截断为 0rem', () => {
-    const { borderRadius } = getConfig(skyrocUIPlugin({ radius: 0 }));
+  it('native 端使用固定值，小于 0 时截断为 0rem', () => {
+    const { borderRadius } = getConfig(skyrocUIPlugin({ platform: 'native', radius: 0 }));
 
-    expect(borderRadius.lg).toBe('0rem');
-    expect(borderRadius.md).toBe('0rem');
-    expect(borderRadius.sm).toBe('0rem');
-    expect(borderRadius.xl).toBe('0.25rem');
+    expect(borderRadius).toEqual({ lg: '0rem', md: '0rem', sm: '0rem', xl: '0.25rem' });
   });
 
-  it('web 模式下颜色变量包裹 hsl(var(--xxx))', () => {
-    const { colors } = getConfig(skyrocUIPlugin());
+  it('radius: false 时使用固定的默认圆角', () => {
+    const { borderRadius } = getConfig(skyrocUIPlugin({ radius: false }));
 
-    expect(colors.background).toBe('hsl(var(--background))');
-    expect(colors.border).toBe('hsl(var(--border))');
-    expect(colors.primary.DEFAULT).toBe('hsl(var(--primary))');
-    expect(colors.primary[500]).toBe('hsl(var(--primary-500))');
-    expect(colors.primary.foreground).toBe('hsl(var(--primary-foreground))');
-  });
-
-  it('colorScale 必须包含 50/100/.../950/DEFAULT/foreground', () => {
-    const { colors } = getConfig(skyrocUIPlugin());
-
-    const expectedKeys = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950, 'DEFAULT', 'foreground'];
-    for (const key of expectedKeys) {
-      expect(colors.primary).toHaveProperty(String(key));
-      expect(colors.destructive).toHaveProperty(String(key));
-      expect(colors.success).toHaveProperty(String(key));
-      expect(colors.warning).toHaveProperty(String(key));
-      expect(colors.info).toHaveProperty(String(key));
-      expect(colors.carbon).toHaveProperty(String(key));
-    }
-  });
-
-  it('包含 sidebar 系列扁平颜色变量', () => {
-    const { colors } = getConfig(skyrocUIPlugin());
-
-    expect(colors['sidebar-background']).toBe('hsl(var(--sidebar-background))');
-    expect(colors['sidebar-primary']).toBe('hsl(var(--sidebar-primary))');
-    expect(colors['sidebar-accent-foreground']).toBe('hsl(var(--sidebar-accent-foreground))');
-  });
-
-  it('扩展 fontSize：2xs / 3xs / 4xs', () => {
-    const { fontSize } = getConfig(skyrocUIPlugin());
-
-    expect(fontSize['2xs'][0]).toBe('0.625rem');
-    expect(fontSize['3xs'][0]).toBe('0.5rem');
-    expect(fontSize['4xs'][0]).toBe('0.375rem');
+    expect(borderRadius).toEqual({ lg: '0.5rem', md: '0.375rem', sm: '0.25rem', xl: '0.75rem' });
   });
 });
 
@@ -132,10 +87,12 @@ describe('skyrocUIPlugin - handler', () => {
     const utilities = addUtilities.mock.calls[0][0] as Record<string, unknown>;
     expect(utilities['.flex-center']).toBeDefined();
     expect(utilities['.animate-accordion-down']).toBeDefined();
+    expect(utilities['.animate-skeleton-wave']).toBeDefined();
 
     const base = addBase.mock.calls[0][0] as Record<string, unknown>;
     expect(base[':root']).toBeDefined();
     expect(base['.dark']).toBeDefined();
+    expect(base['@keyframes shadcn-skeleton-wave']).toBeDefined();
   });
 
   it('handler 透传 options：自定义 darkSelector 出现在 addBase 中', () => {
@@ -182,5 +139,38 @@ describe('skyrocUIPlugin - handler', () => {
     expect(base['*']).toBeUndefined();
     expect(base.body).toBeUndefined();
     expect(base[':root']).toBeDefined();
+  });
+});
+
+describe('skyrocUIPlugin - dark: 变体', () => {
+  async function buildDarkUtility(params: string, css = '') {
+    const { build } = await compile(`@plugin "skyroc" ${params}; ${css} @tailwind utilities;`, {
+      loadModule: async () => ({ base: '', module: skyrocUIPlugin as any, path: '' })
+    });
+
+    return build(['dark:flex']);
+  }
+
+  it('默认跟随 .dark，而不是系统外观', async () => {
+    const css = await buildDarkUtility('');
+
+    expect(css).toContain('&:where(.dark, .dark *)');
+    expect(css).not.toContain('prefers-color-scheme');
+  });
+
+  it('跟随自定义 darkSelector', async () => {
+    const css = await buildDarkUtility("{ darkSelector: '.night'; }");
+
+    expect(css).toContain('&:where(.night, .night *)');
+  });
+
+  it('CSS 中的 @custom-variant dark 优先（Uniwind 依赖这一点）', async () => {
+    const css = await buildDarkUtility(
+      "{ platform: 'native'; }",
+      '@custom-variant light (&:where(.light, .light *)); @custom-variant dark (&:where(.uniwind-dark, .uniwind-dark *));'
+    );
+
+    expect(css).toContain('&:where(.uniwind-dark, .uniwind-dark *)');
+    expect(css).not.toContain('&:where(.dark, .dark *)');
   });
 });

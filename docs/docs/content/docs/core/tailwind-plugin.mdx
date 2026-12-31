@@ -147,6 +147,8 @@ document.documentElement.classList.toggle('dark');
 
 `generateCSSVars` 会同时输出 `:root` 与 `.dark` 两组 CSS 变量，所有依赖 `hsl(var(--xxx))` 的 utility 自动跟随。
 
+插件也会把 Tailwind 的 `dark:` 变体绑定到同一个 `darkSelector`，不再跟随系统的 `prefers-color-scheme`。如需自定义触发条件，可在 CSS 中用 `@custom-variant dark` 覆盖。
+
 ## 配置选项
 
 完整接口：
@@ -367,8 +369,9 @@ skyrocUIPlugin({ platform: 'native' });
 | `animate-accordion-up`     | shadcn Accordion 折叠动画   |
 | `animate-collapsible-down` | shadcn Collapsible 展开动画 |
 | `animate-collapsible-up`   | shadcn Collapsible 折叠动画 |
+| `animate-skeleton-wave`    | Skeleton 横向扫光动画       |
 
-依赖的 keyframes（`shadcn-down` / `shadcn-up` / `shadcn-collapsible-down` / `shadcn-collapsible-up`）由 `skyrocUITheme()` 通过 `addBase` 同步注入，无需额外配置。
+依赖的 keyframes（`shadcn-down` / `shadcn-up` / `shadcn-collapsible-down` / `shadcn-collapsible-up` / `shadcn-skeleton-wave`）由 `skyrocUITheme()` 通过 `addBase` 同步注入，无需额外配置。
 
 ## 根字号档位
 
