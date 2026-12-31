@@ -2,7 +2,7 @@
 
 import { Checkbox } from '@skyroc/web-ui';
 
-const colors = ['primary', 'destructive', 'success', 'warning', 'info', 'carbon', 'secondary', 'accent'] as const;
+const colors = ['primary', 'destructive', 'success', 'warning', 'info', 'carbon'] as const;
 
 const CheckboxColor = () => {
   return (

@@ -26,8 +26,8 @@ const ToggleGroupCustom = () => {
         type="multiple"
         variant="outline"
         classNames={{
-          groupRoot: 'justify-start',
-          toggle: 'gap-2'
+          root: 'justify-start',
+          item: 'gap-2'
         }}
         itemRender={item => (
           <>
