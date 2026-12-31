@@ -332,7 +332,7 @@ const AppShell = (props: AppShellProps) => {
       <CommandDialog
         className="max-w-[640px] overflow-hidden rounded-2xl border-border bg-popover p-0 shadow-2xl"
         classNames={{
-          close: 'right-3 top-3 text-muted-foreground',
+          close: 'end-3 top-3 text-muted-foreground',
           description: 'sr-only',
           header: 'sr-only',
           overlay: 'bg-foreground/45 backdrop-blur-sm',
