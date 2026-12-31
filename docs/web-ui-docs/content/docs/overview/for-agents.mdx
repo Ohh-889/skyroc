@@ -1,0 +1,96 @@
+---
+title: 给 AI 使用
+description: 让 Claude Code、Cursor、Codex 等 AI 工具正确使用 Skyroc UI
+---
+
+Skyroc UI 的组件名与 shadcn/ui 相近，但 API 不同，AI 凭记忆写很容易出错。把下面的提示词交给 AI，它就会先查文档再写代码。
+
+## 复制这段提示词
+
+```text
+本项目使用 Skyroc Web UI（React 19 + Tailwind CSS 4）。它的 API 与 shadcn/ui 不同，不要凭记忆编写。
+
+开始前先阅读 https://web-ui-docs.skyroc.me/llms.txt。
+
+1. 判断安装方式：
+   - 本地有组件源码：从本地路径引入，以源码为准，不要使用 ConfigProvider 的默认配置。
+   - 否则，package.json 中有 @skyroc/web-ui：从 @skyroc/web-ui 引入。
+   - 两者都有：跟随附近文件已有的写法，不要混用同一个组件。
+2. 写每个组件前，先读 https://web-ui-docs.skyroc.me/components/<组件名>.md，组件名用 kebab-case，如 alert-dialog。
+3. 设计页面前，先读 https://web-ui-docs.skyroc.me/design.md。
+4. 写完后运行类型检查。
+```
+
+## 选择安装方式
+
+两种方式使用同一套组件，区别在于代码归谁维护：
+
+|                  | npm 包                     | shadcn CLI 拷源码          |
+| ---------------- | -------------------------- | -------------------------- |
+| 引入路径         | `@skyroc/web-ui`           | 项目内的本地路径           |
+| `ConfigProvider` | 支持                       | 不包含                     |
+| 修改组件         | 通过 props 和 `classNames` | 也可以直接改源码           |
+| 升级             | 更新版本号                 | 重新拉取，再合并自己的改动 |
+| 以谁为准         | 与安装版本对应的文档       | 本地源码                   |
+
+安装 npm 包：
+
+```bash
+pnpm add @skyroc/web-ui @skyroc/tailwind-plugin
+```
+
+拷贝单个组件的源码：
+
+```bash
+pnpm dlx shadcn@latest add https://ui-play.skyroc.me/r/button.json
+```
+
+每个组件会附带一份 `README.md`，AI 可以在源码旁边直接读到用法。
+
+CSS 配置见[快速开始](/overview/getting-started)。
+
+## Skill
+
+Skill 告诉编程 Agent 何时查文档、按什么步骤写：
+
+```bash
+npx skills add Ohh-889/skyroc --skill skyroc-web-ui
+```
+
+也可以直接读取 [SKILL.md](https://web-ui-docs.skyroc.me/.well-known/agent-skills/skyroc-web-ui/SKILL.md)。
+
+## MCP
+
+把 MCP 服务加入 AI 工具的配置，AI 就能按需查询组件、示例和设计规范：
+
+```json
+{
+  "mcpServers": {
+    "skyroc": {
+      "command": "npx",
+      "args": ["-y", "@skyroc/cli", "mcp"]
+    }
+  }
+}
+```
+
+## CLI
+
+Agent 能使用终端时，也可以直接用命令行查询：
+
+```bash
+npx -y @skyroc/cli list --lib web-ui
+npx -y @skyroc/cli info button --lib web-ui
+```
+
+安装了 npm 包时，CLI 读取项目中已安装版本的数据，因此结果与你使用的版本一致。
+
+## 可直接读取的文件
+
+| 地址                                                                                            | 内容                               |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| [`/llms.txt`](https://web-ui-docs.skyroc.me/llms.txt)                                           | 文档目录，每个组件附一句用途       |
+| [`/llms-full.txt`](https://web-ui-docs.skyroc.me/llms-full.txt)                                 | 全部文档合并成的单个文件，体积较大 |
+| [`/design.md`](https://web-ui-docs.skyroc.me/design.md)                                         | 颜色、尺寸、变体层级与页面模式     |
+| [`/components/button.md`](https://web-ui-docs.skyroc.me/components/button.md)                   | 单个组件的用法、示例和 API         |
+| [`/components/dialog/semantic.md`](https://web-ui-docs.skyroc.me/components/dialog/semantic.md) | 组件可通过 `classNames` 定制的部位 |
