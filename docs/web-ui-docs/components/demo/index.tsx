@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { resolveDemoSource } from '@/lib/demo-source';
 import { LiveDemo } from './live-demo';
 
 interface DemoProps {
@@ -15,37 +16,14 @@ interface DemoProps {
   title?: string;
 }
 
-const REPO_ROOT = path.resolve(process.cwd(), '../../');
-const PLAYGROUND_BASE = path.join(REPO_ROOT, 'apps/web-ui-playground/src/app/[locale]/(demo)');
-
-function resolveSrc(src: string): { filePath: string; playgroundRoute: string | null } {
-  if (src.startsWith('@playground/')) {
-    const rel = src.slice('@playground/'.length);
-    const route = `/${rel.replace(/\/modules\/[^/]+$/, '').replace(/\\/g, '/')}`;
-    return { filePath: path.join(PLAYGROUND_BASE, rel), playgroundRoute: route };
-  }
-  if (src.startsWith('@/')) {
-    return { filePath: path.join(process.cwd(), src.slice(2)), playgroundRoute: null };
-  }
-  if (path.isAbsolute(src)) {
-    return { filePath: src, playgroundRoute: null };
-  }
-  return { filePath: path.resolve(process.cwd(), src), playgroundRoute: null };
-}
-
-function ensureExt(p: string): string {
-  return path.extname(p) ? p : `${p}.tsx`;
-}
-
 const PLAYGROUND_DEV_BASE = process.env.NEXT_PUBLIC_PLAYGROUND_URL ?? 'http://localhost:3000/zh';
 
 export async function Demo({ defaultExpanded, description, src, title }: DemoProps) {
-  const { filePath, playgroundRoute } = resolveSrc(src);
-  const finalPath = ensureExt(filePath);
+  const { filePath, playgroundRoute } = resolveDemoSource(src);
 
   let raw: string;
   try {
-    raw = await readFile(finalPath, 'utf-8');
+    raw = await readFile(filePath, 'utf-8');
   } catch (err) {
     return (
       <div className="my-6 rounded-md border border-fd-border bg-fd-muted/30 p-4 text-sm text-fd-muted-foreground">
@@ -55,7 +33,7 @@ export async function Demo({ defaultExpanded, description, src, title }: DemoPro
     );
   }
 
-  const fileName = path.basename(finalPath);
+  const fileName = path.basename(filePath);
   const playgroundUrl = playgroundRoute ? `${PLAYGROUND_DEV_BASE}${playgroundRoute}` : null;
 
   return (
