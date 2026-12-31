@@ -2,6 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "arrow",
   "title": "Arrow",
+  "description": "An SVG arrow that points a floating element at its trigger.",
   "dependencies": ["radix-ui@^1.10.0"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
@@ -12,5 +13,6 @@
       "target": "components/arrow/index.ts"
     }
   ],
+  "docs": "Import from the local path, such as `@/components/arrow`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/arrow",
   "type": "registry:block"
 }
