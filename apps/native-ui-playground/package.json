@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "prebuild": "expo prebuild --clean",
     "prebuild:ios": "expo prebuild --platform ios --clean",
-    "test": "jest --watchAll",
+    "test": "jest --passWithNoTests",
     "typecheck": "tsc --noEmit --skipLibCheck",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
