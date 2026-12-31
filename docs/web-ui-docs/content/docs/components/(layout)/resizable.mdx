@@ -18,29 +18,31 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@skyroc/we
 
 ## 横向分栏
 
-设置 `direction="horizontal"` 后，面板按左右方向排列。`ResizableHandle` 放在两个 `ResizablePanel` 之间，作为可拖拽分隔线。
+设置 `orientation="horizontal"` 后，面板按左右方向排列。`ResizableHandle` 放在两个 `ResizablePanel` 之间，作为可拖拽分隔线。面板组会撑满父元素，高度请在父元素上设置。
+
+`defaultSize`、`minSize` 等尺寸属性传数字时表示像素，百分比请使用字符串，例如 `"50%"`。
 
 <Demo src="@playground/resizable/modules/ResizableHorizontal" />
 
 ```tsx
-<ResizablePanelGroup direction="horizontal">
-  <ResizablePanel defaultSize={50}>Left</ResizablePanel>
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="50%">Left</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={50}>Right</ResizablePanel>
+  <ResizablePanel defaultSize="50%">Right</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
 ## 纵向分栏
 
-设置 `direction="vertical"` 后，面板按上下方向排列。Handle 会根据面板方向自动切换为横向分隔线。
+设置 `orientation="vertical"` 后，面板按上下方向排列。Handle 会根据面板方向自动切换为横向分隔线。
 
 <Demo src="@playground/resizable/modules/ResizableVertical" />
 
 ```tsx
-<ResizablePanelGroup direction="vertical">
-  <ResizablePanel defaultSize={50}>Top</ResizablePanel>
+<ResizablePanelGroup orientation="vertical">
+  <ResizablePanel defaultSize="50%">Top</ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel defaultSize={50}>Bottom</ResizablePanel>
+  <ResizablePanel defaultSize="50%">Bottom</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
@@ -51,11 +53,11 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
 <Demo src="@playground/resizable/modules/Default" />
 
 ```tsx
-<ResizablePanelGroup direction="horizontal">
-  <ResizablePanel defaultSize={50}>One</ResizablePanel>
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize="50%">One</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={50}>
-    <ResizablePanelGroup direction="vertical">...</ResizablePanelGroup>
+  <ResizablePanel defaultSize="50%">
+    <ResizablePanelGroup orientation="vertical">...</ResizablePanelGroup>
   </ResizablePanel>
 </ResizablePanelGroup>
 ```
@@ -84,10 +86,10 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
 <PropsTable
   data={[
     {
-      name: 'direction',
+      name: 'orientation',
       description: '面板排列方向',
       type: "'horizontal' | 'vertical'",
-      required: true
+      default: "'horizontal'"
     },
     {
       name: 'children',
@@ -95,19 +97,25 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
       type: 'ReactNode'
     },
     {
-      name: 'autoSaveId',
-      description: '布局持久化 id，传入后底层库会保存面板尺寸',
-      type: 'string'
+      name: 'defaultLayout',
+      description: '初始布局，键为面板 id，值为百分比，可用于恢复保存的布局',
+      type: 'Record<string, number>'
     },
     {
-      name: 'onLayout',
-      description: '面板尺寸变化后触发，参数是每个面板的百分比尺寸',
-      type: '(sizes: number[]) => void'
+      name: 'onLayoutChange',
+      description: '拖动过程中持续触发',
+      type: '(layout: Record<string, number>) => void'
     },
     {
-      name: 'keyboardResizeBy',
-      description: '键盘调整尺寸时每次变化的百分比',
-      type: 'number'
+      name: 'onLayoutChanged',
+      description: '布局变化完成、指针松开后触发，适合用于保存布局',
+      type: '(layout: Record<string, number>) => void'
+    },
+    {
+      name: 'disabled',
+      description: '是否禁止调整大小',
+      type: 'boolean',
+      default: 'false'
     },
     {
       name: 'size',
@@ -136,18 +144,18 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
     },
     {
       name: 'defaultSize',
-      description: '默认尺寸百分比',
-      type: 'number'
+      description: '默认尺寸，数字为像素，百分比使用字符串',
+      type: 'number | string'
     },
     {
       name: 'minSize',
-      description: '最小尺寸百分比',
-      type: 'number'
+      description: '最小尺寸，数字为像素，百分比使用字符串',
+      type: 'number | string'
     },
     {
       name: 'maxSize',
-      description: '最大尺寸百分比',
-      type: 'number'
+      description: '最大尺寸，数字为像素，百分比使用字符串',
+      type: 'number | string'
     },
     {
       name: 'collapsible',
@@ -156,13 +164,8 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
     },
     {
       name: 'collapsedSize',
-      description: '折叠后的尺寸百分比',
-      type: 'number'
-    },
-    {
-      name: 'order',
-      description: '面板顺序，用于动态渲染场景',
-      type: 'number'
+      description: '折叠后的尺寸，数字为像素，百分比使用字符串',
+      type: 'number | string'
     },
     {
       name: 'id',
@@ -226,18 +229,27 @@ ResizablePanel 内可以继续嵌套新的 `ResizablePanelGroup`，用于构建�
       name: 'ResizablePanelGroupProps',
       description: '面板组属性。继承 react-resizable-panels 的 Group props，并增加项目尺寸和 className 类型。',
       fields: [
-        { name: 'direction', type: "'horizontal' | 'vertical'", required: true, description: '面板排列方向。' },
+        { name: 'orientation', type: "'horizontal' | 'vertical'", description: '面板排列方向，默认横向。' },
         { name: 'children', type: 'ReactNode', description: '面板组内容。' },
-        { name: 'autoSaveId', type: 'string', description: '布局持久化 id。' },
-        { name: 'onLayout', type: '(sizes: number[]) => void', description: '布局变化回调。' },
-        { name: 'keyboardResizeBy', type: 'number', description: '键盘调整尺寸步长。' },
+        { name: 'defaultLayout', type: 'Record<string, number>', description: '初始布局。' },
+        {
+          name: 'onLayoutChange',
+          type: '(layout: Record<string, number>) => void',
+          description: '拖动过程中持续触发。'
+        },
+        {
+          name: 'onLayoutChanged',
+          type: '(layout: Record<string, number>) => void',
+          description: '布局变化完成后触发。'
+        },
+        { name: 'disabled', type: 'boolean', description: '是否禁止调整大小。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' },
         { name: 'className', type: 'ClassValue', description: '面板组 class。' }
       ]
     },
     {
       name: 'ResizableHandleProps',
-      description: '拖拽分隔线属性。继承 react-resizable-panels 的 PanelResizeHandle props，并增加可视化手柄配置。',
+      description: '拖拽分隔线属性。继承 react-resizable-panels 的 Separator props，并增加可视化手柄配置。',
       fields: [
         { name: 'withHandle', type: 'boolean', description: '是否显示可视化拖拽手柄。' },
         { name: 'children', type: 'ReactNode', description: '自定义手柄图标。' },

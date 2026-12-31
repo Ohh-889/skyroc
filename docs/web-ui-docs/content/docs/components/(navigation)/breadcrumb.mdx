@@ -288,12 +288,11 @@ Breadcrumb 是数据驱动组件，主组件接收 `items` 并自动渲染根导
     },
     {
       name: 'BreadcrumbEllipsisProps',
-      description: '折叠入口属性，等价于 HTMLComponentProps<\"span\">。',
+      description: '折叠入口属性，等价于 HTMLComponentProps<\"button\">。',
       fields: [
         { name: 'children', type: 'React.ReactNode', description: '自定义折叠图标。默认使用 Ellipsis。' },
         { name: 'className', type: 'ClassValue', description: '折叠入口 class。' },
-        { name: 'ref', type: 'Ref<HTMLSpanElement>', description: 'span 元素 ref。' },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸属性。' }
+        { name: 'ref', type: 'Ref<HTMLButtonElement>', description: 'button 元素 ref。' }
       ]
     },
     {

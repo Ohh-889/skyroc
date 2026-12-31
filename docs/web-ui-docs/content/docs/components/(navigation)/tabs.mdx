@@ -188,7 +188,7 @@ import { Tabs, TabsContent, TabsList, TabsRoot, TabsTrigger } from '@skyroc/web-
     },
     {
       name: 'forceMountContent',
-      description: '是否强制挂载所有内容面板',
+      description: '是否强制挂载所有内容面板，未激活的面板保留在 DOM 中但会隐藏',
       type: 'true'
     },
     {
@@ -224,7 +224,7 @@ import { Tabs, TabsContent, TabsList, TabsRoot, TabsTrigger } from '@skyroc/web-
     {
       name: 'contentProps',
       description: '传递给每个 TabsContent 的额外 props',
-      type: 'TabsContentProps'
+      type: 'Partial<TabsContentProps>'
     },
     {
       name: 'renderTrigger',
@@ -241,7 +241,7 @@ import { Tabs, TabsContent, TabsList, TabsRoot, TabsTrigger } from '@skyroc/web-
 
 ### 结构组件
 
-需要完全控制 DOM 结构时，可以使用结构组件手动组合。
+需要完全控制 DOM 结构时，可以使用结构组件手动组合。`TabsList` 默认显示滑动指示器；如需关闭，`TabsList` 和 `TabsTrigger` 都要传 `enableIndicator={false}`。纵向布局时，`TabsRoot`、`TabsList` 和 `TabsContent` 都要传 `orientation="vertical"`。
 
 <PropsTable
   data={[
@@ -278,7 +278,7 @@ import { Tabs, TabsContent, TabsList, TabsRoot, TabsTrigger } from '@skyroc/web-
         { name: 'classNames', type: 'TabsUi', description: 'slot class 配置。' },
         { name: 'listProps', type: 'TabsListProps', description: '列表属性。' },
         { name: 'triggerProps', type: 'Partial<TabsTriggerProps>', description: '触发项属性。' },
-        { name: 'contentProps', type: 'TabsContentProps', description: '内容面板属性。' },
+        { name: 'contentProps', type: 'Partial<TabsContentProps>', description: '内容面板属性。' },
         {
           name: 'renderTrigger',
           type: '(props: { active: boolean; item: TabsOptionData }) => ReactNode',

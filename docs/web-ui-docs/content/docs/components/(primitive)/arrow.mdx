@@ -11,7 +11,7 @@ import { Arrow, type ArrowProps } from '@skyroc/web-ui';
 
 ## 架构说明
 
-`Arrow` 直接从 `@radix-ui/react-arrow` 导出，项目没有额外封装样式、尺寸或行为。
+`Arrow` 直接复用 `radix-ui` 的 Arrow 原语（`radix-ui/internal`），项目没有额外封装样式、尺寸或行为。
 
 - 组件职责：渲染一个可自定义尺寸、填充色和描边色的 SVG 箭头。
 - 样式职责：通过 `className`、`fill`、`stroke` 或 CSS 控制视觉表现。

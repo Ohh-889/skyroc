@@ -45,13 +45,13 @@ Divider 由两个结构组件组成：
 
 ## 标签对齐
 
-通过 `align` 控制标签在分隔线上的水平位置。
+通过 `align` 控制标签在分隔线上的位置。
 
-| 对齐     | 说明         |
-| -------- | ------------ |
-| `start`  | 靠左对齐     |
-| `center` | 居中（默认） |
-| `end`    | 靠右对齐     |
+| 对齐     | 水平分隔线   | 垂直分隔线   |
+| -------- | ------------ | ------------ |
+| `start`  | 靠近起始端   | 靠近顶部     |
+| `center` | 居中（默认） | 居中（默认） |
+| `end`    | 靠近末尾     | 靠近底部     |
 
 <Demo src="@playground/divider/modules/DividerAlign" />
 
@@ -88,7 +88,7 @@ Divider 由两个结构组件组成：
     },
     {
       name: 'align',
-      description: '标签对齐位置（有 children 时生效）',
+      description: '标签在分隔线上的位置',
       type: "'start' | 'center' | 'end'",
       default: "'center'"
     },
@@ -100,17 +100,17 @@ Divider 由两个结构组件组成：
     },
     {
       name: 'leading',
-      description: '前置插槽，位于标签之前',
+      description: '显示在标签文字之前的内容，常用于图标',
       type: 'ReactNode'
     },
     {
       name: 'trailing',
-      description: '后置插槽，位于标签之后',
+      description: '显示在标签文字之后的内容',
       type: 'ReactNode'
     },
     {
       name: 'className',
-      description: '根容器的 class，优先级低于 classNames.root',
+      description: '根容器的 class；存在时取代 classNames.root',
       type: 'ClassValue'
     },
     {
@@ -120,7 +120,7 @@ Divider 由两个结构组件组成：
     },
     {
       name: 'decorative',
-      description: '是否为纯装饰性分隔线（true 时不输出 ARIA role）',
+      description: '是否为纯装饰性分隔线（true 时 role 为 none）',
       type: 'boolean'
     }
   ]}
@@ -159,10 +159,9 @@ Divider 也导出基础结构组件，适合需要手动组合 Root 和 Label �
     },
     {
       name: 'DividerRootProps',
-      description: '根容器属性。继承 Radix Separator props，并增加 className、size 和 border。',
+      description: '根容器属性。继承 Radix Separator props，并增加 className 和 border。',
       fields: [
         { name: 'className', type: 'ClassValue', description: '根容器 class。' },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸。' },
         { name: 'orientation', type: "'horizontal' | 'vertical'", description: '方向。' },
         { name: 'border', type: "'solid' | 'dashed' | 'dotted'", description: '边框样式。' },
         { name: 'decorative', type: 'boolean', description: '是否为装饰性分隔线。' },

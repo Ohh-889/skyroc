@@ -6,7 +6,7 @@ description: 用于构建横向应用菜单和多级菜单的菜单栏组件
 Menubar 用于构建类似桌面应用的横向菜单栏。组件基于 Radix Menubar，并复用项目 Menu 的菜单项、分隔线、子菜单、checkbox 和 radio 组选项能力。
 
 ```tsx
-import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarRoot, MenubarTrigger } from '@skyroc/web-ui';
+import { Menubar } from '@skyroc/web-ui';
 ```
 
 ## 何时使用
@@ -52,9 +52,51 @@ const fileMenu = [
 
 checkbox 顶层菜单通过 `checks` 和 `onChecksChange` 管理选中值；radio 顶层菜单通过 `value` 和 `onValueChange` 管理当前值。
 
+## 受控打开
+
+向 Menubar 传入 `value` 和 `onValueChange`，可控制当前打开的顶层菜单，空字符串表示全部关闭。普通菜单和 checkbox 菜单用 `value` 标识；radio 菜单的 `value` 表示选中项，因此用 `menuValue` 标识。
+
+```tsx
+const [openMenu, setOpenMenu] = useState('');
+const [theme, setTheme] = useState('light');
+
+<Menubar
+  value={openMenu}
+  items={[
+    { label: 'File', value: 'file', children: [{ label: 'Open' }] },
+    {
+      label: 'Theme',
+      type: 'radio',
+      menuValue: 'theme',
+      value: theme,
+      onValueChange: setTheme,
+      children: [
+        { label: 'Light', value: 'light' },
+        { label: 'Dark', value: 'dark' }
+      ]
+    }
+  ]}
+  onValueChange={setOpenMenu}
+/>;
+```
+
+## 面板位置
+
+通过 `contentProps` 调整面板位置。设在 Menubar 上对所有菜单生效，设在顶层菜单上只对该菜单生效，并会取代 Menubar 上的 `contentProps`。
+
+```tsx
+<Menubar
+  contentProps={{ sideOffset: 4 }}
+  items={[
+    { label: 'File', children: [{ label: 'Open' }] },
+    { contentProps: { align: 'end' }, label: 'Help', children: [{ label: 'About' }] }
+  ]}
+/>
+```
+
 ## 尺寸与样式
 
-通过 `size` 控制根菜单栏间距和菜单项尺寸。通过 `classNames` 控制菜单内容、菜单项、快捷键和触发器等 slot，其中 `trigger` 是 Menubar 额外扩展的 slot。
+通过 `size` 控制菜单栏、触发器、面板、菜单项和子菜单的尺寸。通过 `classNames` 控制菜单内容、菜单项、快捷键和触发器等 slot，其中 `trigger` 是 Menubar 额外扩展的 slot。
 
 ## API
 
@@ -67,14 +109,19 @@ checkbox 顶层菜单通过 `checks` 和 `onChecksChange` 管理选中值；radi
     {
       name: 'items',
       description: '顶层菜单数据',
-      type: 'MenubarOption[]',
+      type: 'MenubarOptionData[]',
       required: true
     },
     {
       name: 'size',
-      description: '尺寸，影响菜单栏间距和菜单项尺寸',
+      description: '尺寸，影响菜单栏、触发器、面板、菜单项和子菜单',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
       default: "'md'"
+    },
+    {
+      name: 'contentProps',
+      description: '所有菜单的面板属性，如 align、sideOffset',
+      type: 'MenubarPanelProps'
     },
     {
       name: 'classNames',
@@ -150,8 +197,33 @@ checkbox 顶层菜单通过 `checks` 和 `onChecksChange` 管理选中值；radi
     },
     {
       name: 'value',
-      description: 'radio 菜单当前选中的值，或顶层菜单 value',
+      description: 'radio 菜单当前选中的值；其他菜单中为菜单标识',
       type: 'string'
+    },
+    {
+      name: 'menuValue',
+      description: 'radio 菜单的标识，用于受控打开',
+      type: 'string'
+    },
+    {
+      name: 'contentProps',
+      description: '当前菜单的面板属性，会取代 Menubar 的 contentProps',
+      type: 'MenubarPanelProps'
+    },
+    {
+      name: 'size',
+      description: '当前菜单的尺寸，触发器字号仍跟随 Menubar',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'"
+    },
+    {
+      name: 'className',
+      description: '当前菜单的面板 class',
+      type: 'ClassValue'
+    },
+    {
+      name: 'disabled',
+      description: '是否禁止打开当前菜单',
+      type: 'boolean'
     },
     {
       name: 'onValueChange',
@@ -178,7 +250,7 @@ checkbox 顶层菜单通过 `checks` 和 `onChecksChange` 管理选中值；radi
 
 ### 结构组件
 
-Menubar 同时导出 Radix 风格结构组件，适合需要完全手动组合菜单结构时使用。
+Radix 风格的结构组件从 `@skyroc/web-ui/primitives` 导出，适合需要完全手动组合菜单结构时使用。
 
 <PropsTable
   data={[
@@ -211,9 +283,10 @@ Menubar 同时导出 Radix 风格结构组件，适合需要完全手动组合�
       fields: [
         { name: 'className', type: 'ClassValue', description: '根菜单栏 class。' },
         { name: 'classNames', type: 'MenubarClassNames', description: '菜单 slot class，额外支持 trigger。' },
+        { name: 'contentProps', type: 'MenubarPanelProps', description: '所有菜单的面板属性。' },
         { name: 'defaultValue', type: 'string', description: '默认打开的顶层菜单 value。' },
         { name: 'dir', type: "'ltr' | 'rtl'", description: '文本方向。' },
-        { name: 'items', type: 'MenubarOption[]', required: true, description: '顶层菜单数据。' },
+        { name: 'items', type: 'MenubarOptionData[]', required: true, description: '顶层菜单数据。' },
         { name: 'loop', type: 'boolean', description: '键盘导航是否循环。' },
         { name: 'onValueChange', type: '(value: string) => void', description: '打开菜单变化回调。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' },
@@ -221,7 +294,7 @@ Menubar 同时导出 Radix 风格结构组件，适合需要完全手动组合�
       ]
     },
     {
-      name: 'MenubarOption',
+      name: 'MenubarOptionData',
       description: '顶层菜单数据。根据 type 分为普通菜单、checkbox 菜单和 radio 菜单。',
       fields: [
         { name: 'label', type: 'ReactNode', description: '顶层菜单触发器内容。' },
@@ -233,7 +306,12 @@ Menubar 同时导出 Radix 风格结构组件，适合需要完全手动组合�
         },
         { name: 'checks', type: 'string[]', description: 'checkbox 菜单选中值列表。' },
         { name: 'onChecksChange', type: '(checks: string[]) => void', description: 'checkbox 菜单选中值变化回调。' },
-        { name: 'value', type: 'string', description: 'radio 菜单选中值或顶层菜单 value。' },
+        { name: 'value', type: 'string', description: 'radio 菜单选中值；其他菜单中为菜单标识。' },
+        { name: 'menuValue', type: 'string', description: 'radio 菜单的标识。' },
+        { name: 'contentProps', type: 'MenubarPanelProps', description: '当前菜单的面板属性。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '当前菜单的尺寸。' },
+        { name: 'className', type: 'ClassValue', description: '当前菜单的面板 class。' },
+        { name: 'disabled', type: 'boolean', description: '是否禁止打开。' },
         { name: 'onValueChange', type: '(value: string) => void', description: 'radio 菜单值变化回调。' },
         { name: 'leading', type: 'ReactNode', description: '触发器前置内容。' },
         { name: 'trailing', type: 'ReactNode', description: '触发器后置内容。' },
@@ -359,6 +437,12 @@ Menubar 同时导出 Radix 风格结构组件，适合需要完全手动组合�
   name="MenubarMenuComposedProps"
   description="内部使用的数据驱动顶层菜单组合属性"
   type="MenubarTriggerProps with trigger, value and children"
+/>
+
+<UnionType
+  name="MenubarPanelProps"
+  description="contentProps 的类型，样式请使用 className 或 classNames.content"
+  type="Omit<MenubarContentProps, 'children' | 'className' | 'size'>"
 />
 
 <UnionType

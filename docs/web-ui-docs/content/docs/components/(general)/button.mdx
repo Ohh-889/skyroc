@@ -6,7 +6,7 @@ description: 触发即时操作的按钮组件
 按钮（Button）用于触发即时操作，是用户界面中最常用的交互元素之一。
 
 ```tsx
-import { Button, ButtonIcon, ButtonGroup } from '@skyroc/web-ui';
+import { Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, ButtonIcon } from '@skyroc/web-ui';
 ```
 
 ## 何时使用
@@ -103,23 +103,41 @@ import { Button, ButtonIcon, ButtonGroup } from '@skyroc/web-ui';
 
 ## 图标按钮
 
-`ButtonIcon` 是专门为纯图标场景封装的组件。相比 `Button`，它默认使用 `ghost` 变体、`square` 形状和 `accent` 颜色，并通过 `fitContent` 让尺寸自适应内容。
+`ButtonIcon` 是专门为纯图标场景封装的组件。相比 `Button`，它默认使用 `ghost` 变体、`square` 形状和 `accent` 颜色，宽高随 `size` 变化。
 
 <Demo src="@playground/button/modules/ButtonIconBasic" />
 
-设置 `fitContent={false}` 可以恢复为固定尺寸。
+设置 `fitContent` 可以让尺寸贴合图标。
 
 <Demo src="@playground/button/modules/ButtonIconFitContent" />
 
 ## 按钮组
 
-`ButtonGroup` 将多个按钮组合成一个视觉整体，自动处理圆角合并和相邻边框去重。
+`ButtonGroup` 将相关操作放在一起，自动合并相邻边框并保留外侧圆角。用 `aria-label` 或 `aria-labelledby` 为按钮组命名，按 Tab 可依次聚焦组内控件。尺寸由各个控件的 `size` 决定。
 
 通过 `orientation` 控制排列方向：
 
 <Demo src="@playground/button/modules/ButtonGroupHorizontal" />
 
 <Demo src="@playground/button/modules/ButtonGroupVertical" />
+
+### 嵌套与输入框
+
+将 `Select` 和 `Input` 放进同一组，输入框会占用剩余宽度。发送按钮单独成组，外层 `ButtonGroup` 自动在两组之间留出间距。
+
+<Demo src="@playground/button/modules/ButtonGroupSelect" />
+
+### 分裂按钮
+
+主按钮执行操作，旁边的图标按钮通过 `Popover` 打开设置面板。
+
+<Demo src="@playground/button/modules/ButtonGroupPopover" />
+
+### 文字与分隔线
+
+`ButtonGroupText` 用于展示静态文字。通过 `asChild` 渲染为 `label` 后，点击文字即可聚焦关联的输入框。相邻的实心按钮可用 `ButtonGroupSeparator` 分隔，带边框的按钮通常无需添加分隔线。
+
+<Demo src="@playground/button/modules/ButtonGroupQuantity" />
 
 ## API
 
@@ -164,12 +182,32 @@ import { Button, ButtonIcon, ButtonGroup } from '@skyroc/web-ui';
   ]}
 />
 
-> `ButtonIcon` 的默认值与 `Button` 不同：`variant="ghost"`、`shape="square"`、`color="accent"`、`fitContent={true}`。
+> `ButtonIcon` 的默认值与 `Button` 不同：`variant="ghost"`、`shape="square"`、`color="accent"`；`shape` 为 `auto` 或 `rounded` 时 `fitContent` 默认为 `true`。
 
 ### ButtonGroup
 
 <PropsTable
   data={[{ name: 'orientation', description: '排列方向', type: "'horizontal' | 'vertical'", default: "'horizontal'" }]}
+/>
+
+### ButtonGroupText
+
+<PropsTable
+  data={[{ name: 'asChild', description: '将样式和属性合并到唯一子元素', type: 'boolean', default: 'false' }]}
+/>
+
+### ButtonGroupSeparator
+
+<PropsTable
+  data={[
+    {
+      name: 'orientation',
+      description: '分隔线方向，纵向按钮组使用 horizontal',
+      type: "'horizontal' | 'vertical'",
+      default: "'vertical'"
+    },
+    { name: 'decorative', description: '仅作视觉分隔，辅助技术会忽略该分隔线', type: 'boolean', default: 'true' }
+  ]}
 />
 
 ## 类型
