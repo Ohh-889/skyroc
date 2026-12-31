@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { generateComponentMetadata } from '../components-meta';
 import AlertColor from './modules/AlertColor';
 import AlertComplete from './modules/AlertComplete';
+import AlertDemo from './modules/AlertDemo';
 import AlertWithDescription from './modules/AlertDescription';
 import AlertWithIcon from './modules/AlertIcon';
 import AlertSizeDemo from './modules/AlertSize';
@@ -15,6 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
 const AlertPage = () => {
   return (
     <div className="flex-c gap-4">
+      <Card
+        split
+        title="Demo"
+      >
+        <AlertDemo />
+      </Card>
+
       <Card
         split
         title="Color"

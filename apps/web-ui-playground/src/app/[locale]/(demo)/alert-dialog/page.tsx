@@ -7,6 +7,7 @@ import AlertDialogInformation from './modules/AlertDialogInformation';
 import AlertDialogSize from './modules/AlertDialogSize';
 import AlertDialogSuccess from './modules/AlertDialogSuccess';
 import AlertDialogWarning from './modules/AlertDialogWarning';
+import AlertDialogWithMedia from './modules/AlertDialogWithMedia';
 
 export async function generateMetadata(): Promise<Metadata> {
   return await generateComponentMetadata('alert-dialog');
@@ -55,6 +56,13 @@ const AlertDialogPage = () => {
         title="Custom Icon"
       >
         <AlertDialogCustomIcon />
+      </Card>
+
+      <Card
+        split
+        title="With Media"
+      >
+        <AlertDialogWithMedia />
       </Card>
     </div>
   );
