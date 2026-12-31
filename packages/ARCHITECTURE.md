@@ -10,7 +10,7 @@
 - Web 和 Native 的样式规范分别见 [`web/AGENTS.md`](./web/AGENTS.md) 和
   [`native/AGENTS.md`](./native/AGENTS.md)。
 - 各包的 npm 发布状态是会漂移的事实，不是架构规则，见
-  [`PUBLISHING.md`](./PUBLISHING.md)。
+  [`PUBLISHING_ZH.md`](../PUBLISHING_ZH.md)。
 
 ## 目录分层
 
