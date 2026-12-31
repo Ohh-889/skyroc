@@ -1,74 +1,46 @@
 {
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "skyroc-ui",
   "homepage": "https://ui-play.skyroc.me/",
   "items": [
     {
-      "css": {
-        "@import \"tailwindcss\"": {},
-        "@import \"tw-animate-css\"": {},
-        "@plugin \"../plugins/tailwind-plugin\"": {},
-        "@plugin \"tailwindcss-animate\"": {},
-        "html": {
-          "overflow-x": "hidden"
-        },
-        "html,body,#app": {
-          "height": "100%"
-        }
-      },
-      "dependencies": [
-        "tailwind-variants",
-        "tailwindcss-animate",
-        "@skyroc/color",
-        "tw-animate-css",
-        "tailwindcss",
-        "lucide-react",
-        "clsx",
-        "tailwind-merge",
-        "@tailwindcss/postcss"
-      ],
-      "extends": "none",
-      "files": [
-        {
-          "path": "../tailwind-plugin/src/generate.ts",
-          "target": "plugins/tailwind-plugin/generate.ts",
-          "type": "registry:file"
-        },
-        {
-          "path": "../tailwind-plugin/src/types.ts",
-          "target": "plugins/tailwind-plugin/types.ts",
-          "type": "registry:file"
-        },
-        {
-          "path": "../tailwind-plugin/src/themePresets.ts",
-          "target": "plugins/tailwind-plugin/themePresets.ts",
-          "type": "registry:file"
-        },
-        {
-          "path": "../tailwind-plugin/src/index.ts",
-          "target": "plugins/tailwind-plugin/index.ts",
-          "type": "registry:file"
-        },
-        {
-          "path": "../tailwind-plugin/src/presets.ts",
-          "target": "plugins/tailwind-plugin/presets.ts",
-          "type": "registry:file"
-        },
-        {
-          "path": "../tailwind-plugin/src/theme.json",
-          "target": "plugins/tailwind-plugin/theme.json",
-          "type": "registry:file"
-        }
-      ],
       "name": "style",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/utils.json", "https://ui-play.skyroc.me/r/types.json"],
-      "type": "registry:style"
+      "type": "registry:style",
+      "title": "Style",
+      "extends": "none",
+      "dependencies": ["@skyroc/tailwind-plugin@^1.0.0", "tw-animate-css@^1.4.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/types.json"],
+      "css": {
+        "@import \"tw-animate-css\"": {},
+        "@plugin \"@skyroc/tailwind-plugin\"": {}
+      },
+      "files": []
     },
     {
+      "name": "types",
+      "type": "registry:file",
+      "title": "Types",
+      "dependencies": ["@skyroc/tailwind-plugin@^1.0.0", "@skyroc/utils@^4.0.0", "clsx@^2.1.1"],
       "files": [
         {
-          "path": "src/components/accordion/Accordion.tsx",
-          "target": "components/accordion/Accordion.tsx",
-          "type": "registry:ui"
+          "path": "src/types/index.ts",
+          "target": "types/index.ts",
+          "type": "registry:file"
         },
+        {
+          "path": "src/types/shared.ts",
+          "target": "types/shared.ts",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:block",
+      "title": "Accordion",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/accordion/AccordionContent.tsx",
           "target": "components/accordion/AccordionContent.tsx",
@@ -114,20 +86,15 @@
           "target": "components/accordion/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "accordion",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Accordion",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-accordion", "@radix-ui/react-slot"]
+      ]
     },
     {
+      "name": "alert",
+      "type": "registry:block",
+      "title": "Alert",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/alert/Alert.tsx",
-          "target": "components/alert/Alert.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/alert/AlertDescription.tsx",
           "target": "components/alert/AlertDescription.tsx",
@@ -168,20 +135,15 @@
           "target": "components/alert/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "alert",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Alert",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-slot"]
+      ]
     },
     {
+      "name": "alert-dialog",
+      "type": "registry:block",
+      "title": "Alert Dialog",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
-        {
-          "path": "src/components/alert-dialog/AlertDialog.tsx",
-          "target": "components/alert-dialog/AlertDialog.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/alert-dialog/AlertDialogAction.tsx",
           "target": "components/alert-dialog/AlertDialogAction.tsx",
@@ -210,6 +172,11 @@
         {
           "path": "src/components/alert-dialog/AlertDialogHeader.tsx",
           "target": "components/alert-dialog/AlertDialogHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/alert-dialog/AlertDialogMedia.tsx",
+          "target": "components/alert-dialog/AlertDialogMedia.tsx",
           "type": "registry:ui"
         },
         {
@@ -242,33 +209,29 @@
           "target": "components/alert-dialog/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "alert-dialog",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
-      "title": "Alert Dialog",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-alert-dialog", "@radix-ui/react-slot"]
+      ]
     },
     {
+      "name": "arrow",
+      "type": "registry:block",
+      "title": "Arrow",
+      "dependencies": ["radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
           "path": "src/components/arrow/index.ts",
           "target": "components/arrow/index.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "arrow",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Arrow",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:block",
+      "title": "Aspect Ratio",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/aspect-ratio/AspectRatio.tsx",
-          "target": "components/aspect-ratio/AspectRatio.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/aspect-ratio/AspectRatioUI.tsx",
           "target": "components/aspect-ratio/AspectRatioUI.tsx",
@@ -284,23 +247,107 @@
           "target": "components/aspect-ratio/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "aspect-ratio",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Aspect Ratio",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-aspect-ratio"]
+      ]
     },
     {
+      "name": "attachment",
+      "type": "registry:block",
+      "title": "Attachment",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
-          "path": "src/components/avatar/Avatar.tsx",
-          "target": "components/avatar/Avatar.tsx",
+          "path": "src/components/attachment/AttachmentAction.tsx",
+          "target": "components/attachment/AttachmentAction.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentActions.tsx",
+          "target": "components/attachment/AttachmentActions.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentContent.tsx",
+          "target": "components/attachment/AttachmentContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentDescription.tsx",
+          "target": "components/attachment/AttachmentDescription.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentGroup.tsx",
+          "target": "components/attachment/AttachmentGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentMedia.tsx",
+          "target": "components/attachment/AttachmentMedia.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentRoot.tsx",
+          "target": "components/attachment/AttachmentRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentTitle.tsx",
+          "target": "components/attachment/AttachmentTitle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentTrigger.tsx",
+          "target": "components/attachment/AttachmentTrigger.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/AttachmentUI.tsx",
+          "target": "components/attachment/AttachmentUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/attachment-variants.ts",
+          "target": "components/attachment/attachment-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/index.ts",
+          "target": "components/attachment/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/types.ts",
+          "target": "components/attachment/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:block",
+      "title": "Avatar",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
+        {
+          "path": "src/components/avatar/AvatarBadge.tsx",
+          "target": "components/avatar/AvatarBadge.tsx",
           "type": "registry:ui"
         },
         {
           "path": "src/components/avatar/AvatarFallback.tsx",
           "target": "components/avatar/AvatarFallback.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/avatar/AvatarGroup.tsx",
+          "target": "components/avatar/AvatarGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/avatar/AvatarGroupCount.tsx",
+          "target": "components/avatar/AvatarGroupCount.tsx",
           "type": "registry:ui"
         },
         {
@@ -311,6 +358,11 @@
         {
           "path": "src/components/avatar/AvatarRoot.tsx",
           "target": "components/avatar/AvatarRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/avatar/AvatarSizeContext.ts",
+          "target": "components/avatar/AvatarSizeContext.ts",
           "type": "registry:ui"
         },
         {
@@ -333,20 +385,15 @@
           "target": "components/avatar/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "avatar",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Avatar",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-avatar"]
+      ]
     },
     {
+      "name": "badge",
+      "type": "registry:block",
+      "title": "Badge",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/badge/Badge.tsx",
-          "target": "components/badge/Badge.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/badge/BadgeContent.tsx",
           "target": "components/badge/BadgeContent.tsx",
@@ -377,19 +424,15 @@
           "target": "components/badge/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "badge",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Badge",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "bottom-sheet",
+      "type": "registry:block",
+      "title": "Bottom Sheet",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2", "vaul@^1.1.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
-        {
-          "path": "src/components/bottom-sheet/BottomSheet.tsx",
-          "target": "components/bottom-sheet/BottomSheet.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/bottom-sheet/BottomSheetClose.tsx",
           "target": "components/bottom-sheet/BottomSheetClose.tsx",
@@ -426,6 +469,11 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/components/bottom-sheet/BottomSheetTrigger.tsx",
+          "target": "components/bottom-sheet/BottomSheetTrigger.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src/components/bottom-sheet/BottomSheetUI.tsx",
           "target": "components/bottom-sheet/BottomSheetUI.tsx",
           "type": "registry:ui"
@@ -445,19 +493,18 @@
           "target": "components/bottom-sheet/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "bottom-sheet",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Bottom Sheet",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:block",
+      "title": "Breadcrumb",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/dropdown-menu.json"
+      ],
       "files": [
-        {
-          "path": "src/components/breadcrumb/Breadcrumb.tsx",
-          "target": "components/breadcrumb/Breadcrumb.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/breadcrumb/BreadcrumbEllipsis.tsx",
           "target": "components/breadcrumb/BreadcrumbEllipsis.tsx",
@@ -513,23 +560,81 @@
           "target": "components/breadcrumb/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "breadcrumb",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Breadcrumb",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-slot"]
+      ]
     },
     {
+      "name": "bubble",
+      "type": "registry:block",
+      "title": "Bubble",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
-          "path": "src/components/button/Button.tsx",
-          "target": "components/button/Button.tsx",
+          "path": "src/components/bubble/BubbleContent.tsx",
+          "target": "components/bubble/BubbleContent.tsx",
           "type": "registry:ui"
         },
         {
+          "path": "src/components/bubble/BubbleGroup.tsx",
+          "target": "components/bubble/BubbleGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/BubbleReactions.tsx",
+          "target": "components/bubble/BubbleReactions.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/BubbleRoot.tsx",
+          "target": "components/bubble/BubbleRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/BubbleUI.tsx",
+          "target": "components/bubble/BubbleUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/bubble-variants.ts",
+          "target": "components/bubble/bubble-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/index.ts",
+          "target": "components/bubble/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/types.ts",
+          "target": "components/bubble/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:block",
+      "title": "Button",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/divider.json",
+        "https://ui-play.skyroc.me/r/icon.json"
+      ],
+      "files": [
+        {
           "path": "src/components/button/ButtonGroup.tsx",
           "target": "components/button/ButtonGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/button/ButtonGroupSeparator.tsx",
+          "target": "components/button/ButtonGroupSeparator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/button/ButtonGroupText.tsx",
+          "target": "components/button/ButtonGroupText.tsx",
           "type": "registry:ui"
         },
         {
@@ -562,20 +667,54 @@
           "target": "components/button/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "button",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/icon.json"],
-      "title": "Button",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-slot"]
+      ]
     },
     {
+      "name": "calendar",
+      "type": "registry:block",
+      "title": "Calendar",
+      "dependencies": [
+        "@skyroc/utils@^4.0.0",
+        "lucide-react@^0.545.0",
+        "react-day-picker@^9.14.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
-          "path": "src/components/card/Card.tsx",
-          "target": "components/card/Card.tsx",
+          "path": "src/components/calendar/CalendarDayButton.tsx",
+          "target": "components/calendar/CalendarDayButton.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/calendar/CalendarUI.tsx",
+          "target": "components/calendar/CalendarUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/calendar/calendar-variants.ts",
+          "target": "components/calendar/calendar-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/calendar/index.ts",
+          "target": "components/calendar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/calendar/types.ts",
+          "target": "components/calendar/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:block",
+      "title": "Card",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/card/CardContent.tsx",
           "target": "components/card/CardContent.tsx",
@@ -626,19 +765,21 @@
           "target": "components/card/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "card",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Card",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "carousel",
+      "type": "registry:block",
+      "title": "Carousel",
+      "dependencies": [
+        "@skyroc/utils@^4.0.0",
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^0.545.0",
+        "radix-ui@^1.10.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
-        {
-          "path": "src/components/carousel/Carousel.tsx",
-          "target": "components/carousel/Carousel.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/carousel/CarouselContent.tsx",
           "target": "components/carousel/CarouselContent.tsx",
@@ -689,20 +830,74 @@
           "target": "components/carousel/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "carousel",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
-      "title": "Carousel",
-      "type": "registry:block",
-      "dependencies": ["embla-carousel-react"]
+      ]
     },
     {
+      "name": "chat-message",
+      "type": "registry:block",
+      "title": "Chat Message",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
-          "path": "src/components/checkbox/Checkbox.tsx",
-          "target": "components/checkbox/Checkbox.tsx",
+          "path": "src/components/chat-message/ChatMessageAvatar.tsx",
+          "target": "components/chat-message/ChatMessageAvatar.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/chat-message/ChatMessageContent.tsx",
+          "target": "components/chat-message/ChatMessageContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/ChatMessageFooter.tsx",
+          "target": "components/chat-message/ChatMessageFooter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/ChatMessageGroup.tsx",
+          "target": "components/chat-message/ChatMessageGroup.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/ChatMessageHeader.tsx",
+          "target": "components/chat-message/ChatMessageHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/ChatMessageRoot.tsx",
+          "target": "components/chat-message/ChatMessageRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/ChatMessageUI.tsx",
+          "target": "components/chat-message/ChatMessageUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/chat-message-variants.ts",
+          "target": "components/chat-message/chat-message-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/index.ts",
+          "target": "components/chat-message/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/types.ts",
+          "target": "components/chat-message/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:block",
+      "title": "Checkbox",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
+      "files": [
         {
           "path": "src/components/checkbox/CheckboxCard.tsx",
           "target": "components/checkbox/CheckboxCard.tsx",
@@ -758,20 +953,99 @@
           "target": "components/checkbox/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "checkbox",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Checkbox",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-checkbox"]
+      ]
     },
     {
+      "name": "code-block",
+      "type": "registry:block",
+      "title": "Code Block",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "shiki@^4.4.3", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
-          "path": "src/components/collapsible/Collapsible.tsx",
-          "target": "components/collapsible/Collapsible.tsx",
+          "path": "src/components/code-block/CodeBlockActions.tsx",
+          "target": "components/code-block/CodeBlockActions.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/code-block/CodeBlockContent.tsx",
+          "target": "components/code-block/CodeBlockContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockCopyButton.tsx",
+          "target": "components/code-block/CodeBlockCopyButton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockFooter.tsx",
+          "target": "components/code-block/CodeBlockFooter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockHeader.tsx",
+          "target": "components/code-block/CodeBlockHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockHighlight.tsx",
+          "target": "components/code-block/CodeBlockHighlight.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockLine.tsx",
+          "target": "components/code-block/CodeBlockLine.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockRoot.tsx",
+          "target": "components/code-block/CodeBlockRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockTitle.tsx",
+          "target": "components/code-block/CodeBlockTitle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/CodeBlockUI.tsx",
+          "target": "components/code-block/CodeBlockUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/code-block-variants.ts",
+          "target": "components/code-block/code-block-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/highlighter.tsx",
+          "target": "components/code-block/highlighter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/index.ts",
+          "target": "components/code-block/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/types.ts",
+          "target": "components/code-block/types.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/use-highlighted-code.ts",
+          "target": "components/code-block/use-highlighted-code.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:block",
+      "title": "Collapsible",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/collapsible/CollapsibleContent.tsx",
           "target": "components/collapsible/CollapsibleContent.tsx",
@@ -802,19 +1076,69 @@
           "target": "components/collapsible/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "collapsible",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Collapsible",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "combobox",
+      "type": "registry:block",
+      "title": "Combobox",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/command.json",
+        "https://ui-play.skyroc.me/r/popover.json",
+        "https://ui-play.skyroc.me/r/select.json"
+      ],
       "files": [
         {
-          "path": "src/components/command/Command.tsx",
-          "target": "components/command/Command.tsx",
+          "path": "src/components/combobox/ComboboxItem.tsx",
+          "target": "components/combobox/ComboboxItem.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/combobox/ComboboxOption.tsx",
+          "target": "components/combobox/ComboboxOption.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/ComboboxTrigger.tsx",
+          "target": "components/combobox/ComboboxTrigger.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/ComboboxUI.tsx",
+          "target": "components/combobox/ComboboxUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/index.ts",
+          "target": "components/combobox/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/shared.ts",
+          "target": "components/combobox/shared.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/types.ts",
+          "target": "components/combobox/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:block",
+      "title": "Command",
+      "dependencies": ["@skyroc/utils@^4.0.0", "cmdk@^1.1.1", "tailwind-variants@^3.2.2"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/dialog.json",
+        "https://ui-play.skyroc.me/r/icon.json",
+        "https://ui-play.skyroc.me/r/keyboard-key.json"
+      ],
+      "files": [
         {
           "path": "src/components/command/CommandDialog.tsx",
           "target": "components/command/CommandDialog.tsx",
@@ -890,47 +1214,15 @@
           "target": "components/command/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "command",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Command",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:block",
+      "title": "Context Menu",
+      "dependencies": ["radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
-        {
-          "path": "src/components/config-provider/ConfigProvider.tsx",
-          "target": "components/config-provider/ConfigProvider.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src/components/config-provider/context.ts",
-          "target": "components/config-provider/context.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src/components/config-provider/index.ts",
-          "target": "components/config-provider/index.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src/components/config-provider/types.ts",
-          "target": "components/config-provider/types.ts",
-          "type": "registry:ui"
-        }
-      ],
-      "name": "config-provider",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Config Provider",
-      "type": "registry:block"
-    },
-    {
-      "files": [
-        {
-          "path": "src/components/context-menu/ContextMenu.tsx",
-          "target": "components/context-menu/ContextMenu.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/context-menu/ContextMenuArrow.tsx",
           "target": "components/context-menu/ContextMenuArrow.tsx",
@@ -1021,19 +1313,15 @@
           "target": "components/context-menu/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "context-menu",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Context Menu",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "dialog",
+      "type": "registry:block",
+      "title": "Dialog",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
-        {
-          "path": "src/components/dialog/Dialog.tsx",
-          "target": "components/dialog/Dialog.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/dialog/DialogAction.tsx",
           "target": "components/dialog/DialogAction.tsx",
@@ -1094,19 +1382,15 @@
           "target": "components/dialog/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "dialog",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Dialog",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "divider",
+      "type": "registry:block",
+      "title": "Divider",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/divider/Divider.tsx",
-          "target": "components/divider/Divider.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/divider/DividerLabel.tsx",
           "target": "components/divider/DividerLabel.tsx",
@@ -1137,20 +1421,15 @@
           "target": "components/divider/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "divider",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Divider",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-separator"]
+      ]
     },
     {
+      "name": "drawer",
+      "type": "registry:block",
+      "title": "Drawer",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
-        {
-          "path": "src/components/drawer/Drawer.tsx",
-          "target": "components/drawer/Drawer.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/drawer/DrawerContent.tsx",
           "target": "components/drawer/DrawerContent.tsx",
@@ -1176,19 +1455,15 @@
           "target": "components/drawer/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "drawer",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Drawer",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "dropdown-menu",
+      "type": "registry:block",
+      "title": "Dropdown Menu",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
-        {
-          "path": "src/components/dropdown-menu/DropdownMenu.tsx",
-          "target": "components/dropdown-menu/DropdownMenu.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/dropdown-menu/DropdownMenuArrow.tsx",
           "target": "components/dropdown-menu/DropdownMenuArrow.tsx",
@@ -1279,13 +1554,73 @@
           "target": "components/dropdown-menu/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "dropdown-menu",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Dropdown Menu",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "empty",
+      "type": "registry:block",
+      "title": "Empty",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
+        {
+          "path": "src/components/empty/EmptyContent.tsx",
+          "target": "components/empty/EmptyContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyDescription.tsx",
+          "target": "components/empty/EmptyDescription.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyHeader.tsx",
+          "target": "components/empty/EmptyHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyMedia.tsx",
+          "target": "components/empty/EmptyMedia.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyRoot.tsx",
+          "target": "components/empty/EmptyRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyTitle.tsx",
+          "target": "components/empty/EmptyTitle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/EmptyUI.tsx",
+          "target": "components/empty/EmptyUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/empty-variants.ts",
+          "target": "components/empty/empty-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/index.ts",
+          "target": "components/empty/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/types.ts",
+          "target": "components/empty/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:block",
+      "title": "Form",
+      "dependencies": ["@skyroc/form@^0.1.0", "@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
         {
           "path": "src/components/form/FormComputedField.tsx",
@@ -1295,11 +1630,6 @@
         {
           "path": "src/components/form/FormDescription.tsx",
           "target": "components/form/FormDescription.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "src/components/form/FormField.tsx",
-          "target": "components/form/FormField.tsx",
           "type": "registry:ui"
         },
         {
@@ -1313,8 +1643,8 @@
           "type": "registry:ui"
         },
         {
-          "path": "src/components/form/FormLable.tsx",
-          "target": "components/form/FormLable.tsx",
+          "path": "src/components/form/FormLabel.tsx",
+          "target": "components/form/FormLabel.tsx",
           "type": "registry:ui"
         },
         {
@@ -1337,19 +1667,15 @@
           "target": "components/form/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "form",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Form",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:block",
+      "title": "Hover Card",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/hover-card/HoverCard.tsx",
-          "target": "components/hover-card/HoverCard.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/hover-card/HoverCardArrow.tsx",
           "target": "components/hover-card/HoverCardArrow.tsx",
@@ -1380,17 +1706,18 @@
           "target": "components/hover-card/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "hover-card",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Hover Card",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "icon",
+      "type": "registry:block",
+      "title": "Icon",
+      "dependencies": ["@iconify/react@^6.0.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
-          "path": "src/components/icon/Icon.tsx",
-          "target": "components/icon/Icon.tsx",
+          "path": "src/components/icon/IconUI.tsx",
+          "target": "components/icon/IconUI.tsx",
           "type": "registry:ui"
         },
         {
@@ -1403,20 +1730,15 @@
           "target": "components/icon/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "icon",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Icon",
-      "type": "registry:block",
-      "dependencies": ["@iconify/react"]
+      ]
     },
     {
+      "name": "input",
+      "type": "registry:block",
+      "title": "Input",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/input/Input.tsx",
-          "target": "components/input/Input.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/input/InputUI.tsx",
           "target": "components/input/InputUI.tsx",
@@ -1437,19 +1759,69 @@
           "target": "components/input/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "input",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Input",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "input-group",
+      "type": "registry:block",
+      "title": "Input Group",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
-          "path": "src/components/input-otp/InputOTP.tsx",
-          "target": "components/input-otp/InputOTP.tsx",
+          "path": "src/components/input-group/InputGroupAddon.tsx",
+          "target": "components/input-group/InputGroupAddon.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/input-group/InputGroupButton.tsx",
+          "target": "components/input-group/InputGroupButton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/InputGroupInput.tsx",
+          "target": "components/input-group/InputGroupInput.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/InputGroupText.tsx",
+          "target": "components/input-group/InputGroupText.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/InputGroupTextarea.tsx",
+          "target": "components/input-group/InputGroupTextarea.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/InputGroupUI.tsx",
+          "target": "components/input-group/InputGroupUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/index.ts",
+          "target": "components/input-group/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/input-group-variants.ts",
+          "target": "components/input-group/input-group-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/types.ts",
+          "target": "components/input-group/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:block",
+      "title": "Input Otp",
+      "dependencies": ["@skyroc/utils@^4.0.0", "input-otp@^1.4.2", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/input-otp/InputOTPGroup.tsx",
           "target": "components/input-otp/InputOTPGroup.tsx",
@@ -1490,19 +1862,15 @@
           "target": "components/input-otp/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "input-otp",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Input Otp",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "keyboard-key",
+      "type": "registry:block",
+      "title": "Keyboard Key",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/keyboard-key/KeyboardKey.tsx",
-          "target": "components/keyboard-key/KeyboardKey.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/keyboard-key/KeyboardKeyUI.tsx",
           "target": "components/keyboard-key/KeyboardKeyUI.tsx",
@@ -1528,19 +1896,15 @@
           "target": "components/keyboard-key/use-keyboard-key.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "keyboard-key",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Keyboard Key",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "label",
+      "type": "registry:block",
+      "title": "Label",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/label/Label.tsx",
-          "target": "components/label/Label.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/label/LabelUI.tsx",
           "target": "components/label/LabelUI.tsx",
@@ -1561,20 +1925,20 @@
           "target": "components/label/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "label",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Label",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-label"]
+      ]
     },
     {
+      "name": "layout",
+      "type": "registry:block",
+      "title": "Layout",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/button.json",
+        "https://ui-play.skyroc.me/r/dialog.json",
+        "https://ui-play.skyroc.me/r/drawer.json"
+      ],
       "files": [
-        {
-          "path": "src/components/layout/Layout.tsx",
-          "target": "components/layout/Layout.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/layout/LayoutFooter.tsx",
           "target": "components/layout/LayoutFooter.tsx",
@@ -1644,18 +2008,29 @@
           "path": "src/components/layout/types.ts",
           "target": "components/layout/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/constants/theme.ts",
+          "target": "constants/theme.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/hooks/use-media-query.ts",
+          "target": "hooks/use-media-query.ts",
+          "type": "registry:ui"
         }
-      ],
-      "name": "layout",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Layout",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "list",
+      "type": "registry:block",
+      "title": "List",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/divider.json"],
       "files": [
         {
-          "path": "src/components/list/List.tsx",
-          "target": "components/list/List.tsx",
+          "path": "src/components/list/ListActions.tsx",
+          "target": "components/list/ListActions.tsx",
           "type": "registry:ui"
         },
         {
@@ -1669,6 +2044,16 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/components/list/ListFooter.tsx",
+          "target": "components/list/ListFooter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/list/ListHeader.tsx",
+          "target": "components/list/ListHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src/components/list/ListItem.tsx",
           "target": "components/list/ListItem.tsx",
           "type": "registry:ui"
@@ -1676,6 +2061,11 @@
         {
           "path": "src/components/list/ListItemUI.tsx",
           "target": "components/list/ListItemUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/list/ListMedia.tsx",
+          "target": "components/list/ListMedia.tsx",
           "type": "registry:ui"
         },
         {
@@ -1708,13 +2098,61 @@
           "target": "components/list/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "list",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "List",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "marker",
+      "type": "registry:block",
+      "title": "Marker",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
+        {
+          "path": "src/components/marker/MarkerContent.tsx",
+          "target": "components/marker/MarkerContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/MarkerIcon.tsx",
+          "target": "components/marker/MarkerIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/MarkerRoot.tsx",
+          "target": "components/marker/MarkerRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/MarkerUI.tsx",
+          "target": "components/marker/MarkerUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/index.ts",
+          "target": "components/marker/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/marker-variants.ts",
+          "target": "components/marker/marker-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/types.ts",
+          "target": "components/marker/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:block",
+      "title": "Menu",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/keyboard-key.json"
+      ],
       "files": [
         {
           "path": "src/components/menu/MenuArrow.tsx",
@@ -1806,20 +2244,15 @@
           "target": "components/menu/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "menu",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Menu",
-      "type": "registry:block"
+      ]
     },
     {
-      "dependencies": ["@radix-ui/react-menubar"],
+      "name": "menubar",
+      "type": "registry:block",
+      "title": "Menubar",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
-        {
-          "path": "src/components/menubar/Menubar.tsx",
-          "target": "components/menubar/Menubar.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/menubar/MenubarCheckboxGroup.tsx",
           "target": "components/menubar/MenubarCheckboxGroup.tsx",
@@ -1945,19 +2378,84 @@
           "target": "components/menubar/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "menubar",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Menubar",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "message-scroller",
+      "type": "registry:block",
+      "title": "Message Scroller",
+      "dependencies": [
+        "@shadcn/react@^0.3.1",
+        "@skyroc/utils@^4.0.0",
+        "lucide-react@^0.545.0",
+        "radix-ui@^1.10.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": [
+        "https://ui-play.skyroc.me/r/style.json",
+        "https://ui-play.skyroc.me/r/button.json",
+        "https://ui-play.skyroc.me/r/scroll-area.json"
+      ],
       "files": [
         {
-          "path": "src/components/navigation-menu/NavigationMenu.tsx",
-          "target": "components/navigation-menu/NavigationMenu.tsx",
+          "path": "src/components/message-scroller/MessageScrollerButton.tsx",
+          "target": "components/message-scroller/MessageScrollerButton.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/message-scroller/MessageScrollerContent.tsx",
+          "target": "components/message-scroller/MessageScrollerContent.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/MessageScrollerItem.tsx",
+          "target": "components/message-scroller/MessageScrollerItem.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/MessageScrollerProvider.tsx",
+          "target": "components/message-scroller/MessageScrollerProvider.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/MessageScrollerRoot.tsx",
+          "target": "components/message-scroller/MessageScrollerRoot.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/MessageScrollerUI.tsx",
+          "target": "components/message-scroller/MessageScrollerUI.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/MessageScrollerViewport.tsx",
+          "target": "components/message-scroller/MessageScrollerViewport.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/index.ts",
+          "target": "components/message-scroller/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/message-scroller-variants.ts",
+          "target": "components/message-scroller/message-scroller-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/types.ts",
+          "target": "components/message-scroller/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "Navigation Menu",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/navigation-menu/NavigationMenuChildLink.tsx",
           "target": "components/navigation-menu/NavigationMenuChildLink.tsx",
@@ -2033,19 +2531,15 @@
           "target": "components/navigation-menu/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "navigation-menu",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Navigation Menu",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "number-input",
+      "type": "registry:block",
+      "title": "Number Input",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/number-input/NumberInput.tsx",
-          "target": "components/number-input/NumberInput.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/number-input/NumberInputControl.tsx",
           "target": "components/number-input/NumberInputControl.tsx",
@@ -2071,19 +2565,15 @@
           "target": "components/number-input/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "number-input",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Number Input",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "pagination",
+      "type": "registry:block",
+      "title": "Pagination",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/pagination/Pagination.tsx",
-          "target": "components/pagination/Pagination.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/pagination/PaginationContent.tsx",
           "target": "components/pagination/PaginationContent.tsx",
@@ -2149,19 +2639,15 @@
           "target": "components/pagination/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "pagination",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Pagination",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "password",
+      "type": "registry:block",
+      "title": "Password",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/input.json"],
       "files": [
-        {
-          "path": "src/components/password/Password.tsx",
-          "target": "components/password/Password.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/password/PasswordUI.tsx",
           "target": "components/password/PasswordUI.tsx",
@@ -2177,19 +2663,15 @@
           "target": "components/password/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "password",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Password",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "popover",
+      "type": "registry:block",
+      "title": "Popover",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/popover/Popover.tsx",
-          "target": "components/popover/Popover.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/popover/PopoverAnchor.tsx",
           "target": "components/popover/PopoverAnchor.tsx",
@@ -2206,6 +2688,21 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/components/popover/PopoverDescription.tsx",
+          "target": "components/popover/PopoverDescription.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/popover/PopoverHeader.tsx",
+          "target": "components/popover/PopoverHeader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/popover/PopoverTitle.tsx",
+          "target": "components/popover/PopoverTitle.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src/components/popover/PopoverUI.tsx",
           "target": "components/popover/PopoverUI.tsx",
           "type": "registry:ui"
@@ -2216,8 +2713,8 @@
           "type": "registry:ui"
         },
         {
-          "path": "src/components/popover/popover-varianst.ts",
-          "target": "components/popover/popover-varianst.ts",
+          "path": "src/components/popover/popover-variants.ts",
+          "target": "components/popover/popover-variants.ts",
           "type": "registry:ui"
         },
         {
@@ -2225,19 +2722,15 @@
           "target": "components/popover/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "popover",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Popover",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "progress",
+      "type": "registry:block",
+      "title": "Progress",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/progress/Progress.tsx",
-          "target": "components/progress/Progress.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/progress/ProgressUI.tsx",
           "target": "components/progress/ProgressUI.tsx",
@@ -2258,19 +2751,15 @@
           "target": "components/progress/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "progress",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Progress",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "radio",
+      "type": "registry:block",
+      "title": "Radio",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
-        {
-          "path": "src/components/radio/Radio.tsx",
-          "target": "components/radio/Radio.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/radio/RadioCard.tsx",
           "target": "components/radio/RadioCard.tsx",
@@ -2321,13 +2810,20 @@
           "target": "components/radio/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "radio",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Radio",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "resizable",
+      "type": "registry:block",
+      "title": "Resizable",
+      "dependencies": [
+        "@skyroc/utils@^4.0.0",
+        "lucide-react@^0.545.0",
+        "radix-ui@^1.10.0",
+        "react-resizable-panels@^4.10.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
           "path": "src/components/resizable/ResizableHandle.tsx",
@@ -2354,17 +2850,18 @@
           "target": "components/resizable/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "resizable",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Resizable",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "scroll-area",
+      "type": "registry:block",
+      "title": "Scroll Area",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
-          "path": "src/components/scroll-area/ScrollArea.tsx",
-          "target": "components/scroll-area/ScrollArea.tsx",
+          "path": "src/components/scroll-area/ScrollAreaCorner.tsx",
+          "target": "components/scroll-area/ScrollAreaCorner.tsx",
           "type": "registry:ui"
         },
         {
@@ -2407,20 +2904,15 @@
           "target": "components/scroll-area/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "scroll-area",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Scroll Area",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-scroll-area"]
+      ]
     },
     {
+      "name": "segment",
+      "type": "registry:block",
+      "title": "Segment",
+      "dependencies": ["radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/tabs.json"],
       "files": [
-        {
-          "path": "src/components/segment/Segment.tsx",
-          "target": "components/segment/Segment.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/segment/SegmentUI.tsx",
           "target": "components/segment/SegmentUI.tsx",
@@ -2436,19 +2928,15 @@
           "target": "components/segment/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "segment",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Segment",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "select",
+      "type": "registry:block",
+      "title": "Select",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/select/Select.tsx",
-          "target": "components/select/Select.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/select/SelectContent.tsx",
           "target": "components/select/SelectContent.tsx",
@@ -2504,13 +2992,14 @@
           "target": "components/select/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "select",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Select",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:block",
+      "title": "Skeleton",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
           "path": "src/components/skeleton/Skeleton.tsx",
@@ -2537,19 +3026,15 @@
           "target": "components/skeleton/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "skeleton",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Skeleton",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "slider",
+      "type": "registry:block",
+      "title": "Slider",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/slider/Slider.tsx",
-          "target": "components/slider/Slider.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/slider/SliderRange.tsx",
           "target": "components/slider/SliderRange.tsx",
@@ -2590,19 +3075,15 @@
           "target": "components/slider/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "slider",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Slider",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "sonner",
+      "type": "registry:block",
+      "title": "Sonner",
+      "dependencies": ["@skyroc/utils@^4.0.0", "next-themes@^0.4.6", "sonner@^2.0.7"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/sonner/InterSonner.tsx",
-          "target": "components/sonner/InterSonner.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/sonner/SonnerUI.tsx",
           "target": "components/sonner/SonnerUI.tsx",
@@ -2628,20 +3109,44 @@
           "target": "components/sonner/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "sonner",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Sonner",
-      "type": "registry:block",
-      "dependencies": ["sonner", "next-themes"]
+      ]
     },
     {
+      "name": "spinner",
+      "type": "registry:block",
+      "title": "Spinner",
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
-          "path": "src/components/switch/Switch.tsx",
-          "target": "components/switch/Switch.tsx",
+          "path": "src/components/spinner/SpinnerUI.tsx",
+          "target": "components/spinner/SpinnerUI.tsx",
           "type": "registry:ui"
         },
+        {
+          "path": "src/components/spinner/index.ts",
+          "target": "components/spinner/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/spinner/spinner-variants.ts",
+          "target": "components/spinner/spinner-variants.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/spinner/types.ts",
+          "target": "components/spinner/types.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:block",
+      "title": "Switch",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+      "files": [
         {
           "path": "src/components/switch/SwitchRoot.tsx",
           "target": "components/switch/SwitchRoot.tsx",
@@ -2663,8 +3168,8 @@
           "type": "registry:ui"
         },
         {
-          "path": "src/components/switch/switch-varianst.ts",
-          "target": "components/switch/switch-varianst.ts",
+          "path": "src/components/switch/switch-variants.ts",
+          "target": "components/switch/switch-variants.ts",
           "type": "registry:ui"
         },
         {
@@ -2672,19 +3177,15 @@
           "target": "components/switch/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "switch",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Switch",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "tabs",
+      "type": "registry:block",
+      "title": "Tabs",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/tabs/Tabs.tsx",
-          "target": "components/tabs/Tabs.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/tabs/TabsContent.tsx",
           "target": "components/tabs/TabsContent.tsx",
@@ -2725,20 +3226,15 @@
           "target": "components/tabs/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "tabs",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Tabs",
-      "type": "registry:block",
-      "dependencies": ["@radix-ui/react-tabs", "@radix-ui/react-compose-refs"]
+      ]
     },
     {
+      "name": "tag",
+      "type": "registry:block",
+      "title": "Tag",
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/tag/Tag.tsx",
-          "target": "components/tag/Tag.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/tag/TagUI.tsx",
           "target": "components/tag/TagUI.tsx",
@@ -2759,19 +3255,15 @@
           "target": "components/tag/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "tag",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Tag",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "textarea",
+      "type": "registry:block",
+      "title": "Textarea",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/textarea/Textarea.tsx",
-          "target": "components/textarea/Textarea.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/textarea/TextareaContent.tsx",
           "target": "components/textarea/TextareaContent.tsx",
@@ -2807,19 +3299,15 @@
           "target": "components/textarea/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "textarea",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Textarea",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "toggle",
+      "type": "registry:block",
+      "title": "Toggle",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/toggle/Toggle.tsx",
-          "target": "components/toggle/Toggle.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/toggle/ToggleUI.tsx",
           "target": "components/toggle/ToggleUI.tsx",
@@ -2840,13 +3328,14 @@
           "target": "components/toggle/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "toggle",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Toggle",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "toggle-group",
+      "type": "registry:block",
+      "title": "Toggle Group",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/toggle.json"],
       "files": [
         {
           "path": "src/components/toggle-group/ToggleGroup.tsx",
@@ -2873,19 +3362,15 @@
           "target": "components/toggle-group/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "toggle-group",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Toggle Group",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "tooltip",
+      "type": "registry:block",
+      "title": "Tooltip",
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
-        {
-          "path": "src/components/tooltip/Tooltip.tsx",
-          "target": "components/tooltip/Tooltip.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/tooltip/TooltipArrow.tsx",
           "target": "components/tooltip/TooltipArrow.tsx",
@@ -2916,19 +3401,21 @@
           "target": "components/tooltip/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "tooltip",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Tooltip",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "tree",
+      "type": "registry:block",
+      "title": "Tree",
+      "dependencies": [
+        "@formkit/auto-animate@^0.9.0",
+        "@skyroc/utils@^4.0.0",
+        "@tanstack/react-virtual@^3.13.24",
+        "radix-ui@^1.10.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/icon.json"],
       "files": [
-        {
-          "path": "src/components/tree/Tree.tsx",
-          "target": "components/tree/Tree.tsx",
-          "type": "registry:ui"
-        },
         {
           "path": "src/components/tree/TreeItem.tsx",
           "target": "components/tree/TreeItem.tsx",
@@ -2979,13 +3466,19 @@
           "target": "components/tree/types.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "tree",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Tree",
-      "type": "registry:block"
+      ]
     },
     {
+      "name": "virtualizer",
+      "type": "registry:block",
+      "title": "Virtualizer",
+      "dependencies": [
+        "@skyroc/utils@^4.0.0",
+        "@tanstack/react-virtual@^3.13.24",
+        "radix-ui@^1.10.0",
+        "tailwind-variants@^3.2.2"
+      ],
+      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
           "path": "src/components/virtualizer/VirtualGrid.tsx",
@@ -3017,40 +3510,7 @@
           "target": "components/virtualizer/virtualizer-variants.ts",
           "type": "registry:ui"
         }
-      ],
-      "name": "virtualizer",
-      "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
-      "title": "Virtualizer",
-      "type": "registry:block"
-    },
-    {
-      "files": [
-        {
-          "path": "src/types/shared.ts",
-          "target": "types/shared.ts",
-          "type": "registry:file"
-        }
-      ],
-      "name": "types",
-      "title": "Types",
-      "type": "registry:file"
-    },
-    {
-      "dependencies": ["clsx", "tailwind-merge"],
-      "files": [
-        {
-          "path": "src/lib/utils.ts",
-          "type": "registry:lib"
-        },
-        {
-          "path": "src/lib/typed.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "name": "utils",
-      "title": "Utils",
-      "type": "registry:lib"
+      ]
     }
-  ],
-  "name": "skyroc-ui"
+  ]
 }

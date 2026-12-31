@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "title": "Empty",
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+  "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+  "files": [
+    {
+      "path": "src/components/empty/EmptyContent.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyContentProps } from './types';\n\nconst EmptyContent = (props: EmptyContentProps) => {\n  const { className, ref, size, ...rest } = props;\n\n  const { content } = emptyVariants({ size });\n\n  const mergedCls = cn(content(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-content\"\n      ref={ref}\n    />\n  );\n};\n\nEmptyContent.displayName = 'EmptyContent';\n\nexport default EmptyContent;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyContent.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyDescription.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyDescriptionProps } from './types';\n\nconst EmptyDescription = (props: EmptyDescriptionProps) => {\n  const { className, ref, size, ...rest } = props;\n\n  const { description } = emptyVariants({ size });\n\n  const mergedCls = cn(description(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-description\"\n      ref={ref}\n    />\n  );\n};\n\nEmptyDescription.displayName = 'EmptyDescription';\n\nexport default EmptyDescription;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyDescription.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyHeader.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyHeaderProps } from './types';\n\nconst EmptyHeader = (props: EmptyHeaderProps) => {\n  const { className, ref, size, ...rest } = props;\n\n  const { header } = emptyVariants({ size });\n\n  const mergedCls = cn(header(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-header\"\n      ref={ref}\n    />\n  );\n};\n\nEmptyHeader.displayName = 'EmptyHeader';\n\nexport default EmptyHeader;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyHeader.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyMedia.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyMediaProps } from './types';\n\nconst EmptyMedia = (props: EmptyMediaProps) => {\n  const { className, ref, size, variant = 'default', ...rest } = props;\n\n  const { media } = emptyVariants({ mediaVariant: variant, size });\n\n  const mergedCls = cn(media(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-media\"\n      data-variant={variant}\n      ref={ref}\n    />\n  );\n};\n\nEmptyMedia.displayName = 'EmptyMedia';\n\nexport default EmptyMedia;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyMedia.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyRoot.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyRootProps } from './types';\n\nconst EmptyRoot = (props: EmptyRootProps) => {\n  const { className, ref, size, ...rest } = props;\n\n  const { root } = emptyVariants({ size });\n\n  const mergedCls = cn(root(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-root\"\n      ref={ref}\n    />\n  );\n};\n\nEmptyRoot.displayName = 'EmptyRoot';\n\nexport default EmptyRoot;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyRoot.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyTitle.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { emptyVariants } from './empty-variants';\nimport type { EmptyTitleProps } from './types';\n\nconst EmptyTitle = (props: EmptyTitleProps) => {\n  const { className, ref, size, ...rest } = props;\n\n  const { title } = emptyVariants({ size });\n\n  const mergedCls = cn(title(), className);\n\n  return (\n    <div\n      {...rest}\n      className={mergedCls}\n      data-slot=\"empty-title\"\n      ref={ref}\n    />\n  );\n};\n\nEmptyTitle.displayName = 'EmptyTitle';\n\nexport default EmptyTitle;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyTitle.tsx"
+    },
+    {
+      "path": "src/components/empty/EmptyUI.tsx",
+      "content": "import EmptyContent from './EmptyContent';\nimport EmptyDescription from './EmptyDescription';\nimport EmptyHeader from './EmptyHeader';\nimport EmptyMedia from './EmptyMedia';\nimport EmptyRoot from './EmptyRoot';\nimport EmptyTitle from './EmptyTitle';\nimport type { EmptyProps } from './types';\n\nconst EmptyUI = (props: EmptyProps) => {\n  const {\n    children,\n    className,\n    classNames,\n    contentProps,\n    description,\n    descriptionProps,\n    headerProps,\n    media,\n    mediaProps,\n    mediaVariant,\n    ref,\n    size,\n    title,\n    titleProps,\n    ...rest\n  } = props;\n\n  const showHeader = Boolean(media || title || description);\n\n  return (\n    <EmptyRoot\n      {...rest}\n      className={className || classNames?.root}\n      ref={ref}\n      size={size}\n    >\n      {showHeader ? (\n        <EmptyHeader\n          className={classNames?.header}\n          size={size}\n          {...headerProps}\n        >\n          {media ? (\n            <EmptyMedia\n              className={classNames?.media}\n              size={size}\n              variant={mediaVariant}\n              {...mediaProps}\n            >\n              {media}\n            </EmptyMedia>\n          ) : null}\n\n          {title ? (\n            <EmptyTitle\n              className={classNames?.title}\n              size={size}\n              {...titleProps}\n            >\n              {title}\n            </EmptyTitle>\n          ) : null}\n\n          {description ? (\n            <EmptyDescription\n              className={classNames?.description}\n              size={size}\n              {...descriptionProps}\n            >\n              {description}\n            </EmptyDescription>\n          ) : null}\n        </EmptyHeader>\n      ) : null}\n\n      {children ? (\n        <EmptyContent\n          className={classNames?.content}\n          size={size}\n          {...contentProps}\n        >\n          {children}\n        </EmptyContent>\n      ) : null}\n    </EmptyRoot>\n  );\n};\n\nEmptyUI.displayName = 'EmptyUI';\n\nexport default EmptyUI;\n",
+      "type": "registry:ui",
+      "target": "components/empty/EmptyUI.tsx"
+    },
+    {
+      "path": "src/components/empty/empty-variants.ts",
+      "content": "import { tv } from 'tailwind-variants';\nimport type { VariantProps } from 'tailwind-variants';\n\nexport const emptyVariants = tv({\n  defaultVariants: {\n    mediaVariant: 'default',\n    size: 'md'\n  },\n  slots: {\n    content: 'flex w-full max-w-sm min-w-0 flex-col items-center text-balance',\n    description: 'text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary',\n    header: 'flex max-w-sm flex-col items-center text-center',\n    media: 'flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0',\n    root: 'flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg border-dashed text-center text-balance',\n    title: 'font-medium tracking-tight'\n  },\n  variants: {\n    mediaVariant: {\n      default: { media: 'bg-transparent' },\n      icon: { media: 'rounded-lg bg-muted text-foreground' }\n    },\n    size: {\n      '2xl': {\n        content: 'gap-5 text-xl',\n        description: 'text-xl/relaxed',\n        header: 'gap-3',\n        media: 'mb-3',\n        root: 'gap-8 p-14',\n        title: 'text-2xl'\n      },\n      lg: {\n        content: 'gap-4 text-base',\n        description: 'text-base/relaxed',\n        header: 'gap-2.5',\n        media: 'mb-2.5',\n        root: 'gap-7 p-12',\n        title: 'text-xl'\n      },\n      md: {\n        content: 'gap-4 text-sm',\n        description: 'text-sm/relaxed',\n        header: 'gap-2',\n        media: 'mb-2',\n        root: 'gap-6 p-6 md:p-12',\n        title: 'text-lg'\n      },\n      sm: {\n        content: 'gap-3 text-xs',\n        description: 'text-xs/relaxed',\n        header: 'gap-1.5',\n        media: 'mb-1.5',\n        root: 'gap-5 p-5 md:p-8',\n        title: 'text-base'\n      },\n      xl: {\n        content: 'gap-5 text-lg',\n        description: 'text-lg/relaxed',\n        header: 'gap-3',\n        media: 'mb-3',\n        root: 'gap-8 p-12',\n        title: 'text-xl'\n      },\n      xs: {\n        content: 'gap-2 text-2xs',\n        description: 'text-2xs/relaxed',\n        header: 'gap-1',\n        media: 'mb-1',\n        root: 'gap-4 p-4',\n        title: 'text-sm'\n      }\n    }\n  },\n  compoundVariants: [\n    { class: { media: 'size-8 [&_svg:not([class*=size-])]:size-4' }, mediaVariant: 'icon', size: 'xs' },\n    { class: { media: 'size-9 [&_svg:not([class*=size-])]:size-5' }, mediaVariant: 'icon', size: 'sm' },\n    { class: { media: 'size-10 [&_svg:not([class*=size-])]:size-6' }, mediaVariant: 'icon', size: 'md' },\n    { class: { media: 'size-12 [&_svg:not([class*=size-])]:size-7' }, mediaVariant: 'icon', size: 'lg' },\n    { class: { media: 'size-14 [&_svg:not([class*=size-])]:size-8' }, mediaVariant: 'icon', size: 'xl' },\n    { class: { media: 'size-16 [&_svg:not([class*=size-])]:size-9' }, mediaVariant: 'icon', size: '2xl' }\n  ]\n});\n\nexport type EmptySlots = keyof typeof emptyVariants.slots;\n\nexport type EmptyMediaVariant = NonNullable<VariantProps<typeof emptyVariants>['mediaVariant']>;\n",
+      "type": "registry:ui",
+      "target": "components/empty/empty-variants.ts"
+    },
+    {
+      "path": "src/components/empty/index.ts",
+      "content": "export { default as EmptyContent } from './EmptyContent';\n\nexport { default as EmptyDescription } from './EmptyDescription';\n\nexport { default as EmptyHeader } from './EmptyHeader';\n\nexport { default as EmptyMedia } from './EmptyMedia';\n\nexport { default as EmptyRoot } from './EmptyRoot';\n\nexport { default as EmptyTitle } from './EmptyTitle';\n\nexport { default as Empty } from './EmptyUI';\n\nexport { default as EmptyUI } from './EmptyUI';\n\nexport * from './types';\n",
+      "type": "registry:ui",
+      "target": "components/empty/index.ts"
+    },
+    {
+      "path": "src/components/empty/types.ts",
+      "content": "import type { ReactNode } from 'react';\nimport type { ClassValue, HTMLComponentProps } from '../../types/shared';\nimport type { EmptyMediaVariant, EmptySlots } from './empty-variants';\n\n/** Class names for different slots in the empty component. */\nexport type EmptyClassNames = Partial<Record<EmptySlots, ClassValue>>;\n\n/** Props for the empty root component. The outer container that centers the empty state. */\nexport type EmptyRootProps = HTMLComponentProps<'div'>;\n\n/** Props for the empty header component. Groups the media, title and description. */\nexport type EmptyHeaderProps = HTMLComponentProps<'div'>;\n\n/** Props for the empty media component. Holds an icon, avatar or illustration above the title. */\nexport interface EmptyMediaProps extends HTMLComponentProps<'div'> {\n  /**\n   * Visual treatment of the media area. `icon` wraps the content in a tinted square sized for an icon; `default`\n   * renders it as is.\n   *\n   * @default 'default'\n   */\n  variant?: EmptyMediaVariant;\n}\n\n/** Props for the empty title component. The main message of the empty state. */\nexport type EmptyTitleProps = HTMLComponentProps<'div'>;\n\n/** Props for the empty description component. Supporting text below the title; links inside it are underlined. */\nexport type EmptyDescriptionProps = HTMLComponentProps<'div'>;\n\n/** Props for the empty content component. Holds actions such as buttons or a search input below the header. */\nexport type EmptyContentProps = HTMLComponentProps<'div'>;\n\n/**\n * Props for the main Empty component. Shows a placeholder when there is no data, with optional media, title,\n * description and actions.\n *\n * @example\n *   ```tsx\n *   <Empty\n *     media={<FolderIcon />}\n *     mediaVariant=\"icon\"\n *     title=\"No projects yet\"\n *     description=\"Create your first project to get started.\"\n *   >\n *     <Button>Create project</Button>\n *   </Empty>;\n *   ```;\n */\nexport interface EmptyProps extends Omit<EmptyRootProps, 'title'> {\n  /** Class names for customizing different parts of the empty state. */\n  classNames?: EmptyClassNames;\n  /** Props for the empty content component that wraps `children`. */\n  contentProps?: EmptyContentProps;\n  /** Supporting text displayed below the title. */\n  description?: ReactNode;\n  /** Props for the empty description component. */\n  descriptionProps?: EmptyDescriptionProps;\n  /** Props for the empty header component. */\n  headerProps?: EmptyHeaderProps;\n  /** Icon, avatar or illustration displayed above the title. */\n  media?: ReactNode;\n  /** Props for the empty media component. */\n  mediaProps?: EmptyMediaProps;\n  /**\n   * Visual treatment of the media area. See `EmptyMediaProps['variant']`.\n   *\n   * @default 'default'\n   */\n  mediaVariant?: EmptyMediaVariant;\n  /** Main message of the empty state. */\n  title?: ReactNode;\n  /** Props for the empty title component. */\n  titleProps?: EmptyTitleProps;\n}\n\nexport type { EmptyMediaVariant };\n",
+      "type": "registry:ui",
+      "target": "components/empty/types.ts"
+    }
+  ],
+  "type": "registry:block"
+}

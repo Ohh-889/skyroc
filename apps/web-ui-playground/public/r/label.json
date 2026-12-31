@@ -1,40 +1,34 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "label",
-  "type": "registry:block",
   "title": "Label",
-  "dependencies": ["@radix-ui/react-label"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
-      "path": "src/components/label/Label.tsx",
-      "content": "'use client';\n\nimport type { ComponentRef } from 'react';\nimport { forwardRef } from 'react';\nimport type { Root } from '@radix-ui/react-label';\nimport { useComponentConfig } from '../config-provider/context';\nimport LabelUI from './LabelUI';\nimport type { LabelProps } from './types';\n\nconst Label = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) => {\n  const config = useComponentConfig('label');\n\n  const mergedProps = {\n    ...config,\n    ...props\n  };\n\n  return (\n    <LabelUI\n      {...mergedProps}\n      ref={ref}\n    />\n  );\n});\n\nLabel.displayName = 'Label';\n\nexport default Label;\n",
-      "type": "registry:ui",
-      "target": "components/label/Label.tsx"
-    },
-    {
       "path": "src/components/label/LabelUI.tsx",
-      "content": "import type { ComponentRef } from 'react';\nimport { forwardRef } from 'react';\nimport { Root } from '@radix-ui/react-label';\nimport { cn } from '@/lib/utils';\nimport { labelVariants } from './label-variants';\nimport type { LabelProps } from './types';\n\nconst LabelUI = forwardRef<ComponentRef<typeof Root>, LabelProps>((props, ref) => {\n  const { className, size, ...rest } = props;\n\n  const mergedCls = cn(labelVariants({ size }), className);\n\n  return (\n    <Root\n      className={mergedCls}\n      ref={ref}\n      {...rest}\n    />\n  );\n});\n\nLabelUI.displayName = 'LabelUI';\n\nexport default LabelUI;\n",
+      "content": "'use client';\n\nimport { cn } from '@skyroc/utils';\nimport { Root } from 'radix-ui/label';\nimport type { ComponentRef, RefAttributes } from 'react';\nimport { labelVariants } from './label-variants';\nimport type { LabelProps } from './types';\n\nconst LabelUI = (props: LabelProps & RefAttributes<ComponentRef<typeof Root>>) => {\n  const { className, ref, size, ...rest } = props;\n\n  const mergedCls = cn(labelVariants({ size }), className);\n\n  return (\n    <Root\n      className={mergedCls}\n      ref={ref}\n      {...rest}\n    />\n  );\n};\n\nLabelUI.displayName = 'LabelUI';\n\nexport default LabelUI;\n",
       "type": "registry:ui",
       "target": "components/label/LabelUI.tsx"
     },
     {
       "path": "src/components/label/index.ts",
-      "content": "export { default as Label } from './Label';\n\nexport type { LabelProps } from './types';\n",
+      "content": "export { default as Label } from './LabelUI';\n\nexport type { LabelProps } from './types';\n",
       "type": "registry:ui",
       "target": "components/label/index.ts"
     },
     {
       "path": "src/components/label/label-variants.ts",
-      "content": "import { tv } from 'tailwind-variants';\n\nexport const labelVariants = tv({\n  base: 'font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',\n  defaultVariants: {\n    size: 'md'\n  },\n  variants: {\n    size: {\n      '2xl': 'text-xl',\n      'lg': 'text-base',\n      'md': 'text-sm',\n      'sm': 'text-xs',\n      'xl': 'text-lg',\n      'xs': 'text-2xs'\n    }\n  }\n});\n",
+      "content": "import { tv } from 'tailwind-variants';\n\nexport const labelVariants = tv({\n  base: 'font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70',\n  defaultVariants: {\n    size: 'md'\n  },\n  variants: {\n    size: {\n      '2xl': 'text-xl',\n      lg: 'text-base',\n      md: 'text-sm',\n      sm: 'text-xs',\n      xl: 'text-lg',\n      xs: 'text-2xs'\n    }\n  }\n});\n",
       "type": "registry:ui",
       "target": "components/label/label-variants.ts"
     },
     {
       "path": "src/components/label/types.ts",
-      "content": "import type { LabelProps as _LabelProps } from '@radix-ui/react-label';\nimport type { StyledComponentProps } from '@/types/shared';\n\n/**\n * Props for the Label component.\n * An accessible form label element that can be associated with form controls.\n * Extends the Radix UI label component with styling capabilities.\n *\n * @example\n * // Basic label\n * <Label htmlFor=\"email\">Email Address</Label>\n *\n * @example\n * // Label with custom styling\n * <Label htmlFor=\"password\" className=\"text-sm font-semibold\">\n *   Password\n * </Label>\n *\n * @example\n * // Label with multiple form controls\n * <Label htmlFor=\"remember\">\n *   <input id=\"remember\" type=\"checkbox\" />\n *   Remember me\n * </Label>\n */\nexport interface LabelProps extends StyledComponentProps<_LabelProps> {}\n",
+      "content": "import type { LabelProps as _LabelProps } from 'radix-ui/label';\nimport type { StyledComponentProps } from '../../types/shared';\n\n/**\n * Props for the Label component. An accessible form label element that can be associated with form controls. Extends\n * the Radix UI label component with styling capabilities.\n *\n * @example\n *   // Basic label\n *   <Label htmlFor=\"email\">Email Address</Label>;\n *\n * @example\n *   // Label with custom styling\n *   <Label\n *     htmlFor=\"password\"\n *     className=\"text-sm font-semibold\"\n *   >\n *     Password\n *   </Label>;\n *\n * @example\n *   // Label with multiple form controls\n *   <Label htmlFor=\"remember\">\n *     <input\n *       id=\"remember\"\n *       type=\"checkbox\"\n *     />\n *     Remember me\n *   </Label>;\n */\nexport interface LabelProps extends StyledComponentProps<_LabelProps> {}\n",
       "type": "registry:ui",
       "target": "components/label/types.ts"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

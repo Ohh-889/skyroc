@@ -1,15 +1,16 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "arrow",
-  "type": "registry:block",
   "title": "Arrow",
+  "dependencies": ["radix-ui@^1.10.0"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
       "path": "src/components/arrow/index.ts",
-      "content": "export { Arrow } from '@radix-ui/react-arrow';\n\nexport type { ArrowProps } from '@radix-ui/react-arrow';\n",
+      "content": "import { Arrow as ArrowPrimitive } from 'radix-ui/internal';\n\nexport const Arrow = ArrowPrimitive.Arrow;\n\nexport type ArrowProps = ArrowPrimitive.ArrowProps;\n",
       "type": "registry:ui",
       "target": "components/arrow/index.ts"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

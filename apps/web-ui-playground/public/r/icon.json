@@ -1,28 +1,28 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon",
-  "type": "registry:block",
   "title": "Icon",
-  "dependencies": ["@iconify/react"],
+  "dependencies": ["@iconify/react@^6.0.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
-      "path": "src/components/icon/Icon.tsx",
-      "content": "'use client';\n\nimport { Icon as IconifyIcon } from '@iconify/react';\nimport { useComponentConfig } from '../config-provider/context';\nimport type { IconProps } from './types';\n\nconst Icon = (props: IconProps) => {\n  const contextConfig = useComponentConfig('icon');\n\n  const { height = contextConfig?.height ?? '1.25em', width = contextConfig?.width ?? '1.25em', ...rest } = props;\n\n  const mergedProps = {\n    ...contextConfig,\n    height,\n    width,\n    ...rest\n  };\n\n  return <IconifyIcon {...mergedProps} />;\n};\n\nIcon.displayName = 'Icon';\n\nexport default Icon;\n",
+      "path": "src/components/icon/IconUI.tsx",
+      "content": "'use client';\n\nimport { Icon as IconifyIcon } from '@iconify/react';\nimport type { IconProps } from './types';\n\nconst IconUI = (props: IconProps) => {\n  const { height = '1.25em', width = '1.25em', ...rest } = props;\n\n  return (\n    <IconifyIcon\n      height={height}\n      width={width}\n      {...rest}\n    />\n  );\n};\n\nIconUI.displayName = 'IconUI';\n\nexport default IconUI;\n",
       "type": "registry:ui",
-      "target": "components/icon/Icon.tsx"
+      "target": "components/icon/IconUI.tsx"
     },
     {
       "path": "src/components/icon/index.ts",
-      "content": "export { default as Icon } from './Icon';\n\nexport * from './types';\n",
+      "content": "export { default as Icon } from './IconUI';\n\nexport * from './types';\n",
       "type": "registry:ui",
       "target": "components/icon/index.ts"
     },
     {
       "path": "src/components/icon/types.ts",
-      "content": "/**\n * Props for the Icon component.\n *\n * Used to render SVG icons from the Iconify icon library.\n * Iconify provides access to over 150,000 open source icons from various icon sets.\n *\n * @example\n * ```tsx\n * // Basic usage with icon name\n * <Icon icon=\"mdi:home\" />\n *\n * // With size and color customization\n * <Icon icon=\"mdi:heart\" width=\"24\" height=\"24\" color=\"red\" />\n *\n * // With animation\n * <Icon icon=\"mdi:loading\" className=\"animate-spin\" />\n *\n * // Supported icon prefixes:\n * // - mdi: Material Design Icons\n * // - ri: Remix Icon\n * // - heroicons: Heroicons\n * // - feather: Feather Icons\n * // - fas: Font Awesome Solid\n * // And many more from the Iconify library\n * ```\n *\n * @see https://icon-sets.iconify.design/\n */\nexport type { IconProps } from '@iconify/react';\n",
+      "content": "/**\n * Props for the Icon component.\n *\n * Used to render SVG icons from the Iconify icon library. Iconify provides access to over 150,000 open source icons\n * from various icon sets.\n *\n * @example\n *   ```tsx\n *   // Basic usage with icon name\n *   <Icon icon=\"mdi:home\" />\n *\n *   // With size and color customization\n *   <Icon icon=\"mdi:heart\" width=\"24\" height=\"24\" color=\"red\" />\n *\n *   // With animation\n *   <Icon icon=\"mdi:loading\" className=\"animate-spin\" />\n *\n *   // Supported icon prefixes:\n *   // - mdi: Material Design Icons\n *   // - ri: Remix Icon\n *   // - heroicons: Heroicons\n *   // - feather: Feather Icons\n *   // - fas: Font Awesome Solid\n *   // And many more from the Iconify library\n *   ```;\n *\n * @see https://icon-sets.iconify.design/\n */\nexport type { IconProps } from '@iconify/react';\n",
       "type": "registry:ui",
       "target": "components/icon/types.ts"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

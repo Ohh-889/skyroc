@@ -1,34 +1,28 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aspect-ratio",
-  "type": "registry:block",
   "title": "Aspect Ratio",
-  "dependencies": ["@radix-ui/react-aspect-ratio"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
-      "path": "src/components/aspect-ratio/AspectRatio.tsx",
-      "content": "'use client';\n\nimport type { ComponentRef } from 'react';\nimport { forwardRef } from 'react';\nimport type { Root } from '@radix-ui/react-aspect-ratio';\nimport { useComponentConfig } from '../config-provider/context';\nimport AspectRatioUI from './AspectRatioUI';\nimport type { AspectRatioProps } from './types';\n\nconst AspectRatio = forwardRef<ComponentRef<typeof Root>, AspectRatioProps>((props, ref) => {\n  const config = useComponentConfig('aspectRatio');\n\n  const mergedProps = {\n    ...config,\n    ...props\n  };\n\n  return (\n    <AspectRatioUI\n      {...mergedProps}\n      ref={ref}\n    />\n  );\n});\n\nAspectRatio.displayName = 'AspectRatio';\n\nexport default AspectRatio;\n",
-      "type": "registry:ui",
-      "target": "components/aspect-ratio/AspectRatio.tsx"
-    },
-    {
       "path": "src/components/aspect-ratio/AspectRatioUI.tsx",
-      "content": "import type { ComponentRef } from 'react';\nimport { forwardRef } from 'react';\nimport { Root } from '@radix-ui/react-aspect-ratio';\nimport { cn } from '@/lib/utils';\nimport type { AspectRatioProps } from './types';\n\nconst AspectRatioUI = forwardRef<ComponentRef<typeof Root>, AspectRatioProps>((props, ref) => {\n  const { className, ...rest } = props;\n\n  const mergedCls = cn(className);\n\n  return (\n    <Root\n      className={mergedCls}\n      data-slot=\"aspect-ratio\"\n      ref={ref}\n      {...rest}\n    />\n  );\n});\n\nAspectRatioUI.displayName = 'AspectRatioUI';\n\nexport default AspectRatioUI;\n",
+      "content": "'use client';\n\nimport { cn } from '@skyroc/utils';\nimport { Root } from 'radix-ui/aspect-ratio';\nimport type { RefAttributes } from 'react';\nimport type { AspectRatioProps } from './types';\n\nconst AspectRatioUI = (props: AspectRatioProps & RefAttributes<HTMLDivElement>) => {\n  const { className, ref, ...rest } = props;\n\n  const mergedCls = cn(className);\n\n  return (\n    <Root\n      className={mergedCls}\n      data-slot=\"aspect-ratio\"\n      {...rest}\n      ref={ref}\n    />\n  );\n};\n\nAspectRatioUI.displayName = 'AspectRatioUI';\n\nexport default AspectRatioUI;\n",
       "type": "registry:ui",
       "target": "components/aspect-ratio/AspectRatioUI.tsx"
     },
     {
       "path": "src/components/aspect-ratio/index.ts",
-      "content": "export { default as AspectRatio } from './AspectRatio';\n\nexport type { AspectRatioProps } from './types';\n",
+      "content": "export { default as AspectRatio } from './AspectRatioUI';\n\nexport * from './types';\n",
       "type": "registry:ui",
       "target": "components/aspect-ratio/index.ts"
     },
     {
       "path": "src/components/aspect-ratio/types.ts",
-      "content": "import type { AspectRatioProps as _AspectRatioProps } from '@radix-ui/react-aspect-ratio';\nimport type { StyledComponentProps } from '@/types/shared';\n\n/**\n * Props for the AspectRatio component.\n * Maintains a consistent aspect ratio for its content, useful for images, videos, and iframes.\n * Extends Radix UI's AspectRatio with styled component capabilities.\n *\n * @example\n * ```jsx\n * <AspectRatio ratio={16/9}>\n *   <img src=\"image.jpg\" alt=\"example\" className=\"w-full h-full object-cover\" />\n * </AspectRatio>\n * ```\n */\nexport interface AspectRatioProps extends StyledComponentProps<_AspectRatioProps> {}\n",
+      "content": "import type { AspectRatioProps as _AspectRatioProps } from 'radix-ui/aspect-ratio';\nimport type { StyledComponentProps } from '../../types/shared';\n\n/**\n * Props for the aspect ratio component. Wraps content in a container that maintains a fixed aspect ratio.\n *\n * @example\n *   ```tsx\n *   <AspectRatio ratio={16 / 9}>\n *     <img\n *       src=\"/image.jpg\"\n *       alt=\"\"\n *     />\n *   </AspectRatio>;\n *   ```;\n */\nexport interface AspectRatioProps extends StyledComponentProps<_AspectRatioProps> {}\n",
       "type": "registry:ui",
       "target": "components/aspect-ratio/types.ts"
     }
-  ]
+  ],
+  "type": "registry:block"
 }

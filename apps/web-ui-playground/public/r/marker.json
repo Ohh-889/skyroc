@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "title": "Marker",
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+  "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+  "files": [
+    {
+      "path": "src/components/marker/MarkerContent.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { markerVariants } from './marker-variants';\nimport type { MarkerContentProps } from './types';\n\nconst MarkerContent = (props: MarkerContentProps) => {\n  const { className, ref, ...rest } = props;\n\n  const { content } = markerVariants();\n\n  const mergedCls = cn(content(), className);\n\n  return (\n    <span\n      {...rest}\n      className={mergedCls}\n      data-slot=\"marker-content\"\n      ref={ref}\n    />\n  );\n};\n\nMarkerContent.displayName = 'MarkerContent';\n\nexport default MarkerContent;\n",
+      "type": "registry:ui",
+      "target": "components/marker/MarkerContent.tsx"
+    },
+    {
+      "path": "src/components/marker/MarkerIcon.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { markerVariants } from './marker-variants';\nimport type { MarkerIconProps } from './types';\n\nconst MarkerIcon = (props: MarkerIconProps) => {\n  const { className, ref, ...rest } = props;\n\n  const { icon } = markerVariants();\n\n  const mergedCls = cn(icon(), className);\n\n  return (\n    <span\n      aria-hidden\n      {...rest}\n      className={mergedCls}\n      data-slot=\"marker-icon\"\n      ref={ref}\n    />\n  );\n};\n\nMarkerIcon.displayName = 'MarkerIcon';\n\nexport default MarkerIcon;\n",
+      "type": "registry:ui",
+      "target": "components/marker/MarkerIcon.tsx"
+    },
+    {
+      "path": "src/components/marker/MarkerRoot.tsx",
+      "content": "'use client';\n\nimport { cn } from '@skyroc/utils';\nimport { Slot } from 'radix-ui/slot';\nimport { markerVariants } from './marker-variants';\nimport type { MarkerRootProps } from './types';\n\nconst MarkerRoot = (props: MarkerRootProps) => {\n  const { asChild, className, ref, size, variant = 'default', ...rest } = props;\n\n  const Comp = asChild ? Slot : 'div';\n\n  const { root } = markerVariants({ size, variant });\n\n  const mergedCls = cn(root(), className);\n\n  return (\n    <Comp\n      {...rest}\n      className={mergedCls}\n      data-slot=\"marker-root\"\n      data-variant={variant}\n      ref={ref}\n    />\n  );\n};\n\nMarkerRoot.displayName = 'MarkerRoot';\n\nexport default MarkerRoot;\n",
+      "type": "registry:ui",
+      "target": "components/marker/MarkerRoot.tsx"
+    },
+    {
+      "path": "src/components/marker/MarkerUI.tsx",
+      "content": "import MarkerContent from './MarkerContent';\nimport MarkerIcon from './MarkerIcon';\nimport MarkerRoot from './MarkerRoot';\nimport type { MarkerProps } from './types';\n\nconst MarkerUI = (props: MarkerProps) => {\n  const { children, className, classNames, contentProps, icon, iconProps, ref, ...rest } = props;\n\n  return (\n    <MarkerRoot\n      {...rest}\n      className={className || classNames?.root}\n      ref={ref}\n    >\n      {icon ? (\n        <MarkerIcon\n          className={classNames?.icon}\n          {...iconProps}\n        >\n          {icon}\n        </MarkerIcon>\n      ) : null}\n\n      {children ? (\n        <MarkerContent\n          className={classNames?.content}\n          {...contentProps}\n        >\n          {children}\n        </MarkerContent>\n      ) : null}\n    </MarkerRoot>\n  );\n};\n\nMarkerUI.displayName = 'MarkerUI';\n\nexport default MarkerUI;\n",
+      "type": "registry:ui",
+      "target": "components/marker/MarkerUI.tsx"
+    },
+    {
+      "path": "src/components/marker/index.ts",
+      "content": "export { default as MarkerContent } from './MarkerContent';\n\nexport { default as MarkerIcon } from './MarkerIcon';\n\nexport { default as MarkerRoot } from './MarkerRoot';\n\nexport { default as Marker } from './MarkerUI';\n\nexport { default as MarkerUI } from './MarkerUI';\n\nexport * from './types';\n",
+      "type": "registry:ui",
+      "target": "components/marker/index.ts"
+    },
+    {
+      "path": "src/components/marker/marker-variants.ts",
+      "content": "import { tv } from 'tailwind-variants';\nimport type { VariantProps } from 'tailwind-variants';\n\n/**\n * `variant` and `size` are set on the root only. The content reads the variant through `group/marker`, and icons\n * without their own size follow the root.\n *\n * `variant` 与 `size` 只设置在 root 上：内容通过 `group/marker` 读取外观，未指定尺寸的图标跟随 root 的尺寸。\n */\nexport const markerVariants = tv({\n  defaultVariants: {\n    size: 'md',\n    variant: 'default'\n  },\n  slots: {\n    content: [\n      'min-w-0 wrap-break-word',\n      'group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:max-w-full',\n      'group-data-[variant=separator]/marker:text-center',\n      '[&>a]:underline [&>a]:underline-offset-3 [&>a:hover]:text-foreground'\n    ],\n    icon: 'flex shrink-0 items-center justify-center',\n    root: [\n      'group/marker relative flex w-full items-center text-start text-muted-foreground [&_svg]:shrink-0',\n      // Interactive styles when rendered as a button or link through asChild\n      // 通过 asChild 渲染为按钮或链接时的交互样式\n      '[&:is(button,a)]:cursor-pointer [&:is(button,a)]:rounded-sm [&:is(button,a)]:transition-colors',\n      '[&:is(button,a)]:outline-none [&:is(button,a)]:hover:text-foreground',\n      '[&:is(button,a)]:focus-visible:ring-2 [&:is(button,a)]:focus-visible:ring-primary',\n      '[&:is(a)]:underline [&:is(a)]:underline-offset-3'\n    ]\n  },\n  variants: {\n    size: {\n      '2xl': { root: 'min-h-7 gap-3 text-xl [&_svg:not([class*=size-])]:size-7' },\n      lg: { root: 'min-h-5 gap-2.25 text-base [&_svg:not([class*=size-])]:size-5' },\n      md: { root: 'min-h-4 gap-2 text-sm [&_svg:not([class*=size-])]:size-4' },\n      sm: { root: 'min-h-3.5 gap-1.75 text-xs [&_svg:not([class*=size-])]:size-3.5' },\n      xl: { root: 'min-h-6 gap-2.5 text-lg [&_svg:not([class*=size-])]:size-6' },\n      xs: { root: 'min-h-3 gap-1.5 text-2xs [&_svg:not([class*=size-])]:size-3' }\n    },\n    variant: {\n      border: { root: 'border-b border-border pb-2' },\n      default: { root: '' },\n      separator: {\n        root: [\n          'before:me-1 before:h-px before:min-w-0 before:flex-1 before:bg-border',\n          'after:ms-1 after:h-px after:min-w-0 after:flex-1 after:bg-border'\n        ]\n      }\n    }\n  }\n});\n\nexport type MarkerSlots = keyof typeof markerVariants.slots;\n\nexport type MarkerVariant = NonNullable<VariantProps<typeof markerVariants>['variant']>;\n",
+      "type": "registry:ui",
+      "target": "components/marker/marker-variants.ts"
+    },
+    {
+      "path": "src/components/marker/types.ts",
+      "content": "import type { ReactNode } from 'react';\nimport type { ClassValue, HTMLComponentProps } from '../../types/shared';\nimport type { MarkerSlots, MarkerVariant } from './marker-variants';\n\n/** Class names for different slots in the marker component. */\nexport type MarkerClassNames = Partial<Record<MarkerSlots, ClassValue>>;\n\n/** Props for the marker root component. The row that lays out the icon and content. */\nexport interface MarkerRootProps extends HTMLComponentProps<'div'> {\n  /** Render as the child element instead of a `div`, such as a `button` or a link. */\n  asChild?: boolean;\n  /**\n   * Layout of the marker. `separator` centers the content between two lines; `border` adds a line below the row.\n   *\n   * @default 'default'\n   */\n  variant?: MarkerVariant;\n}\n\n/** Props for the marker icon component. Decorative, so it is hidden from assistive technology. */\nexport type MarkerIconProps = Omit<HTMLComponentProps<'span'>, 'size'>;\n\n/** Props for the marker content component. Holds the text of the marker. */\nexport type MarkerContentProps = Omit<HTMLComponentProps<'span'>, 'size'>;\n\n/**\n * Props for the main Marker component. Shows a status, system note or labeled separator in a conversation. To render\n * the whole marker as a link or button, compose `MarkerRoot` with `asChild` instead.\n *\n * @example\n *   ```tsx\n *   <Marker icon={<SearchIcon />}>Explored 4 files</Marker>\n *   <Marker variant=\"separator\">Today</Marker>\n *   ```;\n */\nexport interface MarkerProps extends Omit<MarkerRootProps, 'asChild'> {\n  /** Class names for customizing different parts of the marker. */\n  classNames?: MarkerClassNames;\n  /** Props for the marker content component. */\n  contentProps?: MarkerContentProps;\n  /** Decorative icon or spinner displayed before the content. */\n  icon?: ReactNode;\n  /** Props for the marker icon component. */\n  iconProps?: MarkerIconProps;\n}\n\nexport type { MarkerVariant };\n",
+      "type": "registry:ui",
+      "target": "components/marker/types.ts"
+    }
+  ],
+  "type": "registry:block"
+}

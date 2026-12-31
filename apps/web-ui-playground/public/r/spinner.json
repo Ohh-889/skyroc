@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+  "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
+  "files": [
+    {
+      "path": "src/components/spinner/SpinnerUI.tsx",
+      "content": "import { cn } from '@skyroc/utils';\nimport { Loader2 } from 'lucide-react';\nimport type { RefAttributes } from 'react';\nimport { spinnerVariants } from './spinner-variants';\nimport type { SpinnerProps } from './types';\n\nconst SpinnerUI = (props: SpinnerProps & RefAttributes<SVGSVGElement>) => {\n  const { className, ref, size, ...rest } = props;\n\n  const mergedCls = cn(spinnerVariants({ size }), className);\n\n  return (\n    <Loader2\n      aria-label=\"Loading\"\n      role=\"status\"\n      {...rest}\n      className={mergedCls}\n      data-slot=\"spinner\"\n      ref={ref}\n    />\n  );\n};\n\nSpinnerUI.displayName = 'SpinnerUI';\n\nexport default SpinnerUI;\n",
+      "type": "registry:ui",
+      "target": "components/spinner/SpinnerUI.tsx"
+    },
+    {
+      "path": "src/components/spinner/index.ts",
+      "content": "export { default as Spinner } from './SpinnerUI';\n\nexport { default as SpinnerUI } from './SpinnerUI';\n\nexport * from './types';\n",
+      "type": "registry:ui",
+      "target": "components/spinner/index.ts"
+    },
+    {
+      "path": "src/components/spinner/spinner-variants.ts",
+      "content": "import { tv } from 'tailwind-variants';\n\nexport const spinnerVariants = tv({\n  base: 'shrink-0 animate-spin',\n  defaultVariants: {\n    size: 'md'\n  },\n  variants: {\n    size: {\n      '2xl': 'size-7',\n      lg: 'size-5',\n      md: 'size-4',\n      sm: 'size-3.5',\n      xl: 'size-6',\n      xs: 'size-3'\n    }\n  }\n});\n",
+      "type": "registry:ui",
+      "target": "components/spinner/spinner-variants.ts"
+    },
+    {
+      "path": "src/components/spinner/types.ts",
+      "content": "import type { LucideProps } from 'lucide-react';\nimport type { StyledComponentProps } from '../../types/shared';\n\n/**\n * Props for the Spinner component. An animated loading indicator announced to assistive technology as a status.\n * Inherits the text color, so set `text-*` to change its color (lucide's `color` prop is not supported).\n *\n * @example\n *   ```tsx\n *   <Spinner />\n *   <Spinner size=\"lg\" className=\"text-primary\" />\n *   ```;\n */\nexport interface SpinnerProps extends StyledComponentProps<Omit<LucideProps, 'color' | 'ref'>> {}\n",
+      "type": "registry:ui",
+      "target": "components/spinner/types.ts"
+    }
+  ],
+  "type": "registry:block"
+}
