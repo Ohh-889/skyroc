@@ -3,6 +3,9 @@
 
 # generated content
 .source
+/public/.well-known/agent-skills
+/public/components
+/public/design.md
 
 # test & build
 /coverage
