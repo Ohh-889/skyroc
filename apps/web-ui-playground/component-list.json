@@ -25,6 +25,11 @@
     "value": "aspect-ratio"
   },
   {
+    "name": "attachment",
+    "label": "Attachment",
+    "value": "attachment"
+  },
+  {
     "name": "avatar",
     "label": "Avatar",
     "value": "avatar"
@@ -45,9 +50,19 @@
     "value": "breadcrumb"
   },
   {
+    "name": "bubble",
+    "label": "Bubble",
+    "value": "bubble"
+  },
+  {
     "name": "button",
     "label": "Button",
     "value": "button"
+  },
+  {
+    "name": "calendar",
+    "label": "Calendar",
+    "value": "calendar"
   },
   {
     "name": "card",
@@ -60,9 +75,19 @@
     "value": "carousel"
   },
   {
+    "name": "chat-message",
+    "label": "Chat-message",
+    "value": "chat-message"
+  },
+  {
     "name": "checkbox",
     "label": "Checkbox",
     "value": "checkbox"
+  },
+  {
+    "name": "code-block",
+    "label": "Code-block",
+    "value": "code-block"
   },
   {
     "name": "collapsible",
@@ -105,6 +130,11 @@
     "value": "dropdown-menu"
   },
   {
+    "name": "empty",
+    "label": "Empty",
+    "value": "empty"
+  },
+  {
     "name": "form",
     "label": "Form",
     "value": "form"
@@ -123,6 +153,11 @@
     "name": "input",
     "label": "Input",
     "value": "input"
+  },
+  {
+    "name": "input-group",
+    "label": "Input-group",
+    "value": "input-group"
   },
   {
     "name": "input-otp",
@@ -150,9 +185,19 @@
     "value": "list"
   },
   {
+    "name": "marker",
+    "label": "Marker",
+    "value": "marker"
+  },
+  {
     "name": "menubar",
     "label": "Menubar",
     "value": "menubar"
+  },
+  {
+    "name": "message-scroller",
+    "label": "Message-scroller",
+    "value": "message-scroller"
   },
   {
     "name": "navigation-menu",
@@ -223,6 +268,11 @@
     "name": "sonner",
     "label": "Sonner",
     "value": "sonner"
+  },
+  {
+    "name": "spinner",
+    "label": "Spinner",
+    "value": "spinner"
   },
   {
     "name": "switch",

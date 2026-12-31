@@ -30,6 +30,11 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI AspectRatio Component - Container that maintains fixed aspect ratio.',
     keywords: ['aspect-ratio', 'ratio', 'container']
   },
+  attachment: {
+    title: 'Attachment',
+    description: 'Skyroc UI Attachment Component - File and image previews, upload states, groups and actions.',
+    keywords: ['attachment', 'file', 'image', 'upload', 'preview']
+  },
   avatar: {
     title: 'Avatar',
     description: 'Skyroc UI Avatar Component - Avatar with image, text fallback, and avatar groups.',
@@ -45,10 +50,20 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Breadcrumb Component - Navigation showing current page location in hierarchy.',
     keywords: ['breadcrumb', 'navigation', 'path', 'trail']
   },
+  bubble: {
+    title: 'Bubble',
+    description: 'Skyroc UI Bubble Component - Chat messages with alignment, grouping, reactions and quick replies.',
+    keywords: ['bubble', 'chat', 'message', 'reactions']
+  },
   button: {
     title: 'Button',
     description: 'Skyroc UI Button Component - Button with multiple colors, sizes, shapes, and loading states.',
     keywords: ['button', 'click', 'action', 'submit']
+  },
+  calendar: {
+    title: 'Calendar',
+    description: 'Skyroc UI Calendar Component - Date calendar with single, multiple and range selection.',
+    keywords: ['calendar', 'date', 'date picker', 'range']
   },
   card: {
     title: 'Card',
@@ -60,6 +75,12 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Carousel Component - Carousel with autoplay, multiple images, and vertical direction.',
     keywords: ['carousel', 'slider', 'swiper', 'gallery']
   },
+  'chat-message': {
+    title: 'ChatMessage',
+    description:
+      'Skyroc UI ChatMessage Component - Message layout with avatar, alignment, header, footer and grouping.',
+    keywords: ['chat-message', 'chat', 'message', 'conversation']
+  },
   checkbox: {
     title: 'Checkbox',
     description: 'Skyroc UI Checkbox Component - Checkbox with multiple colors and sizes.',
@@ -69,6 +90,11 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     title: 'Chip',
     description: 'Skyroc UI Chip Component - Chip for displaying status or markers.',
     keywords: ['chip', 'tag', 'dot', 'indicator']
+  },
+  'code-block': {
+    title: 'CodeBlock',
+    description: 'Skyroc UI CodeBlock Component - Code, terminal output and diffs with highlighting and a copy button.',
+    keywords: ['code-block', 'code', 'syntax highlighting', 'diff', 'terminal']
   },
   collapsible: {
     title: 'Collapsible',
@@ -110,6 +136,11 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI DropdownMenu Component - Trigger-based dropdown menu.',
     keywords: ['dropdown-menu', 'menu', 'dropdown', 'popup']
   },
+  empty: {
+    title: 'Empty',
+    description: 'Skyroc UI Empty Component - Empty state placeholder with media, title, description and actions.',
+    keywords: ['empty', 'empty state', 'placeholder', 'no data']
+  },
   form: {
     title: 'Form',
     description: 'Skyroc UI Form Component - Form with data collection, validation, and submission.',
@@ -130,6 +161,11 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Input Component - Input with multiple types and states.',
     keywords: ['input', 'text', 'field', 'textbox']
   },
+  'input-group': {
+    title: 'InputGroup',
+    description: 'Skyroc UI InputGroup Component - Input or textarea combined with icons, text and buttons.',
+    keywords: ['input-group', 'input', 'addon', 'prefix']
+  },
   'input-otp': {
     title: 'InputOTP',
     description: 'Skyroc UI InputOTP Component - One-time password/verification code input.',
@@ -149,6 +185,18 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     title: 'List',
     description: 'Skyroc UI List Component - List for displaying items with title, description, and icons.',
     keywords: ['list', 'item', 'content', 'menu']
+  },
+  marker: {
+    title: 'Marker',
+    description:
+      'Skyroc UI Marker Component - Conversation status, system notes, bordered rows and labeled separators.',
+    keywords: ['marker', 'chat', 'status', 'separator']
+  },
+  'message-scroller': {
+    title: 'MessageScroller',
+    description:
+      'Skyroc UI MessageScroller Component - Chat scroll container for streamed replies and message history.',
+    keywords: ['message-scroller', 'chat', 'scroll', 'streaming']
   },
   'navigation-menu': {
     title: 'NavigationMenu',
@@ -215,6 +263,11 @@ const componentsInfoEn: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Sonner Component - Toast notification.',
     keywords: ['sonner', 'toast', 'notification', 'alert']
   },
+  spinner: {
+    title: 'Spinner',
+    description: 'Skyroc UI Spinner Component - Animated loading indicator.',
+    keywords: ['spinner', 'loading', 'loader', 'progress']
+  },
   tabs: {
     title: 'Tabs',
     description: 'Skyroc UI Tabs Component - Tabs for content switching.',
@@ -275,6 +328,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     description: 'Skyroc UI AspectRatio 组件 - 保持内容固定宽高比的容器组件。',
     keywords: ['aspect-ratio', '宽高比', '比例容器']
   },
+  attachment: {
+    title: 'Attachment 附件',
+    description: 'Skyroc UI Attachment 组件 - 展示文件和图片附件，支持上传状态、横向分组和预览操作。',
+    keywords: ['attachment', '附件', '文件', '图片', '上传', '预览']
+  },
   avatar: {
     title: 'Avatar 头像',
     description: 'Skyroc UI Avatar 组件 - 头像组件，支持图片、文字回退和头像组。',
@@ -290,10 +348,20 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Breadcrumb 组件 - 面包屑导航，展示当前页面在系统层级结构中的位置。',
     keywords: ['breadcrumb', '面包屑', '导航', 'navigation']
   },
+  bubble: {
+    title: 'Bubble 消息气泡',
+    description: 'Skyroc UI Bubble 组件 - 展示聊天消息，支持左右对齐、分组、表情回应和快捷回复。',
+    keywords: ['bubble', '消息气泡', '聊天', '表情回应', '快捷回复']
+  },
   button: {
     title: 'Button 按钮',
     description: 'Skyroc UI Button 组件 - 按钮组件，支持多种颜色、尺寸、形状和加载状态。',
     keywords: ['button', '按钮', 'click', 'action']
+  },
+  calendar: {
+    title: 'Calendar 日历',
+    description: 'Skyroc UI Calendar 组件 - 日历组件，支持单选、多选和范围选择。',
+    keywords: ['calendar', '日历', '日期选择', 'date']
   },
   card: {
     title: 'Card 卡片',
@@ -305,6 +373,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Carousel 组件 - 轮播图组件，支持自动播放、多图和垂直方向。',
     keywords: ['carousel', '轮播图', 'slider', 'swiper']
   },
+  'chat-message': {
+    title: 'ChatMessage 对话消息',
+    description: 'Skyroc UI ChatMessage 组件 - 对话消息布局，支持头像、左右对齐、页眉、页脚和分组。',
+    keywords: ['chat-message', '对话消息', '聊天', '头像', '消息分组']
+  },
   checkbox: {
     title: 'Checkbox 复选框',
     description: 'Skyroc UI Checkbox 组件 - 复选框组件，支持多种颜色和尺寸。',
@@ -314,6 +387,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     title: 'Chip 标签',
     description: 'Skyroc UI Chip 组件 - 标签组件，用于展示状态或标记。',
     keywords: ['chip', '标签', '徽标', 'dot']
+  },
+  'code-block': {
+    title: 'CodeBlock 代码块',
+    description: 'Skyroc UI CodeBlock 组件 - 展示代码、终端输出和 diff，支持语法高亮、行号和复制。',
+    keywords: ['code-block', '代码块', '语法高亮', '行号', 'diff', '终端']
   },
   collapsible: {
     title: 'Collapsible 折叠',
@@ -355,6 +433,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     description: 'Skyroc UI DropdownMenu 组件 - 下拉菜单，触发式弹出菜单。',
     keywords: ['dropdown-menu', '下拉菜单', 'menu', 'dropdown']
   },
+  empty: {
+    title: 'Empty 空状态',
+    description: 'Skyroc UI Empty 组件 - 空状态占位组件，支持图标、标题、描述和操作。',
+    keywords: ['empty', '空状态', '占位', 'no data']
+  },
   form: {
     title: 'Form 表单',
     description: 'Skyroc UI Form 组件 - 表单组件，支持数据收集、验证和提交。',
@@ -375,6 +458,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     description: 'Skyroc UI Input 组件 - 输入框组件，支持多种类型和状态。',
     keywords: ['input', '输入框', 'text', 'field']
   },
+  'input-group': {
+    title: 'InputGroup 输入框组',
+    description: 'Skyroc UI InputGroup 组件 - 输入框组组件，将输入框与图标、文字、按钮组合在一起。',
+    keywords: ['input-group', '输入框组', '前缀', 'addon']
+  },
   'input-otp': {
     title: 'InputOTP 验证码输入',
     description: 'Skyroc UI InputOTP 组件 - 一次性密码/验证码输入组件。',
@@ -394,6 +482,16 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     title: 'List 列表',
     description: 'Skyroc UI List 组件 - 列表组件，用于展示带标题、描述和图标的列表项。',
     keywords: ['list', '列表', 'item', '列表项']
+  },
+  marker: {
+    title: 'Marker 对话标记',
+    description: 'Skyroc UI Marker 组件 - 对话中的状态、系统提示、带底边的行和带文字的分隔线。',
+    keywords: ['marker', '对话标记', '状态', '分隔线', '聊天']
+  },
+  'message-scroller': {
+    title: 'MessageScroller 消息滚动容器',
+    description: 'Skyroc UI MessageScroller 组件 - 对话滚动容器，支持流式回复跟随、历史消息加载和消息定位。',
+    keywords: ['message-scroller', '消息滚动', '聊天', '流式回复', '历史消息']
   },
   'navigation-menu': {
     title: 'NavigationMenu 导航菜单',
@@ -459,6 +557,11 @@ const componentsInfoZh: Record<string, ComponentInfo> = {
     title: 'Sonner 通知',
     description: 'Skyroc UI Sonner 组件 - Toast 通知组件。',
     keywords: ['sonner', '通知', 'toast', 'notification']
+  },
+  spinner: {
+    title: 'Spinner 加载图标',
+    description: 'Skyroc UI Spinner 组件 - 加载图标组件，用于指示加载中的状态。',
+    keywords: ['spinner', '加载', 'loading', 'loader']
   },
   tabs: {
     title: 'Tabs 选项卡',
