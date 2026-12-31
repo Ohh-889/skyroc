@@ -271,6 +271,7 @@ pnpm tsx example-scanner.ts
 - `animate-accordion-up`
 - `animate-collapsible-down`
 - `animate-collapsible-up`
+- `animate-skeleton-wave`
 - `enter-x:nth-child(n)`: 从右侧进入
 - `-enter-x:nth-child(n)`: 从左侧进入
 - `enter-y:nth-child(n)`: 从下方进入

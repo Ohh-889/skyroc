@@ -122,6 +122,7 @@ border-primary-hover → var(--primary-300)
 | `radius-xs` … `radius-4xl` / `radius-full`                                                                                      | `border-radius: var(--radius-<variant>)`  |
 | `animate-accordion-down` / `-up`                                                                                                | Radix accordion 折叠展开（0.2s ease-out） |
 | `animate-collapsible-down` / `-up`                                                                                              | Radix collapsible 展开                    |
+| `animate-skeleton-wave`                                                                                                         | Skeleton 横向扫光（1.5s linear 循环）     |
 | `enter-x:nth-child(n)` / `enter-y:nth-child(n)`                                                                                 | 逐项进场动画，第 n 项延迟 `0.1 × n` 秒    |
 | `-enter-x:nth-child(n)` / `-enter-y:nth-child(n)`                                                                               | 反方向进场                                |
 
@@ -136,7 +137,7 @@ border-primary-hover → var(--primary-300)
 
 预设注入两段全局 CSS：
 
-- 动画所需的 `@keyframes`（`shadcn-down` / `shadcn-up` / `shadcn-collapsible-*` / `enter-x-animation` / `enter-y-animation`）；
+- 动画所需的 `@keyframes`（`shadcn-down` / `shadcn-up` / `shadcn-collapsible-*` / `shadcn-skeleton-wave` / `enter-x-animation` / `enter-y-animation`）；
 - **根字号档位**：`html.size-xs` → 12px、`size-sm` → 14px、`size-md` → 16px、`size-lg` → 18px、`size-xl` → 20px、`size-2xl` → 24px。给 `<html>` 换 class 即可整体缩放 rem 布局。
 
 ### theme token

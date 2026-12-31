@@ -43,10 +43,7 @@ function buildAntdMainPalette(name: string) {
     950: `var(--${name}-950)`
   };
 }
-/**
- * 功能色语义别名跟随主题 token；数字色阶与浅色别名保持固定明度。
- * 预设色没有语义 token，继续使用色阶变量。
- */
+/** 功能色语义别名跟随主题 token；数字色阶与浅色别名保持固定明度。 预设色没有语义 token，继续使用色阶变量。 */
 function createColorsPalette(name: string) {
   const colors = buildAntdMainPalette(name);
 
@@ -155,6 +152,7 @@ export function presetSoybeanAdmin(): Preset<PresetWind3Theme> {
           @keyframes shadcn-up { from{ height: var(--radix-accordion-content-height)} to { height: 0 } }
           @keyframes shadcn-collapsible-down { from{ height: 0 } to { height: var(--radix-collapsible-content-height)} }
           @keyframes shadcn-collapsible-up { from{ height: var(--radix-collapsible-content-height)} to { height: 0 } }
+          @keyframes shadcn-skeleton-wave { from{ background-position: 200% 0 } to { background-position: 0% 0 } }
           @keyframes enter-x-animation { to { opacity: 1; transform: translateX(0); } }
           @keyframes enter-y-animation { to { opacity: 1; transform: translateY(0); } }
         `
@@ -210,6 +208,12 @@ export function presetSoybeanAdmin(): Preset<PresetWind3Theme> {
         'animate-collapsible-up',
         {
           animation: 'shadcn-collapsible-up 0.2s ease-out'
+        }
+      ],
+      [
+        'animate-skeleton-wave',
+        {
+          animation: 'shadcn-skeleton-wave 1.5s linear infinite'
         }
       ],
       // Enter animations
