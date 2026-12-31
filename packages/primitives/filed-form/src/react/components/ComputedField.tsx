@@ -84,7 +84,8 @@ function ComputedField<Values = any>({
   // React 直接 bailout，子组件根本不进 render，字段永远显示不出计算结果。
   const [value, setValue] = useState(() => getFieldValue(name));
 
-  const fieldIsHidden = isHidden(name);
+  // 隐藏状态同样放进 state：隐藏时 value 不变，只更新 value 不会触发重新渲染
+  const [fieldIsHidden, setFieldIsHidden] = useState(() => isHidden(name));
 
   // Get internal hooks for field registration and rule setting
   const { registerComputed, registerField, setFieldRules } = getInternalHooks();
@@ -98,11 +99,15 @@ function ComputedField<Values = any>({
     const unsub = registerField({
       changeValue: () => {
         setValue(getFieldValue(name));
+        setFieldIsHidden(isHidden(name));
       },
       initialValue: getFieldValue(name),
       name,
       preserve
     });
+
+    // 补上首次渲染到注册完成之间可能发生的隐藏变更
+    setFieldIsHidden(isHidden(name));
 
     // Set validation rules if provided
     if (rules) setFieldRules(name, rules);

@@ -82,6 +82,12 @@ const ComputedVisibilityExample = () => {
       >
         Hide total
       </button>
+      <button
+        type="button"
+        onClick={() => form.setHidden('total', false)}
+      >
+        Show total
+      </button>
     </Form>
   );
 };
@@ -541,6 +547,10 @@ describe('Form and Field integration', () => {
     await waitFor(() => {
       expect(screen.queryByLabelText('Computed total')).toBeNull();
     });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show total' }));
+
+    expect(await screen.findByLabelText('Computed total')).toHaveValue('10');
   });
 });
 
