@@ -35,8 +35,14 @@
     "directory": "packages/web/shadcn-ui"
   },
   "files": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CHANGELOG_ZH.md",
+    "DESIGN.md",
+    "README.md",
     "dist",
-    "README.md"
+    "src/components/*/README.md",
+    "src/components/*/README_zh.md"
   ],
   "type": "module",
   "sideEffects": [
@@ -50,6 +56,7 @@
     "./primitives": "./src/components/index.ts",
     "./style.css": "./src/style.css",
     "./tailwind.css": "./src/tailwind.css",
+    "./ai": "./dist/ai/components.json",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -71,14 +78,16 @@
       },
       "./style.css": "./dist/style.css",
       "./tailwind.css": "./dist/tailwind.css",
+      "./ai": "./dist/ai/components.json",
       "./package.json": "./package.json"
     },
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build": "tsdown && pnpm build:css",
+    "build": "tsdown && pnpm build:css && pnpm build:ai",
     "clean": "rimraf dist",
+    "build:ai": "skyroc build",
     "build:css": "tailwindcss -i ./src/style.css -o ./dist/style.css --minify && node -e \"const fs = require('node:fs'); fs.copyFileSync('src/tailwind.css', 'dist/tailwind.css')\"",
     "dev": "tsdown --watch",
     "lint": "oxlint",
@@ -111,6 +120,7 @@
     "vaul": "catalog:web-ui"
   },
   "devDependencies": {
+    "@skyroc/cli": "workspace:*",
     "@skyroc/config": "workspace:*",
     "@skyroc/tailwind-plugin": "workspace:*",
     "@skyroc/tsconfig": "workspace:*",
