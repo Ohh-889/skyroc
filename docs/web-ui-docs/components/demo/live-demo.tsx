@@ -144,7 +144,7 @@ export const LiveDemo = (props: LiveDemoProps) => {
 
   if (!mounted) {
     return (
-      <div className="skyroc-demo my-8 overflow-hidden rounded-2xl border border-fd-border">
+      <div className="skyroc-demo not-prose my-8 overflow-hidden rounded-2xl border border-fd-border">
         <div className="flex items-center border-b border-fd-border px-4 py-3">
           <div className="flex items-center gap-0.5">
             <div className="rounded-md px-2.5 py-1 text-xs font-medium text-fd-foreground">预览</div>
@@ -183,7 +183,7 @@ export const LiveDemo = (props: LiveDemoProps) => {
       theme={isDark ? themes.vsDark : themes.oneLight}
       transformCode={stableTransformCode}
     >
-      <div className="skyroc-demo my-8 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/35 shadow-sm">
+      <div className="skyroc-demo not-prose my-8 overflow-hidden rounded-2xl border border-fd-border bg-fd-card/35 shadow-sm">
         <div className="flex min-h-15 items-center justify-between gap-4 border-b border-fd-border px-4 py-2.5">
           <div className="min-w-0">
             <strong className="block truncate text-xs font-semibold text-fd-foreground">

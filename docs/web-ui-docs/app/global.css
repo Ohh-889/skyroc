@@ -297,8 +297,9 @@ html > body[data-scroll-locked] {
  * ─── Override Fumadocs typography plugin ───
  * The plugin applies `.prose :where(table)` with 0 specificity,
  * so plain `.prose table` wins without !important.
+ * `:where(:not(.skyroc-demo *))` 排除示例预览里的表格（Table、Calendar），且不增加优先级。
  */
-.prose table {
+.prose table:where(:not(.skyroc-demo *)) {
   background: transparent;
   border: none;
   border-radius: 0;
@@ -306,35 +307,35 @@ html > body[data-scroll-locked] {
   font-size: 14px;
 }
 
-.prose table th {
+.prose table:where(:not(.skyroc-demo *)) th {
   font-weight: 600;
   white-space: nowrap;
   border-bottom: 2px solid var(--color-fd-border);
 }
 
-.prose table td {
+.prose table:where(:not(.skyroc-demo *)) td {
   border-bottom: 1px solid var(--color-fd-border);
 }
 
-.prose table td,
-.prose table th {
+.prose table:where(:not(.skyroc-demo *)) td,
+.prose table:where(:not(.skyroc-demo *)) th {
   padding: 12px 16px 12px 12px;
   background: transparent;
 }
 
-.prose table td:last-child,
-.prose table th:last-child {
+.prose table:where(:not(.skyroc-demo *)) td:last-child,
+.prose table:where(:not(.skyroc-demo *)) th:last-child {
   padding-right: 0;
 }
 
-.prose table thead tr,
-.prose table tbody tr {
+.prose table:where(:not(.skyroc-demo *)) thead tr,
+.prose table:where(:not(.skyroc-demo *)) tbody tr {
   background: transparent;
   border: none;
 }
 
 /* Inline code inside tables — clean Ant Design style */
-.prose table code {
+.prose table:where(:not(.skyroc-demo *)) code {
   background: transparent;
   border: none;
   padding: 0;
