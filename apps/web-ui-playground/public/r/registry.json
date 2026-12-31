@@ -1813,6 +1813,7 @@
       "type": "registry:block"
     },
     {
+      "dependencies": ["@radix-ui/react-menubar"],
       "files": [
         {
           "path": "src/components/menubar/Menubar.tsx",
@@ -1935,8 +1936,8 @@
           "type": "registry:ui"
         },
         {
-          "path": "src/components/menubar/menubar-variansts.ts",
-          "target": "components/menubar/menubar-variansts.ts",
+          "path": "src/components/menubar/menubar-variants.ts",
+          "target": "components/menubar/menubar-variants.ts",
           "type": "registry:ui"
         },
         {
