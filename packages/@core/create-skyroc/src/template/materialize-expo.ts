@@ -45,20 +45,6 @@ async function materializeJsonConfig(targetDir: string, config: FlattenedConfigF
   );
 }
 
-async function rewriteNativeUiSource(targetDir: string) {
-  const globalCssPath = path.join(targetDir, 'src/global.css');
-  const content = await readFile(globalCssPath, 'utf8');
-  const source = '@source "../node_modules/@skyroc/native-ui/src";';
-
-  if (!content.includes(source)) {
-    return ['src/global.css: 没找到 @skyroc/native-ui/src，请确认发布包的样式扫描路径。'];
-  }
-
-  await writeFile(globalCssPath, content.replace(source, '@source "../node_modules/@skyroc/native-ui/dist";'));
-
-  return [];
-}
-
 /** 把 Expo 模板里的 workspace/catalog 与内部配置引用物化成仓库外可解析的内容。 */
 export async function materializeStandaloneExpo(options: MaterializeExpoOptions) {
   const { meta, targetDir } = options;
@@ -76,7 +62,6 @@ export async function materializeStandaloneExpo(options: MaterializeExpoOptions)
   });
 
   return {
-    missedRewrites: await rewriteNativeUiSource(targetDir),
     unpublishedPackages: meta.unpublishedPackages
   };
 }

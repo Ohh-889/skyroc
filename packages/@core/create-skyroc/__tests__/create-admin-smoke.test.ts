@@ -310,8 +310,9 @@ describe('Expo standalone 模式', () => {
 
     expect(tsconfig).not.toContain('"extends"');
     expect(oxlint).not.toContain('../../internal');
-    expect(globalCss).toContain('@skyroc/native-ui/dist');
-    expect(globalCss).not.toContain('@skyroc/native-ui/src');
+    // 扫描路径由 native-ui 的样式入口自带，应用侧不应再写死 src / dist
+    expect(globalCss).toContain("@import '@skyroc/native-ui/uniwind.css';");
+    expect(globalCss).not.toMatch(/@skyroc\/native-ui\/(?:src|dist)/);
   });
 
   it('保留现有 Expo 应用标识', async () => {
@@ -324,13 +325,13 @@ describe('Expo standalone 模式', () => {
 });
 
 describe('Expo workspace 模式', () => {
-  it('保留 workspace 协议与源码扫描路径', async () => {
+  it('保留 workspace 协议与 native-ui 样式入口', async () => {
     const pkg = await readJson<GeneratedPackageJson>(path.join(expoWorkspaceDir, 'package.json'));
     const globalCss = await readFile(path.join(expoWorkspaceDir, 'src/global.css'), 'utf8');
 
     expect(pkg.name).toBe('expo-workspace');
     expect(pkg.dependencies['@skyroc/native-ui']).toBe('workspace:*');
     expect(pkg.dependencies['react-native-modal']).toBe('catalog:native');
-    expect(globalCss).toContain('@skyroc/native-ui/src');
+    expect(globalCss).toContain("@import '@skyroc/native-ui/uniwind.css';");
   });
 });

@@ -71,7 +71,7 @@ export async function createExpoTemplate(name: string, options: CreateExpoTempla
     const meta = await readTemplateMeta(metaPath);
     const result = await materializeStandaloneExpo({ description, meta, packageName, targetDir });
 
-    reportMaterializationWarnings(result.missedRewrites, result.unpublishedPackages);
+    reportMaterializationWarnings([], result.unpublishedPackages);
   }
 
   if (options.install) {
