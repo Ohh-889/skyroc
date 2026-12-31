@@ -86,6 +86,17 @@ const [checked, setChecked] = useState(false);
 <Switch size="2xl" defaultChecked />
 ```
 
+## 形状
+
+通过 `shape` 设置形状，默认为 `rounded`；`square` 使用小圆角。
+
+```tsx
+<Switch
+  shape="square"
+  defaultChecked
+/>
+```
+
 ## 禁用
 
 设置 `disabled` 后，开关变为不可交互状态。
@@ -142,6 +153,12 @@ const [checked, setChecked] = useState(false);
       default: "'primary'"
     },
     {
+      name: 'shape',
+      description: '形状，同时作用于轨道和滑块',
+      type: "'rounded' | 'square'",
+      default: "'rounded'"
+    },
+    {
       name: 'size',
       description: '尺寸，影响轨道和滑块大小',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
@@ -176,7 +193,7 @@ const [checked, setChecked] = useState(false);
     },
     {
       name: 'className',
-      description: '轨道的自定义 class；传入有效值时优先于 classNames.root',
+      description: '轨道的自定义 class；与 classNames.root 合并，冲突时以后者为准',
       type: 'ClassValue'
     },
     {
@@ -204,6 +221,12 @@ const [checked, setChecked] = useState(false);
       description: '打开状态的主题颜色',
       type: "'primary' | 'destructive' | 'success' | 'warning' | 'info' | 'carbon' | 'secondary' | 'accent'",
       default: "'primary'"
+    },
+    {
+      name: 'shape',
+      description: '形状，SwitchRoot 与 SwitchThumb 应保持一致',
+      type: "'rounded' | 'square'",
+      default: "'rounded'"
     },
     {
       name: 'size',
@@ -247,6 +270,12 @@ const [checked, setChecked] = useState(false);
 <PropsTable
   data={[
     {
+      name: 'shape',
+      description: '形状，SwitchRoot 与 SwitchThumb 应保持一致',
+      type: "'rounded' | 'square'",
+      default: "'rounded'"
+    },
+    {
       name: 'size',
       description: '尺寸，影响滑块大小和位移距离',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
@@ -287,6 +316,7 @@ const [checked, setChecked] = useState(false);
         { name: 'name', type: 'string', description: '表单字段名称。' },
         { name: 'onCheckedChange', type: '(checked: boolean) => void', description: '状态变化回调。' },
         { name: 'required', type: 'boolean', description: '是否必填。' },
+        { name: 'shape', type: "'rounded' | 'square'", description: '形状。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' },
         { name: 'value', type: 'string', description: '表单提交时的值。' }
       ]
@@ -303,6 +333,7 @@ const [checked, setChecked] = useState(false);
           type: "'primary' | 'destructive' | 'success' | 'warning' | 'info' | 'carbon' | 'secondary' | 'accent'",
           description: '主题颜色。'
         },
+        { name: 'shape', type: "'rounded' | 'square'", description: '形状。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '轨道尺寸。' },
         { name: 'disabled', type: 'boolean', description: '是否禁用。' },
         { name: 'required', type: 'boolean', description: '是否必填。' },
@@ -318,6 +349,7 @@ const [checked, setChecked] = useState(false);
       description: '滑块组件属性。继承 Radix Switch Thumb 属性，并增加尺寸和自定义 class。',
       fields: [
         { name: 'children', type: 'ReactNode', description: '滑块内部内容。' },
+        { name: 'shape', type: "'rounded' | 'square'", description: '形状。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '滑块尺寸和选中态位移。' },
         { name: 'className', type: 'ClassValue', description: '滑块 class。' },
         { name: 'asChild', type: 'boolean', description: '将渲染委托给子元素。' }

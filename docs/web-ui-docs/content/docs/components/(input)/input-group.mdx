@@ -1,0 +1,202 @@
+---
+title: InputGroup
+description: 将输入框与图标、文字、按钮组合成一个整体
+---
+
+输入框组（InputGroup）把输入框或多行文本框与图标、单位、按钮放在同一个边框内，聚焦时整体高亮。
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea
+} from '@skyroc/web-ui';
+```
+
+## 何时使用
+
+- 输入框需要图标、单位、协议头等前后缀时。
+- 需要在输入框内放置搜索、复制、发送等按钮时。
+- 多行文本框需要附带工具栏或字数统计时。
+- 只需要单个输入框时使用 Input 或 Textarea。
+
+## 图标
+
+把图标放进 `InputGroupAddon`。`align` 决定位置，与书写顺序无关；点击图标或空白处会聚焦输入框。
+
+| 取值           | 位置                 |
+| -------------- | -------------------- |
+| `inline-start` | 输入框前方（默认）   |
+| `inline-end`   | 输入框后方           |
+| `block-start`  | 输入框上方，独占一行 |
+| `block-end`    | 输入框下方，独占一行 |
+
+<Demo src="@playground/input-group/modules/InputGroupIcon" />
+
+```tsx
+<InputGroup>
+  <InputGroupInput placeholder="Search..." />
+  <InputGroupAddon>
+    <Search />
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## 文字前后缀
+
+用 `InputGroupText` 显示单位、货币符号或网址前后缀。
+
+<Demo src="@playground/input-group/modules/InputGroupAffix" />
+
+## 内嵌按钮
+
+`InputGroupButton` 是适合放在输入框内的小按钮，默认为 `xs` 尺寸的 `ghost` 样式，其他用法与 Button 相同。
+
+<Demo src="@playground/input-group/modules/InputGroupWithButton" />
+
+```tsx
+<InputGroupAddon align="inline-end">
+  <InputGroupButton>Search</InputGroupButton>
+</InputGroupAddon>
+```
+
+## 多行文本与工具栏
+
+用 `InputGroupTextarea` 搭配 `align="block-end"`，在文本框下方放置字数统计和操作按钮。文本框会随内容增高（依赖浏览器对 `field-sizing` 的支持）。
+
+<Demo src="@playground/input-group/modules/InputGroupToolbar" />
+
+## 尺寸
+
+只需在 `InputGroup` 上设置一次 `size`，高度、字号和内边距都会跟着变。`InputGroupButton` 的尺寸单独设置。
+
+<Demo src="@playground/input-group/modules/InputGroupSize" />
+
+## API
+
+### InputGroup
+
+通用属性参考：支持原生 `div` 元素的属性。
+
+<PropsTable
+  data={[
+    {
+      name: 'children',
+      description: '输入框和附加内容',
+      type: 'ReactNode'
+    },
+    {
+      name: 'size',
+      description: '尺寸，影响高度、字号和内边距',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'"
+    },
+    {
+      name: 'className',
+      description: '容器的 class',
+      type: 'ClassValue'
+    }
+  ]}
+/>
+
+### InputGroupAddon
+
+<PropsTable
+  data={[
+    {
+      name: 'align',
+      description: '相对输入框的位置，按书写方向计算，RTL 下 inline-start 在右侧',
+      type: "'inline-start' | 'inline-end' | 'block-start' | 'block-end'",
+      default: "'inline-start'"
+    },
+    {
+      name: 'children',
+      description: '图标、文字或按钮',
+      type: 'ReactNode'
+    },
+    {
+      name: 'size',
+      description: '内部元素的间距',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'"
+    },
+    {
+      name: 'className',
+      description: '附加区域的 class',
+      type: 'ClassValue'
+    }
+  ]}
+/>
+
+### 其他子组件
+
+<PropsTable
+  data={[
+    {
+      name: 'InputGroupInput',
+      description: '无边框输入框，占满剩余空间',
+      type: 'InputGroupInputProps'
+    },
+    {
+      name: 'InputGroupTextarea',
+      description: '无边框多行文本框',
+      type: 'InputGroupTextareaProps'
+    },
+    {
+      name: 'InputGroupText',
+      description: '浅色文字或图标',
+      type: 'InputGroupTextProps'
+    },
+    {
+      name: 'InputGroupButton',
+      description: '内嵌按钮，默认 size 为 xs、variant 为 ghost、color 为 accent',
+      type: 'ButtonProps'
+    }
+  ]}
+/>
+
+## 类型
+
+<TypeTable
+  data={[
+    {
+      name: 'InputGroupInputProps',
+      description: '输入框属性，继承 input 元素属性（不含 size）。',
+      fields: [
+        { name: 'value', type: 'string', description: '受控值。' },
+        { name: 'placeholder', type: 'string', description: '占位文字。' },
+        { name: 'disabled', type: 'boolean', description: '是否禁用。' },
+        { name: 'aria-invalid', type: 'boolean', description: '为 true 时整个组显示错误边框。' },
+        { name: 'className', type: 'ClassValue', description: '输入框的 class。' }
+      ]
+    },
+    {
+      name: 'InputGroupTextareaProps',
+      description: '多行文本框属性，继承 textarea 元素属性。',
+      fields: [
+        { name: 'value', type: 'string', description: '受控值。' },
+        { name: 'placeholder', type: 'string', description: '占位文字。' },
+        { name: 'disabled', type: 'boolean', description: '是否禁用。' },
+        { name: 'aria-invalid', type: 'boolean', description: '为 true 时整个组显示错误边框。' },
+        { name: 'className', type: 'ClassValue', description: '文本框的 class。' }
+      ]
+    },
+    {
+      name: 'InputGroupTextProps',
+      description: '文字属性，继承 span 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '文字或图标。' },
+        { name: 'className', type: 'ClassValue', description: '文字的 class。' }
+      ]
+    }
+  ]}
+/>
+
+<UnionType
+  name="ClassValue"
+  description="CSS 类名类型"
+  type="string | null | undefined | Record<string, boolean> | ClassValue[]"
+/>

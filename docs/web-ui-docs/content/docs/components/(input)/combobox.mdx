@@ -3,176 +3,174 @@ title: Combobox
 description: 可搜索的下拉选择器，由 Popover、Command 和 Button 组合而成
 ---
 
-组合选择器（Combobox）是一种常见的输入模式，允许用户在弹出面板中通过关键词搜索并选择选项。它不是一个独立组件，而是由 `Popover`（弹出容器）、`Command`（可搜索列表）和 `Button`（触发器）三个组件组合实现。
+组合选择器（Combobox）是带搜索框的下拉选择器：点击触发器打开浮层，输入关键词过滤选项，选中后自动关闭。选项通过 `items` 传入，不需要手工组合 Popover 和 Command。
 
 ```tsx
-import { Button, Command, Popover, cn } from '@skyroc/web-ui';
-```
-
-## 架构说明
-
-Combobox 由三个组件协作完成：
-
-- `Popover`：提供弹出层容器，管理打开/关闭状态。
-- `Command`：数据驱动的可搜索列表，接收 `items` 数组自动渲染选项、分组和分隔符。
-- `Button`：作为 `Popover` 的 `trigger`，展示当前选中值和下拉指示器。
-
-组合方式：
-
-```tsx
-<Popover trigger={<Button>...</Button>}>
-  <Command items={[...]} />
-</Popover>
+import { Combobox } from '@skyroc/web-ui';
 ```
 
 ## 何时使用
 
-- 选项较多（超过 5 个），需要搜索过滤时。
-- 需要在弹出面板中展示结构化选项（分组、分隔符、快捷键）。
-- 替代原生 `<select>`，需要更丰富的选项展示和交互。
-- 与 Select 组件的区分：Combobox 侧重「搜索 + 选择」，Select 侧重「浏览 + 选择」。
+- 选项较多，需要输入关键词快速定位时。
+- 选项需要分组、禁用或附带图标时。
+- 选项较少、直接浏览即可时使用 Select；需要执行命令而不是选择一个值时使用 Command。
 
 ## 基础用法
 
-通过 `Popover` 包裹 `Command`，将 `Button` 作为触发器。`Command` 的 `items` 接收选项数组，每个选项包含 `label`（显示文本）和 `value`（匹配值）。
+`items` 中每个选项包含 `label`（显示内容）和 `value`（选中值）。再次选中当前选项会清空选择，此时 `onValueChange` 收到空字符串。
 
 <Demo src="@playground/combobox/modules/ComboboxDemo" />
 
+```tsx
+<Combobox
+  items={[
+    { label: 'React', value: 'react' },
+    { label: 'Vue', value: 'vue' }
+  ]}
+  placeholder="Select framework..."
+/>
+```
+
+## 受控模式
+
+通过 `value` 和 `onValueChange` 控制选中值，空字符串表示未选中。浮层的开关可以用 `open` 和 `onOpenChange` 单独控制。
+
+<Demo src="@playground/combobox/modules/ComboboxControlled" />
+
+```tsx
+const [value, setValue] = useState('react');
+
+<Combobox
+  items={items}
+  value={value}
+  onValueChange={setValue}
+/>;
+```
+
+## 分组与搜索关键词
+
+带 `children` 的条目会渲染为分组，`label` 是分组标题。搜索时会匹配选项的 `value`、字符串形式的 `label` 以及 `keywords`；如果 `label` 不是字符串，建议用 `keywords` 补充可搜索的文字。
+
+<Demo src="@playground/combobox/modules/ComboboxGroup" />
+
+```tsx
+<Combobox
+  items={[
+    {
+      label: 'Asia',
+      children: [{ label: 'Tokyo', value: 'asia/tokyo', keywords: ['japan'] }]
+    }
+  ]}
+/>
+```
+
+## 选项图标
+
+通过 `leading` 在选项文字前放置图标。图标只显示在列表中，触发器里只显示选中项的 `label`。
+
+<Demo src="@playground/combobox/modules/ComboboxLeading" />
+
+## 尺寸
+
+通过 `size` 同时调整触发器、搜索框和选项的尺寸，从 `xs` 到 `2xl` 共 6 个尺寸。
+
+<Demo src="@playground/combobox/modules/ComboboxSize" />
+
+## 自定义样式
+
+`className` 作用于触发器。浮层内的各个部分通过 `classNames` 调整，浮层的定位等属性通过 `contentProps` 传入。浮层宽度默认与触发器一致。
+
+```tsx
+<Combobox
+  classNames={{ list: 'max-h-48' }}
+  contentProps={{ align: 'end', className: 'w-80' }}
+  items={items}
+/>
+```
+
 ## API
 
-### Command
+### Combobox
 
-数据驱动的可搜索命令面板。继承 `CommandRoot` 的所有属性，支持通过 `items` 数组声明式渲染选项。
+通用属性参考：其余属性会传给触发器，支持原生 `button` 元素的属性（如 `disabled`、`id`、`aria-label`）。
 
 <PropsTable
   data={[
     {
       name: 'items',
-      description: '选项数据数组，支持 item、group、separator 三种类型',
-      type: 'CommandOptionData[]',
+      description: '选项列表，带 children 的条目渲染为分组',
+      type: 'ComboboxItemData[]',
       required: true
     },
     {
+      name: 'value',
+      description: '受控模式下的选中值，空字符串表示未选中',
+      type: 'string'
+    },
+    {
+      name: 'defaultValue',
+      description: '非受控模式下的默认选中值',
+      type: 'string'
+    },
+    {
+      name: 'onValueChange',
+      description: '选中值变化时触发，清空时收到空字符串',
+      type: '(value: string) => void'
+    },
+    {
+      name: 'open',
+      description: '受控模式下的打开状态',
+      type: 'boolean'
+    },
+    {
+      name: 'defaultOpen',
+      description: '非受控模式下的默认打开状态',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'onOpenChange',
+      description: '打开状态变化时触发',
+      type: '(open: boolean) => void'
+    },
+    {
+      name: 'placeholder',
+      description: '未选中时触发器显示的内容',
+      type: 'ReactNode',
+      default: "'Select...'"
+    },
+    {
+      name: 'searchPlaceholder',
+      description: '搜索框的占位文字',
+      type: 'string',
+      default: "'Search...'"
+    },
+    {
       name: 'empty',
-      description: '无匹配结果时显示的内容',
+      description: '没有匹配选项时显示的内容',
       type: 'ReactNode',
       default: "'No results.'"
     },
     {
-      name: 'inputProps',
-      description: '传递给搜索输入框的属性',
-      type: 'CommandInputProps'
-    },
-    {
-      name: 'classNames',
-      description: '各 slot 的自定义 class',
-      type: 'CommandClassNames'
-    },
-    {
       name: 'size',
-      description: '尺寸，影响所有子组件的字号与间距',
+      description: '尺寸，影响触发器、搜索框和选项',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
       default: "'md'"
     },
     {
-      name: 'className',
-      description: '根容器的 class，优先级低于 classNames.root',
-      type: 'ClassValue'
-    }
-  ]}
-/>
-
-### 选项数据结构
-
-`items` 数组中的每个元素通过 `type` 字段区分类型：
-
-| 类型        | 说明                     | 必填字段        |
-| ----------- | ------------------------ | --------------- |
-| `item`      | 可选择的选项（默认类型） | `label`         |
-| `group`     | 选项分组                 | `children`      |
-| `separator` | 分隔线                   | `type` 必须显式 |
-
-**选项（item）**
-
-<PropsTable
-  data={[
-    {
-      name: 'label',
-      description: '选项显示文本',
-      type: 'ReactNode'
-    },
-    {
-      name: 'value',
-      description: '选项值，用于搜索匹配和选中标识',
-      type: 'string'
-    },
-    {
-      name: 'onSelect',
-      description: '选中时触发的回调',
-      type: '(value: string) => void'
-    },
-    {
-      name: 'disabled',
-      description: '是否禁用',
-      type: 'boolean'
-    },
-    {
-      name: 'keywords',
-      description: '额外搜索关键词，不影响显示',
-      type: 'string[]'
-    },
-    {
-      name: 'leading',
-      description: '前置插槽，位于 label 之前',
-      type: 'ReactNode'
-    },
-    {
-      name: 'trailing',
-      description: '后置插槽，位于 label 之后',
-      type: 'ReactNode'
-    },
-    {
-      name: 'shortcut',
-      description: '关联的键盘快捷键',
-      type: 'string | string[]'
+      name: 'contentProps',
+      description: '传递给浮层内容容器的额外 props',
+      type: 'ComboboxContentProps'
     },
     {
       name: 'className',
-      description: '选项的 class',
-      type: 'ClassValue'
-    },
-    {
-      name: 'size',
-      description: '选项尺寸',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'"
-    }
-  ]}
-/>
-
-**分组（group）**
-
-<PropsTable
-  data={[
-    {
-      name: 'children',
-      description: '分组内的子选项数组',
-      type: 'CommandOptionData[]',
-      required: true
-    },
-    {
-      name: 'label',
-      description: '分组标题',
-      type: 'ReactNode'
-    },
-    {
-      name: 'className',
-      description: '分组容器的 class',
+      description: '触发器的 class',
       type: 'ClassValue'
     },
     {
       name: 'classNames',
-      description: '分组内各 slot 的 class（group / groupLabel）',
-      type: "Pick<CommandClassNames, 'group' | 'groupLabel'>"
+      description: '各 slot 的自定义 class',
+      type: 'ComboboxClassNames'
     }
   ]}
 />
@@ -182,91 +180,56 @@ Combobox 由三个组件协作完成：
 <TypeTable
   data={[
     {
-      name: 'CommandClassNames',
-      description: 'Command 各 slot 的自定义 class 配置。',
+      name: 'ComboboxOptionData',
+      description: '单个选项。',
       fields: [
-        { name: 'root', type: 'ClassValue', description: '根容器。' },
-        { name: 'list', type: 'ClassValue', description: '列表容器。' },
-        { name: 'empty', type: 'ClassValue', description: '空状态区域。' },
-        { name: 'input', type: 'ClassValue', description: '搜索输入框。' },
-        { name: 'inputWrapper', type: 'ClassValue', description: '输入框外层包裹区。' },
+        { name: 'label', type: 'ReactNode', description: '列表和触发器中显示的内容。', required: true },
+        { name: 'value', type: 'string', description: '选项的唯一值。', required: true },
+        { name: 'disabled', type: 'boolean', description: '是否禁用。' },
+        { name: 'keywords', type: 'string[]', description: '额外的搜索关键词。' },
+        { name: 'leading', type: 'ReactNode', description: '显示在 label 之前的图标或元素。' }
+      ]
+    },
+    {
+      name: 'ComboboxGroupData',
+      description: '选项分组。',
+      fields: [
+        { name: 'children', type: 'ComboboxOptionData[]', description: '分组内的选项。', required: true },
+        { name: 'label', type: 'ReactNode', description: '分组标题。' }
+      ]
+    },
+    {
+      name: 'ComboboxClassNames',
+      description: 'Combobox 各 slot 的自定义 class。',
+      fields: [
+        { name: 'trigger', type: 'ClassValue', description: '触发器。' },
+        { name: 'value', type: 'ClassValue', description: '触发器中的文字。' },
+        { name: 'triggerIcon', type: 'ClassValue', description: '触发器的箭头图标。' },
+        { name: 'content', type: 'ClassValue', description: '浮层容器。' },
+        { name: 'inputWrapper', type: 'ClassValue', description: '搜索框外层。' },
         { name: 'inputIcon', type: 'ClassValue', description: '搜索图标。' },
-        { name: 'item', type: 'ClassValue', description: '选项行。' },
-        { name: 'itemIcon', type: 'ClassValue', description: '选项图标。' },
+        { name: 'input', type: 'ClassValue', description: '搜索框。' },
+        { name: 'list', type: 'ClassValue', description: '选项列表。' },
+        { name: 'empty', type: 'ClassValue', description: '无结果区域。' },
         { name: 'group', type: 'ClassValue', description: '分组容器。' },
         { name: 'groupLabel', type: 'ClassValue', description: '分组标题。' },
-        { name: 'separator', type: 'ClassValue', description: '分隔线。' },
-        { name: 'shortcut', type: 'ClassValue', description: '快捷键展示区。' },
-        { name: 'dialog', type: 'ClassValue', description: '对话框模式容器。' }
-      ]
-    },
-    {
-      name: 'CommandInputProps',
-      description: '搜索输入框属性。继承 cmdk CommandInput 的属性，并增加 className、size 和 slot 插槽。',
-      fields: [
-        { name: 'placeholder', type: 'string', description: '输入框占位文本。' },
-        { name: 'value', type: 'string', description: '受控搜索文本。' },
-        { name: 'onValueChange', type: '(search: string) => void', description: '搜索文本变化时触发。' },
-        { name: 'leading', type: 'ReactNode', description: '前置插槽，默认为搜索图标。' },
-        { name: 'trailing', type: 'ReactNode', description: '后置插槽。' },
-        { name: 'className', type: 'ClassValue', description: '输入框 class。' },
-        {
-          name: 'classNames',
-          type: "Pick<CommandClassNames, 'input' | 'inputIcon' | 'inputWrapper'>",
-          description: '输入框相关 slot 的 class。'
-        },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '输入框尺寸。' }
-      ]
-    },
-    {
-      name: 'CommandItemOptionProps',
-      description: '选项数据结构。继承 CommandItem 的属性（排除 children），通过 label 显示文本。',
-      fields: [
-        { name: 'label', type: 'ReactNode', description: '选项显示文本。' },
-        { name: 'type', type: "'item'", description: '标识为选项类型，可省略。' },
-        { name: 'value', type: 'string', description: '选项值，用于搜索匹配。' },
-        { name: 'onSelect', type: '(value: string) => void', description: '选中时回调。' },
-        { name: 'disabled', type: 'boolean', description: '是否禁用。' },
-        { name: 'keywords', type: 'string[]', description: '额外搜索关键词。' },
-        { name: 'leading', type: 'ReactNode', description: '前置插槽。' },
-        { name: 'trailing', type: 'ReactNode', description: '后置插槽。' },
-        { name: 'shortcut', type: 'string | string[]', description: '关联键盘快捷键。' },
-        { name: 'className', type: 'ClassValue', description: '选项 class。' },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '选项尺寸。' }
-      ]
-    },
-    {
-      name: 'CommandGroupOptionProps',
-      description: '分组数据结构。将多个选项归入同一分组，显示分组标题。',
-      fields: [
-        { name: 'children', type: 'CommandOptionData[]', description: '分组内的子选项数组。', required: true },
-        { name: 'label', type: 'ReactNode', description: '分组标题文本。' },
-        { name: 'type', type: "'group'", description: '标识为分组类型，可省略（含 children 字段时自动识别）。' },
-        { name: 'className', type: 'ClassValue', description: '分组容器 class。' },
-        {
-          name: 'classNames',
-          type: "Pick<CommandClassNames, 'group' | 'groupLabel'>",
-          description: '分组内 slot class。'
-        },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '分组尺寸。' }
-      ]
-    },
-    {
-      name: 'CommandSeparatorOptionProps',
-      description: '分隔线数据结构。在选项列表中插入视觉分隔。',
-      fields: [
-        { name: 'type', type: "'separator'", description: '标识为分隔线类型，必须显式指定。', required: true },
-        { name: 'className', type: 'ClassValue', description: '分隔线 class。' },
-        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '分隔线尺寸。' }
+        { name: 'item', type: 'ClassValue', description: '选项。' },
+        { name: 'itemIndicator', type: 'ClassValue', description: '选中标记。' }
       ]
     }
   ]}
 />
 
 <UnionType
-  name="CommandOptionData"
-  description="选项数据联合类型，每个元素可以是选项、分组或分隔线"
-  type="CommandItemOptionProps | CommandGroupOptionProps | CommandSeparatorOptionProps"
+  name="ComboboxItemData"
+  description="items 中的条目：选项或选项分组"
+  type="ComboboxOptionData | ComboboxGroupData"
+/>
+
+<UnionType
+  name="ComboboxContentProps"
+  description="浮层内容容器属性，即去掉 children 的 PopoverContentProps"
+  type="Omit<PopoverContentProps, 'children'>"
 />
 
 <UnionType

@@ -1,0 +1,219 @@
+---
+title: Calendar
+description: 用于选择单个日期、多个日期或日期范围的日历
+---
+
+日历（Calendar）基于 [React DayPicker](https://daypicker.dev) 封装，支持单选、多选、范围选择、年月下拉和周数显示。
+
+```tsx
+import { Calendar } from '@skyroc/web-ui';
+```
+
+## 何时使用
+
+- 需要在页面中直接展示日历并选择日期时。
+- 需要选择入住离店、统计周期等日期范围时。
+- 需要点击后弹出时，把 Calendar 放进 Popover。
+
+## 单选
+
+设置 `mode="single"`，通过 `selected` 和 `onSelect` 控制选中的日期。再次点击已选日期会取消选择，如果必须选中一个日期，加上 `required`。
+
+<Demo src="@playground/calendar/modules/CalendarSingle" />
+
+```tsx
+const [date, setDate] = useState<Date>();
+
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={setDate}
+/>;
+```
+
+## 范围选择
+
+设置 `mode="range"`，选中值包含 `from` 和 `to` 两个日期。
+
+<Demo src="@playground/calendar/modules/CalendarRange" />
+
+```tsx
+<Calendar
+  mode="range"
+  selected={range}
+  onSelect={setRange}
+/>
+```
+
+## 年月下拉
+
+设置 `captionLayout="dropdown"` 可以直接跳转到指定年月，适合选择生日等较远的日期。可选范围由 `startMonth` 和 `endMonth` 决定。
+
+<Demo src="@playground/calendar/modules/CalendarDropdown" />
+
+## 多个月份
+
+通过 `numberOfMonths` 同时显示多个月份。小屏幕上会改为纵向排列。
+
+<Demo src="@playground/calendar/modules/CalendarMultipleMonths" />
+
+## 显示周数
+
+设置 `showWeekNumber` 在每行开头显示周数。
+
+<Demo src="@playground/calendar/modules/CalendarWeekNumber" />
+
+## 尺寸
+
+通过 `size` 调整日期格大小、字号和内边距。
+
+| 尺寸  | 日期格 | 字号 |
+| ----- | ------ | ---- |
+| `xs`  | 24px   | 10px |
+| `sm`  | 28px   | 12px |
+| `md`  | 32px   | 14px |
+| `lg`  | 36px   | 16px |
+| `xl`  | 40px   | 18px |
+| `2xl` | 48px   | 20px |
+
+## API
+
+### Calendar
+
+通用属性参考：支持 React DayPicker 的全部属性，下表列出常用部分，完整说明见 [DayPicker 文档](https://daypicker.dev)。
+
+<PropsTable
+  data={[
+    {
+      name: 'mode',
+      description: '选择模式，不设置时只展示日历',
+      type: "'single' | 'multiple' | 'range'"
+    },
+    {
+      name: 'selected',
+      description: '选中的日期，类型由 mode 决定',
+      type: 'Date | Date[] | DateRange'
+    },
+    {
+      name: 'onSelect',
+      description: '选中日期变化时触发，参数类型与 selected 一致',
+      type: '(selected) => void'
+    },
+    {
+      name: 'required',
+      description: '是否必须选中，开启后不能取消选择',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'disabled',
+      description: '禁用的日期，可以是日期、范围、函数或它们的数组',
+      type: 'boolean | Date | Date[] | (date: Date) => boolean'
+    },
+    {
+      name: 'defaultMonth',
+      description: '首次显示的月份',
+      type: 'Date'
+    },
+    {
+      name: 'month',
+      description: '受控模式下显示的月份',
+      type: 'Date'
+    },
+    {
+      name: 'onMonthChange',
+      description: '显示的月份变化时触发',
+      type: '(month: Date) => void'
+    },
+    {
+      name: 'startMonth',
+      description: '可以切换到的最早月份',
+      type: 'Date'
+    },
+    {
+      name: 'endMonth',
+      description: '可以切换到的最晚月份',
+      type: 'Date'
+    },
+    {
+      name: 'captionLayout',
+      description: '标题的展示方式，可换成年份或月份下拉',
+      type: "'label' | 'dropdown' | 'dropdown-months' | 'dropdown-years'",
+      default: "'label'"
+    },
+    {
+      name: 'numberOfMonths',
+      description: '同时显示的月份数量',
+      type: 'number',
+      default: '1'
+    },
+    {
+      name: 'showOutsideDays',
+      description: '是否显示相邻月份的日期',
+      type: 'boolean',
+      default: 'true'
+    },
+    {
+      name: 'showWeekNumber',
+      description: '是否显示周数',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'locale',
+      description: 'date-fns 语言配置，影响月份、星期名称和每周首日',
+      type: 'object'
+    },
+    {
+      name: 'dir',
+      description: '文字方向，不设置时跟随页面',
+      type: "'ltr' | 'rtl'"
+    },
+    {
+      name: 'buttonVariant',
+      description: '上个月和下个月按钮的样式，取值同 Button 的 variant',
+      type: 'string',
+      default: "'ghost'"
+    },
+    {
+      name: 'size',
+      description: '尺寸，影响日期格、字号和内边距',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      default: "'md'"
+    },
+    {
+      name: 'className',
+      description: '根容器的 class',
+      type: 'string'
+    },
+    {
+      name: 'classNames',
+      description: 'DayPicker 各元素的 class；传入的项会替换该元素的内置样式',
+      type: 'Record<string, string>'
+    },
+    {
+      name: 'components',
+      description: '替换 DayPicker 的内部组件',
+      type: 'object'
+    }
+  ]}
+/>
+
+### CalendarDayButton
+
+每个日期格中的按钮。通过 `components.DayButton` 自定义日期格时，可以在它的基础上扩展，属性与 DayPicker 的 `DayButton` 一致。
+
+## 类型
+
+<TypeTable
+  data={[
+    {
+      name: 'DateRange',
+      description: '范围模式的选中值，由 react-day-picker 导出。',
+      fields: [
+        { name: 'from', type: 'Date | undefined', description: '开始日期。', required: true },
+        { name: 'to', type: 'Date', description: '结束日期，只选了一端时可能为空。' }
+      ]
+    }
+  ]}
+/>

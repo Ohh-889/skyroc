@@ -93,13 +93,17 @@ const [value, setValue] = useState('apple');
 
 ## 弹层位置
 
-默认 `contentProps.position` 为 `popper`，弹层会基于触发器尺寸和位置渲染。设置为 `item-aligned` 可以使用 Radix 的选项对齐模式。
+默认 `contentProps.position` 为 `item-aligned`，弹层展开时会让当前选中项对齐到触发器上。设置为 `popper` 时，弹层会固定显示在触发器旁边，`side`、`align`、`sideOffset` 也仅在该模式下生效。
 
 <Demo src="@playground/select/modules/PositionItemAligned" />
 
 ```tsx
+// 默认：选中项对齐触发器
+<Select items={items} />
+
+// 弹层显示在触发器旁边
 <Select
-  contentProps={{ position: 'item-aligned' }}
+  contentProps={{ position: 'popper' }}
   items={items}
 />
 ```
@@ -366,7 +370,7 @@ const [value, setValue] = useState('apple');
       description: '弹层内容属性，基于 Radix Select Content。',
       fields: [
         { name: 'children', type: 'ReactNode', description: '弹层内容。' },
-        { name: 'position', type: "'popper' | 'item-aligned'", description: '弹层定位模式。' },
+        { name: 'position', type: "'popper' | 'item-aligned'", default: "'item-aligned'", description: '弹层定位模式。' },
         { name: 'side', type: "'top' | 'right' | 'bottom' | 'left'", description: '弹层出现方向。' },
         { name: 'align', type: "'start' | 'center' | 'end'", description: '弹层对齐方式。' },
         { name: 'sideOffset', type: 'number', description: '弹层与触发器的距离。' },

@@ -12,6 +12,7 @@ import {
   RadioCardGroup,
   RadioGroup,
   RadioGroupItem,
+  RadioGroupRoot,
   RadioIndicator,
   RadioRoot
 } from '@skyroc/web-ui';
@@ -359,6 +360,11 @@ Radio 同时导出底层结构组件，适合需要手动组织 DOM 结构时使
 
 <PropsTable
   data={[
+    {
+      name: 'RadioGroupRoot',
+      description: 'Radix RadioGroup Root，用于自定义布局时管理选中值',
+      type: 'RadioGroupProps (Radix)'
+    },
     { name: 'RadioRoot', description: '单个 Radio 的外层容器', type: 'RadioRootProps' },
     { name: 'RadioGroupItem', description: 'Radix RadioGroup Item 包装', type: 'RadioGroupItemProps' },
     { name: 'RadioIndicator', description: '选中指示器', type: 'RadioIndicatorProps' },
@@ -443,14 +449,7 @@ Radio 同时导出底层结构组件，适合需要手动组织 DOM 结构时使
         { name: 'label', type: 'ReactNode', description: '卡片标题。' },
         { name: 'description', type: 'ReactNode', description: '卡片描述。' },
         { name: 'icon', type: 'ReactNode', description: '卡片图标。' },
-        { name: 'disabled', type: 'boolean', description: '是否禁用当前卡片。' },
-        { name: 'itemProps', type: 'RadioGroupItemProps', description: '传递给内部单选项的属性。' },
-        { name: 'indicatorProps', type: 'RadioIndicatorProps', description: '传递给内部指示器的属性。' },
-        {
-          name: 'rootProps',
-          type: 'RadioRootProps',
-          description: '继承自 RadioProps 的字段，RadioCardGroup 当前不会直接使用。'
-        }
+        { name: 'disabled', type: 'boolean', description: '是否禁用当前卡片。' }
       ]
     },
     {
@@ -458,7 +457,7 @@ Radio 同时导出底层结构组件，适合需要手动组织 DOM 结构时使
       description: '单个卡片式 Radio 属性。',
       fields: [
         { name: 'value', type: 'string', required: true, description: '选项值。' },
-        { name: 'checked', type: 'boolean', description: '卡片外层选中状态。' },
+        { name: 'checked', type: 'boolean', description: '卡片上的 data-state；不传时边框跟随内部单选框。' },
         { name: 'label', type: 'ReactNode', description: '卡片标题。' },
         { name: 'description', type: 'ReactNode', description: '卡片描述。' },
         { name: 'icon', type: 'ReactNode', description: '卡片图标。' },
