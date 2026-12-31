@@ -6,6 +6,7 @@ import PopoverClose from './modules/PopoverClose';
 import PopoverControlled from './modules/PopoverControlled';
 import PopoverPlacement from './modules/PopoverPlacement';
 import PopoverSize from './modules/PopoverSize';
+import PopoverWithHeader from './modules/PopoverWithHeader';
 
 export async function generateMetadata(): Promise<Metadata> {
   return await generateComponentMetadata('popover');
@@ -19,6 +20,13 @@ const PopoverPage = () => {
         title="Basic"
       >
         <PopoverBasic />
+      </Card>
+
+      <Card
+        split
+        title="With Header"
+      >
+        <PopoverWithHeader />
       </Card>
 
       <Card
