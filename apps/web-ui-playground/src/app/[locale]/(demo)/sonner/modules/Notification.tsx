@@ -104,6 +104,24 @@ const Notification = () => {
         >
           Custom Duration
         </Button>
+
+        <Button
+          variant="plain"
+          onClick={() =>
+            notification.promise(
+              new Promise(resolve => {
+                setTimeout(resolve, 2000);
+              }),
+              {
+                loading: { title: 'Exporting', description: 'This may take a while' },
+                success: { title: 'Export finished', description: 'Your file is ready to download' },
+                error: { title: 'Export failed', description: 'Please try again later' }
+              }
+            )
+          }
+        >
+          Promise Notification
+        </Button>
       </div>
     </div>
   );
