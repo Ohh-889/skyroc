@@ -38,6 +38,7 @@
       "name": "accordion",
       "type": "registry:block",
       "title": "Accordion",
+      "description": "Groups content into collapsible panels.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -85,13 +86,20 @@
           "path": "src/components/accordion/types.ts",
           "target": "components/accordion/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/accordion/README.md",
+          "target": "components/accordion/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/accordion`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/accordion"
     },
     {
       "name": "alert",
       "type": "registry:block",
       "title": "Alert",
+      "description": "Shows a short, persistent message in the page, such as an operation result or a system status.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -134,13 +142,20 @@
           "path": "src/components/alert/types.ts",
           "target": "components/alert/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/alert/README.md",
+          "target": "components/alert/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/alert`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/alert"
     },
     {
       "name": "alert-dialog",
       "type": "registry:block",
       "title": "Alert Dialog",
+      "description": "A modal dialog that asks the user to confirm an important action, such as deleting data.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -208,13 +223,20 @@
           "path": "src/components/alert-dialog/types.ts",
           "target": "components/alert-dialog/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/alert-dialog/README.md",
+          "target": "components/alert-dialog/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/alert-dialog`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/alert-dialog"
     },
     {
       "name": "arrow",
       "type": "registry:block",
       "title": "Arrow",
+      "description": "An SVG arrow that points a floating element at its trigger.",
       "dependencies": ["radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -223,12 +245,14 @@
           "target": "components/arrow/index.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/arrow`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/arrow"
     },
     {
       "name": "aspect-ratio",
       "type": "registry:block",
       "title": "Aspect Ratio",
+      "description": "Keeps its content at a fixed aspect ratio.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -247,12 +271,14 @@
           "target": "components/aspect-ratio/types.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/aspect-ratio`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/aspect-ratio"
     },
     {
       "name": "attachment",
       "type": "registry:block",
       "title": "Attachment",
+      "description": "Shows a file with its icon or preview, name, details, upload state and actions.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -320,13 +346,20 @@
           "path": "src/components/attachment/types.ts",
           "target": "components/attachment/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/attachment/README.md",
+          "target": "components/attachment/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/attachment`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/attachment"
     },
     {
       "name": "avatar",
       "type": "registry:block",
       "title": "Avatar",
+      "description": "Shows a user or object as a circular image, with fallback content when the image is unavailable.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -384,13 +417,20 @@
           "path": "src/components/avatar/types.ts",
           "target": "components/avatar/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/avatar/README.md",
+          "target": "components/avatar/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/avatar`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/avatar"
     },
     {
       "name": "badge",
       "type": "registry:block",
       "title": "Badge",
+      "description": "Attaches a dot, count or short label to the corner of another element, such as a button or icon.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -423,13 +463,20 @@
           "path": "src/components/badge/types.ts",
           "target": "components/badge/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/badge/README.md",
+          "target": "components/badge/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/badge`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/badge"
     },
     {
       "name": "bottom-sheet",
       "type": "registry:block",
       "title": "Bottom Sheet",
+      "description": "A panel that slides up from the bottom of the screen and can be dragged down to close.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2", "vaul@^1.1.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
@@ -492,13 +539,20 @@
           "path": "src/components/bottom-sheet/types.ts",
           "target": "components/bottom-sheet/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bottom-sheet/README.md",
+          "target": "components/bottom-sheet/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/bottom-sheet`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/bottom-sheet"
     },
     {
       "name": "breadcrumb",
       "type": "registry:block",
       "title": "Breadcrumb",
+      "description": "Shows where the current page sits in the site hierarchy and links back to its parent pages.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -559,13 +613,20 @@
           "path": "src/components/breadcrumb/types.ts",
           "target": "components/breadcrumb/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/breadcrumb/README.md",
+          "target": "components/breadcrumb/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/breadcrumb`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/breadcrumb"
     },
     {
       "name": "bubble",
       "type": "registry:block",
       "title": "Bubble",
+      "description": "Shows conversational content in a message bubble, with variants, alignment, grouping and reactions.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -608,13 +669,20 @@
           "path": "src/components/bubble/types.ts",
           "target": "components/bubble/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/bubble/README.md",
+          "target": "components/bubble/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/bubble`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/bubble"
     },
     {
       "name": "button",
       "type": "registry:block",
       "title": "Button",
+      "description": "Triggers an action such as submitting a form or opening a dialog.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -666,13 +734,20 @@
           "path": "src/components/button/types.ts",
           "target": "components/button/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/button/README.md",
+          "target": "components/button/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/button`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/button"
     },
     {
       "name": "calendar",
       "type": "registry:block",
       "title": "Calendar",
+      "description": "Displays a month grid for picking a single date, several dates or a date range.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
         "lucide-react@^0.545.0",
@@ -705,13 +780,20 @@
           "path": "src/components/calendar/types.ts",
           "target": "components/calendar/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/calendar/README.md",
+          "target": "components/calendar/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/calendar`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/calendar"
     },
     {
       "name": "card",
       "type": "registry:block",
       "title": "Card",
+      "description": "Groups related content and actions in a bordered container.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -764,13 +846,20 @@
           "path": "src/components/card/types.ts",
           "target": "components/card/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/card/README.md",
+          "target": "components/card/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/card`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/card"
     },
     {
       "name": "carousel",
       "type": "registry:block",
       "title": "Carousel",
+      "description": "Displays a set of slides that can be browsed by dragging, with buttons or with the arrow keys.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
         "embla-carousel-react@^8.6.0",
@@ -829,13 +918,20 @@
           "path": "src/components/carousel/types.ts",
           "target": "components/carousel/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/carousel/README.md",
+          "target": "components/carousel/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/carousel`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/carousel"
     },
     {
       "name": "chat-message",
       "type": "registry:block",
       "title": "Chat Message",
+      "description": "Lays out one message in a conversation: avatar, side, header and footer.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -888,13 +984,20 @@
           "path": "src/components/chat-message/types.ts",
           "target": "components/chat-message/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/chat-message/README.md",
+          "target": "components/chat-message/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/chat-message`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/chat-message"
     },
     {
       "name": "checkbox",
       "type": "registry:block",
       "title": "Checkbox",
+      "description": "Lets users select one or more options, or turn a single option on or off.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
@@ -952,13 +1055,20 @@
           "path": "src/components/checkbox/types.ts",
           "target": "components/checkbox/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/checkbox/README.md",
+          "target": "components/checkbox/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/checkbox`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/checkbox"
     },
     {
       "name": "code-block",
       "type": "registry:block",
       "title": "Code Block",
+      "description": "Shows code, terminal output or a diff, with an optional title, line numbers, copy button and footer.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "shiki@^4.4.3", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -1036,13 +1146,20 @@
           "path": "src/components/code-block/use-highlighted-code.ts",
           "target": "components/code-block/use-highlighted-code.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/code-block/README.md",
+          "target": "components/code-block/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/code-block`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/code-block"
     },
     {
       "name": "collapsible",
       "type": "registry:block",
       "title": "Collapsible",
+      "description": "Shows or hides a section of content.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1075,13 +1192,20 @@
           "path": "src/components/collapsible/types.ts",
           "target": "components/collapsible/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/collapsible/README.md",
+          "target": "components/collapsible/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/collapsible`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/collapsible"
     },
     {
       "name": "combobox",
       "type": "registry:block",
       "title": "Combobox",
+      "description": "A select with a search box: the trigger opens a list that is filtered as the user types.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -1124,13 +1248,20 @@
           "path": "src/components/combobox/types.ts",
           "target": "components/combobox/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/combobox/README.md",
+          "target": "components/combobox/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/combobox`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/combobox"
     },
     {
       "name": "command",
       "type": "registry:block",
       "title": "Command",
+      "description": "A searchable list of commands, filtered as the user types.",
       "dependencies": ["@skyroc/utils@^4.0.0", "cmdk@^1.1.1", "tailwind-variants@^3.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -1213,13 +1344,20 @@
           "path": "src/components/command/types.ts",
           "target": "components/command/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/command/README.md",
+          "target": "components/command/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/command`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/command"
     },
     {
       "name": "context-menu",
       "type": "registry:block",
       "title": "Context Menu",
+      "description": "A menu that opens at the pointer on right-click, or on long press on touch devices.",
       "dependencies": ["radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
@@ -1312,13 +1450,20 @@
           "path": "src/components/context-menu/types.ts",
           "target": "components/context-menu/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/context-menu/README.md",
+          "target": "components/context-menu/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/context-menu`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/context-menu"
     },
     {
       "name": "dialog",
       "type": "registry:block",
       "title": "Dialog",
+      "description": "A dialog that opens above the page, for forms, details and other general content.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -1381,13 +1526,20 @@
           "path": "src/components/dialog/types.ts",
           "target": "components/dialog/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/dialog/README.md",
+          "target": "components/dialog/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/dialog`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/dialog"
     },
     {
       "name": "divider",
       "type": "registry:block",
       "title": "Divider",
+      "description": "A line that separates content, horizontal or vertical, with an optional label.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1420,13 +1572,20 @@
           "path": "src/components/divider/types.ts",
           "target": "components/divider/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/divider/README.md",
+          "target": "components/divider/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/divider`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/divider"
     },
     {
       "name": "drawer",
       "type": "registry:block",
       "title": "Drawer",
+      "description": "A panel that slides in from an edge of the screen, for details, forms or navigation that should not take the user away from the page.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
@@ -1454,13 +1613,20 @@
           "path": "src/components/drawer/types.ts",
           "target": "components/drawer/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/drawer/README.md",
+          "target": "components/drawer/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/drawer`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/drawer"
     },
     {
       "name": "dropdown-menu",
       "type": "registry:block",
       "title": "Dropdown Menu",
+      "description": "A menu that opens next to a button when it is clicked.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
@@ -1553,13 +1719,20 @@
           "path": "src/components/dropdown-menu/types.ts",
           "target": "components/dropdown-menu/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/dropdown-menu/README.md",
+          "target": "components/dropdown-menu/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/dropdown-menu`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/dropdown-menu"
     },
     {
       "name": "empty",
       "type": "registry:block",
       "title": "Empty",
+      "description": "A placeholder for when there is nothing to show, such as an empty list or a search without results.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1612,13 +1785,20 @@
           "path": "src/components/empty/types.ts",
           "target": "components/empty/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/empty/README.md",
+          "target": "components/empty/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/empty`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/empty"
     },
     {
       "name": "form",
       "type": "registry:block",
       "title": "Form",
+      "description": "Type-safe form state, validation and field layout.",
       "dependencies": ["@skyroc/form@^0.1.0", "@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
@@ -1667,12 +1847,14 @@
           "target": "components/form/types.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/form`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/form"
     },
     {
       "name": "hover-card",
       "type": "registry:block",
       "title": "Hover Card",
+      "description": "A card that appears when the pointer rests on an element, for previewing extra information such as a user profile or a link target.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1705,13 +1887,20 @@
           "path": "src/components/hover-card/types.ts",
           "target": "components/hover-card/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/hover-card/README.md",
+          "target": "components/hover-card/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/hover-card`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/hover-card"
     },
     {
       "name": "icon",
       "type": "registry:block",
       "title": "Icon",
+      "description": "Renders an SVG icon from Iconify.",
       "dependencies": ["@iconify/react@^6.0.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1730,12 +1919,14 @@
           "target": "components/icon/types.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/icon`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/icon"
     },
     {
       "name": "input",
       "type": "registry:block",
       "title": "Input",
+      "description": "A single-line text field with optional content on either side and a clear icon.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1758,13 +1949,20 @@
           "path": "src/components/input/types.ts",
           "target": "components/input/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input/README.md",
+          "target": "components/input/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/input`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/input"
     },
     {
       "name": "input-group",
       "type": "registry:block",
       "title": "Input Group",
+      "description": "Combines an input or textarea with icons, text and buttons inside one border.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -1812,13 +2010,20 @@
           "path": "src/components/input-group/types.ts",
           "target": "components/input-group/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-group/README.md",
+          "target": "components/input-group/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/input-group`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/input-group"
     },
     {
       "name": "input-otp",
       "type": "registry:block",
       "title": "Input Otp",
+      "description": "An input for one-time passwords and verification codes, with one box per character.",
       "dependencies": ["@skyroc/utils@^4.0.0", "input-otp@^1.4.2", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1861,13 +2066,20 @@
           "path": "src/components/input-otp/types.ts",
           "target": "components/input-otp/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/input-otp/README.md",
+          "target": "components/input-otp/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/input-otp`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/input-otp"
     },
     {
       "name": "keyboard-key",
       "type": "registry:block",
       "title": "Keyboard Key",
+      "description": "Displays keyboard keys and shortcuts.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1896,12 +2108,14 @@
           "target": "components/keyboard-key/use-keyboard-key.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/keyboard-key`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/keyboard-key"
     },
     {
       "name": "label",
       "type": "registry:block",
       "title": "Label",
+      "description": "A caption for a form control.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -1924,13 +2138,20 @@
           "path": "src/components/label/types.ts",
           "target": "components/label/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/label/README.md",
+          "target": "components/label/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/label`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/label"
     },
     {
       "name": "layout",
       "type": "registry:block",
       "title": "Layout",
+      "description": "An application layout with a sidebar, header, tabs, content and footer.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -2019,12 +2240,14 @@
           "target": "hooks/use-media-query.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/layout`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/layout"
     },
     {
       "name": "list",
       "type": "registry:block",
       "title": "List",
+      "description": "Displays a vertical list of items, each with a title, a description, and content on either side.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/divider.json"],
       "files": [
@@ -2097,13 +2320,20 @@
           "path": "src/components/list/types.ts",
           "target": "components/list/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/list/README.md",
+          "target": "components/list/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/list`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/list"
     },
     {
       "name": "marker",
       "type": "registry:block",
       "title": "Marker",
+      "description": "Shows a status, system note, bordered row or labeled separator in a conversation.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2141,13 +2371,20 @@
           "path": "src/components/marker/types.ts",
           "target": "components/marker/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/marker/README.md",
+          "target": "components/marker/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/marker`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/marker"
     },
     {
       "name": "menu",
       "type": "registry:block",
       "title": "Menu",
+      "description": "The shared building blocks of DropdownMenu, ContextMenu and Menubar: panel, items, groups and submenus.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -2243,13 +2480,20 @@
           "path": "src/components/menu/types.ts",
           "target": "components/menu/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/menu/README.md",
+          "target": "components/menu/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/menu`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/menu"
     },
     {
       "name": "menubar",
       "type": "registry:block",
       "title": "Menubar",
+      "description": "A horizontal bar of menus that stays visible, like the one at the top of a desktop app.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
@@ -2377,13 +2621,20 @@
           "path": "src/components/menubar/types.ts",
           "target": "components/menubar/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/menubar/README.md",
+          "target": "components/menubar/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/menubar`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/menubar"
     },
     {
       "name": "message-scroller",
       "type": "registry:block",
       "title": "Message Scroller",
+      "description": "A scroll container for conversations.",
       "dependencies": [
         "@shadcn/react@^0.3.1",
         "@skyroc/utils@^4.0.0",
@@ -2446,13 +2697,20 @@
           "path": "src/components/message-scroller/types.ts",
           "target": "components/message-scroller/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/message-scroller/README.md",
+          "target": "components/message-scroller/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/message-scroller`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components/message-scroller"
     },
     {
       "name": "navigation-menu",
       "type": "registry:block",
       "title": "Navigation Menu",
+      "description": "A site navigation bar whose entries are links, or triggers that open a panel of links.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2530,13 +2788,20 @@
           "path": "src/components/navigation-menu/types.ts",
           "target": "components/navigation-menu/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/navigation-menu/README.md",
+          "target": "components/navigation-menu/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/navigation-menu`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/navigation-menu"
     },
     {
       "name": "number-input",
       "type": "registry:block",
       "title": "Number Input",
+      "description": "A number field with buttons to increase and decrease the value.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2564,13 +2829,20 @@
           "path": "src/components/number-input/types.ts",
           "target": "components/number-input/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/number-input/README.md",
+          "target": "components/number-input/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/number-input`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/number-input"
     },
     {
       "name": "pagination",
       "type": "registry:block",
       "title": "Pagination",
+      "description": "Buttons for moving between the pages of a list or table.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2638,13 +2910,20 @@
           "path": "src/components/pagination/types.ts",
           "target": "components/pagination/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/pagination/README.md",
+          "target": "components/pagination/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/pagination`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/pagination"
     },
     {
       "name": "password",
       "type": "registry:block",
       "title": "Password",
+      "description": "A password field with a button to show or hide the value.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/input.json"],
       "files": [
@@ -2662,13 +2941,20 @@
           "path": "src/components/password/types.ts",
           "target": "components/password/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/password/README.md",
+          "target": "components/password/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/password`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/password"
     },
     {
       "name": "popover",
       "type": "registry:block",
       "title": "Popover",
+      "description": "A panel that opens next to an element when it is clicked, for short forms, settings and other content users interact with.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2721,13 +3007,20 @@
           "path": "src/components/popover/types.ts",
           "target": "components/popover/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/popover/README.md",
+          "target": "components/popover/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/popover`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/popover"
     },
     {
       "name": "progress",
       "type": "registry:block",
       "title": "Progress",
+      "description": "A bar that shows how much of a task is complete, such as an upload or a multi-step form.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2750,13 +3043,20 @@
           "path": "src/components/progress/types.ts",
           "target": "components/progress/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/progress/README.md",
+          "target": "components/progress/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/progress`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/progress"
     },
     {
       "name": "radio",
       "type": "registry:block",
       "title": "Radio",
+      "description": "Lets users select one option from a set.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
@@ -2809,13 +3109,20 @@
           "path": "src/components/radio/types.ts",
           "target": "components/radio/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/radio/README.md",
+          "target": "components/radio/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/radio`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/radio"
     },
     {
       "name": "resizable",
       "type": "registry:block",
       "title": "Resizable",
+      "description": "Panels whose sizes can be changed by dragging the handle between them, for split layouts such as a sidebar next to a main area.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
         "lucide-react@^0.545.0",
@@ -2849,13 +3156,20 @@
           "path": "src/components/resizable/types.ts",
           "target": "components/resizable/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/resizable/README.md",
+          "target": "components/resizable/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/resizable`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/resizable"
     },
     {
       "name": "scroll-area",
       "type": "registry:block",
       "title": "Scroll Area",
+      "description": "A scrollable area with a styled scrollbar that looks the same in every browser.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2903,13 +3217,20 @@
           "path": "src/components/scroll-area/types.ts",
           "target": "components/scroll-area/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/scroll-area/README.md",
+          "target": "components/scroll-area/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/scroll-area`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/scroll-area"
     },
     {
       "name": "segment",
       "type": "registry:block",
       "title": "Segment",
+      "description": "A row of options where one is selected at a time, for switching a view, a time range or a filter.",
       "dependencies": ["radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/tabs.json"],
       "files": [
@@ -2927,13 +3248,20 @@
           "path": "src/components/segment/types.ts",
           "target": "components/segment/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/segment/README.md",
+          "target": "components/segment/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/segment`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/segment"
     },
     {
       "name": "select",
       "type": "registry:block",
       "title": "Select",
+      "description": "Lets users pick one value from a dropdown list.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -2991,13 +3319,20 @@
           "path": "src/components/select/types.ts",
           "target": "components/select/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/select/README.md",
+          "target": "components/select/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/select`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/select"
     },
     {
       "name": "skeleton",
       "type": "registry:block",
       "title": "Skeleton",
+      "description": "Placeholder shapes shown while content is loading.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3025,13 +3360,20 @@
           "path": "src/components/skeleton/types.ts",
           "target": "components/skeleton/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/skeleton/README.md",
+          "target": "components/skeleton/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/skeleton`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/skeleton"
     },
     {
       "name": "slider",
       "type": "registry:block",
       "title": "Slider",
+      "description": "Lets users pick a value or a range by dragging along a track, such as volume or a price range.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3074,13 +3416,20 @@
           "path": "src/components/slider/types.ts",
           "target": "components/slider/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/slider/README.md",
+          "target": "components/slider/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/slider`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/slider"
     },
     {
       "name": "sonner",
       "type": "registry:block",
       "title": "Sonner",
+      "description": "Global messages, notifications and toasts.",
       "dependencies": ["@skyroc/utils@^4.0.0", "next-themes@^0.4.6", "sonner@^2.0.7"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3109,12 +3458,14 @@
           "target": "components/sonner/types.ts",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/sonner`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/sonner"
     },
     {
       "name": "spinner",
       "type": "registry:block",
       "title": "Spinner",
+      "description": "A spinning icon that shows an action is in progress, such as saving or submitting.",
       "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3137,13 +3488,20 @@
           "path": "src/components/spinner/types.ts",
           "target": "components/spinner/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/spinner/README.md",
+          "target": "components/spinner/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/spinner`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/spinner"
     },
     {
       "name": "switch",
       "type": "registry:block",
       "title": "Switch",
+      "description": "Turns a single setting on or off, usually with immediate effect.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3176,13 +3534,20 @@
           "path": "src/components/switch/types.ts",
           "target": "components/switch/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/switch/README.md",
+          "target": "components/switch/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/switch`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/switch"
     },
     {
       "name": "tabs",
       "type": "registry:block",
       "title": "Tabs",
+      "description": "Switches between content panels in the same area, such as the sections of a settings page.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3225,13 +3590,20 @@
           "path": "src/components/tabs/types.ts",
           "target": "components/tabs/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tabs/README.md",
+          "target": "components/tabs/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/tabs`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/tabs"
     },
     {
       "name": "tag",
       "type": "registry:block",
       "title": "Tag",
+      "description": "A small inline label for marking the status, category or attributes of an item.",
       "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3254,13 +3626,20 @@
           "path": "src/components/tag/types.ts",
           "target": "components/tag/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tag/README.md",
+          "target": "components/tag/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/tag`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/tag"
     },
     {
       "name": "textarea",
       "type": "registry:block",
       "title": "Textarea",
+      "description": "A multi-line text field with an optional character count.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3298,13 +3677,20 @@
           "path": "src/components/textarea/types.ts",
           "target": "components/textarea/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/textarea/README.md",
+          "target": "components/textarea/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/textarea`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/textarea"
     },
     {
       "name": "toggle",
       "type": "registry:block",
       "title": "Toggle",
+      "description": "A button that stays pressed until it is clicked again, such as bold in a text editor.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3327,13 +3713,20 @@
           "path": "src/components/toggle/types.ts",
           "target": "components/toggle/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toggle/README.md",
+          "target": "components/toggle/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/toggle`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/toggle"
     },
     {
       "name": "toggle-group",
       "type": "registry:block",
       "title": "Toggle Group",
+      "description": "A set of related toggle buttons, where one or several can be pressed, such as text alignment or text formatting.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/toggle.json"],
       "files": [
@@ -3361,13 +3754,20 @@
           "path": "src/components/toggle-group/types.ts",
           "target": "components/toggle-group/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/toggle-group/README.md",
+          "target": "components/toggle-group/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/toggle-group`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/toggle-group"
     },
     {
       "name": "tooltip",
       "type": "registry:block",
       "title": "Tooltip",
+      "description": "A short text label that appears when an element is hovered or focused, for explaining what it does.",
       "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3400,13 +3800,20 @@
           "path": "src/components/tooltip/types.ts",
           "target": "components/tooltip/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tooltip/README.md",
+          "target": "components/tooltip/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/tooltip`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/tooltip"
     },
     {
       "name": "tree",
       "type": "registry:block",
       "title": "Tree",
+      "description": "Displays nested data that can be expanded and selected, such as file directories, organizations or categories.",
       "dependencies": [
         "@formkit/auto-animate@^0.9.0",
         "@skyroc/utils@^4.0.0",
@@ -3465,13 +3872,20 @@
           "path": "src/components/tree/types.ts",
           "target": "components/tree/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/tree/README.md",
+          "target": "components/tree/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/tree`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/tree"
     },
     {
       "name": "virtualizer",
       "type": "registry:block",
       "title": "Virtualizer",
+      "description": "Renders long lists and large grids quickly by only mounting the items in view.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
         "@tanstack/react-virtual@^3.13.24",
@@ -3509,8 +3923,14 @@
           "path": "src/components/virtualizer/virtualizer-variants.ts",
           "target": "components/virtualizer/virtualizer-variants.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/virtualizer/README.md",
+          "target": "components/virtualizer/README.md",
+          "type": "registry:file"
         }
-      ]
+      ],
+      "docs": "Import from the local path, such as `@/components/virtualizer`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/virtualizer"
     }
   ]
 }
