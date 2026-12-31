@@ -53,9 +53,10 @@ Skyroc UI 统一使用 `xs` 到 `2xl` 的尺寸刻度。尺寸不是单个组件
 
 ```css
 @import 'tailwindcss';
-@import '@skyroc/tailwind-plugin' with (
-  darkSelector: '[data-theme="dark"]'
-);
+@plugin '@skyroc/tailwind-plugin' {
+  /* prettier-ignore */
+  darkSelector: '[data-theme="dark"]';
+}
 ```
 
 ## 与组件文档的关系

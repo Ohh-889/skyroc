@@ -23,6 +23,44 @@ Skyroc UI 保留了 Radix UI 和 shadcn 风格的可组合能力，但更强调�
 - 将重复的卡片、订阅表单、内容筛选和 CTA 抽回组件组合。
 - 只有品牌页需要特殊视觉时，再用 `className` 做局部增强。
 
+## 从 0.2.x 升级
+
+0.2.2 之后的版本更新了底层依赖和部分内部实现。组件的用法不变，但以下情况需要检查业务代码。
+
+### 依赖
+
+组件库改用单个 `radix-ui` 包，不再依赖 30 多个 `@radix-ui/react-*` 包。如果业务代码直接引用了 `@radix-ui/react-*`，又没有在自己的 `package.json` 中声明，需要补上声明，或改为从 `radix-ui` 引入。
+
+### 无障碍属性
+
+测试或脚本中按以下属性查找元素时，需要调整：
+
+- Accordion 的触发器只在展开时才有 `aria-controls`，收起时不能再用它查找内容区。
+- ToggleGroup 多选模式的 `role` 从 `group` 变为 `toolbar`。
+
+```tsx
+// 之前
+screen.getByRole('group');
+
+// 现在
+screen.getByRole('toolbar');
+```
+
+### 样式
+
+- Avatar 的根节点去掉了 `overflow-hidden`，避免裁掉右下角的状态标记。图片和回退内容自身仍是圆形；如果在 `AvatarRoot` 中放了其他内容，需要自行加上 `rounded-full` 或 `overflow-hidden`。
+- 组件内部的左右方向类名改成了逻辑方向，以支持 RTL。通过 `className` 或 `classNames` 覆盖内部间距时，也要换成对应的写法，否则新旧类名会同时存在，覆盖可能不生效。
+
+| 之前                          | 现在                          |
+| ----------------------------- | ----------------------------- |
+| `pl-*` / `pr-*`               | `ps-*` / `pe-*`               |
+| `ml-*` / `mr-*`               | `ms-*` / `me-*`               |
+| `left-*` / `right-*`          | `start-*` / `end-*`           |
+| `text-left` / `text-right`    | `text-start` / `text-end`     |
+| `rounded-l-*` / `rounded-r-*` | `rounded-s-*` / `rounded-e-*` |
+
+RTL 的设置方法见 [主题系统](/overview/theming#文字方向)。
+
 ## `className` 与 `classNames`
 
 `className` 用于组件根节点或主要节点的局部布局调整。`classNames` 用于组件暴露多个结构槽位时的精细覆盖。

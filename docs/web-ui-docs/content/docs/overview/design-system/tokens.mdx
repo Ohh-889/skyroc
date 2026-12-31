@@ -44,9 +44,9 @@ description: 颜色、尺寸、圆角、间距和字体在项目中的使用方�
 全局圆角由 `@skyroc/tailwind-plugin` 注入。组件内部会根据自身层级使用合适的圆角，不需要在业务代码里统一追加 `rounded-*`。
 
 ```css
-@import '@skyroc/tailwind-plugin' with (
-  radius: 0.5
-);
+@plugin '@skyroc/tailwind-plugin' {
+  radius: 0.5;
+}
 ```
 
 当项目需要更硬朗或更柔和的界面风格时，应优先调整主题层的 `radius`，而不是逐个覆盖组件。

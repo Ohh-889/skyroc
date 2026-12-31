@@ -38,12 +38,13 @@ Skyroc UI 的主题系统由两层构成：**Tailwind 插件**负责 CSS 变量�
 
 ```css
 /* 默认 */
-@import '@skyroc/tailwind-plugin';
+@plugin '@skyroc/tailwind-plugin';
 
 /* 自定义选择器 */
-@import '@skyroc/tailwind-plugin' with (
-  darkSelector: '[data-theme="dark"]'
-);
+@plugin '@skyroc/tailwind-plugin' {
+  /* prettier-ignore */
+  darkSelector: '[data-theme="dark"]';
+}
 ```
 
 ## 圆角
@@ -85,19 +86,60 @@ const App = () => {
 };
 ```
 
-### 文字方向
+### 运行时主题
 
-通过 `direction` 设置 RTL/LTR 布局，影响所有支持方向的组件：
+`theme` 会在运行时覆盖 Tailwind 插件构建时的主题，可以直接用 state 切换：
 
 ```tsx
-<ConfigProvider direction="rtl">
+import type { ThemeConfigColor } from '@skyroc/tailwind-plugin';
+
+const [color, setColor] = useState<ThemeConfigColor>('blue');
+
+<ConfigProvider theme={{ color, radius: 0.75 }}>
   <App />
-</ConfigProvider>
+</ConfigProvider>;
 ```
+
+- 只覆盖传入的选项。例如只传 `radius` 时，配色保持插件中的设置。
+- 主题变量写在 `:root` 上，作用于整个页面，包括 Dialog、Popover 等弹层。因此只应在最外层的一个 `ConfigProvider` 上设置。
+- 插件使用了自定义 `darkSelector` 时，`theme` 中也要传入相同的值。
+
+### 文字方向
+
+RTL 需要同时设置两处：
+
+```tsx
+<html dir="rtl">
+  <body>
+    <ConfigProvider direction="rtl">
+      <App />
+    </ConfigProvider>
+  </body>
+</html>
+```
+
+- `ConfigProvider` 的 `direction` 负责交互行为：键盘方向键、子菜单展开方向、滑块和滚动条等。
+- `<html>` 上的 `dir` 负责样式：组件使用 `ms-*`、`ps-*`、`start-*`、`rtl:*` 等类名，只有页面设置了 `dir` 才会翻转。
+
+两处缺一不可。只设置 `<html>` 时，ScrollArea、Tabs 等组件仍会在自己的节点上写入 `dir="ltr"`，其中的内容不会翻转。
+
+`dir` 要写在 `<html>` 上，不要写在应用内部的容器上。Dialog、Popover 等弹层挂载在 `<body>` 下，写在内部容器上时，弹层里的样式不会翻转。
+
+切换方向时，会翻转和不会翻转的内容如下：
+
+| 会翻转                                             | 保持不变                              |
+| -------------------------------------------------- | ------------------------------------- |
+| 内外边距、文字对齐、前后图标的位置                 | Badge 的 `position`（如 `top-right`） |
+| Pagination、Breadcrumb、Carousel、子菜单的箭头图标 | Drawer 的 `side`（如 `right`）        |
+| Switch 滑块的移动方向                              | Popover、Tooltip 等弹层的 `side`      |
+| Avatar 状态标记的位置和头像组的叠放方向            | Sonner 的 `position`                  |
+| InputGroup 的 `inline-start` / `inline-end`        | Layout 侧边栏的 `side`                |
+
+右侧这些属性的取值就是屏幕上的物理方位，不会自动改变。需要镜像时，请根据方向传入相反的值，例如 `side={isRtl ? 'left' : 'right'}`。
 
 ### 按组件粒度覆盖
 
-`ConfigProvider` 支持对单个组件类型设置独立的默认值，优先级高于全局 `size` / `theme`：
+`ConfigProvider` 支持对单个组件类型设置独立的默认值，优先级高于全局 `size`：
 
 ```tsx
 <ConfigProvider
@@ -128,12 +170,12 @@ const App = () => {
     },
     {
       name: 'theme',
-      description: '主题配置对象，控制颜色方案',
+      description: '运行时主题，控制配色与圆角，覆盖 Tailwind 插件的设置',
       type: 'ThemeOptions'
     },
     {
       name: 'direction',
-      description: '文字方向，影响布局和文本对齐',
+      description: '文字方向，控制组件的交互方向；样式翻转还需要在 <html> 上设置 dir',
       type: "'ltr' | 'rtl'",
       default: "'ltr'"
     },
@@ -149,7 +191,7 @@ const App = () => {
 
 以下组件支持通过 `ConfigProvider` 设置全局默认值：
 
-Accordion · Alert · AlertDialog · AspectRatio · Avatar · Badge · BottomSheet · Breadcrumb · Button · Card · Carousel · Checkbox · Collapsible · Command · ContextMenu · Dialog · Divider · Drawer · DropdownMenu · FormField · HoverCard · Icon · Input · InputOtp · KeyboardKey · Label · Layout · List · NumberInput · Pagination · Password · Popover · Progress · Radio · ScrollArea · Segment · Select · Slider · Sonner · Switch · Tabs · Tag · Textarea · Toggle · Tooltip · Tree
+Accordion · Alert · AlertDialog · AspectRatio · Avatar · Badge · BottomSheet · Breadcrumb · Button · Calendar · Card · Carousel · Checkbox · Collapsible · Combobox · Command · ContextMenu · Dialog · Divider · Drawer · DropdownMenu · Empty · FormField · HoverCard · Icon · Input · InputGroup · InputOtp · KeyboardKey · Label · Layout · List · Menubar · NavigationMenu · NumberInput · Pagination · Password · Popover · Progress · Radio · Resizable · ScrollArea · Segment · Select · Skeleton · Slider · Sonner · Spinner · Switch · Table · Tabs · Tag · Textarea · Toggle · ToggleGroup · Tooltip · Tree
 
 每个组件的可配置项是其完整 Props 的子集（通常包含 `size`、`color`、`className`、`classNames` 等样式相关的属性），具体字段请参考各组件文档的 API 部分。
 

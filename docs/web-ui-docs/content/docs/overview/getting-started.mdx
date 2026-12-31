@@ -5,7 +5,7 @@ description: 安装 Skyroc UI 并在项目中完成基本配置
 
 ## 环境要求
 
-- **React** 18 或 19
+- **React** 19
 - **Tailwind CSS** 4+
 - 包管理器推荐 **pnpm**
 
@@ -21,24 +21,17 @@ pnpm add @skyroc/web-ui @skyroc/tailwind-plugin
 
 ## 配置 Tailwind CSS
 
-在你的 Tailwind CSS 入口文件中引入插件：
+在你的 Tailwind CSS 入口文件中引入组件样式并注册插件：
 
 ```css
 @import 'tailwindcss';
-@import '@skyroc/tailwind-plugin';
+@import '@skyroc/web-ui/tailwind.css';
+
+@plugin '@skyroc/tailwind-plugin';
 ```
 
-插件会自动注册亮色/暗色主题的 CSS 变量，无需手动定义。
-
-## 引入样式
-
-如果你使用的是发布版本（非 workspace 本地引用），还需要引入组件库的编译样式：
-
-```css
-@import '@skyroc/web-ui/style.css';
-```
-
-> 在 monorepo workspace 内直接引用源码时，样式由 Tailwind 直接扫描源文件生成，无需单独引入 `style.css`。
+- `tailwind.css` 让 Tailwind 扫描组件库，生成组件用到的样式。
+- 插件会自动注册亮色/暗色主题的 CSS 变量，无需手动定义。
 
 ## 基本使用
 
