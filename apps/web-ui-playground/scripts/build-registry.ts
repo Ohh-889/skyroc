@@ -33,7 +33,7 @@ interface PackageJson {
 // 本地验证时可覆盖成本机地址；REGISTRY_URL 已被 shadcn CLI 占用
 const REGISTRY_URL = (process.env.SKYROC_REGISTRY_URL ?? 'https://ui-play.skyroc.me/r').replace(/\/$/, '');
 
-const HOMEPAGE = 'https://ui-play.skyroc.me/';
+const HOMEPAGE = 'https://web-ui-docs.skyroc.me';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '../..');
@@ -296,7 +296,7 @@ function build() {
     fs.writeFileSync(
       registryFile,
       JSON.stringify(
-        { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'skyroc-ui', homepage: HOMEPAGE, items },
+        { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'skyroc', homepage: HOMEPAGE, items },
         null,
         2
       )
