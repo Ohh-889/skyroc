@@ -5,7 +5,7 @@
 @plugin "@skyroc/tailwind-plugin" {
 }
 
-@source "../../../packages/web/shadcn-ui/src/**/*.{ts,tsx}";
+@source "../../../../packages/web/shadcn-ui/src/**/*.{ts,tsx}";
 
 html,
 body,
@@ -15,4 +15,12 @@ body,
 
 html {
   overflow-x: hidden;
+}
+
+/* 窄屏由整页滚动，Select 锁定 body 时需要保留页面的实际高度和滚动位置。 */
+@media (width < 40rem) {
+  #app {
+    height: auto;
+    min-height: 100%;
+  }
 }
