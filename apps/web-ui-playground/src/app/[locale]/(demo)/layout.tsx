@@ -35,7 +35,7 @@ const DemoLayout = ({ children }: { children: React.ReactNode }) => {
         <Card
           className="flex-1"
           classNames={{ content: 'flex-c gap-3 flex-1' }}
-          title={<DemoTitle />}
+          title={<DemoTitle key="demo-title" />}
         >
           {children}
         </Card>

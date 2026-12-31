@@ -69,6 +69,13 @@ export function watchPageErrors(page: Page) {
     errors.push(error.message);
   });
 
+  // React reports missing keys through console.error during hydration.
+  page.on('console', message => {
+    if (message.type() === 'error' && message.text().includes('Each child in a list should have a unique "key" prop')) {
+      errors.push(message.text());
+    }
+  });
+
   return errors;
 }
 
