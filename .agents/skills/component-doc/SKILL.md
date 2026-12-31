@@ -1,6 +1,6 @@
 ---
 name: component-doc
-description: 为 @skyroc/web-ui 组件编写文档。当用户说出组件名（如 Button、Accordion、AlertDialog）时触发。自动定位组件源码、playground demo、已有文档，按照项目文档规范生成或更新 MDX 文档。
+description: 为 @skyroc/web-ui 组件编写文档。当用户要求编写、补充或更新 web-ui 组件文档，或组件改动需要同步 README 的注意事项、相关组件时触发；仅提到组件名或只修改组件代码时不触发。自动定位组件源码、playground demo、已有文档，按照项目文档规范生成或更新 MDX 文档。
 argument-hint: 组件名，如 Button、Accordion、AlertDialog
 ---
 
@@ -14,31 +14,34 @@ argument-hint: 组件名，如 Button、Accordion、AlertDialog
 
 | 用途 | 路径 |
 |---|---|
-| 组件源码 | `packages/web/ui/shadcn/src/components/$slug/` |
+| 组件源码 | `packages/web/shadcn-ui/src/components/$slug/` |
 | Playground Demo | `apps/web-ui-playground/src/app/[locale]/(demo)/$slug/modules/` |
-| 文档 MDX | `apps/web-ui-docs/content/docs/components/$slug.mdx` |
+| 文档 MDX | `docs/web-ui-docs/content/docs/components/($group)/$slug.mdx` |
+| 组件 README | `packages/web/shadcn-ui/src/components/$slug/README.md`、`README_zh.md` |
+
+`$group` 是分类目录：`(general)`、`(input)`、`(data-display)`、`(feedback)`、`(layout)`、`(navigation)`、`(overlay)`、`(primitive)`。先用 `find docs/web-ui-docs/content/docs/components -name '$slug.mdx'` 定位；新建文档时选最接近的分类，并更新该目录的 `meta.json`。
 
 **文档基础设施文件**（不需要每次都读，但需要了解）：
 
 | 文件 | 作用 |
 |---|---|
-| `apps/web-ui-docs/components/props-table.tsx` | `<PropsTable>` — API 属性表格 |
-| `apps/web-ui-docs/components/type-table.tsx` | `<TypeTable>` + `<UnionType>` — 类型定义区 |
-| `apps/web-ui-docs/components/type-anchor.tsx` | 类型链接解析（PascalCase 自定义类型 → 蓝色可点击锚点） |
-| `apps/web-ui-docs/components/type-registry.ts` | 跨页面类型链接注册表 |
-| `apps/web-ui-docs/components/demo/index.tsx` | `<Demo>` — 从 playground 加载 live demo |
-| `apps/web-ui-docs/components/mdx.tsx` | MDX 组件注册（Demo / PropsTable / TypeTable / UnionType） |
+| `docs/web-ui-docs/components/props-table.tsx` | `<PropsTable>` — API 属性表格 |
+| `docs/web-ui-docs/components/type-table.tsx` | `<TypeTable>` + `<UnionType>` — 类型定义区 |
+| `docs/web-ui-docs/components/type-anchor.tsx` | 类型链接解析（PascalCase 自定义类型 → 蓝色可点击锚点） |
+| `docs/web-ui-docs/components/type-registry.ts` | 跨页面类型链接注册表 |
+| `docs/web-ui-docs/components/demo/index.tsx` | `<Demo>` — 从 playground 加载 live demo |
+| `docs/web-ui-docs/components/mdx.tsx` | MDX 组件注册（Demo / PropsTable / TypeTable / UnionType） |
 
 ## 执行流程
 
 ### Phase 1: 源码阅读与行为校验
 
-1. 读取 `packages/web/ui/shadcn/src/components/$slug/` 下所有文件
+1. 读取 `packages/web/shadcn-ui/src/components/$slug/` 下所有文件
    - 重点关注：`index.ts`（导出）、`types.ts`（Props 定义）、`*-variants.ts`（样式变体）、主组件文件
 2. 读取 `apps/web-ui-playground/src/app/[locale]/(demo)/$slug/modules/` 下所有 demo
    - 如果目录不存在或 demo 数量不足以覆盖文档需要的功能章节，标记为"需创建 demo"
-3. 如果 preset 包装器存在，读取 `packages/web/ui/shadcn/src/preset/$slug/` 了解预设封装和 `useComponentConfig` 集成
-4. 如果已有文档 MDX，读取 `apps/web-ui-docs/content/docs/components/$slug.mdx`
+3. 如果 preset 包装器存在，读取 `packages/web/shadcn-ui/src/preset/$slug/` 了解预设封装和 `useComponentConfig` 集成
+4. 如果已有文档 MDX，读取 `docs/web-ui-docs/content/docs/components/($group)/$slug.mdx`
 5. 读取一个已完成的文档作为参考模板（优先 `alert.mdx`，其次 `button.mdx`）
 
 #### 实现一致性校验（必须执行）
@@ -217,8 +220,8 @@ type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'"
 
 当 PropsTable 中引用了定义在**其他页面**的类型（如 AlertDialog 引用 ButtonProps）：
 
-1. 在 `apps/web-ui-docs/components/type-registry.ts` 中注册映射
-2. 格式：`TypeName: '/docs/components/target-page#anchor'`
+1. 在 `docs/web-ui-docs/components/type-registry.ts` 中注册映射
+2. 格式：`TypeName: '/components/target-page#anchor'`
 3. 无需在当前页重复定义该类型
 
 #### Demo 引用规则
@@ -283,7 +286,7 @@ export default $DemoName;
 
 #### react-live scope 注意事项
 
-Demo 在 `react-live` 沙箱中执行，scope 定义在 `apps/web-ui-docs/components/demo/scope.ts`。需注意：
+Demo 在 `react-live` 沙箱中执行，scope 定义在 `docs/web-ui-docs/components/demo/scope.ts`。需注意：
 
 - scope 中同时导入了 `@skyroc/web-ui` 和 `lucide-react`，后者也导出部分同名组件（如 `Badge`）
 - 当前 scope 的赋值顺序保证 `@skyroc/web-ui` 优先（最后赋值覆盖同名导出）
@@ -291,14 +294,33 @@ Demo 在 `react-live` 沙箱中执行，scope 定义在 `apps/web-ui-docs/compon
 
 #### 工作区边界
 
-- 默认只新增或修改目标文档 `apps/web-ui-docs/content/docs/components/$slug.mdx`
+- 默认只新增或修改目标文档 `docs/web-ui-docs/content/docs/components/($group)/$slug.mdx`，以及该组件的 `README.md`、`README_zh.md`（见 Phase 3）
 - 不要回滚、格式化或整理与当前组件文档无关的用户改动
 - 如果组件源码已有未提交改动，必须基于当前工作区实现写文档
 - 只有当实现问题会导致文档无法正确描述组件时，才修改组件源码或类型；修改前先说明发现的问题
 - 最终回复中要明确区分：本次修改的文件、已有但未处理的工作区改动、验证结果或未验证原因
 
+### Phase 3: 维护注意事项与相关组件
+
+组件 README 的这两部分会被提取为 AI 数据（`pitfalls` 和 `related`），写新文档或改动组件时必须检查。中英文 README 要同步修改，条数和顺序一致。
+
+#### 注意事项（`## 注意事项` / `## Notes`）
+
+- **只写类型检查发现不了的问题**：被忽略的 prop、互斥的 prop、被替换而不是合并的值、与常见预期不同的默认行为、必须自行补充的无障碍属性。写错值会直接报类型错误的，不要写。
+- 每条都要有依据：源码、测试或实际运行。不确定时写一个临时测试确认，确认后删除。
+- 每条是一个 `- ` 列表项，说明会发生什么，以及应该怎么做。prop 名和组件名用反引号。
+- 组件修复了对应问题后，删除该条。
+- 如果问题明显是组件 bug，先向用户说明，由用户决定修复还是记录。
+
+#### 相关组件（README 开头，`## 使用` / `## Usage` 之前）
+
+- 沿用现有句式，必须包含链接，提取器依赖它：
+  - 中文：`需要保持按下状态时，请使用 [`Toggle`](../toggle)；……`，多条用 `；` 分隔。
+  - 英文：`For a button that stays pressed, use [`Toggle`](../toggle).`，每条一句。
+- 只写用户真的会选错的组件，并说明什么场景该改用它。链接的组件目录必须存在。
+
 ## 参考范例
 
-以 `apps/web-ui-docs/content/docs/components/alert.mdx` 为首选参考，`button.mdx` 为辅助参考。
+以 `docs/web-ui-docs/content/docs/components/(feedback)/alert.mdx` 为首选参考，`button.mdx` 为辅助参考。
 
 `alert.mdx` 展示了完整的类型引用模式：PropsTable 使用类型名引用 → 类型区包含全部 TypeTable 和 UnionType 定义 → 无遗漏。
