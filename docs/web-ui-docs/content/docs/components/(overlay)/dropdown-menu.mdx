@@ -163,7 +163,7 @@ DropdownMenu 提供三个主入口组件，适应不同场景：
     {
       name: 'items',
       description: '菜单项数据数组，支持普通选项、子菜单、复选框组、单选组、标签和分隔线',
-      type: 'DropdownMenuOption[]',
+      type: 'DropdownMenuOptionData[]',
       required: true
     },
     {
@@ -324,7 +324,7 @@ DropdownMenu 提供三个主入口组件，适应不同场景：
     {
       name: 'classNames',
       description: '触发项图标 slot 的 class',
-      type: "Pick<MenuClassNames, 'subTriggerIcon'>"
+      type: "Pick<MenuClassNames, 'subTrigger' | 'subTriggerIcon'>"
     }
   ]}
 />
@@ -523,7 +523,7 @@ DropdownMenu 提供三个主入口组件，适应不同场景：
         { name: 'showArrow', type: 'boolean', description: '是否显示箭头。' },
         { name: 'arrowClass', type: 'ClassValue', description: '箭头 class。' },
         { name: 'side', type: "'top' | 'right' | 'bottom' | 'left'", description: '弹出方向。' },
-        { name: 'sideOffset', type: 'number', description: '弹出方向偏移量（px）。' },
+        { name: 'sideOffset', type: 'number', description: '弹出方向偏移量（px），默认 6。' },
         { name: 'align', type: "'start' | 'center' | 'end'", description: '对齐方式。' },
         { name: 'alignOffset', type: 'number', description: '对齐方向偏移量（px）。' }
       ]
@@ -538,7 +538,7 @@ DropdownMenu 提供三个主入口组件，适应不同场景：
 />
 
 <UnionType
-  name="DropdownMenuOption"
+  name="DropdownMenuOptionData"
   description="DropdownMenu items 数组的元素类型。普通菜单项通过 MenuOptionData 表达（含 item / label / separator / sub 四种），复选和单选通过专用选项类型表达。"
   type="MenuOptionData | DropdownMenuCheckboxOption | DropdownMenuRadioOption"
 />

@@ -10,5 +10,6 @@ export const TYPE_REGISTRY: Record<string, string> = {
   IconProps: '/components/icon#type-icon-props',
   MenuClassNames: '/components/context-menu#type-menu-class-names',
   MenuCheckboxGroupItemProps: '/components/context-menu#type-menu-checkbox-group-item-props',
-  MenuRadioItemOptionProps: '/components/context-menu#type-menu-radio-item-option-props'
+  MenuRadioItemOptionProps: '/components/context-menu#type-menu-radio-item-option-props',
+  PopoverContentProps: '/components/popover#type-popover-content-props'
 };

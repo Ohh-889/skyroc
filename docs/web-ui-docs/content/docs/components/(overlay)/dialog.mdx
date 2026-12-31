@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: 用于承载表单、确认内容或短流程操作的通用模态对话框
+description: 用于承载表单、详情或短流程操作的通用模态对话框
 ---
 
 Dialog 用于在当前页面之上展示一段需要用户关注的内容。它基于 Radix Dialog 封装，提供标题、描述、关闭按钮、内容区和页脚操作的常用组合。
@@ -40,6 +40,22 @@ import {
 默认页脚包含一个 OK 按钮，点击后会触发 `onOk` 并关闭对话框。通过 `footer` 可以完全替换页脚内容；设置为 `null` 或 `false` 时隐藏页脚。
 
 <Demo src="@playground/dialog/modules/DialogWithFooter" />
+
+## 关闭按钮
+
+右上角默认显示关闭按钮，设置 `showCloseButton={false}` 可以隐藏。隐藏后仍可按 Escape 或点击遮罩关闭。
+
+也可以在页脚末尾加一个关闭按钮：给 `DialogFooter`（或 `footerProps`）设置 `showCloseButton`，文字用 `closeText` 修改。两个 `showCloseButton` 互不影响，页脚的默认关闭。
+
+<Demo src="@playground/dialog/modules/DialogCloseButton" />
+
+```tsx
+<Dialog
+  footerProps={{ closeText: 'Cancel', showCloseButton: true }}
+  showCloseButton={false}
+  trigger={<Button>Open</Button>}
+/>
+```
 
 ## 尺寸
 
@@ -111,6 +127,12 @@ Dialog 透传 Radix Root 的 `open`、`defaultOpen`、`onOpenChange` 和 `modal`
       name: 'okButtonProps',
       description: '传递给默认 OK 按钮的 Button 属性',
       type: 'ButtonProps'
+    },
+    {
+      name: 'showCloseButton',
+      description: '是否显示右上角的关闭按钮',
+      type: 'boolean',
+      default: 'true'
     },
     {
       name: 'size',
@@ -244,7 +266,7 @@ Dialog 也导出基础结构组件，适合在需要更细粒度组合时使用�
     },
     {
       name: 'DialogFooter',
-      description: '页脚容器，支持 footer 元素 props、size 和 className',
+      description: '页脚容器，支持 footer 元素 props、showCloseButton、closeText、size 和 className',
       type: 'DialogFooterProps'
     },
     {
@@ -291,6 +313,7 @@ Dialog 也导出基础结构组件，适合在需要更细粒度组合时使用�
         { name: 'onOpenChange', type: '(open: boolean) => void', description: '打开状态变化时触发。' },
         { name: 'open', type: 'boolean', description: '受控模式下的打开状态。来自 Radix Root props。' },
         { name: 'overlayProps', type: 'DialogOverlayProps', description: '传递给遮罩层的额外属性。' },
+        { name: 'showCloseButton', type: 'boolean', description: '是否显示右上角的关闭按钮。默认值为 true。' },
         {
           name: 'size',
           type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
@@ -367,6 +390,8 @@ Dialog 也导出基础结构组件，适合在需要更细粒度组合时使用�
       fields: [
         { name: 'children', type: 'ReactNode', description: '页脚内容，通常是操作按钮。' },
         { name: 'className', type: 'ClassValue', description: '页脚容器的 class。' },
+        { name: 'closeText', type: 'ReactNode', description: '页脚关闭按钮的文字。默认值为 Close。' },
+        { name: 'showCloseButton', type: 'boolean', description: '是否在页脚末尾显示关闭按钮。默认值为 false。' },
         { name: 'id', type: 'string', description: 'DOM id。来自 footer 元素属性。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸，影响页脚按钮间距。' }
       ]
@@ -445,7 +470,7 @@ Dialog 也导出基础结构组件，适合在需要更细粒度组合时使用�
 <UnionType
   name="DialogPortalProps"
   description="DialogPortal 透传的 Radix Portal 属性"
-  type="portal props from @radix-ui/react-dialog"
+  type="portal props from radix-ui/dialog"
 />
 
 <UnionType

@@ -6,7 +6,17 @@ description: 点击触发的轻量浮层容器，用于承载表单、操作和�
 Popover 用于在触发元素附近展示可交互浮层。组件基于 Radix Popover 封装，提供触发器、内容容器、Portal、箭头、关闭按钮、受控状态和定位能力。
 
 ```tsx
-import { Popover, PopoverAnchor, PopoverArrow, PopoverContent, PopoverRoot, PopoverTrigger } from '@skyroc/web-ui';
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverArrow,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverRoot,
+  PopoverTitle,
+  PopoverTrigger
+} from '@skyroc/web-ui';
 ```
 
 ## 何时使用
@@ -25,6 +35,22 @@ import { Popover, PopoverAnchor, PopoverArrow, PopoverContent, PopoverRoot, Popo
 ```tsx
 <Popover trigger={<Button>Open Popover</Button>}>
   <div>Popover content</div>
+</Popover>
+```
+
+## 标题与描述
+
+通过 `title` 和 `description` 在内容上方显示标题和说明，间距与字号跟随 `size`。两者都不传时不渲染头部。
+
+<Demo src="@playground/popover/modules/PopoverWithHeader" />
+
+```tsx
+<Popover
+  description="Set the dimensions for the layer."
+  title="Dimensions"
+  trigger={<Button>Open</Button>}
+>
+  <Input />
 </Popover>
 ```
 
@@ -109,6 +135,31 @@ const [open, setOpen] = useState(false);
       name: 'children',
       description: '浮层内容',
       type: 'ReactNode'
+    },
+    {
+      name: 'title',
+      description: '浮层顶部的标题',
+      type: 'ReactNode'
+    },
+    {
+      name: 'description',
+      description: '标题下方的说明文字',
+      type: 'ReactNode'
+    },
+    {
+      name: 'headerProps',
+      description: '传递给 PopoverHeader 的额外 props',
+      type: 'PopoverHeaderProps'
+    },
+    {
+      name: 'titleProps',
+      description: '传递给 PopoverTitle 的额外 props',
+      type: 'PopoverTitleProps'
+    },
+    {
+      name: 'descriptionProps',
+      description: '传递给 PopoverDescription 的额外 props',
+      type: 'PopoverDescriptionProps'
     },
     {
       name: 'open',
@@ -227,7 +278,7 @@ const [open, setOpen] = useState(false);
     },
     {
       name: 'classNames',
-      description: '各 slot 的自定义 class（anchor / content / arrow）',
+      description: '各 slot 的自定义 class（content / header / title / description / arrow）',
       type: 'PopoverClassNames'
     }
   ]}
@@ -244,6 +295,9 @@ Popover 同时导出 Radix 风格结构组件，适合需要完全手动组织 R
     { name: 'PopoverPortal', description: 'Radix Popover Portal 原语', type: 'radix primitive' },
     { name: 'PopoverAnchor', description: '锚点元素，用于定位但不触发打开行为', type: 'PopoverAnchorProps' },
     { name: 'PopoverContent', description: '浮层内容容器', type: 'PopoverContentProps' },
+    { name: 'PopoverHeader', description: '头部容器，包裹标题和说明', type: 'PopoverHeaderProps' },
+    { name: 'PopoverTitle', description: '标题，渲染为 h2', type: 'PopoverTitleProps' },
+    { name: 'PopoverDescription', description: '说明文字，渲染为 p', type: 'PopoverDescriptionProps' },
     { name: 'PopoverArrow', description: '浮层箭头', type: 'PopoverArrowProps' }
   ]}
 />
@@ -258,6 +312,11 @@ Popover 同时导出 Radix 风格结构组件，适合需要完全手动组织 R
       fields: [
         { name: 'trigger', type: 'ReactNode', required: true, description: '触发打开的元素。' },
         { name: 'children', type: 'ReactNode', description: '浮层内容。' },
+        { name: 'title', type: 'ReactNode', description: '浮层顶部的标题。' },
+        { name: 'description', type: 'ReactNode', description: '标题下方的说明文字。' },
+        { name: 'headerProps', type: 'PopoverHeaderProps', description: '头部容器属性。' },
+        { name: 'titleProps', type: 'PopoverTitleProps', description: '标题属性。' },
+        { name: 'descriptionProps', type: 'PopoverDescriptionProps', description: '说明文字属性。' },
         { name: 'open', type: 'boolean', description: '受控打开状态。' },
         { name: 'defaultOpen', type: 'boolean', description: '默认打开状态。' },
         { name: 'onOpenChange', type: '(open: boolean) => void', description: '打开状态变化回调。' },
@@ -289,6 +348,9 @@ Popover 同时导出 Radix 风格结构组件，适合需要完全手动组织 R
       fields: [
         { name: 'anchor', type: 'ClassValue', description: '锚点容器 class。' },
         { name: 'content', type: 'ClassValue', description: '内容容器 class。' },
+        { name: 'header', type: 'ClassValue', description: '头部容器 class。' },
+        { name: 'title', type: 'ClassValue', description: '标题 class。' },
+        { name: 'description', type: 'ClassValue', description: '说明文字 class。' },
         { name: 'arrow', type: 'ClassValue', description: '箭头 class。' }
       ]
     },
@@ -313,6 +375,33 @@ Popover 同时导出 Radix 风格结构组件，适合需要完全手动组织 R
         { name: 'onFocusOutside', type: '(event) => void', description: '焦点移出浮层时触发。' },
         { name: 'onInteractOutside', type: '(event) => void', description: '浮层外发生交互时触发。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '内容尺寸。' }
+      ]
+    },
+    {
+      name: 'PopoverHeaderProps',
+      description: '头部容器属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标题和说明。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'PopoverTitleProps',
+      description: '标题属性，继承 h2 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '标题内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
+      ]
+    },
+    {
+      name: 'PopoverDescriptionProps',
+      description: '说明文字属性，继承 p 元素属性。',
+      fields: [
+        { name: 'children', type: 'ReactNode', description: '说明内容。' },
+        { name: 'className', type: 'ClassValue', description: '自定义 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '组件尺寸。' }
       ]
     },
     {

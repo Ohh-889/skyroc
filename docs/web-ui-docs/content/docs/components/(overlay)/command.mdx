@@ -109,12 +109,12 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
     },
     {
       name: 'value',
-      description: 'cmdk 受控搜索值',
+      description: '受控的高亮项的值；控制搜索文字请使用 inputProps.value',
       type: 'string'
     },
     {
       name: 'onValueChange',
-      description: 'cmdk 搜索值变化回调',
+      description: '高亮项变化时触发；监听搜索文字请使用 inputProps.onValueChange',
       type: '(value: string) => void'
     },
     {
@@ -158,12 +158,12 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
     },
     {
       name: 'title',
-      description: '弹窗标题',
+      description: '弹窗标题，默认仅供屏幕阅读器读取',
       type: 'ReactNode'
     },
     {
       name: 'description',
-      description: '弹窗描述',
+      description: '弹窗描述，默认仅供屏幕阅读器读取',
       type: 'ReactNode'
     },
     {
@@ -213,11 +213,11 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
         { name: 'className', type: 'ClassValue', description: '根容器 class。' },
         { name: 'classNames', type: 'CommandClassNames', description: '各 slot 的自定义 class。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸。' },
-        { name: 'value', type: 'string', description: 'cmdk 搜索值。来自 CommandRootProps。' },
+        { name: 'value', type: 'string', description: '高亮项的值。来自 CommandRootProps。' },
         {
           name: 'onValueChange',
           type: '(value: string) => void',
-          description: '搜索值变化回调。来自 CommandRootProps。'
+          description: '高亮项变化回调。来自 CommandRootProps。'
         },
         {
           name: 'filter',
@@ -317,6 +317,11 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
         { name: 'trailing', type: 'ReactNode', description: '后置内容。' },
         { name: 'shortcut', type: 'string | string[]', description: '快捷键。' },
         { name: 'className', type: 'ClassValue', description: '命令项 class。' },
+        {
+          name: 'classNames',
+          type: "Pick<CommandClassNames, 'item' | 'itemIcon' | 'shortcut'>",
+          description: '命令项相关 slot class。'
+        },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸。' }
       ]
     },
@@ -343,7 +348,7 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
         { name: 'overlay', type: 'ClassValue', description: '遮罩层 class。' },
         { name: 'content', type: 'ClassValue', description: '内容容器 class。' },
         { name: 'close', type: 'ClassValue', description: '关闭按钮 class。' },
-        { name: 'header', type: 'ClassValue', description: '头部 class。' },
+        { name: 'header', type: 'ClassValue', description: '头部 class；默认视觉隐藏，传入 not-sr-only 可显示。' },
         { name: 'title', type: 'ClassValue', description: '标题 class。' },
         { name: 'description', type: 'ClassValue', description: '描述 class。' }
       ]
@@ -353,8 +358,8 @@ Command 提供两种使用方式：主组件通过 `items` 数据驱动渲染完
       description: 'cmdk 根容器属性。',
       fields: [
         { name: 'className', type: 'ClassValue', description: '根容器 class。' },
-        { name: 'value', type: 'string', description: '受控搜索值。' },
-        { name: 'onValueChange', type: '(value: string) => void', description: '搜索值变化回调。' },
+        { name: 'value', type: 'string', description: '受控的高亮项的值。' },
+        { name: 'onValueChange', type: '(value: string) => void', description: '高亮项变化回调。' },
         {
           name: 'filter',
           type: '(value: string, search: string, keywords?: string[]) => number',

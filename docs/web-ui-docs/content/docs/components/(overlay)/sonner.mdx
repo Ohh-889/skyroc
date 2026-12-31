@@ -20,6 +20,8 @@ import { Message, Notification, Sonner, message, notification, toast } from '@sk
 
 在应用根部挂载一次 `Sonner`，之后即可在任意客户端组件中调用 `toast`、`message` 或 `notification`。playground 已在 locale layout 中全局挂载。
 
+三种形态各自独立堆叠：`toast` 和 `notification` 默认折叠，悬停时展开；`message` 宽度随内容变化，始终展开。
+
 <Demo src="@playground/sonner/modules/Toast" />
 
 ```tsx
@@ -46,7 +48,7 @@ message.dismiss(id);
 
 ## Notification
 
-`notification` 用于更丰富的通知内容，支持标题、描述、关闭按钮和操作按钮。
+`notification` 用于更丰富的通知内容，支持标题、描述、关闭按钮、操作按钮和 Promise 状态。
 
 <Demo src="@playground/sonner/modules/Notification" />
 
@@ -58,6 +60,12 @@ notification.info({
     label: 'View',
     onClick: () => {}
   }
+});
+
+notification.promise(exportFile(), {
+  loading: { title: 'Exporting', description: 'This may take a while' },
+  success: { title: 'Export finished' },
+  error: { title: 'Export failed' }
 });
 ```
 
@@ -77,7 +85,7 @@ toast.promise(fetchData(), {
 
 ## 全局配置
 
-`message.config` 和 `notification.config` 用于设置默认时长、默认位置和最大展示数量。`destroy` 是 `dismiss` 的别名，不传 id 时会清理当前 API 维护的全部实例记录。
+`message.config` 和 `notification.config` 用于设置默认时长、默认位置和最大展示数量。`destroy` 是 `dismiss` 的别名，不传 id 时只关闭当前形态的全部实例，不影响其他形态。
 
 <Demo src="@playground/sonner/modules/SonnerConfig" />
 
@@ -106,14 +114,14 @@ notification.config({
   data={[
     {
       name: 'position',
-      description: 'Toast 默认展示位置',
+      description: 'toast 默认展示位置。message 与 notification 的位置通过各自的 config 设置',
       type: "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'"
     },
     {
       name: 'expand',
-      description: '是否展开同位置的 toast 列表',
+      description: '是否始终展开 toast 与 notification 列表。默认折叠，悬停时展开；message 始终展开',
       type: 'boolean',
-      default: 'true'
+      default: 'false'
     },
     {
       name: 'richColors',
@@ -132,8 +140,9 @@ notification.config({
     },
     {
       name: 'closeButton',
-      description: '是否显示关闭按钮',
-      type: 'boolean'
+      description: 'toast 是否显示关闭按钮。notification 通过自身配置控制，message 不显示',
+      type: 'boolean',
+      default: 'true'
     },
     {
       name: 'visibleToasts',
@@ -186,7 +195,7 @@ notification.config({
     },
     {
       name: 'message.dismiss',
-      description: '关闭指定消息；不传 id 时关闭全部消息',
+      description: '关闭指定消息；不传 id 时关闭全部 message',
       type: '(id?: string | number) => void'
     },
     { name: 'message.destroy', description: 'dismiss 的别名', type: '(id?: string | number) => void' },
@@ -217,13 +226,23 @@ notification.config({
     },
     { name: 'notification.info', description: '展示信息通知', type: '(config: NotificationConfig) => string | number' },
     {
+      name: 'notification.loading',
+      description: '展示加载通知，不会自动关闭',
+      type: '(config: NotificationConfig) => string | number'
+    },
+    {
+      name: 'notification.promise',
+      description: '展示 Promise 加载、成功、失败状态',
+      type: '(promise, data: NotificationPromiseData, options?: Omit<NotificationConfig, "title" | "description" | "type">) => string | number'
+    },
+    {
       name: 'notification.open',
       description: '通过配置对象打开通知',
       type: '(config: NotificationConfig & { type?: NotificationType }) => string | number'
     },
     {
       name: 'notification.dismiss',
-      description: '关闭指定通知；不传 id 时关闭全部通知',
+      description: '关闭指定通知；不传 id 时关闭全部 notification',
       type: '(id?: string | number) => void'
     },
     { name: 'notification.destroy', description: 'dismiss 的别名', type: '(id?: string | number) => void' },
@@ -303,7 +322,7 @@ notification.config({
       fields: [
         { name: 'title', type: 'ReactNode', description: '通知标题。' },
         { name: 'description', type: 'ReactNode', description: '通知描述。' },
-        { name: 'type', type: "'error' | 'info' | 'success' | 'warning'", description: '通知类型。' },
+        { name: 'type', type: "'error' | 'info' | 'loading' | 'success' | 'warning'", description: '通知类型。' },
         { name: 'duration', type: 'number', description: '自动关闭延迟，单位毫秒。0 表示不自动关闭。' },
         { name: 'key', type: 'string | number', description: '唯一 key，同时作为 toast id。' },
         { name: 'icon', type: 'ReactNode', description: '自定义图标。' },
@@ -318,6 +337,24 @@ notification.config({
         { name: 'className', type: 'string', description: '自定义 class。' },
         { name: 'style', type: 'object', description: '内联样式。' },
         { name: 'onClose', type: '() => void', description: '关闭回调。' }
+      ]
+    },
+    {
+      name: 'NotificationPromiseData',
+      description: 'notification.promise 的状态内容配置。每个状态为 { title, description }。',
+      fields: [
+        { name: 'loading', type: 'NotificationPromiseContent', description: '加载中内容。' },
+        {
+          name: 'success',
+          type: 'NotificationPromiseContent | ((data) => NotificationPromiseContent)',
+          description: '成功内容。'
+        },
+        {
+          name: 'error',
+          type: 'NotificationPromiseContent | ((error) => NotificationPromiseContent)',
+          description: '失败内容。'
+        },
+        { name: 'finally', type: '() => void | Promise<void>', description: 'Promise 结束后的回调。' }
       ]
     },
     {
@@ -355,7 +392,7 @@ notification.config({
 <UnionType
   name="NotificationType"
   description="notification 类型"
-  type="'error' | 'info' | 'success' | 'warning'"
+  type="'error' | 'info' | 'loading' | 'success' | 'warning'"
 />
 
 <UnionType

@@ -14,6 +14,7 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogMedia,
   AlertDialogOverlay,
   AlertDialogTitle
 } from '@skyroc/web-ui';
@@ -49,14 +50,14 @@ import {
 
 通过 `size` 调整对话框的宽度、间距、字号和按钮区域间距，从 `xs` 到 `2xl` 共 6 个尺寸。
 
-| 尺寸  | 最大宽度    | 字号 | 适用场景             |
-| ----- | ----------- | ---- | -------------------- |
-| `xs`  | `max-w-md`  | 10px | 紧凑确认、短文本提示 |
-| `sm`  | `max-w-md`  | 12px | 次级操作确认         |
-| `md`  | `max-w-lg`  | 14px | 常规场景（默认）     |
-| `lg`  | `max-w-xl`  | 16px | 重要操作确认         |
-| `xl`  | `max-w-2xl` | 18px | 内容较多的确认流程   |
-| `2xl` | `max-w-3xl` | 20px | 大幅内容或重点确认   |
+| 尺寸  | 最大宽度        | 字号 | 适用场景             |
+| ----- | --------------- | ---- | -------------------- |
+| `xs`  | `max-w-72`      | 10px | 紧凑确认、短文本提示 |
+| `sm`  | `max-w-xs`      | 12px | 次级操作确认         |
+| `md`  | `max-w-[22rem]` | 14px | 常规场景（默认）     |
+| `lg`  | `max-w-lg`      | 16px | 重要操作确认         |
+| `xl`  | `max-w-xl`      | 18px | 内容较多的确认流程   |
+| `2xl` | `max-w-2xl`     | 20px | 大幅内容或重点确认   |
 
 <Demo src="@playground/alert-dialog/modules/AlertDialogSize" />
 
@@ -66,6 +67,22 @@ import {
 
 <Demo src="@playground/alert-dialog/modules/AlertDialogCustomIcon" />
 
+## 大图标
+
+通过 `media` 在标题上方显示一个带浅色背景的图标或插图。它与 `icon` 的区别是：`icon` 和标题同在一行，`media` 单独占一块；两者可以同时使用。背景和颜色通过 `mediaProps` 或 `classNames.media` 调整。
+
+<Demo src="@playground/alert-dialog/modules/AlertDialogWithMedia" />
+
+```tsx
+<AlertDialog
+  description="This will permanently delete the project."
+  media={<Trash2 />}
+  mediaProps={{ className: 'bg-destructive/10 text-destructive' }}
+  title="Delete project?"
+  trigger={<Button>Delete</Button>}
+/>
+```
+
 ## 按钮与页脚
 
 默认页脚包含取消按钮和确认按钮。通过 `showCancel={false}` 可以隐藏取消按钮；通过 `okText` 和 `cancelText` 修改按钮文本；通过 `onOk` 和 `onCancel` 监听用户操作。
@@ -74,9 +91,9 @@ import {
 
 ## 自定义样式
 
-通过 `classNames` 精细控制各个 slot 的 class，包括 `overlay`、`content`、`header`、`title`、`description`、`footer` 和 `icon`。
+通过 `classNames` 精细控制各个 slot 的 class，包括 `overlay`、`content`、`header`、`media`、`title`、`description`、`footer` 和 `icon`。
 
-也可以通过 `contentProps`、`headerProps`、`titleProps`、`descriptionProps`、`footerProps`、`overlayProps` 分别向对应结构组件传入额外属性。
+也可以通过 `contentProps`、`headerProps`、`mediaProps`、`titleProps`、`descriptionProps`、`footerProps`、`overlayProps` 分别向对应结构组件传入额外属性。
 
 ## API
 
@@ -104,7 +121,7 @@ import {
     },
     {
       name: 'type',
-      description: '语义类型，决定默认图标和语义色',
+      description: '语义类型，决定默认图标',
       type: "'destructive' | 'info' | 'success' | 'warning'"
     },
     {
@@ -116,6 +133,11 @@ import {
     {
       name: 'icon',
       description: '自定义图标，传入后覆盖 type 的默认图标',
+      type: 'ReactNode'
+    },
+    {
+      name: 'media',
+      description: '标题上方的大图标或插图',
       type: 'ReactNode'
     },
     {
@@ -168,7 +190,7 @@ import {
     },
     {
       name: 'classNames',
-      description: '各 slot 的自定义 class（overlay / content / header / title / description / footer / icon）',
+      description: '各 slot 的自定义 class（overlay / content / header / media / title / description / footer / icon）',
       type: 'AlertDialogClassNames'
     },
     {
@@ -180,6 +202,11 @@ import {
       name: 'headerProps',
       description: '传递给 AlertDialogHeader 的额外 props',
       type: 'AlertDialogHeaderProps'
+    },
+    {
+      name: 'mediaProps',
+      description: '传递给 AlertDialogMedia 的额外 props',
+      type: 'AlertDialogMediaProps'
     },
     {
       name: 'titleProps',
@@ -271,6 +298,11 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
       type: 'AlertDialogHeaderProps'
     },
     {
+      name: 'AlertDialogMedia',
+      description: '标题上方的图标或插图容器',
+      type: 'AlertDialogMediaProps'
+    },
+    {
       name: 'AlertDialogOverlay',
       description: '遮罩层，支持对应 Radix Overlay props、size 和 className',
       type: 'AlertDialogOverlayProps'
@@ -325,7 +357,7 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
         {
           name: 'disabledPortal',
           type: 'boolean',
-          description: '类型中存在，但当前组件实现没有消费该字段；不建议依赖。'
+          description: '是否禁用 Portal，直接在当前位置渲染。'
         },
         {
           name: 'footer',
@@ -338,6 +370,8 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
         { name: 'forceMountPortal', type: 'true', description: '强制挂载 Portal。' },
         { name: 'headerProps', type: 'AlertDialogHeaderProps', description: '传递给 AlertDialogHeader 的额外属性。' },
         { name: 'icon', type: 'React.ReactNode', description: '标题前的图标或视觉元素。' },
+        { name: 'media', type: 'React.ReactNode', description: '标题上方的大图标或插图。' },
+        { name: 'mediaProps', type: 'AlertDialogMediaProps', description: '传递给 AlertDialogMedia 的额外属性。' },
         {
           name: 'okButtonProps',
           type: 'ButtonProps',
@@ -394,6 +428,7 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
         { name: 'overlay', type: 'ClassValue', description: '遮罩层的 class。' },
         { name: 'content', type: 'ClassValue', description: '内容容器的 class。' },
         { name: 'header', type: 'ClassValue', description: '头部区域的 class。' },
+        { name: 'media', type: 'ClassValue', description: '大图标区域的 class。' },
         { name: 'title', type: 'ClassValue', description: '标题区域的 class。' },
         { name: 'description', type: 'ClassValue', description: '描述文本的 class。' },
         { name: 'footer', type: 'ClassValue', description: '页脚区域的 class。' },
@@ -448,6 +483,15 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
         { name: 'className', type: 'ClassValue', description: '头部容器的 class。' },
         { name: 'id', type: 'string', description: 'DOM id。来自 div 元素属性。' },
         { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸，影响头部内容间距。' }
+      ]
+    },
+    {
+      name: 'AlertDialogMediaProps',
+      description: '大图标区域属性，继承 div 元素属性。',
+      fields: [
+        { name: 'children', type: 'React.ReactNode', description: '图标或插图。' },
+        { name: 'className', type: 'ClassValue', description: '大图标区域的 class。' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'", description: '尺寸，影响方块和图标大小。' }
       ]
     },
     {
@@ -509,7 +553,7 @@ AlertDialog 也导出基础结构组件，适合在需要更细粒度组合时�
 <UnionType
   name="DialogSlots"
   description="AlertDialog 可配置 classNames 的内置 slot"
-  type="'closeIcon' | 'content' | 'description' | 'footer' | 'header' | 'overlay' | 'title'"
+  type="'closeIcon' | 'content' | 'description' | 'footer' | 'header' | 'media' | 'overlay' | 'title'"
 />
 
 <UnionType

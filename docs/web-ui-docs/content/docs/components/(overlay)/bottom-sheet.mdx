@@ -24,7 +24,7 @@ import {
 
 ## 架构说明
 
-BottomSheet 基于 Vaul 的 `Root`、`Content`、`Overlay`、`Close` 等能力，并复用项目 Dialog 的标题、描述、页脚、触发器和关闭按钮样式。
+BottomSheet 基于 Vaul 的 `Root`、`Content`、`Overlay`、`Close` 等能力，并复用项目 Dialog 的标题、描述、页脚和关闭按钮样式。
 
 - `BottomSheetRoot`：Vaul Root，负责打开状态、拖拽、snap point、背景缩放等行为。
 - `BottomSheetContent`：底部面板内容，内部自动挂载 Portal、Overlay、ContentBody 和 Knob。
@@ -53,6 +53,12 @@ BottomSheet 基于 Vaul 的 `Root`、`Content`、`Overlay`、`Close` 等能力�
 ## 拖拽与打开状态
 
 BottomSheet 继承 Vaul Root 的行为属性，可通过 `open` / `onOpenChange` 控制打开状态，通过 `snapPoints`、`activeSnapPoint`、`setActiveSnapPoint` 配置吸附点，通过 `dismissible`、`handleOnly`、`closeThreshold` 控制关闭交互。
+
+使用 `snapPoints` 时，需要通过 `classNames.content` 传入 `h-full max-h-[97%]`，让面板占满高度，吸附位置才准确。
+
+## 长内容
+
+面板有最大高度，超出时拖拽指示条以下的内容整体滚动。需要页脚始终可见时，请给自己的内容单独设置滚动容器。
 
 ## 自定义样式
 
@@ -126,7 +132,7 @@ BottomSheet 继承 Vaul Root 的行为属性，可通过 `open` / `onOpenChange`
 <PropsTable
   data={[
     { name: 'BottomSheetRoot', description: 'Vaul Root，负责抽屉状态和交互行为', type: 'DialogProps' },
-    { name: 'BottomSheetTrigger', description: '打开触发器，复用 DialogTrigger', type: 'DialogTriggerProps' },
+    { name: 'BottomSheetTrigger', description: '打开触发器，内部使用 Vaul Trigger', type: 'BottomSheetTriggerProps' },
     {
       name: 'BottomSheetContent',
       description: '面板内容容器，自动包含 Portal、Overlay、ContentBody 和 Knob',
