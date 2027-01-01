@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NotificationStore } from '@shell/notification/notification-store';
 import type { AddNotificationInput } from '@shell/notification/types';
@@ -247,5 +247,85 @@ describe('NotificationStore: 配置', () => {
 
     expect(listener).toHaveBeenCalledTimes(1);
     expect(store.getSnapshot().config.doNotDisturb).toBe(true);
+  });
+});
+
+// ==================== 提示音 / Sound ====================
+
+describe('NotificationStore: 提示音', () => {
+  const play = vi.fn(() => Promise.resolve());
+
+  beforeEach(() => {
+    play.mockClear();
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2027, 0, 1, 12, 0));
+    vi.stubGlobal(
+      'Audio',
+      class {
+        currentTime = 0;
+        play = play;
+      }
+    );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('新通知会播放提示音', () => {
+    const store = new NotificationStore({ soundUrl: 'sound.wav' });
+
+    store.add(input());
+
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it('免打扰没设时段时全天静音，通知照样进列表', () => {
+    const store = new NotificationStore({ defaultConfig: { doNotDisturb: true }, soundUrl: 'sound.wav' });
+
+    store.add(input());
+
+    expect(play).not.toHaveBeenCalled();
+    expect(store.getSnapshot().unreadCount).toBe(1);
+  });
+
+  it('设了时段时只在时段内静音', () => {
+    const store = new NotificationStore({
+      defaultConfig: { doNotDisturb: true, doNotDisturbTime: { end: '08:00', start: '22:00' } },
+      soundUrl: 'sound.wav'
+    });
+
+    store.add(input());
+    expect(play).toHaveBeenCalledTimes(1);
+
+    vi.setSystemTime(new Date(2027, 0, 1, 23, 0));
+    store.add(input());
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it('一入队就被裁掉的通知不响也不弹', () => {
+    const browserNotification = vi.fn();
+    vi.stubGlobal(
+      'Notification',
+      class {
+        static permission = 'granted';
+        addEventListener = vi.fn();
+
+        constructor(title: string) {
+          browserNotification(title);
+        }
+      }
+    );
+
+    const store = new NotificationStore({ defaultConfig: { maxNotifications: 1 }, soundUrl: 'sound.wav' });
+
+    store.syncPermission();
+    store.add(input({ id: 'a', priority: 'urgent' }));
+    store.add(input({ id: 'b', priority: 'low' }));
+
+    expect(store.getSnapshot().notifications.map(item => item.id)).toEqual(['a']);
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(browserNotification).toHaveBeenCalledTimes(1);
   });
 });

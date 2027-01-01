@@ -263,6 +263,13 @@ export class NotificationStore {
       return item.id;
     }
 
+    // 队列满了时，排在最后的新通知一入队就会被裁掉。面板里看不到的通知不该再响、再弹
+    // A new item that sorts last in a full queue is evicted immediately. Skip the sound and browser alert because
+    // the panel never shows it.
+    if (!this.queue.has(item.id)) {
+      return item.id;
+    }
+
     if (!item.silent) {
       this.playSound();
     }
@@ -465,14 +472,18 @@ export class NotificationStore {
   /**
    * 当前是不是在免打扰时段里。音效和浏览器通知都要先过这一关。
    *
-   * 免打扰只静音，不拦截：通知照样进队列、照样算未读数，用户回来能在面板里看到全部。
+   * 免打扰只静音，不拦截：通知照样进队列、照样算未读数，用户回来能在面板里看到全部。 没设时段按全天算，否则只打开开关会毫无效果。
    *
-   * Check Do Not Disturb before playing sounds or showing browser alerts. Muted notifications still appear in the
-   * panel and count toward the unread total.
+   * Check Do Not Disturb before playing sounds or showing browser alerts. Muted notifications still appear in the panel
+   * and count toward the unread total. Without a time range, Do Not Disturb applies all day.
    */
   private isDoNotDisturbTime(): boolean {
-    if (!this.config.doNotDisturb || !this.config.doNotDisturbTime) {
+    if (!this.config.doNotDisturb) {
       return false;
+    }
+
+    if (!this.config.doNotDisturbTime) {
+      return true;
     }
 
     const { end, start } = this.config.doNotDisturbTime;

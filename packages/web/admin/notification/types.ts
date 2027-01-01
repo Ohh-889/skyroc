@@ -51,9 +51,9 @@ export interface NotificationItem {
    */
   meta?: Record<string, unknown>;
   /**
-   * 在面板标签中展示的优先级提示。
+   * 优先级，只影响面板里的排序。不传按 normal 算。
    *
-   * Priority shown on the panel badge.
+   * Priority, used only to sort the panel. Defaults to normal.
    */
   priority?: NotificationPriority;
   /**
@@ -113,9 +113,9 @@ export interface NotificationConfig {
    */
   doNotDisturb: boolean;
   /**
-   * 免打扰模式使用的本地时间范围。
+   * 免打扰模式使用的本地时间范围，不传则全天免打扰。
    *
-   * Local time range for Do Not Disturb.
+   * Local time range for Do Not Disturb. Applies all day when omitted.
    */
   doNotDisturbTime?: {
     /**
