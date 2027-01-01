@@ -26,7 +26,11 @@ export interface NotificationPanelProps {
 }
 
 interface NotificationTypeConfig {
-  /** 图标块的底色与图标色，取调色板的浅色档，明暗两套主题都跟着变。 */
+  /**
+   * 图标块的底色与图标色，取调色板的浅色档，明暗两套主题都跟着变。
+   *
+   * The icon and its background use light palette shades that adapt to both themes.
+   */
   chipClassName: string;
   /** Iconify icon name for the category. */
   icon: string;
