@@ -70,11 +70,9 @@ interface KeepAliveEntry {
   routeState: RouterStateSnapshot;
 }
 
-interface StaticRouterStore {
+interface StaticStore<Value> {
   /** 兼容 @tanstack/react-store 的快照读取方法。 */
-  get: () => RouterStateSnapshot;
-  /** 静态路由状态，供 TanStack 的 useRouterState 读取。 */
-  readonly state: RouterStateSnapshot;
+  get: () => Value;
   /** 静态快照不会主动发布更新，但需要提供订阅接口。 */
   subscribe: () => { unsubscribe: () => void };
 }
@@ -139,13 +137,10 @@ function getRouteContentKey(route: ReturnType<typeof useRoute>) {
   return route.pathname || route.originPath;
 }
 
-function createStaticRouterStore(routeState: RouterStateSnapshot): StaticRouterStore {
+function createStaticStore<Value>(value: Value): StaticStore<Value> {
   return {
-    get state() {
-      return routeState;
-    },
     get() {
-      return routeState;
+      return value;
     },
     subscribe() {
       return {
@@ -155,10 +150,35 @@ function createStaticRouterStore(routeState: RouterStateSnapshot): StaticRouterS
   };
 }
 
+/**
+ * Freezes every store that TanStack Router hooks and `Outlet` read, so a hidden page keeps rendering its own route.
+ *
+ * 冻结 TanStack Router 各 hook 与 `Outlet` 读取的全部 store，让被隐藏的页面始终渲染自己的路由。
+ */
+function createSnapshotStores(routeState: RouterStateSnapshot) {
+  const { location, matches, resolvedLocation, status } = routeState;
+
+  const byRoute = new Map(matches.map(match => [match.routeId as string, createStaticStore(match)]));
+  const emptyMatchStore = createStaticStore(undefined);
+  const matchesStore = createStaticStore(matches);
+
+  return {
+    __store: createStaticStore(routeState),
+    byRoute,
+    getMatchStore: (routeId: string) => byRoute.get(routeId) ?? emptyMatchStore,
+    ids: createStaticStore(matches.map(match => match.routeId)),
+    location: createStaticStore(location),
+    matches: matchesStore,
+    published: matchesStore,
+    resolvedLocation: createStaticStore(resolvedLocation),
+    status: createStaticStore(status)
+  } as unknown as AnyRouter['stores'];
+}
+
 function createSnapshotRouter(router: AnyRouter, routeState: RouterStateSnapshot) {
   const snapshotRouter = Object.assign(Object.create(Object.getPrototypeOf(router)), router) as AnyRouter;
 
-  snapshotRouter.__store = createStaticRouterStore(routeState) as unknown as AnyRouter['__store'];
+  snapshotRouter.stores = createSnapshotStores(routeState);
   snapshotRouter.latestLocation = routeState.location;
 
   return snapshotRouter;

@@ -29,18 +29,14 @@ const routerMocks = vi.hoisted(() => {
       search: {},
       searchStr: '',
       state: {}
-    }
+    },
+    matches: [homeMatch]
   };
 
   return {
     homeMatch,
     matches: [homeMatch] as any[],
     router: {
-      __store: {
-        get: () => state,
-        state,
-        subscribe: () => ({ unsubscribe() {} })
-      },
       latestLocation: state.location,
       state
     }
