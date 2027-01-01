@@ -14,9 +14,6 @@ interface GetHtmlBuildTimeOptions {
   /** HTML entry base URL, usually Vite's base URL. */
   baseUrl?: string;
 
-  /** Fetch implementation used to read the current index.html. */
-  fetcher?: typeof fetch;
-
   /** Aborts the in-flight request when the caller tears down. */
   signal?: AbortSignal;
 }
@@ -53,11 +50,9 @@ export interface SetupAppVersionNotificationOptions {
 }
 
 export async function getHtmlBuildTime(options: GetHtmlBuildTimeOptions = {}): Promise<string | null> {
-  const { baseUrl = '/', fetcher = globalThis.fetch?.bind(globalThis), signal } = options;
+  const { baseUrl = '/', signal } = options;
 
-  if (!fetcher) return null;
-
-  const res = await fetcher(`${baseUrl}index.html?time=${Date.now()}`, { signal });
+  const res = await fetch(`${baseUrl}index.html?time=${Date.now()}`, { signal });
 
   if (!res.ok) {
     return null;

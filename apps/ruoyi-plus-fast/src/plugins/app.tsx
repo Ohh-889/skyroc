@@ -6,6 +6,12 @@ import { $t } from '../locales';
 
 const UPDATE_NOTIFICATION_KEY = 'update-notification';
 
+function handleOk() {
+  // A full reload is required to load the new build; client-side navigation keeps running the old JS
+  // 必须整页刷新才能加载新构建，路由内跳转仍会运行旧 JS
+  window.location.reload();
+}
+
 export function createAdminAppVersionNotificationPluginOptions(): SetupAppVersionNotificationOptions {
   return {
     baseUrl: import.meta.env.VITE_BASE_URL || '/',
@@ -19,12 +25,6 @@ export function createAdminAppVersionNotificationPluginOptions(): SetupAppVersio
       const handleCancel = () => {
         destroyNotification(UPDATE_NOTIFICATION_KEY);
         markPromptClosed();
-      };
-
-      const handleOk = () => {
-        // A full reload is required to load the new build; client-side navigation keeps running the old JS
-        // 必须整页刷新才能加载新构建，路由内跳转仍会运行旧 JS
-        window.location.reload();
       };
 
       showNotification({
