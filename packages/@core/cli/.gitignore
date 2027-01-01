@@ -1,0 +1,3 @@
+# The root rule ignores every `build` directory; this one is source code.
+# 根目录规则会忽略所有 `build` 目录，而这里是源码
+!/src/build/

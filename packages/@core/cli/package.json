@@ -1,0 +1,90 @@
+{
+  "name": "@skyroc/cli",
+  "version": "0.0.1",
+  "description": "Query Skyroc UI components from the terminal or an MCP client",
+  "keywords": [
+    "cli",
+    "components",
+    "mcp",
+    "react",
+    "skyroc",
+    "ui"
+  ],
+  "homepage": "https://github.com/Ohh-889/skyroc/tree/master/packages/@core/cli",
+  "bugs": {
+    "url": "https://github.com/Ohh-889/skyroc/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ohh",
+    "email": "1509326266@qq.com",
+    "url": "https://github.com/Ohh-889"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ohh-889/skyroc.git",
+    "directory": "packages/@core/cli"
+  },
+  "bin": {
+    "skyroc": "./bin.ts"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build": "./src/build/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "bin": {
+      "skyroc": "./dist/cli.js"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./build": {
+        "types": "./dist/build/index.d.ts",
+        "default": "./dist/build/index.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "rimraf dist",
+    "dev": "tsdown --watch",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit --skipLibCheck"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "catalog:dev",
+    "cac": "catalog:dev",
+    "fast-glob": "catalog:dev",
+    "oxc-parser": "catalog:dev",
+    "zod": "catalog:utils"
+  },
+  "devDependencies": {
+    "@skyroc/config": "workspace:*",
+    "@skyroc/tsconfig": "workspace:*",
+    "oxlint": "catalog:dev",
+    "rimraf": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "tsx": "catalog:dev",
+    "typescript": "catalog:core",
+    "vitest": "catalog:dev"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
