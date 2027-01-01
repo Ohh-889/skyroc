@@ -125,6 +125,7 @@ declare global {
     interface Datatable {}
     interface Form {}
     interface Icon {}
+    /** Augmented by each app with its own page messages. 由各应用用自己的页面文案扩展。 */
     interface Page {}
     interface Request {}
     interface System {}
