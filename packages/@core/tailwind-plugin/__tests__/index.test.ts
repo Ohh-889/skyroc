@@ -154,14 +154,14 @@ describe('skyrocUIPlugin - dark: 变体', () => {
   it('默认跟随 .dark，而不是系统外观', async () => {
     const css = await buildDarkUtility('');
 
-    expect(css).toContain('&:where(.dark, .dark *)');
+    expect(css).toContain(':where(.dark, .dark *)');
     expect(css).not.toContain('prefers-color-scheme');
   });
 
   it('跟随自定义 darkSelector', async () => {
     const css = await buildDarkUtility("{ darkSelector: '.night'; }");
 
-    expect(css).toContain('&:where(.night, .night *)');
+    expect(css).toContain(':where(.night, .night *)');
   });
 
   it('CSS 中的 @custom-variant dark 优先（Uniwind 依赖这一点）', async () => {
@@ -170,7 +170,7 @@ describe('skyrocUIPlugin - dark: 变体', () => {
       '@custom-variant light (&:where(.light, .light *)); @custom-variant dark (&:where(.uniwind-dark, .uniwind-dark *));'
     );
 
-    expect(css).toContain('&:where(.uniwind-dark, .uniwind-dark *)');
-    expect(css).not.toContain('&:where(.dark, .dark *)');
+    expect(css).toContain(':where(.uniwind-dark, .uniwind-dark *)');
+    expect(css).not.toContain(':where(.dark, .dark *)');
   });
 });
