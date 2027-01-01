@@ -28,8 +28,13 @@ export interface FormBaseProps<Values = any> extends RegisterCallbackOptions<Val
   clearOnDestroy?: boolean;
   /** External form instance to use instead of creating a new one */
   form?: FormInstance<Values>;
-  /** Initial values for form fields */
-  initialValues?: DeepPartial<Values>;
+  /**
+   * Initial values for form fields, may be partial. The mapped type gives them a lower inference priority than `form`,
+   * so partial values do not change the values type of the form.
+   *
+   * 表单字段的初始值，可以只填一部分。映射类型让它的推断优先级低于 `form`，只填一部分时不会改变表单值的类型。
+   */
+  initialValues?: DeepPartial<{ [K in keyof Values]: Values[K] }>;
   /** Whether to preserve field values after component unmount */
   preserve?: boolean;
   /** Schema for form validation (supports various validation libraries) */
