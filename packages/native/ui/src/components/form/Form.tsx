@@ -1,5 +1,4 @@
 import { Form as CoreForm } from '@skyroc/form';
-import type { Ref } from 'react';
 import { CellGroup } from '../cell/CellGroup';
 import type { FormProps } from './types';
 
@@ -32,14 +31,12 @@ import type { FormProps } from './types';
  *   ```;
  */
 const Form = <Values = any,>(props: FormProps<Values>) => {
-  const { children, ref, ...rest } = props;
+  const { children, ...rest } = props;
 
   return (
     <CoreForm<Values, typeof CellGroup>
       {...rest}
       component={CellGroup}
-      // core 把 ref 声明成 Ref<As>（As 是容器组件类型本身），实际转发到的是容器实例，收敛成这一次断言
-      ref={ref as Ref<typeof CellGroup>}
     >
       {children}
     </CoreForm>
