@@ -3,7 +3,7 @@
  * Form undo/redo functionality hook Provides undo and redo capabilities for form operations including field value
  * changes and array operations
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { type NamePath, deepGet, keyOfName } from '@skyroc/utils';
 import type { ArrayOpAction, Middleware } from '../../form-core/middleware';
@@ -92,9 +92,12 @@ type Patch = SetPatch | ArrayPatch;
  */
 export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
   // Stack to store batches of patches for undo operations
-  const [undoStack, setUndoStack] = useState<Patch[][]>([]);
+  const undoStackRef = useRef<Patch[][]>([]);
   // Stack to store batches of patches for redo operations
-  const [redoStack, setRedoStack] = useState<Patch[][]>([]);
+  const redoStackRef = useRef<Patch[][]>([]);
+  // Only what the UI needs; the stacks are refs, so that changing them never runs inside a state updater
+  // 只保存界面需要的状态；记录放在 ref 里，避免在 setState 的更新函数中修改表单
+  const [available, setAvailable] = useState({ canRedo: false, canUndo: false });
 
   const formInstance = form || useFieldContext<Values>();
 
@@ -102,9 +105,13 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
     throw new Error('Can not find FormContext. Please make sure you wrap Field under Form or provide a form instance.');
   }
 
-  // Boolean flags indicating whether undo/redo operations are available
-  const canUndo = undoStack.length > 0;
-  const canRedo = redoStack.length > 0;
+  /** Updates the flags after the stacks changed / 记录变化后更新状态 */
+  const syncAvailable = () => {
+    const canRedo = redoStackRef.current.length > 0;
+    const canUndo = undoStackRef.current.length > 0;
+
+    setAvailable(prev => (prev.canRedo === canRedo && prev.canUndo === canUndo ? prev : { canRedo, canUndo }));
+  };
 
   // Middleware to intercept form actions and track changes for undo/redo
   const mw: Middleware<Values> =
@@ -179,10 +186,12 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
 
       // If we tracked any changes, add them to the undo stack
       if (batch.length > 0) {
-        setUndoStack(prev => [...prev, batch]);
+        undoStackRef.current.push(batch);
 
         // Clear redo stack when a new operation is performed
-        setRedoStack([]);
+        redoStackRef.current = [];
+
+        syncAvailable();
       }
 
       return ret;
@@ -216,41 +225,28 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
 
   /** Undoes the last batch of changes Moves the most recent batch from undo stack to redo stack */
   const undo = () => {
-    setUndoStack(prev => {
-      if (prev.length === 0) return prev;
-      const copy = [...prev];
-      const b = copy.pop()!;
-      // Apply the batch in undo direction
-      applyBatch(b, 'undo');
-      // Move the batch to redo stack
-      setRedoStack(r => {
-        return [...r, b];
-      });
-      return copy;
-    });
+    const batch = undoStackRef.current.pop();
+    if (!batch) return;
+
+    applyBatch(batch, 'undo');
+    redoStackRef.current.push(batch);
+    syncAvailable();
   };
 
   /** Redoes the last undone batch of changes Moves the most recent batch from redo stack to undo stack */
   const redo = () => {
-    setRedoStack(prev => {
-      if (prev.length === 0) return prev;
-      const copy = [...prev];
-      const b = copy.pop()!;
-      // Apply the batch in redo direction
-      applyBatch(b, 'redo');
+    const batch = redoStackRef.current.pop();
+    if (!batch) return;
 
-      // Move the batch back to undo stack
-      setUndoStack(u => {
-        return [...u, b];
-      });
-      return copy;
-    });
+    applyBatch(batch, 'redo');
+    undoStackRef.current.push(batch);
+    syncAvailable();
   };
 
   // Register the middleware with the form to start tracking changes
-  useEffect(() => {
-    formInstance.use(mw);
-  }, []);
+  // and remove it on cleanup, otherwise StrictMode would record every change twice
+  // 清理时移除，否则 StrictMode 下每次变更会被记录两遍
+  useEffect(() => formInstance.use(mw), [formInstance]);
 
-  return { canRedo, canUndo, redo, undo };
+  return { ...available, redo, undo };
 }

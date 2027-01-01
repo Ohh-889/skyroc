@@ -10,6 +10,7 @@ import {
   useFieldError,
   useFieldState,
   useForm,
+  useUndoRedo,
   useWatch
 } from '../src/react';
 
@@ -312,5 +313,57 @@ describe('nested fields without an initial value', () => {
 
     expect(form.getFieldsValue([path, 'info.age'])).toEqual({ info: { age: 24, familyInfo: { phone: '123' } } });
     expect(screen.getByLabelText('phone')).toHaveValue('123');
+  });
+});
+
+describe('undo and redo under StrictMode', () => {
+  it('should record each change once and apply it once', async () => {
+    const form = createForm();
+    render(
+      <Form
+        form={form}
+        initialValues={{ list: ['1'], name: '' }}
+      />
+    );
+    const { result, unmount } = renderHook(() => useUndoRedo(form), { wrapper: StrictMode });
+
+    act(() => form.setFieldValue('name', 'Ada'));
+    act(() => form.arrayOp('list' as any).insert(1, '2' as any));
+    expect(result.current).toMatchObject({ canRedo: false, canUndo: true });
+
+    act(() => result.current.undo());
+    expect(form.getFieldsValue()).toEqual({ list: ['1'], name: 'Ada' });
+
+    act(() => result.current.undo());
+    expect(form.getFieldsValue()).toEqual({ list: ['1'], name: '' });
+    expect(result.current).toMatchObject({ canRedo: true, canUndo: false });
+
+    act(() => {
+      result.current.redo();
+      result.current.redo();
+    });
+    expect(form.getFieldsValue()).toEqual({ list: ['1', '2'], name: 'Ada' });
+    expect(result.current).toMatchObject({ canRedo: false, canUndo: true });
+
+    unmount();
+    form.setFieldValue('name', 'Grace');
+    expect(form.getFieldValue('name')).toBe('Grace');
+  });
+
+  it('should stop calling a removed middleware', () => {
+    const form = createForm();
+    const seen = vi.fn();
+    const remove = form.use(() => next => action => {
+      seen();
+      return next(action);
+    });
+
+    form.setFieldValue('name', 'a');
+    remove();
+    remove();
+    form.setFieldValue('name', 'b');
+
+    expect(seen).toHaveBeenCalledTimes(1);
+    expect(form.getFieldValue('name')).toBe('b');
   });
 });

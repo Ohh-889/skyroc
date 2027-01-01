@@ -186,8 +186,8 @@ export interface OperationOptions<Values = any> {
   resetFields: (names?: AllPathsKeys<Values>[]) => void;
   /** Submit the form after validation */
   submit: () => void;
-  /** Add middleware to the form processing pipeline */
-  use: (mw: Middleware<Values, AllPathsKeys<Values>>) => void;
+  /** Add middleware to the form processing pipeline; returns a function that removes it / 添加中间件，返回移除它的函数 */
+  use: (mw: Middleware<Values, AllPathsKeys<Values>>) => () => void;
   /** Validate a specific field */
   validateField: (name: AllPathsKeys<Values>, opts?: ValidateOptions) => Promise<boolean>;
   /** Validate multiple fields */

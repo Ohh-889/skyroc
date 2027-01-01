@@ -238,10 +238,20 @@ class FormStore {
   // ------------------------------------------------
   // Middleware and Action Dispatch System
   // ------------------------------------------------
-  /** Adds a new middleware to the middleware stack */
+  /** Adds a new middleware to the middleware stack; returns a function that removes it / 添加中间件，返回移除它的函数 */
   private use = (mw: Middleware) => {
     this._middlewares.push(mw);
     this.rebindMiddlewares();
+
+    let active = true;
+
+    return () => {
+      if (!active) return;
+      active = false;
+
+      this._middlewares.splice(this._middlewares.indexOf(mw), 1);
+      this.rebindMiddlewares();
+    };
   };
 
   /**
