@@ -1382,6 +1382,27 @@ describe('FormStore consistency between writes', () => {
     expect(all.map((field: any) => field.name)).toEqual(['user.name', 'age']);
   });
 
+  it('should treat list operations as edits', () => {
+    const { form, hooks } = createHarness({ items: ['a', 'b'] });
+    const onFieldsChange = vi.fn();
+    const onValuesChange = vi.fn();
+
+    registerField(hooks, 'items');
+    hooks.setCallbacks({ onFieldsChange, onValuesChange });
+
+    form.arrayOp('items').insert(2, 'c');
+    expect(onValuesChange).toHaveBeenCalledWith({ items: ['a', 'b', 'c'] }, { items: ['a', 'b', 'c'] });
+    expect(onFieldsChange.mock.calls[0][0]).toEqual([expect.objectContaining({ name: 'items', touched: true })]);
+    expect(form.getFormState().isDirty).toBe(true);
+
+    form.arrayOp('items').remove(2);
+    expect(form.getFormState().isDirty).toBe(false);
+
+    // Nothing changed / 没有变化
+    form.arrayOp('items').move(0, 0);
+    expect(onValuesChange).toHaveBeenCalledTimes(2);
+  });
+
   it('should update changed children when a parent is set', async () => {
     const { form, hooks } = createHarness({ user: { age: 1, name: 'a' } });
     const name = registerField(hooks, 'user.name');

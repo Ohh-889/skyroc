@@ -1452,6 +1452,15 @@ class FormStore {
 
     if (childKeys.length > 0) this.enqueueNotify(childKeys, ChangeTag.Value);
 
+    // A list operation is an edit like any other: update the state of the list and run the callbacks
+    // 列表操作与其他编辑一样，需要更新列表的状态并触发回调
+    if (!isEqual(arr, next)) {
+      mark(this.updateMetaState(ak, next, this.getInitialValue(ak)));
+
+      this._callbacks.onValuesChange?.(deepSet({}, ak, next), this._store);
+      this.triggerOnFieldsChange([ak, ...childKeys]);
+    }
+
     // Recompute last, so that computed fields read the updated list
     // 最后再重新计算，确保计算字段读到的是更新后的列表
     this.recomputeTargets(this.collectDependents([ak]));
