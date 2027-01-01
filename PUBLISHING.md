@@ -11,7 +11,7 @@ This repository has two independent kinds of version:
 
 ## Project version
 
-The project version marks the stage Skyroc as a whole has reached. It is currently `3.0.0`.
+The project version marks the stage Skyroc as a whole has reached. It is currently `3.1.0`.
 
 - There is no fixed schedule. The maintainer decides when to raise it and to what number.
 - To raise it, edit `version` in the root `package.json`. No changeset is needed, and nothing is published to npm.
