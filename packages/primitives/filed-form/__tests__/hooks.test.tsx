@@ -11,6 +11,7 @@ import {
   useFieldError,
   useFieldState,
   useForm,
+  useFormState,
   useSelector,
   useUndoRedo,
   useWatch
@@ -754,5 +755,67 @@ describe('form hooks', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Missing array op' }));
 
     expect(title).toHaveValue('Bulk');
+  });
+});
+
+describe('useFormState', () => {
+  function SubmitButton() {
+    const submitting = useFormState(state => state.isSubmitting);
+
+    return (
+      <button
+        disabled={submitting}
+        type="submit"
+      >
+        {submitting ? 'Sending' : 'Send'}
+      </button>
+    );
+  }
+
+  it('should reflect isSubmitting while an async onFinish is pending', async () => {
+    const pending = Promise.withResolvers<void>();
+    const onFinish = vi.fn(() => pending.promise);
+
+    render(
+      <Form
+        initialValues={{ email: 'ada@example.com' }}
+        onFinish={onFinish}
+      >
+        <Field name="email">
+          <input aria-label="Email" />
+        </Field>
+        <SubmitButton />
+      </Form>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+    const sendingButton = await screen.findByRole('button', { name: 'Sending' });
+    expect(sendingButton).toBeDisabled();
+    expect(onFinish).toHaveBeenCalledWith({ email: 'ada@example.com' });
+
+    pending.resolve();
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
+    });
+  });
+
+  it('should read form state from an explicit form instance', () => {
+    const { result } = renderHook(() => {
+      const [form] = useForm();
+
+      return useFormState(state => state.submitCount, { form });
+    });
+
+    expect(result.current).toBe(0);
+  });
+
+  it('should throw outside a form without an explicit instance', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() => renderHook(() => useFormState(state => state.isSubmitting))).toThrow('Can not find FormContext');
+
+    consoleError.mockRestore();
   });
 });

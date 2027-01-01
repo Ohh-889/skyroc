@@ -26,6 +26,8 @@ export { useFieldState } from './hooks/useFieldState';
 
 export { useForm } from './hooks/useForm';
 
+export { useFormState } from './hooks/useFormState';
+
 export { useSelector } from './hooks/useSelector';
 
 export { useUndoRedo } from './hooks/useUndoRedo';

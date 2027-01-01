@@ -372,6 +372,14 @@ form.getFieldError('email'); // Get field error
 form.getFieldsError(); // Get all field errors
 ```
 
+#### `useFormState()`
+
+Subscribe to form-level state. `isSubmitting` stays `true` until an async `onFinish` settles, and repeated submits are ignored meanwhile. Only `isSubmitting` changes trigger an update.
+
+```tsx
+const submitting = useFormState(state => state.isSubmitting, { form });
+```
+
 #### `useWatch()`
 
 Watch form field value changes.

@@ -372,6 +372,14 @@ form.getFieldError('email'); // 获取字段错误
 form.getFieldsError(); // 获取所有字段错误
 ```
 
+#### `useFormState()`
+
+订阅表单级状态。异步 `onFinish` 结束前 `isSubmitting` 保持为 `true`，期间的重复提交会被忽略。只有 `isSubmitting` 变化时才会触发更新。
+
+```tsx
+const submitting = useFormState(state => state.isSubmitting, { form });
+```
+
 #### `useWatch()`
 
 监听表单字段值变化。
