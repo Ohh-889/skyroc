@@ -309,6 +309,7 @@ const total = useSelector(get => get('price') * get('quantity'), { deps: ['price
 | `useForm()`                          | 返回 `[form]`                                  |
 | `useWatch(name, { form })`           | 单个、多个或全部字段的值                       |
 | `useSelector(selector, options)`     | 由表单计算得出的值                             |
+| `useFormState(selector, options)`    | 表单级状态，如 `isSubmitting`                  |
 | `useFieldState(name, options)`       | 字段状态：错误、警告、是否操作过、是否正在校验 |
 | `useFieldError(name, options)`       | 字段的错误信息                                 |
 | `useEffectField(deps, effect, form)` | 任一字段变化时执行 `effect`                    |

@@ -309,6 +309,7 @@ Also accepts `label`, `description`, `rules`, `valuePropName`, `preserve`, `size
 | `useForm()`                          | Returns `[form]`                                           |
 | `useWatch(name, { form })`           | Values of one field, several, or all of them               |
 | `useSelector(selector, options)`     | A value calculated from the form                           |
+| `useFormState(selector, options)`    | Form-level state, such as `isSubmitting`                   |
 | `useFieldState(name, options)`       | State of a field: errors, warnings, touched and validating |
 | `useFieldError(name, options)`       | Error messages of a field                                  |
 | `useEffectField(deps, effect, form)` | Runs `effect` when one of the fields changes               |
