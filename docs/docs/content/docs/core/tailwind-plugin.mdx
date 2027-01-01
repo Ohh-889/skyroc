@@ -625,7 +625,7 @@ skyrocUIPlugin({ color: false, radius: 0.75 });
 // → :root { --radius: 0.75rem }
 ```
 
-适用于颜色由其他系统（如 `@skyroc/web-admin-theme` + Ant Design）接管，仅希望 Tailwind 端共享 `rounded-*` 数值。
+适用于颜色由其他系统（如 `@shell/theme` + Ant Design）接管，仅希望 Tailwind 端共享 `rounded-*` 数值。
 
 ## 设计说明
 
@@ -651,12 +651,12 @@ Tailwind 的语义化尺寸全部以 rem 为基准；用 rem 表达 radius 可�
 - 对应的 `animate-*` 通过 `addUtilities` 注入，因为它们是 class
 - 两者必须同时存在才能完整工作；插件已自动处理，使用方无需手动配置 keyframes
 
-### 与 `@skyroc/web-admin-theme` 的关系
+### 与 `@shell/theme` 的关系
 
-| 场景                  | 用法                                                                                      |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| 仅用 Tailwind         | 直接使用本插件，所有颜色和 utility 走 CSS 变量                                            |
-| Tailwind + Ant Design | 本插件提供 utility 与基础色阶；`@skyroc/web-admin-theme` 接管 antd token 与运行时主题切换 |
-| 仅用 Ant Design       | 不需要本插件                                                                              |
+| 场景                  | 用法                                                                           |
+| --------------------- | ------------------------------------------------------------------------------ |
+| 仅用 Tailwind         | 直接使用本插件，所有颜色和 utility 走 CSS 变量                                 |
+| Tailwind + Ant Design | 本插件提供 utility 与基础色阶；`@shell/theme` 接管 antd token 与运行时主题切换 |
+| 仅用 Ant Design       | 不需要本插件                                                                   |
 
-两者互不依赖：本插件负责 Tailwind 端的样式系统，`@skyroc/web-admin-theme` 负责 React 状态与 antd 集成。
+两者互不依赖：本插件负责 Tailwind 端的样式系统，`@shell/theme` 负责 React 状态与 antd 集成。

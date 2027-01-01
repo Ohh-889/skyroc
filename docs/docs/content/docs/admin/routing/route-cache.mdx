@@ -5,7 +5,7 @@ description: 理解 keepAlive 如何让后台页面在 tabs 切换时保留组�
 
 这一页解释 `apps/admin` 当前的页面缓存机制。它解决的是后台常见场景：用户在一个表单页、编辑页或查询页输入了一些内容，切到其他页面后再回来，页面组件不应该重新挂载，表单 state 和 DOM 草稿也不应该丢失。
 
-当前实现不是简单在 `<Outlet />` 外面包一层通用缓存组件，而是在 `@skyroc/web-admin-layouts` 的内容区维护 TanStack Router 的路由状态快照。这样切换路由时，已标记缓存的页面会被隐藏，但组件实例、React state 和 DOM 状态会继续留在页面树里。
+当前实现不是简单在 `<Outlet />` 外面包一层通用缓存组件，而是在 `@shell/layouts` 的内容区维护 TanStack Router 的路由状态快照。这样切换路由时，已标记缓存的页面会被隐藏，但组件实例、React state 和 DOM 状态会继续留在页面树里。
 
 ## 适用场景
 
@@ -19,16 +19,16 @@ description: 理解 keepAlive 如何让后台页面在 tabs 切换时保留组�
 
 ## 当前实现位置
 
-| 文件                                                               | 职责                                                                                                      |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `packages/@core/types/src/app/router.d.ts`                         | 在 `Router.Meta` 上定义 `keepAlive`。                                                                     |
-| `packages/@core/types/src/app/global.d.ts`                         | 在 `App.Global.Tab` 上记录当前 tab 是否需要缓存页面实例。                                                 |
-| `apps/admin/src/features/menus/dynamic-routes.ts`                  | 把后端 `handle.keepAlive` 适配成布局包可消费的 `BackendRoute.keepAlive`。                                 |
-| `packages/web/admin-layouts/src/features/menus/menu-generator.tsx` | 静态模式从 route `staticData.keepAlive` 生成 quick reference；动态模式从后端 route 节点保留 `keepAlive`。 |
-| `packages/web/admin-layouts/src/state/tabs/shared.tsx`             | 创建 tab 时把 `menuInfo.keepAlive` 写入 `App.Global.Tab.keepAlive`。                                      |
-| `packages/web/admin-layouts/src/state/tabs/use-admin-tab.ts`       | 已存在 tab 再次进入时同步最新 route meta，避免缓存标记过期。                                              |
-| `packages/web/admin-layouts/src/modules/AdminContent.tsx`          | 页面缓存的核心实现：维护缓存 key、路由快照和隐藏/显示的缓存 pane。                                        |
-| `apps/admin-example/src/pages/(admin)/keep-alive-form.tsx`         | 用于验证缓存行为的表单页面（`apps/admin` 中无此页面，`keepAlive` 机制本身两个应用一致）。                 |
+| 文件                                                           | 职责                                                                                                      |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `packages/web/admin/types/app/router.d.ts`                     | 在 `Router.Meta` 上定义 `keepAlive`。                                                                     |
+| `packages/web/admin/types/app/global.d.ts`                     | 在 `App.Global.Tab` 上记录当前 tab 是否需要缓存页面实例。                                                 |
+| `apps/admin/src/features/menus/dynamic-routes.ts`              | 把后端 `handle.keepAlive` 适配成布局包可消费的 `BackendRoute.keepAlive`。                                 |
+| `packages/web/admin/layouts/features/menus/menu-generator.tsx` | 静态模式从 route `staticData.keepAlive` 生成 quick reference；动态模式从后端 route 节点保留 `keepAlive`。 |
+| `packages/web/admin/layouts/state/tabs/shared.tsx`             | 创建 tab 时把 `menuInfo.keepAlive` 写入 `App.Global.Tab.keepAlive`。                                      |
+| `packages/web/admin/layouts/state/tabs/use-admin-tab.ts`       | 已存在 tab 再次进入时同步最新 route meta，避免缓存标记过期。                                              |
+| `packages/web/admin/layouts/modules/AdminContent.tsx`          | 页面缓存的核心实现：维护缓存 key、路由快照和隐藏/显示的缓存 pane。                                        |
+| `apps/admin-example/src/pages/(admin)/keep-alive-form.tsx`     | 用于验证缓存行为的表单页面（`apps/admin` 中无此页面，`keepAlive` 机制本身两个应用一致）。                 |
 
 ## 开启缓存
 

@@ -95,10 +95,10 @@ export const Route = createFileRoute('/(admin)/demo')({
 | 文件                                              | 职责                                                                         |
 | ------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `apps/admin/src/service/api/route/api.ts`         | `fetchGetBackendRoutes()` 请求 `/route/getReactUserRoutes`。                 |
-| `packages/@core/types/src/api/route.d.ts`         | 定义后端原始路由响应和适配后的动态路由结构。                                 |
+| `packages/web/admin/types/api/route.d.ts`         | 定义后端原始路由响应和适配后的动态路由结构。                                 |
 | `apps/admin/src/features/menus/dynamic-routes.ts` | 把后端 `name/path/component/handle` 响应适配成布局运行时需要的动态菜单数据。 |
 | `apps/admin/src/bootstrap.tsx`                    | 通过 `loadDynamicRoutes` 把 `loadAdminDynamicRoutes()` 注入布局运行时。      |
-| `packages/web/admin-layouts/src/features/menus/*` | 根据动态路由、权限和 route tree 生成菜单。                                   |
+| `packages/web/admin/layouts/features/menus/*`     | 根据动态路由、权限和 route tree 生成菜单。                                   |
 
 后端返回的 `path` 必须能和前端 `apps/admin/src/pages` 生成的 route tree 对上。只返回菜单数据但前端没有对应页面文件，点击后仍然会 404。
 

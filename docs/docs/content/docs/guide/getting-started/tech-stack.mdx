@@ -25,9 +25,9 @@ description: 从平台、共享基础设施与工程治理三个层面理解项�
 
 - **React + Vite**：`@skyroc/web-admin-vite` 统一组合 Vite、React Compiler、UnoCSS、图标和开发工具插件。
 - **TanStack Router**：扫描应用的 `src/pages` 目录，生成类型安全的 `routeTree.gen.ts`，并启用自动代码分割。完整机制见 [路由系统](/docs/admin/routing/overview)。
-- **Ant Design + Skyroc Web UI**：Ant Design 承担成熟的后台业务交互；`@skyroc/web-ui`、`@skyroc/web-ui-antd` 与 `@skyroc/web-ui-compose` 分别提供基础设计系统、Ant Design 组合组件和跨页面复合能力。
+- **Ant Design + Skyroc Web UI**：Ant Design 承担成熟的后台业务交互；`@skyroc/web-ui`、`@shell/ui/antd` 与 `@shell/ui/compose` 分别提供基础设计系统、Ant Design 组合组件和跨页面复合能力。
 - **UnoCSS + Tailwind CSS + Sass**：后台应用主要使用 UnoCSS 和 Sass；`@skyroc/web-ui` 使用 Tailwind CSS。两套方案服务不同边界，不应在同一组件中随意混用。
-- **i18next + react-i18next**：`@skyroc/web-admin-i18n` 负责语言资源、运行时切换和组件接入。
+- **i18next + react-i18next**：`@shell/i18n` 负责语言资源、运行时切换和组件接入。
 - **Motion**：动画能力按需加载，应用通过 `LazyAnimate` 延后加载动画运行时。
 
 文档站不是 Vite 应用。`docs/*` 使用 **Next.js + Fumadocs**，负责主文档、包文档以及 Web / Native UI 的独立文档站。
@@ -77,7 +77,7 @@ TanStack Query 不用于代替本地 UI 状态，Jotai 也不重复实现服务�
   → @skyroc/tailwind-plugin（共享语义 token）
       ├─ Web UI：Tailwind CSS
       └─ Native UI：Uniwind
-  → @skyroc/adapter-antd-theme（Ant Design 主题映射）
+  → @shell/theme/antd-algorithm（Ant Design 主题映射）
 ```
 
 `@skyroc/web-ui` 与 `@skyroc/native-ui` 不追求组件实现复用；它们共享设计语言，但分别遵循浏览器和 React Native 的交互、布局与无障碍约束。后台主题的运行时组合见 [主题系统](/docs/admin/theme/overview)。

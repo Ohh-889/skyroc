@@ -1,29 +1,18 @@
 ---
-title: '@skyroc/web-admin-styles'
-description: 'Admin 应用共享的全局 CSS 资产：UnoCSS 风格 reset、全局基线与滚动条、NProgress 主题化样式，三个文件按子路径导出'
+title: '@shell/styles'
+description: 'Admin 应用共享的全局 CSS 资产：UnoCSS 风格 reset、全局基线与滚动条、NProgress 主题化样式，三个文件按路径引入'
 ---
 
 ## 概述
 
-| 项     | 值                                               |
-| ------ | ------------------------------------------------ |
-| 包名   | `@skyroc/web-admin-styles`                       |
-| 目录   | `packages/web/admin-styles`                      |
-| 版本   | 0.1.0                                            |
-| 依赖   | 无                                               |
-| 子入口 | `./global.css`、`./reset.css`、`./nprogress.css` |
+| 项   | 值                                         |
+| ---- | ------------------------------------------ |
+| 模块 | `@shell/styles`                            |
+| 目录 | `packages/web/admin/styles`                |
+| 依赖 | 无                                         |
+| 文件 | `global.css`、`reset.css`、`nprogress.css` |
 
-这是一个**纯 CSS 包**，不导出任何 JS / TS 符号，也没有 `.` 主入口。三个 CSS 文件各自暴露成子路径：
-
-```jsonc
-{
-  "exports": {
-    "./global.css": "./src/global.css",
-    "./nprogress.css": "./src/nprogress.css",
-    "./reset.css": "./src/reset.css"
-  }
-}
-```
+这里**只有 CSS**，不导出任何 JS / TS 符号，也没有主入口，按文件路径引入。admin shell 随仓库源码分发，不单独发布、也不需要安装。仓库内经 `@shell/*` 别名引用 `packages/web/admin`；`pnpm create skyroc` 生成的项目里，同一份源码在 `src/framework`。
 
 ## 使用
 
@@ -33,7 +22,7 @@ description: 'Admin 应用共享的全局 CSS 资产：UnoCSS 风格 reset、全
 // apps/admin/src/plugins/assets.ts
 import 'uno.css';
 import 'virtual:svg-icons-register';
-import '@skyroc/web-admin-styles/global.css';
+import '@shell/styles/global.css';
 ```
 
 这个 assets 文件在应用启动期一次性引入：
@@ -65,7 +54,7 @@ import './plugins/assets';
 ```
 
 - `html` / `body` / `#app` 铺满高度，`text-autospace: normal`（中英文间自动间距）；
-- `html` 的边框色、字号、文字色分别绑到 `--color-border`、`--font-size`、`--color-text-base`——这几个变量由 [`@skyroc/web-admin-theme`](/docs/web/theme/admin-theme) 在运行时写到 `:root` 上；
+- `html` 的边框色、字号、文字色分别绑到 `--color-border`、`--font-size`、`--color-text-base`——这几个变量由 [`@shell/theme`](/docs/web/theme/admin-theme) 在运行时写到 `:root` 上；
 - 全局细滚动条：`scrollbar-width: thin` 加一整套 webkit 伪元素，宽 7px、圆角 10px、轨道透明，并单独把 antd 表头的滚动条背景抹掉；
 - `html.grayscale` 一键灰度（哀悼模式），配合主题设置里的开关；
 - 关掉 `::view-transition-old/new(root)` 的默认动画，让主题切换的 View Transition 由应用自己控制。
@@ -78,9 +67,9 @@ import './plugins/assets';
 - 顶部 2px 高、`z-index: 1031` 固定条，末端 `peg` 带同色发光；
 - 保留 spinner，同样用主题色描边。
 
-NProgress 的 JS 配置在应用的 `src/plugins/index.ts`，样式在这个包里。
+NProgress 的 JS 配置在应用的 `src/plugins/index.ts`，样式在这里。
 
-## 为什么单独成包
+## 为什么单独放一个目录
 
 | 原因           | 说明                                                         |
 | -------------- | ------------------------------------------------------------ |
@@ -94,7 +83,7 @@ NProgress 的 JS 配置在应用的 `src/plugins/index.ts`，样式在这个包�
 
 | 来源                                                    | 管什么                                                                     |
 | ------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `@skyroc/web-admin-styles`                              | 应用级：reset、滚动条、灰度、NProgress、`body` 基线                        |
+| `@shell/styles`                                         | 应用级：reset、滚动条、灰度、NProgress、`body` 基线                        |
 | [`@skyroc/tailwind-plugin`](/docs/core/tailwind-plugin) | 提供 CSS 变量与设计 token，被下面两者消费                                  |
 | `@skyroc/web-ui`                                        | 组件级：Tailwind 编译后的设计系统样式（`@skyroc/web-ui/style.css`）        |
 | `@skyroc/uno-config`                                    | UnoCSS 预设，业务页面写的原子类                                            |

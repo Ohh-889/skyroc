@@ -48,7 +48,7 @@ pnpm dev
 | 跨端 Hooks `hooks/` | `/docs/hooks/`    | 某个 hook 的签名与行为             |
 | 表单原语 `form/`    | `/docs/form/`     | 表单怎么写、怎么校验、怎么不重渲染 |
 | Web 端包 `web/`     | `/docs/web/`      | `web/*` 的 API 怎么用              |
-| 包总览 `packages/`  | `/docs/packages/` | 31 个包都有啥、某个能力在哪个包    |
+| 包总览 `packages/`  | `/docs/packages/` | 21 个包都有啥、某个能力在哪个包    |
 
 新增一篇文档：
 

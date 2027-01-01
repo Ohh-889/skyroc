@@ -27,7 +27,7 @@ src/plugins/index.ts
   -> setupAdminPlugins()
     -> addAPIProvider()
 
-@skyroc/web-ui-compose
+@shell/ui/compose
   -> SvgIcon
 ```
 
@@ -53,7 +53,7 @@ src/plugins/index.ts
 Iconify 图标名使用 `collection:name` 格式，例如 `mdi:emoticon`、`ic:round-search`、`ant-design:send-outlined`。在 React 组件里直接传给 `SvgIcon`：
 
 ```tsx
-import { SvgIcon } from '@skyroc/web-ui-compose';
+import { SvgIcon } from '@shell/ui/compose';
 
 const DemoIcon = () => {
   return (
@@ -129,7 +129,7 @@ Ant Design 的 `icon` prop 需要 ReactNode，所以把 `SvgIcon` 作为节点�
 
 ```tsx
 import { Button } from 'antd';
-import { SvgIcon } from '@skyroc/web-ui-compose';
+import { SvgIcon } from '@shell/ui/compose';
 
 const SearchButton = () => {
   return (

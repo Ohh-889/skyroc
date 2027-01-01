@@ -9,40 +9,40 @@ Skyroc Admin React 是一个面向中后台产品的 React 管理端模板。当
 
 ## 适合谁阅读
 
-| 读者                     | 这份文档解决什么问题                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| 准备启动项目的开发者     | 快速确认 Node、pnpm、dev/build/preview 命令和 Mock/代理行为。                       |
-| 准备二次开发后台页面的人 | 理解页面目录、路由元信息、菜单、tabs、权限、请求 hooks 和表格表单封装。             |
-| 准备接真实后端的人       | 梳理 env、代理、业务 code、token、refresh token、登录态和 React Query 缓存边界。    |
-| 准备维护共享包的人       | 判断能力应该留在 `apps/admin`，还是沉到 `@skyroc/web-admin-*` 或 `@skyroc/*` 包里。 |
+| 读者                     | 这份文档解决什么问题                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| 准备启动项目的开发者     | 快速确认 Node、pnpm、dev/build/preview 命令和 Mock/代理行为。                          |
+| 准备二次开发后台页面的人 | 理解页面目录、路由元信息、菜单、tabs、权限、请求 hooks 和表格表单封装。                |
+| 准备接真实后端的人       | 梳理 env、代理、业务 code、token、refresh token、登录态和 React Query 缓存边界。       |
+| 准备维护共享包的人       | 判断能力应该留在 `apps/admin`，还是沉到 admin shell（`@shell/*`）或 `@skyroc/*` 包里。 |
 
 ## 当前定位
 
 `apps/admin` 是后台应用的编排层。它负责把主题、布局、路由、认证、菜单、请求、语言、通知和业务页面组合成一个可运行的管理端；共享包提供可复用能力，但不应该隐藏当前应用的启动顺序和业务接入点。
 
-| 能力          | 当前边界                                                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 启动编排      | `main.tsx` 进入 `bootstrap.tsx`，依次初始化主题、后台布局、运行时插件、i18n，再渲染 React 根节点。                      |
-| 应用 Provider | `App.tsx` 组合 React Query、Jotai、Devtools、Ant Design、通知、动画、路由和全局副作用。                                 |
-| 路由系统      | `apps/admin/src/pages` 使用 TanStack Router 约定式路由，由 Vite 插件生成 `routeTree.gen.ts`。                           |
-| 菜单和权限    | `setupAdminLayouts()` 接收 route tree、菜单分类、动态路由加载器和超级角色；后台入口统一走 `guardAdminRoute()`。         |
-| 请求服务      | `apps/admin/src/service` 按 `urls`、`api`、`hooks`、`keys`、`types` 分层，页面优先通过 React Query hooks 使用接口。     |
-| 主题和语言    | `@skyroc/web-admin-theme`、`@skyroc/web-admin-i18n` 提供运行时能力，`apps/admin` 负责默认配置、缓存适配和第三方库同步。 |
-| 构建配置      | `apps/admin/vite.config.ts` 使用 `@skyroc/web-admin-vite`，env、proxy、base、router 插件和产物规则都从这里进入。        |
+| 能力          | 当前边界                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 启动编排      | `main.tsx` 进入 `bootstrap.tsx`，依次初始化主题、后台布局、运行时插件、i18n，再渲染 React 根节点。                  |
+| 应用 Provider | `App.tsx` 组合 React Query、Jotai、Devtools、Ant Design、通知、动画、路由和全局副作用。                             |
+| 路由系统      | `apps/admin/src/pages` 使用 TanStack Router 约定式路由，由 Vite 插件生成 `routeTree.gen.ts`。                       |
+| 菜单和权限    | `setupAdminLayouts()` 接收 route tree、菜单分类、动态路由加载器和超级角色；后台入口统一走 `guardAdminRoute()`。     |
+| 请求服务      | `apps/admin/src/service` 按 `urls`、`api`、`hooks`、`keys`、`types` 分层，页面优先通过 React Query hooks 使用接口。 |
+| 主题和语言    | `@shell/theme`、`@shell/i18n` 提供运行时能力，`apps/admin` 负责默认配置、缓存适配和第三方库同步。                   |
+| 构建配置      | `apps/admin/vite.config.ts` 使用 `@skyroc/web-admin-vite`，env、proxy、base、router 插件和产物规则都从这里进入。    |
 
 ## 技术栈
 
 依赖版本以仓库根 `pnpm-workspace.yaml` 的 catalog 和 `apps/admin/package.json` 为准。当前主链路是：
 
-| 范围           | 当前使用                                                                         |
-| -------------- | -------------------------------------------------------------------------------- |
-| 基础框架       | React 19、Vite 8、TypeScript 6                                                   |
-| 路由           | TanStack Router、约定式路由、`routeTree.gen.ts`                                  |
-| 数据与状态     | TanStack Query、Jotai                                                            |
-| UI 与样式      | Ant Design 6、UnoCSS、Skyroc Web UI                                              |
-| 主题与布局     | `@skyroc/web-admin-theme`、`@skyroc/web-admin-layouts`                           |
-| 国际化与运行时 | `@skyroc/web-admin-i18n`、`@skyroc/web-admin-runtime`、Iconify、Dayjs、NProgress |
-| 请求与工具     | `@skyroc/axios`、`@skyroc/utils`、`@skyroc/core-state`、`@skyroc/scripts`        |
+| 范围           | 当前使用                                                                  |
+| -------------- | ------------------------------------------------------------------------- |
+| 基础框架       | React 19、Vite 8、TypeScript 6                                            |
+| 路由           | TanStack Router、约定式路由、`routeTree.gen.ts`                           |
+| 数据与状态     | TanStack Query、Jotai                                                     |
+| UI 与样式      | Ant Design 6、UnoCSS、Skyroc Web UI                                       |
+| 主题与布局     | `@shell/theme`、`@shell/layouts`                                          |
+| 国际化与运行时 | `@shell/i18n`、`@shell/runtime`、Iconify、Dayjs、NProgress                |
+| 请求与工具     | `@skyroc/axios`、`@skyroc/utils`、`@skyroc/core-state`、`@skyroc/scripts` |
 
 旧版介绍中出现的 React Router、Redux Toolkit、旧 Ant Design/Vite 版本、完整用户/菜单/角色 CRUD 等描述，不应直接迁移到这份文档。当前页面和能力要以 `apps/admin` 的真实实现为准。
 

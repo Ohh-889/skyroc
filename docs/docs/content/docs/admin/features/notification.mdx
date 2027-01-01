@@ -1,9 +1,9 @@
 ---
 title: 通知系统
-description: 使用 @skyroc/web-admin-notification 接入后台 header 通知按钮、通知 Provider 和演示页能力
+description: 使用 @shell/notification 接入后台 header 通知按钮、通知 Provider 和演示页能力
 ---
 
-这一页说明 `apps/admin` 如何使用 `@skyroc/web-admin-notification`。重点是区分三层职责：应用提供通知 Provider 和声音资源，后台 layout 把通知按钮放进 header，业务页面通过 context 创建和管理通知。
+这一页说明 `apps/admin` 如何使用 `@shell/notification`。重点是区分三层职责：应用提供通知 Provider 和声音资源，后台 layout 把通知按钮放进 header，业务页面通过 context 创建和管理通知。
 
 当前通知系统是前端内存态能力。刷新页面后，`NotificationProvider` 中的通知列表会重置；如果要做站内消息中心或服务端通知，需要在业务侧接接口，再把接口结果转换成 package 的 `NotificationItem`。
 
@@ -18,7 +18,7 @@ description: 使用 @skyroc/web-admin-notification 接入后台 header 通知按
 | 修改通知声音                   | `App.tsx`、`assets/audio/wechat-style-notification.wav`、`NotificationProvider.soundUrl` |
 | 控制浏览器通知、声音、勿扰模式 | `NotificationConfig`、`updateConfig()`                                                   |
 | 做通知演示或调试               | `apps/admin-example` 的 `pages/(admin)/interaction/notification/index.tsx`               |
-| 扩展通知包能力                 | `packages/web/admin-notification/src/*`                                                  |
+| 扩展通知包能力                 | `packages/web/admin/notification/*`                                                      |
 
 ## 当前实现位置
 
@@ -28,11 +28,11 @@ description: 使用 @skyroc/web-admin-notification 接入后台 header 通知按
 | `apps/admin/src/pages/(admin)/layout.tsx`                                 | 把 `NotificationButton` 注入 `WebAdminLayout` 的 `headerMiddleActions`。                   |
 | `apps/admin-example/src/pages/(admin)/interaction/notification/index.tsx` | 通知系统演示页，展示不同类型、优先级、批量操作、权限和配置控制；示例数据就写在页面文件里。 |
 | `apps/admin/src/assets/audio/wechat-style-notification.wav`               | 当前应用注入的通知声音资源。                                                               |
-| `packages/web/admin-notification/src/NotificationProvider.tsx`            | 通知上下文 Provider，封装 `useNotification()`。                                            |
-| `packages/web/admin-notification/src/NotificationButton.tsx`              | Header 通知按钮，展示未读角标并弹出通知面板。                                              |
-| `packages/web/admin-notification/src/NotificationPanel.tsx`               | 通知面板 UI。                                                                              |
-| `packages/web/admin-notification/src/use-notification.ts`                 | 通知状态、声音、浏览器通知、权限和勿扰模式逻辑。                                           |
-| `packages/web/admin-notification/src/types.ts`                            | 通知项、优先级、类型和运行时配置类型。                                                     |
+| `packages/web/admin/notification/NotificationProvider.tsx`                | 通知上下文 Provider，封装 `useNotification()`。                                            |
+| `packages/web/admin/notification/NotificationButton.tsx`                  | Header 通知按钮，展示未读角标并弹出通知面板。                                              |
+| `packages/web/admin/notification/NotificationPanel.tsx`                   | 通知面板 UI。                                                                              |
+| `packages/web/admin/notification/use-notification.ts`                     | 通知状态、声音、浏览器通知、权限和勿扰模式逻辑。                                           |
+| `packages/web/admin/notification/types.ts`                                | 通知项、优先级、类型和运行时配置类型。                                                     |
 
 ## 接入链路
 
@@ -58,7 +58,7 @@ pages/(admin)/layout.tsx
 `App.tsx` 当前这样挂载通知能力：
 
 ```tsx
-import { NotificationProvider } from '@skyroc/web-admin-notification';
+import { NotificationProvider } from '@shell/notification';
 
 import wechatStyleNotification from './assets/audio/wechat-style-notification.wav';
 
@@ -81,10 +81,10 @@ const App = () => (
 
 这里有两个边界：
 
-| 边界                                             | 原因                                                   |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| `@skyroc/web-admin-notification` 提供运行时和 UI | 通知列表、角标、面板、声音播放和浏览器通知逻辑可复用。 |
-| `apps/admin` 注入 `soundUrl`                     | 音频资源属于宿主应用，不应该硬编码进共享包。           |
+| 边界                                  | 原因                                                   |
+| ------------------------------------- | ------------------------------------------------------ |
+| `@shell/notification` 提供运行时和 UI | 通知列表、角标、面板、声音播放和浏览器通知逻辑可复用。 |
+| `apps/admin` 注入 `soundUrl`          | 音频资源属于宿主应用，不应该硬编码进共享包。           |
 
 点击带 `link` 的通知时会调用 `onNavigate`。应用里的 `openNotificationLink` 让站内地址走 TanStack Router，外链开新标签页。不传 `onNavigate` 会用 `window.location.href` 整页跳转，内存里的通知也会清空。
 
@@ -121,7 +121,7 @@ Header 只负责展示入口。业务通知的创建不应该写在 layout 里�
 
 ```tsx
 import { Button } from 'antd';
-import { useNotificationContext } from '@skyroc/web-admin-notification';
+import { useNotificationContext } from '@shell/notification';
 
 const SaveButton = () => {
   const { addSuccessNotification } = useNotificationContext();

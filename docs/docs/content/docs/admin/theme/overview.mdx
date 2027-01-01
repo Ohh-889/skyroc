@@ -1,18 +1,18 @@
 ---
 title: 主题系统
-description: 理解 apps/admin 如何通过 @skyroc/web-admin-theme 初始化主题、接入 Ant Design、持久化用户配置和同步全局副作用
+description: 理解 apps/admin 如何通过 @shell/theme 初始化主题、接入 Ant Design、持久化用户配置和同步全局副作用
 ---
 
 这一页解决一个问题：修改后台主题、暗色模式、圆角、字号、布局模式或 Ant Design token 时，应该改应用配置、主题包，还是页面组件。
 
-当前主题链路由 `apps/admin` 编排，`@skyroc/web-admin-theme` 提供运行时状态、默认配置、Ant Design 适配和全局副作用。
+当前主题链路由 `apps/admin` 编排，`@shell/theme` 提供运行时状态、默认配置、Ant Design 适配和全局副作用。
 
 ```text
 apps/admin/src/bootstrap.tsx
   -> setupTheme()
   -> render App
   -> AppAntdProvider            # apps/admin/src/features/antd/AntdProvider.tsx
-  -> @skyroc/web-admin-theme/AntdProvider
+  -> @shell/theme 的 AntdProvider
   -> GlobalEffect
   -> ThemeEffect
 ```
@@ -21,13 +21,13 @@ apps/admin/src/bootstrap.tsx
 
 ## 适用场景
 
-| 你要做什么                       | 先看哪里                                                                                  |
-| -------------------------------- | ----------------------------------------------------------------------------------------- |
-| 改默认主色、圆角、字号或布局模式 | `packages/web/admin-theme/src/config/default.ts` 或 `setupTheme({ overrides })`           |
-| 改当前应用读取主题缓存的方式     | `apps/admin/src/bootstrap.tsx`、`@skyroc/web-admin-theme/setupTheme`                      |
-| 改 Ant Design token 生成         | `packages/web/admin-theme/src/antd/shared.ts`、`@skyroc/adapter-antd-theme`               |
-| 在页面读取或更新主题             | `@skyroc/web-admin-theme/useTheme()`                                                      |
-| 同步暗色 class、色弱、灰阶、水印 | `@skyroc/web-admin-theme/ThemeEffect`、`apps/admin/src/features/effects/GlobalEffect.tsx` |
+| 你要做什么                       | 先看哪里                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| 改默认主色、圆角、字号或布局模式 | `packages/web/admin/theme/config/default.ts` 或 `setupTheme({ overrides })`         |
+| 改当前应用读取主题缓存的方式     | `apps/admin/src/bootstrap.tsx`、`@shell/theme` 的 `setupTheme()`                    |
+| 改 Ant Design token 生成         | `packages/web/admin/theme/antd/shared.ts`、`@shell/theme/antd-algorithm`            |
+| 在页面读取或更新主题             | `@shell/theme` 的 `useTheme()`                                                      |
+| 同步暗色 class、色弱、灰阶、水印 | `@shell/theme` 的 `ThemeEffect`、`apps/admin/src/features/effects/GlobalEffect.tsx` |
 
 ## 当前实现位置
 
@@ -37,8 +37,8 @@ apps/admin/src/bootstrap.tsx
 | `apps/admin/src/config.ts`                         | 暴露 `defaultThemeColor`、`defaultDarkMode`，并 re-export antd message/modal helpers。  |
 | `apps/admin/src/features/antd/AntdProvider.tsx`    | 把当前语言和用户信息传给主题包的 `AntdProvider`。                                       |
 | `apps/admin/src/features/effects/GlobalEffect.tsx` | 挂载 `ThemeEffect`，同步 DOM class、缓存、滤镜和水印。                                  |
-| `packages/web/admin-theme/src/config/default.ts`   | 当前默认主题配置，包括颜色、圆角、字号、布局、header、tab、sider、footer 和 watermark。 |
-| `packages/web/admin-theme/src/setup.ts`            | 初始化主题 atom，处理生产缓存和版本覆盖。                                               |
+| `packages/web/admin/theme/config/default.ts`       | 当前默认主题配置，包括颜色、圆角、字号、布局、header、tab、sider、footer 和 watermark。 |
+| `packages/web/admin/theme/setup.ts`                | 初始化主题 atom，处理生产缓存和版本覆盖。                                               |
 
 ## 核心概念
 
@@ -65,7 +65,7 @@ setupTheme({
 
 ### 默认配置来自主题包
 
-默认主题集中在 `packages/web/admin-theme/src/config/default.ts`：
+默认主题集中在 `packages/web/admin/theme/config/default.ts`：
 
 ```ts
 export const defaultThemeSettings: Theme.ThemeSetting = {
@@ -80,7 +80,7 @@ export const defaultThemeSettings: Theme.ThemeSetting = {
 };
 ```
 
-这里是共享默认值。只有当默认值适用于所有消费 `@skyroc/web-admin-theme` 的后台应用时，才直接改这个文件。只想让 `apps/admin` 有自己的默认主题时，优先通过应用侧 `setupTheme` overrides 或 storage 初始化策略处理。
+这里是共享默认值。只有当默认值适用于所有消费 `@shell/theme` 的后台应用时，才直接改这个文件。只想让 `apps/admin` 有自己的默认主题时，优先通过应用侧 `setupTheme` overrides 或 storage 初始化策略处理。
 
 ### Ant Design 主题由 Provider 转换
 
@@ -100,7 +100,7 @@ return (
 );
 ```
 
-真正的 Ant Design token、算法、暗色模式和组件 token 转换在 `@skyroc/web-admin-theme` 里完成。页面不应该自己嵌套新的 `ConfigProvider` 来覆盖全局主题，否则会和布局、弹窗、通知、message 的主题状态割裂。
+真正的 Ant Design token、算法、暗色模式和组件 token 转换在 `@shell/theme` 里完成。页面不应该自己嵌套新的 `ConfigProvider` 来覆盖全局主题，否则会和布局、弹窗、通知、message 的主题状态割裂。
 
 ### `ThemeEffect` 负责外部系统同步
 
@@ -122,7 +122,7 @@ return (
 如果你确认所有使用主题包的后台应用都应该更换默认主色，改：
 
 ```ts
-// packages/web/admin-theme/src/config/default.ts
+// packages/web/admin/theme/config/default.ts
 export const defaultThemeSettings: Theme.ThemeSetting = {
   themeScheme: 'light',
   themeColor: '#2563EB',
@@ -154,7 +154,7 @@ setupTheme({
 页面需要根据当前主题做业务 UI 适配时，读取主题状态即可：
 
 ```tsx
-import { useTheme } from '@skyroc/web-admin-theme';
+import { useTheme } from '@shell/theme';
 
 const ThemeAwarePanel = () => {
   const { darkMode, themeColor } = useTheme();
@@ -181,21 +181,21 @@ const ThemeAwarePanel = () => {
 
 ## 常见误区
 
-| 误区                                         | 正确做法                                                    |
-| -------------------------------------------- | ----------------------------------------------------------- |
-| 在业务页面里新建 `ConfigProvider` 改全局主题 | 全局主题走 `AppAntdProvider` 和 `@skyroc/web-admin-theme`。 |
-| 直接改 localStorage 当作主题状态源           | 运行时以主题 atom 为准，localStorage 只负责持久化。         |
-| 把应用专属默认值写进共享主题包               | 只影响 `apps/admin` 的默认值应放在应用侧 overrides。        |
-| 改暗色模式时手动操作 DOM class               | 暗色、灰阶、色弱和水印同步由 `ThemeEffect` 负责。           |
-| 认为 `.env` 控制主题默认值                   | 当前主题默认值来自代码配置和 storage，不来自 `.env`。       |
+| 误区                                         | 正确做法                                              |
+| -------------------------------------------- | ----------------------------------------------------- |
+| 在业务页面里新建 `ConfigProvider` 改全局主题 | 全局主题走 `AppAntdProvider` 和 `@shell/theme`。      |
+| 直接改 localStorage 当作主题状态源           | 运行时以主题 atom 为准，localStorage 只负责持久化。   |
+| 把应用专属默认值写进共享主题包               | 只影响 `apps/admin` 的默认值应放在应用侧 overrides。  |
+| 改暗色模式时手动操作 DOM class               | 暗色、灰阶、色弱和水印同步由 `ThemeEffect` 负责。     |
+| 认为 `.env` 控制主题默认值                   | 当前主题默认值来自代码配置和 storage，不来自 `.env`。 |
 
 ## 相关链接
 
-| 主题                                        | 继续查看                                                                                           |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 主题初始化、缓存和版本覆盖                  | [主题运行时与缓存](./runtime-and-cache)                                                            |
-| Ant Design token、CSS 变量和 loading 主题色 | [主题 Token 与 Ant Design](./tokens-and-antd)                                                      |
-| 启动时为什么先初始化主题                    | [启动流程](../architecture/bootstrap)                                                              |
-| 布局模式如何影响菜单和 tabs                 | [布局系统](../layout/overview)、[菜单与标签页](../layout/menus-and-tabs)                           |
-| 语言切换和 Ant Design locale                | [国际化与图标](./i18n-and-icons)                                                                   |
-| 共享主题包完整 API                          | [Theme 系统概述](/docs/web/theme/overview)、[@skyroc/web-admin-theme](/docs/web/theme/admin-theme) |
+| 主题                                        | 继续查看                                                                                |
+| ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 主题初始化、缓存和版本覆盖                  | [主题运行时与缓存](./runtime-and-cache)                                                 |
+| Ant Design token、CSS 变量和 loading 主题色 | [主题 Token 与 Ant Design](./tokens-and-antd)                                           |
+| 启动时为什么先初始化主题                    | [启动流程](../architecture/bootstrap)                                                   |
+| 布局模式如何影响菜单和 tabs                 | [布局系统](../layout/overview)、[菜单与标签页](../layout/menus-and-tabs)                |
+| 语言切换和 Ant Design locale                | [国际化与图标](./i18n-and-icons)                                                        |
+| 共享主题包完整 API                          | [Theme 系统概述](/docs/web/theme/overview)、[@shell/theme](/docs/web/theme/admin-theme) |

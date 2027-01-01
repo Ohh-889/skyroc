@@ -12,7 +12,7 @@ description: 从命名、目录、tsconfig、构建、导出到接入仓库的�
         │     └── 不要新建包，并入已有归属：
         │        通用工具类型 → @skyroc/utils/type
         │        设计令牌 / 组件词汇 → @skyroc/tailwind-plugin
-        │        全局命名空间声明 → @skyroc/types
+        │        全局命名空间声明 → packages/web/admin/types
         │
         ├── 它跨多个平台、是无 UI 的运行时能力（请求 / 状态 / 日志 / 工具）？
         │     └── packages/@core/
@@ -24,7 +24,7 @@ description: 从命名、目录、tsconfig、构建、导出到接入仓库的�
         │     └── packages/primitives/
         │
         ├── 它是 Web 专属（DOM / antd / radix / vite plugin / tailwind）？
-        │     └── packages/web/   或 packages/web/ui/
+        │     └── packages/web/（只服务后台的能力放进 packages/web/admin，不单独建包）
         │
         ├── 它是 RN 专属？
         │     └── packages/native/

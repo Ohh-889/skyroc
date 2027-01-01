@@ -71,12 +71,11 @@ packages/
 
 ### 4. `web/` —— Web 专属
 
-| 子目录                                                                                                                              | 性质         |
-| ----------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `tailwind-plugin`、`antd-theme`                                                                                                     | 设计系统基础 |
-| `materials`                                                                                                                         | 骨架结构组件 |
-| `ui/`（shadcn / antd / compose）                                                                                                    | 设计系统层   |
-| `admin-theme`、`admin-i18n`、`admin-layouts`、`admin-notification`、`admin-runtime`、`admin-styles`、`admin-vite`、`admin/devtools` | Admin 应用层 |
+| 子目录       | 性质                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `shadcn-ui`  | 基础组件库（`@skyroc/web-ui`）                                                          |
+| `admin`      | admin shell：布局、主题、i18n、通知、`ui/antd`、`ui/compose` 等模块，经 `@shell/*` 引用 |
+| `admin-vite` | Vite 构建预设                                                                           |
 
 详见 [Web 端包总览](/docs/web)。
 
@@ -99,8 +98,8 @@ packages/
 
 **平台优先 + Adapter Pattern** 的组合让：
 
-- Web 项目只引 `@skyroc/web-*` + `@skyroc/@core-*` + `@skyroc/shared-*`；
-- RN 项目只引 `@skyroc/native-*` + `@skyroc/@core-*` + `@skyroc/shared-*`；
+- Web 项目只引 `@skyroc/web-*` 和跨端包；
+- RN 项目只引 `@skyroc/native-*` 和跨端包；
 - 业务核心代码只写一份在 `@core`；
 - 平台差异（存储 / fetch / push）通过适配器在端层注入。
 
@@ -109,7 +108,7 @@ packages/
 平台依赖必须**单向**：
 
 ```text
-@core  ←  shared  ←  primitives
+@core  ←  hooks   ←  primitives
   ↑          ↑          ↑
   └──────────┴──────────┘
              │
@@ -121,7 +120,7 @@ packages/
 | 不允许的依赖                      | 为何                          |
 | --------------------------------- | ----------------------------- |
 | `@core/*` 依赖 `web/*`            | core 应保持跨平台，不能绑死端 |
-| `shared/*` 依赖 `web/*`           | 同上                          |
+| `hooks` 依赖 `web/*`              | 同上                          |
 | `web/*` 依赖 `native/*`（或反之） | 平台间互不依赖                |
 
 具体可视化关系见 [依赖图](/docs/guide/architecture/dependency-graph)。
@@ -132,13 +131,13 @@ packages/
 
 ## 跨平台代码的常见做法
 
-| 场景                     | 做法                                                          |
-| ------------------------ | ------------------------------------------------------------- |
-| 类型 / 常量 / 数据       | `shared/`，零依赖                                             |
-| 业务核心逻辑（无 DOM）   | `@core/`                                                      |
-| 平台差异（存储 / fetch） | `@core/` 暴露抽象，端项目注入实现                             |
-| 同名 Hook 跨平台行为不同 | `@skyroc/hooks` 主入口（RN 安全）+ `./web` 子入口（DOM-only） |
-| 同名组件                 | 不共用，分别建 `web/ui/*` 与 `native/ui/*`                    |
+| 场景                     | 做法                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| 类型 / 常量 / 数据       | 并入已有归属，见 [纯类型该放哪里](/docs/guide/architecture/naming#纯类型该放哪里) |
+| 业务核心逻辑（无 DOM）   | `@core/`                                                                          |
+| 平台差异（存储 / fetch） | `@core/` 暴露抽象，端项目注入实现                                                 |
+| 同名 Hook 跨平台行为不同 | `@skyroc/hooks` 主入口（RN 安全）+ `./web` 子入口（DOM-only）                     |
+| 同名组件                 | 不共用，分别放在 `web/shadcn-ui` 与 `native/ui`                                   |
 
 ## 与包分层、适配器模式的关系
 

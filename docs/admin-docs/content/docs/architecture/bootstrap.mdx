@@ -33,7 +33,7 @@ index.html
 | 场景                                         | 重点位置                                                                            |
 | -------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 调整应用启动顺序                             | `apps/admin/src/main.tsx`、`apps/admin/src/bootstrap.tsx`、`apps/admin/src/App.tsx` |
-| 接入新的运行时插件                           | `apps/admin/src/plugins/index.ts`、`@skyroc/web-admin-runtime`                      |
+| 接入新的运行时插件                           | `apps/admin/src/plugins/index.ts`、`@shell/runtime`                                 |
 | 修改主题、暗色模式或 Ant Design 主题接入     | `setupTheme`、`AppAntdProvider`、`ThemeEffect`                                      |
 | 修改布局、菜单、动态路由和 tabs 初始化       | `setupAdminLayouts`、`features/menus`、`features/auth/use-auth.ts`                  |
 | 修改语言、日期本地化或国际化初始化           | `setupI18n`、`GlobalEffect`、`locales/sync.ts`                                      |
@@ -83,7 +83,7 @@ bootstrap();
 | 1    | `setupTheme({ buildTime: BUILD_TIME })` | 初始化主题 atom。开发环境使用默认主题；生产环境会读取缓存，并通过构建时间处理主题覆盖。                    |
 | 2    | `setupAdminLayouts(...)`                | 把默认首页、默认图标、路由模式、route tree、菜单分类、动态路由加载器、菜单扩展和本地缓存适配器交给布局包。 |
 | 3    | `setupAdminPlugins()`                   | 初始化 Dayjs、NProgress、Iconify 离线服务和生产环境应用更新检测。                                          |
-| 4    | `await setupI18n()`                     | 初始化 `@skyroc/web-admin-i18n`，读取默认语言、fallback 语言、语言选项和本地缓存。                         |
+| 4    | `await setupI18n()`                     | 初始化 `@shell/i18n`，读取默认语言、fallback 语言、语言选项和本地缓存。                                    |
 | 5    | `createRoot(container).render(...)`     | 在 `ErrorBoundary` 下渲染 `App`。                                                                          |
 
 这个顺序不能随意打乱。主题必须早于任何组件读取主题 atom；布局配置必须早于 `WebAdminLayout` 和菜单 hooks 使用；NProgress 的配置必须早于根路由调用 `globalConfig.nprogress`；i18n 必须早于页面和 layout 读取翻译。
@@ -100,7 +100,7 @@ import '../styles/css/global.css';
 
 ### `setupAdminLayouts` 只接收配置，不渲染布局
 
-`setupAdminLayouts` 来自 `@skyroc/web-admin-layouts`。它当前只是保存布局运行时配置，真正的布局渲染发生在 `pages/(admin)/layout.tsx` 中的 `WebAdminLayout`。
+`setupAdminLayouts` 来自 `@shell/layouts`。它当前只是保存布局运行时配置，真正的布局渲染发生在 `pages/(admin)/layout.tsx` 中的 `WebAdminLayout`。
 
 `apps/admin` 传入的关键配置包括：
 

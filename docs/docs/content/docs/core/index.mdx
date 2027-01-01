@@ -1,6 +1,6 @@
 ---
 title: '@core 总览'
-description: 'Skyroc 基础设施层文档入口，覆盖工具函数、请求、状态、任务调度、色彩、设计令牌、日志、全局类型与工程脚本等核心包'
+description: 'Skyroc 基础设施层文档入口，覆盖工具函数、请求、状态、任务调度、色彩、设计令牌、日志与工程脚本等核心包'
 ---
 
 `packages/@core` 是项目的基础设施层，用来承载跨平台、低业务耦合、可以独立发布或复用的核心能力包。
@@ -53,12 +53,6 @@ description: 'Skyroc 基础设施层文档入口，覆盖工具函数、请求�
     基于 LogLayer 的跨端日志系统，覆盖本地落盘、白名单上传与按保留期清理。
   </Card>
   <Card
-    title="@skyroc/types"
-    href="/docs/core/types"
-  >
-    零运行时的全局类型声明包，通过 `declare global` 注入 `Api` / `App` / `Router` 等命名空间。
-  </Card>
-  <Card
     title="@skyroc/scripts"
     href="/docs/core/scripts"
   >
@@ -68,31 +62,28 @@ description: 'Skyroc 基础设施层文档入口，覆盖工具函数、请求�
 
 ## 如何选择
 
-| 场景                                                 | 优先使用                  |
-| ---------------------------------------------------- | ------------------------- |
-| 通用工具函数、日期、事件、路径读写等能力             | `@skyroc/utils`           |
-| 浏览器专用能力（下载、存储、开窗、DOM 类名）         | `@skyroc/utils/web`       |
-| 只需要一个类型安全的 HTTP 客户端                     | `@skyroc/axios`           |
-| 需要业务错误处理、Token 刷新、React Query 和平台适配 | `@skyroc/service`         |
-| 需要跨组件或组件外访问的状态管理                     | `@skyroc/core-state`      |
-| 需要统一调度启动任务、定时任务或监听器               | `@skyroc/utils/scheduler` |
-| 需要生成主题色、暗色模式色板或做 WCAG 对比度检测     | `@skyroc/color`           |
-| 需要给 Web 或 Native 注入设计令牌、切换整套配色      | `@skyroc/tailwind-plugin` |
-| 需要日志落盘、灰度上报或离线补传                     | `@skyroc/logger`          |
-| 需要免 import 的全局 `Api.*` / `Router.*` 类型       | `@skyroc/types`           |
-| 需要项目自动化命令、提交引导、发版或 changelog       | `@skyroc/scripts`         |
+| 场景                                                 | 优先使用                                    |
+| ---------------------------------------------------- | ------------------------------------------- |
+| 通用工具函数、日期、事件、路径读写等能力             | `@skyroc/utils`                             |
+| 浏览器专用能力（下载、存储、开窗、DOM 类名）         | `@skyroc/utils/web`                         |
+| 只需要一个类型安全的 HTTP 客户端                     | `@skyroc/axios`                             |
+| 需要业务错误处理、Token 刷新、React Query 和平台适配 | `@skyroc/service`                           |
+| 需要跨组件或组件外访问的状态管理                     | `@skyroc/core-state`                        |
+| 需要统一调度启动任务、定时任务或监听器               | `@skyroc/utils/scheduler`                   |
+| 需要生成主题色、暗色模式色板或做 WCAG 对比度检测     | `@skyroc/color`                             |
+| 需要给 Web 或 Native 注入设计令牌、切换整套配色      | `@skyroc/tailwind-plugin`                   |
+| 需要日志落盘、灰度上报或离线补传                     | `@skyroc/logger`                            |
+| 需要免 import 的全局 `Api.*` / `Router.*` 类型       | [admin shell 的 `types/`](/docs/core/types) |
+| 需要项目自动化命令、提交引导、发版或 changelog       | `@skyroc/scripts`                           |
 
 ## 依赖关系
 
 ```text
-types                （纯类型，零运行时，任何包都可依赖）
+utils / color / logger（零 workspace 依赖）
+  ↑        ↑
+axios    tailwind-plugin（构建期消费 color，Web / Native 共用）
   ↑
-utils
-  ↑
-color / axios / logger
-  ↑       ↑
-  |     service
-tailwind-plugin      （构建期消费 color，被 Web / Native 两侧共同引入）
+service
 
 state / scripts 相对独立，按具体业务场景引入。
 ```

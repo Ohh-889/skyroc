@@ -24,14 +24,14 @@ description: 理解 staticData 如何控制菜单、标题、图标、外链、�
 
 ## 当前实现位置
 
-| 文件                                                               | 职责                                                                        |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| `packages/@core/types/src/app/router.d.ts`                         | 定义全局 `Router.Meta`、`Router.MenuBadge`、`Router.RouterContext`。        |
-| `apps/admin/src/features/router/index.ts`                          | 将 TanStack Router 的 `StaticDataRouteOption` 扩展为 `Router.Meta`。        |
-| `packages/web/admin-layouts/src/features/menus/menu-generator.tsx` | 读取 `staticData` 或后端路由节点，生成菜单和 quick reference map。          |
-| `packages/web/admin-layouts/src/features/menus/permissions.ts`     | 读取 `permissions`，结合用户角色和超级角色判断权限。                        |
-| `packages/web/admin-layouts/src/state/menus/use-admin-menus.tsx`   | 读取 `menu.activeMenu`、`menu.hide`，计算选中菜单、展开菜单和当前菜单信息。 |
-| `apps/admin/src/pages/(admin)/**`                                  | 当前后台页面的 `staticData` 实例。                                          |
+| 文件                                                           | 职责                                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `packages/web/admin/types/app/router.d.ts`                     | 定义全局 `Router.Meta`、`Router.MenuBadge`、`Router.RouterContext`。        |
+| `apps/admin/src/features/router/index.ts`                      | 将 TanStack Router 的 `StaticDataRouteOption` 扩展为 `Router.Meta`。        |
+| `packages/web/admin/layouts/features/menus/menu-generator.tsx` | 读取 `staticData` 或后端路由节点，生成菜单和 quick reference map。          |
+| `packages/web/admin/layouts/features/menus/permissions.ts`     | 读取 `permissions`，结合用户角色和超级角色判断权限。                        |
+| `packages/web/admin/layouts/state/menus/use-admin-menus.tsx`   | 读取 `menu.activeMenu`、`menu.hide`，计算选中菜单、展开菜单和当前菜单信息。 |
+| `apps/admin/src/pages/(admin)/**`                              | 当前后台页面的 `staticData` 实例。                                          |
 
 ## `staticData` 的职责
 
@@ -64,7 +64,7 @@ export const Route = createFileRoute('/(admin)/home/')({
 
 ## 字段速查
 
-顶层字段（`Router.Meta`，定义在 `packages/@core/types/src/app/router.d.ts`）：
+顶层字段（`Router.Meta`，定义在 `packages/web/admin/types/app/router.d.ts`）：
 
 | 字段           | 类型                                       | 作用                 | 说明                                                                          |
 | -------------- | ------------------------------------------ | -------------------- | ----------------------------------------------------------------------------- |
@@ -428,7 +428,7 @@ staticData: {
 }
 ```
 
-权限判断规则在 `packages/web/admin-layouts/src/features/menus/permissions.ts`：
+权限判断规则在 `packages/web/admin/layouts/features/menus/permissions.ts`：
 
 | 条件                                     | 结果       |
 | ---------------------------------------- | ---------- |
@@ -510,7 +510,7 @@ export const Route = createFileRoute('/(admin)/external-docs')({
 
 ## 类型参考
 
-`Router.Meta` 与相关类型完整定义如下（`packages/@core/types/src/app/router.d.ts`）：
+`Router.Meta` 与相关类型完整定义如下（`packages/web/admin/types/app/router.d.ts`）：
 
 ```ts
 interface Meta {

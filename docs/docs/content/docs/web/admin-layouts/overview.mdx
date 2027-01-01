@@ -1,11 +1,11 @@
 ---
 title: 'Admin Layouts 概览'
-description: '@skyroc/web-admin-layouts 是管理后台应用壳，负责把布局材料、主题状态、菜单、页签、权限和业务插槽组合成可复用的后台框架'
+description: '@shell/layouts 是管理后台应用壳，负责把布局材料、主题状态、菜单、页签、权限和业务插槽组合成可复用的后台框架'
 ---
 
-`@skyroc/web-admin-layouts` 是 Skyroc 管理后台的应用级布局包。它不只是一个视觉布局组件，而是把路由菜单、权限、标签页、主题抽屉、响应式状态和业务插槽组合在一起的后台壳。
+`@shell/layouts` 是 Skyroc 管理后台的应用级布局模块。它不只是一个视觉布局组件，而是把路由菜单、权限、标签页、主题抽屉、响应式状态和业务插槽组合在一起的后台壳。
 
-如果 `@skyroc/materials` 是底层布局材料，那么 `@skyroc/web-admin-layouts` 就是面向应用的完整后台框架。
+如果 `@shell/layouts/materials` 是底层布局材料，那么 `@shell/layouts` 就是面向应用的完整后台框架。
 
 ## 适用场景
 
@@ -13,7 +13,7 @@ description: '@skyroc/web-admin-layouts 是管理后台应用壳，负责把布�
 - TanStack Router 路由需要自动生成菜单和标签页。
 - 菜单需要支持静态路由、动态后端路由、权限过滤和额外节点插入。
 - 应用需要通过少量插槽接入 Logo、用户头像、通知、页脚和自定义头部操作。
-- 主题设置来自 `@skyroc/web-admin-theme`，布局包根据主题模式自动切换布局结构。
+- 主题设置来自 `@shell/theme`，布局根据主题模式自动切换布局结构。
 
 ## 分层关系
 
@@ -21,13 +21,13 @@ description: '@skyroc/web-admin-layouts 是管理后台应用壳，负责把布�
 apps/admin
   只保留业务入口、路由守卫、Logo、用户头像、通知按钮和菜单扩展组件。
 
-@skyroc/web-admin-layouts
+@shell/layouts
   负责应用级后台壳：AdminLayout、菜单生成、菜单渲染、权限、tabs、状态和主题抽屉。
 
-@skyroc/materials
+@shell/layouts/materials
   负责纯视觉布局材料：Header / Sider / Tab / Footer / Content 的区域排布和 CSS 变量。
 
-@skyroc/web-admin-theme
+@shell/theme
   负责主题设置、Ant Design Provider、暗色模式、副作用和主题抽屉数据来源。
 ```
 
@@ -70,11 +70,11 @@ AdminLayout
   └─ ThemeDrawer / AdminEffect
 ```
 
-## 与 `@skyroc/materials` 的区别
+## 与 `@shell/layouts/materials` 的区别
 
-`@skyroc/materials` 的 `AdminLayout` 是纯插槽式布局容器，不知道路由、权限、菜单、tab、主题抽屉和业务状态。
+`@shell/layouts/materials` 的 `AdminLayout` 是纯插槽式布局容器，不知道路由、权限、菜单、tab、主题抽屉和业务状态。
 
-`@skyroc/web-admin-layouts` 在它之上提供应用语义：它知道当前路由在哪里、哪个菜单应该选中、哪个 tab 应该激活、当前主题模式应该使用哪种布局结构。
+`@shell/layouts` 在它之上提供应用语义：它知道当前路由在哪里、哪个菜单应该选中、哪个 tab 应该激活、当前主题模式应该使用哪种布局结构。
 
 ## 阅读顺序
 

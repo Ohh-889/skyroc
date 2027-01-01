@@ -1,21 +1,21 @@
 ---
-title: '@skyroc/web-ui 系列'
-description: 'packages/web/ui 下三个组件库包的分工、入口与安装方式，组件级文档与实时 Demo 在独立的 Web UI 站点'
+title: 'Web UI 组件'
+description: '@skyroc/web-ui 与 admin shell 的 ui/compose、ui/antd 的分工与入口，web-ui 的组件文档与实时 Demo 在独立的 Web UI 站点'
 ---
 
-`packages/web/ui/` 下是三个各司其职的组件库包。它们的组件级文档——每个组件的实时 Demo、Props 表、可复制代码——都在独立的 **Web UI 文档站**，主站这一页只讲三者的分工、入口和该去哪查。
+后台用到的组件分三层：发布到 npm 的 `@skyroc/web-ui`，以及 admin shell 里的 `@shell/ui/compose` 和 `@shell/ui/antd`。`@skyroc/web-ui` 的组件级文档——实时 Demo、Props 表、可复制代码——在独立的 **Web UI 文档站**，这一页只讲三者的分工和入口。
 
 <Callout>查具体组件怎么用，去 Web UI 站点；查它们在整棵 Web 树里的位置和依赖关系，留在本页。</Callout>
 
-## 三个包的分工
+## 三层的分工
 
-| 包                       | 目录             | 一句话                                      | 依赖 antd |
-| ------------------------ | ---------------- | ------------------------------------------- | --------- |
-| `@skyroc/web-ui`         | `web/shadcn-ui`  | Radix UI + Tailwind 的基础组件库，48 组组件 | ❌        |
-| `@skyroc/web-ui-compose` | `web/ui/compose` | 无状态复合组件 + `useTable` 表格能力        | ❌        |
-| `@skyroc/web-ui-antd`    | `web/ui/antd`    | 基于 antd 的业务组件层                      | ✅ peer   |
+| 引用名              | 目录                   | 一句话                               | 依赖 antd |
+| ------------------- | ---------------------- | ------------------------------------ | --------- |
+| `@skyroc/web-ui`    | `web/shadcn-ui`        | Radix UI + Tailwind 的基础组件库     | ❌        |
+| `@shell/ui/compose` | `web/admin/ui/compose` | 无状态复合组件 + `useTable` 表格能力 | 仅表格    |
+| `@shell/ui/antd`    | `web/admin/ui/antd`    | 基于 antd 的业务组件层               | ✅        |
 
-分层是单向的：`web-ui-antd` → `web-ui-compose`，`web-ui` 与另外两个平行、互不依赖。选包的判断顺序是「先看 `web-ui` 有没有基础件 → 再看 `web-ui-compose` 有没有现成组合 → 需要 antd 生态才用 `web-ui-antd`」。
+分层是单向的：`ui/antd` → `ui/compose`，`web-ui` 与另外两个平行、互不依赖。选择的判断顺序是「先看 `web-ui` 有没有基础件 → 再看 `ui/compose` 有没有现成组合 → 需要 antd 生态才用 `ui/antd`」。
 
 ## @skyroc/web-ui
 
@@ -35,23 +35,23 @@ import * as DialogPrimitive from '@skyroc/web-ui/primitives';
 
 样式 token 由 [`@skyroc/tailwind-plugin`](/docs/core/tailwind-plugin) 提供，两者必须成对使用——没有装插件，组件的颜色变量会全部落空。
 
-## @skyroc/web-ui-compose
+## @shell/ui/compose
 
-两块内容，都不依赖 antd：
+两块内容：复合组件不依赖 antd，表格能力基于 antd 的 `Table` 和 `Form`：
 
 - **复合组件**：`DarkModeContainer`、`SvgIcon`、`LazyAnimate`、`Portal`、`BetterScroll`、`I18nLabel`、`WaveBg`，以及 `NumberTicker` / `FlipText` / `TypingAnimation` / `LookForward` 这组动效件；
 - **表格能力**：`useTable`、`useTableOperate`、`useTableScroll` 与 `TableHeaderOperation`、`DragContent`，是 Admin 里所有列表页的底座。
 
 `useTable` 在 Admin 中的完整用法见 [表格与表单](/docs/admin/features/table-and-form) 与 [useTable API](/docs/admin/features/use-table-api)。
 
-## @skyroc/web-ui-antd
+## @shell/ui/antd
 
 需要 antd 生态时才用，组件是围绕后台常见交互做的封装：`ButtonIcon`、`ButtonLink`、`ReloadButton`、`PinToggler`、`FullScreen`、`BeyondHiding`、`AppTree`、`ExceptionBase`、`ErrorBoundary`。
 
-[`@skyroc/web-admin-layouts`](/docs/web/admin-layouts/overview) 和 [`@skyroc/web-admin-notification`](/docs/web/admin-notification) 的 Header 部件就建在这一层上。
+[`@shell/layouts`](/docs/web/admin-layouts/overview) 和 [`@shell/notification`](/docs/web/admin-notification) 的 Header 部件就建在这一层上。
 
 ## 相关内容
 
-- [Web 端包总览](/docs/web) —— 三个 ui 包在整棵 Web 树里的位置
+- [Web 端包总览](/docs/web) —— 它们在整棵 Web 树里的位置
 - [Tailwind 插件](/docs/core/tailwind-plugin) —— 组件消费的 CSS 变量从哪来
 - [组件边界](/docs/admin/getting-started/component-boundaries) —— Admin 里什么时候该下沉到包、什么时候留在应用

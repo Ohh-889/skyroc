@@ -8,7 +8,7 @@ description: 'AdminLayout 的业务插槽：Logo、Header actions、Footer、Con
 ## 基础用法
 
 ```tsx
-import { AdminLayout } from '@skyroc/web-admin-layouts';
+import { AdminLayout } from '@shell/layouts';
 
 const AdminShell = () => {
   return (
@@ -87,7 +87,7 @@ Header 内置搜索、全屏、语言、主题等通用入口。业务侧一般�
 
 ## Footer
 
-Footer 是否固定、是否显示、是否右侧贴边，都由 `@skyroc/web-admin-theme` 的主题设置控制。业务侧只传内容：
+Footer 是否固定、是否显示、是否右侧贴边，都由 `@shell/theme` 的主题设置控制。业务侧只传内容：
 
 ```tsx
 const AdminFooter = () => {
@@ -146,7 +146,7 @@ setupAdminLayouts({
 
 ## 布局模式来源
 
-`AdminLayout` 自身不接收 `mode`、`siderWidth`、`tabHeight` 这些底层布局参数。它从 `@skyroc/web-admin-theme` 读取主题设置：
+`AdminLayout` 自身不接收 `mode`、`siderWidth`、`tabHeight` 这些底层布局参数。它从 `@shell/theme` 读取主题设置：
 
 ```text
 useSettingsTheme()
@@ -170,4 +170,4 @@ useSettingsTheme()
 | `top-hybrid-sidebar-first`     | 左侧一级菜单 + 顶部二级菜单。 |
 | `top-hybrid-header-first`      | 顶部一级菜单 + 左侧子菜单。   |
 
-底层区域排布最终交给 `@skyroc/materials` 的 `AdminLayout` 完成。
+底层区域排布最终交给 `@shell/layouts/materials` 的 `AdminLayout` 完成。

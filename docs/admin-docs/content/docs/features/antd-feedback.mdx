@@ -5,20 +5,20 @@ description: 使用 apps/admin 的 AntdProvider、showMessage、showNotification
 
 这一页说明 `apps/admin` 中 Ant Design 全局反馈 API 的接入方式。这里的“反馈”指 Ant Design 的 `message`、`notification` 和 `modal` 静态能力，不是后台 header 的通知中心；通知中心请看 [通知系统](./notification)。
 
-当前实现把 Ant Design 静态 API 收口到 `@skyroc/web-admin-theme`，再由 `apps/admin/src/config.ts` re-export，页面和请求层统一从应用配置入口使用。
+当前实现把 Ant Design 静态 API 收口到 `@shell/theme`，再由 `apps/admin/src/config.ts` re-export，页面和请求层统一从应用配置入口使用。
 
 > 只想查 `show*` 系列函数的签名、参数和返回值，直接看 [全局反馈 API](./antd-feedback-api)。
 
 ## 适用场景
 
-| 场景                                | 重点位置                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------------- |
-| 页面里显示成功、错误或 loading 消息 | `showSuccessMessage()`、`showErrorMessage()`、`showLoadingMessage()`                |
-| 页面里打开确认弹窗                  | `showConfirmModal()`、`showModal()`                                                 |
-| 页面里展示 Ant Design notification  | `showSuccessNotification()`、`showErrorNotification()`                              |
-| 请求失败时弹错误                    | `apps/admin/src/service/request/index.ts`、`service/adapter.ts`                     |
-| 排查 `message is not initialized`   | `App.tsx`、`features/antd/AntdProvider.tsx`、`@skyroc/web-admin-theme/AntdProvider` |
-| 参考当前演示页                      | `apps/admin/src/pages/(admin)/manage/menu/index.tsx`                                |
+| 场景                                | 重点位置                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| 页面里显示成功、错误或 loading 消息 | `showSuccessMessage()`、`showErrorMessage()`、`showLoadingMessage()`          |
+| 页面里打开确认弹窗                  | `showConfirmModal()`、`showModal()`                                           |
+| 页面里展示 Ant Design notification  | `showSuccessNotification()`、`showErrorNotification()`                        |
+| 请求失败时弹错误                    | `apps/admin/src/service/request/index.ts`、`service/adapter.ts`               |
+| 排查 `message is not initialized`   | `App.tsx`、`features/antd/AntdProvider.tsx`、`@shell/theme` 的 `AntdProvider` |
+| 参考当前演示页                      | `apps/admin/src/pages/(admin)/manage/menu/index.tsx`                          |
 
 ## 当前实现位置
 
@@ -26,8 +26,8 @@ description: 使用 apps/admin 的 AntdProvider、showMessage、showNotification
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `apps/admin/src/App.tsx`                             | 在 React 树中挂载 `AppAntdProvider`。                                                                       |
 | `apps/admin/src/features/antd/AntdProvider.tsx`      | 读取语言和用户信息，把 locale / userName 传给主题包 Provider。                                              |
-| `packages/web/admin-theme/src/antd/AntdProvider.tsx` | 组合 `ConfigProvider`、`App`、`Watermark`，并用 `App.useApp()` 初始化 message / modal / notification 实例。 |
-| `packages/web/admin-theme/src/antd/ui.ts`            | 暴露 `showMessage`、`showModal`、`showNotification` 等函数。                                                |
+| `packages/web/admin/theme/antd/AntdProvider.tsx`     | 组合 `ConfigProvider`、`App`、`Watermark`，并用 `App.useApp()` 初始化 message / modal / notification 实例。 |
+| `packages/web/admin/theme/antd/ui.ts`                | 暴露 `showMessage`、`showModal`、`showNotification` 等函数。                                                |
 | `apps/admin/src/config.ts`                           | re-export 全局反馈函数，保持 auto-import 和应用入口稳定。                                                   |
 | `apps/admin/src/service/adapter.ts`                  | 把请求核心需要的错误弹窗、错误消息能力接到 Ant Design。                                                     |
 | `apps/admin/src/pages/(admin)/manage/menu/index.tsx` | 当前 Ant Design message、notification、modal 的演示页。                                                     |
@@ -39,7 +39,7 @@ description: 使用 apps/admin 的 AntdProvider、showMessage、showNotification
 ```text
 App.tsx
   -> AppAntdProvider
-    -> @skyroc/web-admin-theme/AntdProvider
+    -> @shell/theme 的 AntdProvider
       -> ConfigProvider
       -> App
       -> ContextHolder
@@ -133,16 +133,16 @@ setTimeout(() => {
 | -------------------------- | --------------------------------------------------------------------------- |
 | `service/request/index.ts` | 普通请求错误调用 `showErrorMessage(message)`。                              |
 | `service/adapter.ts`       | 给核心请求包提供错误消息、错误弹窗、token 读写、刷新 token 和跳转登录能力。 |
-| `@skyroc/web-admin-theme`  | 提供真正的 Ant Design UI 实例。                                             |
+| `@shell/theme`             | 提供真正的 Ant Design UI 实例。                                             |
 
 这样请求核心不用知道 `apps/admin` 的 UI 组件树，只依赖 host 应用传入的适配能力。
 
 ## 与通知中心的区别
 
-| 能力                      | 位置                             | 生命周期                                                   |
-| ------------------------- | -------------------------------- | ---------------------------------------------------------- |
-| Ant Design `notification` | `showNotification()` 系列        | 弹出式反馈，通常不保留列表状态。                           |
-| 后台通知中心              | `@skyroc/web-admin-notification` | Provider 内存态通知列表，header 按钮展示未读数和通知面板。 |
+| 能力                      | 位置                      | 生命周期                                                   |
+| ------------------------- | ------------------------- | ---------------------------------------------------------- |
+| Ant Design `notification` | `showNotification()` 系列 | 弹出式反馈，通常不保留列表状态。                           |
+| 后台通知中心              | `@shell/notification`     | Provider 内存态通知列表，header 按钮展示未读数和通知面板。 |
 
 需要临时操作反馈时用 Ant Design notification；需要用户在 header 通知面板里查看、标记已读、播放通知音或请求浏览器通知权限时，用后台通知系统。
 

@@ -18,7 +18,7 @@ description: 理解权限模型、静态权限、动态权限、直接 URL 授�
 | 作用域       | **路由级**。matched routes 上的 `permissions` 必须**全部**通过（`matches.every`），不只是叶子页面。 |
 | 静态 vs 动态 | 只是 `permissions` 这份**数据的来源**不同（前端 `staticData` / 后端路由节点），判定函数是同一套。   |
 
-判定逻辑集中在 `packages/web/admin-layouts/src/features/menus/permissions.ts`，只有三个函数：
+判定逻辑集中在 `packages/web/admin/layouts/features/menus/permissions.ts`，只有三个函数：
 
 ```ts
 export function hasAnyRoutePermission(permissions, userInfo) {

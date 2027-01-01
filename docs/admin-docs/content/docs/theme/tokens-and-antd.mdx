@@ -20,7 +20,7 @@ defaultThemeSettings / cached themeSettings
 
 ## 默认主题配置
 
-默认主题集中在 `packages/web/admin-theme/src/config/default.ts`：
+默认主题集中在 `packages/web/admin/theme/config/default.ts`：
 
 ```ts
 export const defaultThemeSettings: Theme.ThemeSetting = {
@@ -80,7 +80,7 @@ export const defaultThemeSettings: Theme.ThemeSetting = {
 </AntdProvider>
 ```
 
-真正的 Ant Design 配置在 `packages/web/admin-theme/src/antd/shared.ts` 中生成：
+真正的 Ant Design 配置在 `packages/web/admin/theme/antd/shared.ts` 中生成：
 
 ```ts
 export function getAntdTheme(colors: Theme.ThemeColor, darkMode: boolean, settings: Theme.ThemeSetting) {
@@ -108,12 +108,12 @@ export function getAntdTheme(colors: Theme.ThemeColor, darkMode: boolean, settin
 
 这里有几个边界：
 
-| 主题层                       | 职责                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| `@skyroc/adapter-antd-theme` | 提供 `derivative` 和 `derivativeDark` 算法，用 OKLCH 调色板生成 Ant Design token。 |
-| `@skyroc/web-admin-theme`    | 把当前主题状态转换为 Ant Design `ThemeConfig`。                                    |
-| `apps/admin-example`         | 通过 Provider 注入 locale、userName，并确保 Provider 包住页面。                    |
-| 业务页面                     | 消费全局主题，不再新建全局 `ConfigProvider`。                                      |
+| 主题层                        | 职责                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| `@shell/theme/antd-algorithm` | 提供 `derivative` 和 `derivativeDark` 算法，用 OKLCH 调色板生成 Ant Design token。 |
+| `@shell/theme`                | 把当前主题状态转换为 Ant Design `ThemeConfig`。                                    |
+| `apps/admin-example`          | 通过 Provider 注入 locale、userName，并确保 Provider 包住页面。                    |
+| 业务页面                      | 消费全局主题，不再新建全局 `ConfigProvider`。                                      |
 
 页面局部的少量视觉定制可以用组件 props 或局部 class。全局 token、算法、暗色模式和 message/modal/notification 主题必须走统一 `AntdProvider`。
 
@@ -192,7 +192,7 @@ style={{ '--primary-color': `${h} ${s}% ${l}%` } as React.CSSProperties}
 共享默认主题适用于所有后台应用时，改：
 
 ```ts
-// packages/web/admin-theme/src/config/default.ts
+// packages/web/admin/theme/config/default.ts
 export const defaultThemeSettings: Theme.ThemeSetting = {
   themeColor: '#2563EB'
   // ...
@@ -221,7 +221,7 @@ setupTheme({
 ### 页面读取主题
 
 ```tsx
-import { useSettingsTheme } from '@skyroc/web-admin-theme';
+import { useSettingsTheme } from '@shell/theme';
 
 const ThemeAwarePanel = () => {
   const { darkMode, themeColor } = useSettingsTheme();

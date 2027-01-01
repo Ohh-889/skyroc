@@ -28,29 +28,29 @@ WebAdminLayout
 
 ## 适用场景
 
-| 场景                                 | 重点位置                                                                                   |
-| ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 修改静态菜单来源或默认排序           | 路由 `staticData.menu`、`packages/web/admin-layouts/src/features/menus/menu-generator.tsx` |
-| 切换静态菜单和动态菜单               | `.env` 的 `VITE_AUTH_ROUTE_MODE`、`globalConfig.routeMode`、`setupAdminLayouts`            |
-| 让后端动态菜单进入后台布局           | `loadDynamicRoutes`、`queryMenusOptions()`、后端 `BackendRoute.layout`                     |
-| 解释或调整 `menuCategories`          | `apps/admin/src/features/menus/menu-category.ts`                                           |
-| 增加分割线、固定入口或项目级菜单节点 | `apps/admin/src/features/menus/menu-config.ts`、`menuNodeCallback`                         |
-| 给菜单加业务扩展 UI                  | `apps/admin/src/features/menus/extras.ts`、`menu.extra`                                    |
-| 调整 tabs 缓存、固定 tab 或多 tab    | `staticData.tab`、`useAdminTab`、`storage.globalTabs`                                      |
+| 场景                                 | 重点位置                                                                               |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| 修改静态菜单来源或默认排序           | 路由 `staticData.menu`、`packages/web/admin/layouts/features/menus/menu-generator.tsx` |
+| 切换静态菜单和动态菜单               | `.env` 的 `VITE_AUTH_ROUTE_MODE`、`globalConfig.routeMode`、`setupAdminLayouts`        |
+| 让后端动态菜单进入后台布局           | `loadDynamicRoutes`、`queryMenusOptions()`、后端 `BackendRoute.layout`                 |
+| 解释或调整 `menuCategories`          | `apps/admin/src/features/menus/menu-category.ts`                                       |
+| 增加分割线、固定入口或项目级菜单节点 | `apps/admin/src/features/menus/menu-config.ts`、`menuNodeCallback`                     |
+| 给菜单加业务扩展 UI                  | `apps/admin/src/features/menus/extras.ts`、`menu.extra`                                |
+| 调整 tabs 缓存、固定 tab 或多 tab    | `staticData.tab`、`useAdminTab`、`storage.globalTabs`                                  |
 
 ## 当前实现位置
 
-| 文件                                              | 职责                                                                                                          |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `apps/admin/src/bootstrap.tsx`                    | 调用 `setupAdminLayouts`，注入 route tree、菜单模式、动态菜单加载器、分类、扩展节点、extra 组件和缓存适配器。 |
-| `apps/admin/src/features/menus/menu-category.ts`  | 定义当前应用的菜单分类。当前只有 `admin -> /(admin)`。                                                        |
-| `apps/admin/src/features/menus/menu-config.ts`    | 通过 `menuNodeCallback` 为后台顶层菜单追加 divider。                                                          |
-| `apps/admin/src/features/menus/extras.ts`         | 注册 `menu.extra` 可引用的业务组件。当前有 `ReleaseChannel`。                                                 |
-| `apps/admin/src/types/router.d.ts`                | 扩展 `Router.MenuExtraRegistry`，让 `menu.extra` 使用应用侧注册 key。                                         |
-| `apps/admin/src/features/auth/use-auth.ts`        | 登录后调用 `initMenus(data)` 生成菜单；退出时清理菜单并缓存 tabs。                                            |
-| `apps/admin/src/features/auth/use-login.ts`       | 用户切换时清理 `globalTabs`，避免把上一个用户的 tabs 带给新用户。                                             |
-| `packages/web/admin-layouts/src/features/menus/*` | 菜单生成、权限过滤、渲染、quick reference 和动态 badge。                                                      |
-| `packages/web/admin-layouts/src/state/tabs/*`     | tabs 初始化、添加、关闭、固定、切换和缓存。                                                                   |
+| 文件                                             | 职责                                                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `apps/admin/src/bootstrap.tsx`                   | 调用 `setupAdminLayouts`，注入 route tree、菜单模式、动态菜单加载器、分类、扩展节点、extra 组件和缓存适配器。 |
+| `apps/admin/src/features/menus/menu-category.ts` | 定义当前应用的菜单分类。当前只有 `admin -> /(admin)`。                                                        |
+| `apps/admin/src/features/menus/menu-config.ts`   | 通过 `menuNodeCallback` 为后台顶层菜单追加 divider。                                                          |
+| `apps/admin/src/features/menus/extras.ts`        | 注册 `menu.extra` 可引用的业务组件。当前有 `ReleaseChannel`。                                                 |
+| `apps/admin/src/types/router.d.ts`               | 扩展 `Router.MenuExtraRegistry`，让 `menu.extra` 使用应用侧注册 key。                                         |
+| `apps/admin/src/features/auth/use-auth.ts`       | 登录后调用 `initMenus(data)` 生成菜单；退出时清理菜单并缓存 tabs。                                            |
+| `apps/admin/src/features/auth/use-login.ts`      | 用户切换时清理 `globalTabs`，避免把上一个用户的 tabs 带给新用户。                                             |
+| `packages/web/admin/layouts/features/menus/*`    | 菜单生成、权限过滤、渲染、quick reference 和动态 badge。                                                      |
+| `packages/web/admin/layouts/state/tabs/*`        | tabs 初始化、添加、关闭、固定、切换和缓存。                                                                   |
 
 ## 核心概念
 
@@ -157,7 +157,7 @@ loadDynamicRoutes: loadAdminDynamicRoutes;
 当前应用用 `menuNodeCallback` 给后台顶层菜单插入分割线：
 
 ```ts
-import type { MenuNodeCallback, MenuNodeConfig } from '@skyroc/web-admin-layouts';
+import type { MenuNodeCallback, MenuNodeConfig } from '@shell/layouts';
 
 import { menuCategories } from './menu-category';
 

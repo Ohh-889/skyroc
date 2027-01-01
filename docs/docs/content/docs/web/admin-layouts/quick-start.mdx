@@ -3,27 +3,19 @@ title: '快速接入'
 description: '在应用入口调用 setupAdminLayouts，并在后台 layout route 中渲染 AdminLayout'
 ---
 
-接入 `@skyroc/web-admin-layouts` 分两步：启动阶段注入全局配置，后台 layout route 渲染布局壳。
+接入 `@shell/layouts` 分两步：启动阶段注入全局配置，后台 layout route 渲染布局壳。
 
-## 安装
+## 引用方式
 
-```bash
-pnpm add @skyroc/web-admin-layouts
-```
-
-通常它会和这些包一起使用：
-
-```bash
-pnpm add @skyroc/web-admin-theme @skyroc/materials @tanstack/react-router antd jotai
-```
+admin shell 随仓库源码分发，不单独发布、也不需要安装。仓库内经 `@shell/*` 别名引用 `packages/web/admin`；`pnpm create skyroc` 生成的项目里，同一份源码在 `src/framework`。
 
 ## 应用入口
 
 在应用初始化阶段先完成主题初始化，再调用 `setupAdminLayouts`。
 
 ```tsx
-import { setupAdminLayouts } from '@skyroc/web-admin-layouts';
-import { setupTheme } from '@skyroc/web-admin-theme';
+import { setupAdminLayouts } from '@shell/layouts';
+import { setupTheme } from '@shell/theme';
 
 import { globalConfig } from '@/config';
 import { menuExtras } from '@/features/menus/extras';
@@ -74,7 +66,7 @@ setupAdminLayouts({
 后台 layout route 负责路由守卫和业务插槽，布局细节交给 `AdminLayout`。
 
 ```tsx
-import { AdminLayout, hasMatchedRoutePermission } from '@skyroc/web-admin-layouts';
+import { AdminLayout, hasMatchedRoutePermission } from '@shell/layouts';
 import { createFileRoute, redirect } from '@tanstack/react-router';
 
 import SystemLogo from '@/components/SystemLogo';
@@ -133,4 +125,4 @@ render(<App />)
 - `features/menus`：菜单扩展组件和 `menuNodeCallback`。
 - `features/auth`：登录态、用户信息和权限来源。
 
-菜单生成、布局模式、tab 状态、菜单渲染和主题抽屉都留在 `@skyroc/web-admin-layouts` 内部。
+菜单生成、布局模式、tab 状态、菜单渲染和主题抽屉都留在 `@shell/layouts` 内部。

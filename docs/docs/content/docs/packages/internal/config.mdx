@@ -233,12 +233,12 @@ export const baseCoverageConfig: CoverageOptions = {
 
 **Oxlint：**
 
-| 预设                | 使用方                                                                                                                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `base.json`         | 仓库根 `.oxlintrc.json`                                                                                                                                                                                      |
-| `react.json`        | `apps/{admin,admin-example,ruoyi-plus-fast}`、`packages/web/{admin,admin-layouts,admin-notification,admin-theme,materials}`、`packages/web/ui/{shadcn,antd,compose}`；`create-skyroc` 构建时会展平到生成项目 |
-| `next.json`         | `apps/web-ui-playground`、`docs/{project-docs,core-docs,web-kit-docs,web-ui-docs}`                                                                                                                           |
-| `react-native.json` | `packages/native/ui`、`apps/native-ui-playground`                                                                                                                                                            |
+| 预设                | 使用方                                                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `base.json`         | 仓库根 `.oxlintrc.json`                                                                                                |
+| `react.json`        | `apps/{admin,admin-example,ruoyi-plus-fast}`、`packages/web/{admin,shadcn-ui}`；`create-skyroc` 构建时会展平到生成项目 |
+| `next.json`         | `apps/web-ui-playground`、`docs/{project-docs,core-docs,web-kit-docs,web-ui-docs}`                                     |
+| `react-native.json` | `packages/native/ui`、`apps/native-ui-playground`                                                                      |
 
 `docs/docs`、`docs/admin-docs`、`docs/native-ui-docs` 目前是各自独立的 `.oxlintrc.json`，**没有 extends 本包**，属于待收敛项。
 
@@ -246,11 +246,11 @@ export const baseCoverageConfig: CoverageOptions = {
 
 **lint 脚本：**
 
-| 位置                                                | 脚本             |
-| --------------------------------------------------- | ---------------- |
-| 仓库根                                              | `turbo run lint` |
-| `apps/*`、`packages/web/ui/*`、`packages/native/ui` | `oxlint --fix`   |
-| `docs/docs`                                         | `oxlint`         |
+| 位置                                                     | 脚本             |
+| -------------------------------------------------------- | ---------------- |
+| 仓库根                                                   | `turbo run lint` |
+| `apps/*`、`packages/web/shadcn-ui`、`packages/native/ui` | `oxlint --fix`   |
+| `docs/docs`                                              | `oxlint`         |
 
 ## 升级影响范围
 

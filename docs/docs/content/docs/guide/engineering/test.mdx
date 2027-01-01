@@ -216,7 +216,7 @@ pnpm test --watch
 
 ### 组件测试
 
-`packages/web/ui` 的 UI 组件目前没有测试覆盖。对于有复杂交互逻辑的组件（受控/非受控切换、条件渲染、事件回调），可以用 React Testing Library 补充：
+对于有复杂交互逻辑的组件（受控/非受控切换、条件渲染、事件回调），可以用 React Testing Library 补充：
 
 ```tsx
 import { render, screen, fireEvent } from '@testing-library/react';

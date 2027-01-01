@@ -139,12 +139,12 @@ type Q = AllPaths<TreeNode, '', 3>; // 更浅，编译更快
 import type { CustomElement, FieldElement } from '@skyroc/utils/web';
 ```
 
-## 与 `@skyroc/types` 的区别
+## 与全局类型的区别
 
-| 包                                  | 内容                                  | 形态                       |
-| ----------------------------------- | ------------------------------------- | -------------------------- |
-| [`@skyroc/types`](/docs/core/types) | 业务 / 全局类型（Api、Router、I18n…） | `declare global` 全局注入  |
-| `@skyroc/utils/type`                | 通用**工具类型**（路径、变换、函数）  | 普通 `export`，按需 import |
+| 位置                                           | 内容                                 | 形态                       |
+| ---------------------------------------------- | ------------------------------------ | -------------------------- |
+| [`packages/web/admin/types`](/docs/core/types) | 业务 / 全局类型（Api、Router、App…） | `declare global` 全局注入  |
+| `@skyroc/utils/type`                           | 通用**工具类型**（路径、变换、函数） | 普通 `export`，按需 import |
 
 ## 从 `@skyroc/type-utils` 迁移
 

@@ -3,7 +3,7 @@ title: '状态与页签'
 description: 'Admin Layouts 的运行时状态、菜单状态、页签状态、缓存和动态 badge 值更新'
 ---
 
-`@skyroc/web-admin-layouts` 使用 Jotai 和全局 store 管理布局运行时状态。业务页面可以读取这些状态，但更常见的是只通过布局组件自然消费。
+`@shell/layouts` 使用 Jotai 和全局 store 管理布局运行时状态。业务页面可以读取这些状态，但更常见的是只通过布局组件自然消费。
 
 ## 状态分层
 
@@ -29,7 +29,7 @@ useAdminMenuBadges
 `useAdminState` 面向布局运行时行为。
 
 ```tsx
-import { useAdminState } from '@skyroc/web-admin-layouts';
+import { useAdminState } from '@shell/layouts';
 
 const CollapseButton = () => {
   const { siderCollapse, toggleSiderCollapse } = useAdminState();
@@ -140,7 +140,7 @@ staticData: {
 组件内更新：
 
 ```tsx
-import { useAdminMenuBadges } from '@skyroc/web-admin-layouts';
+import { useAdminMenuBadges } from '@shell/layouts';
 
 const MessageBadgeSync = () => {
   const { setMenuBadgeValue } = useAdminMenuBadges();
@@ -157,7 +157,7 @@ const MessageBadgeSync = () => {
 非组件代码更新：
 
 ```ts
-import { clearMenuBadgeValues, setMenuBadgeValue, setMenuBadgeValues } from '@skyroc/web-admin-layouts';
+import { clearMenuBadgeValues, setMenuBadgeValue, setMenuBadgeValues } from '@shell/layouts';
 
 setMenuBadgeValue('message.unread', 8);
 

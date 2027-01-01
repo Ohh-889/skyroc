@@ -197,26 +197,18 @@ import { someValue, type SomeType } from './module';
 {
   "extends": "./web.json",
   "compilerOptions": {
-    "types": [
-      "vite/client",
-      "node",
-      "unplugin-icons/types/react",
-      "@skyroc/types/types",
-      "@skyroc/web-admin-theme/types"
-    ]
+    "types": ["vite/client", "node", "unplugin-icons/types/react"]
   }
 }
 ```
 
-| types 项                        | 带来什么                                |
-| ------------------------------- | --------------------------------------- |
-| `vite/client`                   | `import.meta.env` 类型                  |
-| `node`                          | 应用侧 vite 配置 / 脚本用到的 Node 全局 |
-| `unplugin-icons/types/react`    | `~icons/*` 模块声明                     |
-| `@skyroc/types/types`           | 全局 `Api`、`Router`、`App` namespace   |
-| `@skyroc/web-admin-theme/types` | 全局 `Theme` namespace                  |
+| types 项                     | 带来什么                                |
+| ---------------------------- | --------------------------------------- |
+| `vite/client`                | `import.meta.env` 类型                  |
+| `node`                       | 应用侧 vite 配置 / 脚本用到的 Node 全局 |
+| `unplugin-icons/types/react` | `~icons/*` 模块声明                     |
 
-因此应用代码可以直接写 `Api.Auth.UserInfo`、`Theme.ColorPaletteFamily` 而不需要 import。注意 `types` 是**整体覆盖**而非追加，所以这里重复列出了 `vite/client`，但 `vitest/globals` 被覆盖掉了——应用层如需在 vitest 里用全局 API，得自己补回。
+全局 `Api`、`Router`、`App`、`Theme` 不由预设提供，而是应用在自己的 `include` 里加上 `../../packages/web/admin/**/*.d.ts` 得到的，之后可以直接写 `Api.Auth.UserInfo` 而不需要 import。注意 `types` 是**整体覆盖**而非追加，所以这里重复列出了 `vite/client`，但 `vitest/globals` 被覆盖掉了——应用层如需在 vitest 里用全局 API，得自己补回。
 
 ### react-native.json / react-native-app.json
 
@@ -248,15 +240,15 @@ import { someValue, type SomeType } from './module';
 
 ## 仓库内实际使用
 
-| 预设                    | 使用方                                                                                                                                                                                                                                 |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `base.json`             | `internal/config`、`packages/@core/types`、`packages/@core/logger`                                                                                                                                                                     |
-| `library.json`          | `packages/@core/utils`、`packages/@core/tailwind-plugin`                                                                                                                                                                               |
-| `web.json`              | `packages/hooks`、`packages/@core/{axios,color,service,state}`、`packages/web/{admin,admin-i18n,admin-layouts,admin-notification,admin-runtime,admin-theme,admin-vite,antd-theme,materials}`、`packages/@core/utils/tsconfig.web.json` |
-| `web-app.json`          | `apps/admin`、`apps/admin-example`、`apps/ruoyi-plus-fast`；`create-skyroc` 构建时会展平到生成项目                                                                                                                                     |
-| `react-native.json`     | `packages/native/ui`                                                                                                                                                                                                                   |
-| `node.json`             | 暂无                                                                                                                                                                                                                                   |
-| `react-native-app.json` | 暂无                                                                                                                                                                                                                                   |
+| 预设                    | 使用方                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base.json`             | `internal/config`、`packages/@core/logger`                                                                                                  |
+| `library.json`          | `packages/@core/utils`、`packages/@core/tailwind-plugin`                                                                                    |
+| `web.json`              | `packages/hooks`、`packages/@core/{axios,color,service,state}`、`packages/web/{admin,admin-vite}`、`packages/@core/utils/tsconfig.web.json` |
+| `web-app.json`          | `apps/admin`、`apps/admin-example`、`apps/ruoyi-plus-fast`；`create-skyroc` 构建时会展平到生成项目                                          |
+| `react-native.json`     | `packages/native/ui`                                                                                                                        |
+| `node.json`             | 暂无                                                                                                                                        |
+| `react-native-app.json` | 暂无                                                                                                                                        |
 
 两点偏差值得知道：
 

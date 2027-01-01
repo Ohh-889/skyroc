@@ -3,9 +3,9 @@ title: '@shell/i18n'
 description: 'Skyroc Admin 的管理端多语言运行时，统一 i18next 初始化、语言状态、语言切换组件和语言副作用入口'
 ---
 
-`@shell/i18n` 是 Skyroc Admin 管理端的多语言基础包。它把后台应用通用的 i18next 初始化、语言状态、语言切换 UI、内置翻译资源和语言切换副作用入口收口到一个包里。
+`@shell/i18n` 是 Skyroc Admin 管理端的多语言模块。它把后台应用通用的 i18next 初始化、语言状态、语言切换 UI、内置翻译资源和语言切换副作用入口收口到一处。
 
-这个包不试图做所有平台的通用 i18n 抽象。它面向 Web 管理后台，默认语言模型是 `zh-CN` / `en-US`，并且和 React、Jotai、i18next、react-i18next 这套运行时配合使用。
+它不试图做所有平台的通用 i18n 抽象。它面向 Web 管理后台，默认语言模型是 `zh-CN` / `en-US`，并且和 React、Jotai、i18next、react-i18next 这套运行时配合使用。
 
 ## 解决什么问题
 
@@ -21,8 +21,8 @@ description: 'Skyroc Admin 的管理端多语言运行时，统一 i18next 初�
 
 | 能力                                    | 放在哪里                          | 说明                                             |
 | --------------------------------------- | --------------------------------- | ------------------------------------------------ |
-| i18next 实例、资源加载、语言 atom       | `@shell/i18n`          | 多个后台应用可复用。                             |
-| `useLang()`、`LangSwitch`、`LangEffect` | `@shell/i18n`          | React 侧读取和切换语言。                         |
+| i18next 实例、资源加载、语言 atom       | `@shell/i18n`                     | 多个后台应用可复用。                             |
+| `useLang()`、`LangSwitch`、`LangEffect` | `@shell/i18n`                     | React 侧读取和切换语言。                         |
 | 当前应用的默认语言、语言缓存            | `apps/admin/src/locales/index.ts` | 应用决定从哪里读写语言。                         |
 | Dayjs locale 映射                       | `apps/admin/src/locales/sync.ts`  | 第三方库的 locale key 通常是应用约定。           |
 | Ant Design locale 对象                  | `apps/admin/src/locales/antd.ts`  | AntD locale 通过 Provider reactive 渲染。        |
@@ -55,13 +55,13 @@ AntdProvider.tsx
 - `setupI18n()` 是启动初始化，不应该承接 DOM 或第三方 UI 库的响应式副作用。
 - `LangEffect.onLocaleChange` 是 React 挂载后的语言副作用入口，适合同步 `document.lang`、Dayjs 等需要跟随语言切换的能力。
 - Ant Design 不需要放进 `LangEffect`，它已经通过 `useLang().locale` 和 Provider 自然重渲染。
-- `@shell/runtime` 只负责 Dayjs 插件注册，不负责语言切换后的 Dayjs locale 映射。
+- Dayjs 插件在应用的 `src/plugins/index.ts` 注册，语言映射在 `src/locales/sync.ts`。
 
 ## 快速接入
 
 ### 1. 初始化 i18n
 
-应用侧保留一个很薄的 `locales/index.ts`，把本应用的配置适配给共享包：
+应用侧保留一个很薄的 `locales/index.ts`，把本应用的配置适配给 shell：
 
 ```ts
 import { setupI18n as setupCoreI18n } from '@shell/i18n';
@@ -70,6 +70,8 @@ import type { LocaleSetupOptions } from '@shell/i18n';
 import { globalConfig } from '@/config';
 import { localStg } from '@/utils/storage';
 
+import { localeMessages } from './langs';
+
 export { $t } from '@shell/i18n';
 
 export async function setupI18n(options: LocaleSetupOptions<I18n.LangType> = {}) {
@@ -77,6 +79,7 @@ export async function setupI18n(options: LocaleSetupOptions<I18n.LangType> = {})
     defaultLocale: globalConfig.defaultLang,
     fallbackLocale: 'en-US',
     localeOptions: globalConfig.defaultLangOptions,
+    messages: localeMessages,
     missingWarn: import.meta.env.DEV,
     storage: {
       getLocale: () => localStg.get('lang'),
@@ -87,11 +90,12 @@ export async function setupI18n(options: LocaleSetupOptions<I18n.LangType> = {})
 }
 ```
 
-这里的应用侧职责只有三件事：
+这里的应用侧职责有四件事：
 
 - 决定默认语言从哪里来，例如 `globalConfig.defaultLang`。
 - 决定语言列表展示什么，例如 `中文` / `English`。
 - 决定语言缓存写到哪里，例如 `localStg.get('lang')` / `localStg.set('lang', lang)`。
+- 提供应用自己的页面和路由文案，通过 `messages` 合并到公共文案上。
 
 ### 2. 在启动阶段调用
 
@@ -180,7 +184,7 @@ const AppAntdProvider = (props: PropsWithChildren) => {
 
 这种方式更符合 React 数据流：语言状态变化后 Provider 重渲染，DatePicker、Pagination 等 AntD 组件自然拿到新的 locale。
 
-## 包内结构
+## 目录结构
 
 ```text
 packages/web/admin/i18n
@@ -191,12 +195,12 @@ packages/web/admin/i18n
   ├─ hooks/use-lang.ts             React 语言状态 hook
   ├─ i18n.ts                       i18next 初始化、资源加载、setLng
   ├─ langs/                        分语言、分 namespace 的 JSON 资源
-  ├─ locales.ts                    兼容 i18next resources 形状的内部资源描述
+  ├─ types/i18n.ts                全局 I18n 命名空间
   ├─ types.ts                      LangType、LocaleSetupOptions 等类型
   └─ utils/helpers.ts              语言缓存和 label helper
 ```
 
-公共入口从 `src/index.ts` 导出稳定 API。不要从 `config/i18n`、`features/lang/use-lang` 之类内部路径导入；这些中间 re-export 层已经被移除。
+公共入口是 `index.ts`，不要从内部路径导入。
 
 ## API 参考
 
@@ -229,7 +233,7 @@ await setupI18n({
 | `localeOptions`  | 语言切换组件展示的选项。                                                 |
 | `missingWarn`    | 开发环境下缺失 key 时输出警告。                                          |
 | `storage`        | 应用持有的语言缓存适配器。                                               |
-| `resources`      | 额外预置给 i18next 的资源。                                              |
+| `messages`       | 应用自己的文案，深度合并到公共文案上，key 相同时以应用为准。             |
 | `i18nextOptions` | 透传给 i18next 的其他初始化配置。                                        |
 | `onLocaleChange` | 底层语言变化回调。应用内第三方同步优先放到 `LangEffect.onLocaleChange`。 |
 
@@ -391,15 +395,15 @@ const zhCN = {
 };
 ```
 
-## 与其他包的关系
+## 与其他模块的关系
 
-| 包                          | 关系                                                                                          |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `@shell/layouts` | Header 中可以直接使用 `LangSwitch`，菜单标题通过 `I18nLabel` 或 `useTranslation()` 读取翻译。 |
-| `@shell/theme`   | `AntdProvider` 接收 app 侧根据 `useLang().locale` 解析出的 AntD locale。                      |
-| `@shell/runtime` | 注册 Dayjs 插件等同步 runtime 能力，但不处理语言切换后的 locale 映射。                        |
-| `@skyroc/web-admin-vite`    | 自动导入 React、react-i18next 等开发体验能力，但不拥有语言状态。                              |
-| `apps/admin`                | 拥有启动顺序、语言缓存、Dayjs locale 映射、AntD locale 映射和业务类型约束。                   |
+| 模块                     | 关系                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `@shell/layouts`         | Header 中可以直接使用 `LangSwitch`，菜单标题通过 `I18nLabel` 或 `useTranslation()` 读取翻译。 |
+| `@shell/theme`           | `AntdProvider` 接收 app 侧根据 `useLang().locale` 解析出的 AntD locale。                      |
+| `@shell/runtime`         | 只负责新版本检测，与语言无关。                                                                |
+| `@skyroc/web-admin-vite` | 自动导入 React、react-i18next 等开发体验能力，但不拥有语言状态。                              |
+| `apps/admin`             | 拥有启动顺序、语言缓存、Dayjs locale 映射、AntD locale 映射和业务类型约束。                   |
 
 ## 常见问题
 
@@ -415,21 +419,16 @@ Ant Design 的 locale 是 React Provider props。`AntdProvider` 读取 `useLang(
 
 这个字段保留给更底层或非 React 的集成场景。`apps/admin` 这类 React 后台应用优先使用 `LangEffect.onLocaleChange`，因为它和组件生命周期一致，也能避免初始化阶段副作用和渲染后副作用混在一起。
 
-### 为什么 `locales.ts` 保留但不从入口导出？
+### 应用侧的 `I18n` 类型是做什么的？
 
-`locales.ts` 是兼容 i18next resource 形状的内部描述。普通应用只需要 `setupI18n()`、`useLang()`、`LangSwitch`、`LangEffect` 和 `$t`。不把 `locales` 作为公共 API 暴露，可以减少外部对内部资源结构的耦合。
-
-### 为什么语言类型还在应用侧有一份 `I18n` namespace？
-
-共享包定义的是运行时语言能力，应用侧的 `I18n.I18nKey` 还要约束业务翻译 key。这个类型和路由、页面、业务枚举有关，仍然属于应用侧类型系统。
+全局 `I18n` 命名空间定义在 `packages/web/admin/i18n/types/i18n.ts`。应用侧的 `src/types/i18n.d.ts` 只扩展 `I18n.Page`，把自己的页面文案加进 `I18n.I18nKey`。
 
 ## 验证建议
 
-修改 i18n 包或 app 侧语言接线后，建议至少执行：
+修改 i18n 模块或 app 侧语言接线后，建议至少执行：
 
 ```bash
-pnpm --filter @shell/i18n typecheck
-pnpm --filter @shell/i18n build
+pnpm --filter @skyroc/web-admin-shell typecheck
 pnpm --filter skyroc-admin typecheck
 pnpm --filter skyroc-admin build:test
 pnpm --dir docs/docs types:check

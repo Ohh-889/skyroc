@@ -27,7 +27,7 @@ apps/admin/src/service/api
   -> index.ts
 ```
 
-模块内**没有** `types.d.ts`。请求参数和响应类型统一声明在 [`@skyroc/types`](/docs/core/types) 的全局 `Api` 命名空间下（`packages/@core/types/src/api/*.d.ts`），业务代码直接用 `Api.Auth.UserInfo`、`Api.SystemManage.User` 这样的类型，不需要 `import`。
+模块内**没有** `types.d.ts`。请求参数和响应类型统一声明在 [admin shell 的全局类型](/docs/core/types) 的全局 `Api` 命名空间下（`packages/web/admin/types/api/*.d.ts`），业务代码直接用 `Api.Auth.UserInfo`、`Api.SystemManage.User` 这样的类型，不需要 `import`。
 
 ## 分层职责
 
@@ -103,7 +103,7 @@ export const REPORT_URLS = {
 
 ### 3. 写模块类型
 
-类型不放在模块目录里，而是新建 `packages/@core/types/src/api/report.d.ts`，挂到全局 `Api` 命名空间下，和现有模块保持一致：
+类型不放在模块目录里，而是新建 `packages/web/admin/types/api/report.d.ts`，挂到全局 `Api` 命名空间下，和现有模块保持一致：
 
 ```ts
 /**
@@ -137,11 +137,7 @@ declare namespace Api {
 }
 ```
 
-写完还要在 `packages/@core/types/src/index.ts` 里补一行导出，新命名空间才会生效：
-
-```ts
-export * from './api/report';
-```
+`.d.ts` 文件会被应用 `tsconfig.json` 的 `include` 自动收进来，不需要另外导出。
 
 类型只描述后端接口契约。页面自己的表单值、筛选面板状态、表格列配置不要放在这里。
 
@@ -335,7 +331,7 @@ await queryClient.invalidateQueries({
 | 问题                               | 做法                                                                                |
 | ---------------------------------- | ----------------------------------------------------------------------------------- |
 | 后端路径变了                       | 改 `urls.ts`，不要在页面里搜索替换裸字符串。                                        |
-| 后端字段变了                       | 改 `packages/@core/types/src/api/{module}.d.ts`，再顺着类型错误修页面。             |
+| 后端字段变了                       | 改 `packages/web/admin/types/api/{module}.d.ts`，再顺着类型错误修页面。             |
 | 成功 code 或登出 code 变了         | 改 `.env*` 的 `VITE_SERVICE_*_CODES`。                                              |
 | 响应结构不是 `{ code, data, msg }` | 考虑单独请求实例或为 `createAppRequest` 传自定义 `transform` / `isBackendSuccess`。 |
 | 新增其他服务 key                   | 同步 `.env*`、`Api.Service.OtherBaseURLKey` 和请求实例。                            |

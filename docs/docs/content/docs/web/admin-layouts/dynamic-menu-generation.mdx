@@ -3,16 +3,16 @@ title: '动态路由菜单生成'
 description: '从真实后端菜单响应适配到 Admin Layouts 动态菜单运行时'
 ---
 
-动态模式不是把后端 JSON 直接塞给布局包。真实后端返回的是业务菜单响应，当前项目再把它适配成 `AdminLayoutsDynamicRoutes`，最后由 `@skyroc/web-admin-layouts` 生成菜单树、快速索引和首页。
+动态模式不是把后端 JSON 直接塞给布局包。真实后端返回的是业务菜单响应，当前项目再把它适配成 `AdminLayoutsDynamicRoutes`，最后由 `@shell/layouts` 生成菜单树、快速索引和首页。
 
 当前边界是：
 
-| 层级                        | 数据形状                    | 职责                                                              |
-| --------------------------- | --------------------------- | ----------------------------------------------------------------- |
-| 后端接口                    | `BackendRouteResponse`      | 返回用户首页和授权菜单树，字段接近 `name/path/component/handle`。 |
-| `apps/admin` 适配层         | `AdminLayoutsDynamicRoutes` | 规范化路径、过滤不存在的前端页面、把 `handle` 映射成布局 meta。   |
-| `@skyroc/web-admin-layouts` | `Api.Route.BackendRoute[]`  | 生成 `GeneratedMenu`、`quickReferenceMenus` 和动态首页。          |
-| TanStack Router             | `routeTree`                 | 提供真实 React 页面组件和 route match。                           |
+| 层级                | 数据形状                    | 职责                                                              |
+| ------------------- | --------------------------- | ----------------------------------------------------------------- |
+| 后端接口            | `BackendRouteResponse`      | 返回用户首页和授权菜单树，字段接近 `name/path/component/handle`。 |
+| `apps/admin` 适配层 | `AdminLayoutsDynamicRoutes` | 规范化路径、过滤不存在的前端页面、把 `handle` 映射成布局 meta。   |
+| `@shell/layouts`    | `Api.Route.BackendRoute[]`  | 生成 `GeneratedMenu`、`quickReferenceMenus` 和动态首页。          |
+| TanStack Router     | `routeTree`                 | 提供真实 React 页面组件和 route match。                           |
 
 ## 启动接入
 

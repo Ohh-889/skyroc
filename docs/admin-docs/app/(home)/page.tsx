@@ -129,9 +129,9 @@ const featureItems: readonly FeatureItem[] = [
   },
   {
     title: 'Monorepo 能力',
-    description: 'layouts、theme、i18n、notification 以 workspace 包复用。',
+    description: 'layouts、theme、i18n、notification 以 admin shell 源码复用。',
     icon: Blocks,
-    tag: '@skyroc/web-admin-*',
+    tag: '@shell/*',
     span: 'lg:col-span-2'
   },
   {

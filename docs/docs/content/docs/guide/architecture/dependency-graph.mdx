@@ -13,16 +13,12 @@ description: 主题、请求、日志、UI、状态、表单等实际功能链�
 
 ```text
 @skyroc/color
-   └─ @skyroc/adapter-antd-theme
-         └─ @skyroc/web-admin-theme
-               ├─ @skyroc/core-state
-               └─ @skyroc/tailwind-plugin
-                     │  (peer)
-                     ▼
-                  apps/admin
+   └─ @shell/theme/antd-algorithm
+         └─ @shell/theme
+               └─ apps/admin
 ```
 
-详见 [@skyroc/web-admin-theme](/docs/web/theme/admin-theme)。
+详见 [@shell/theme](/docs/web/theme/admin-theme)。
 
 ### 2. 请求链路
 
@@ -31,7 +27,7 @@ description: 主题、请求、日志、UI、状态、表单等实际功能链�
    └─ @skyroc/service
          └─ apps/admin (createAppRequest + createQueryClient)
                ├─ @tanstack/react-query
-               └─ @skyroc/web-admin-i18n (错误消息 i18n)
+               └─ @shell/i18n (错误消息 i18n)
 ```
 
 详见 [@skyroc/service](/docs/core/service)。
@@ -54,20 +50,16 @@ description: 主题、请求、日志、UI、状态、表单等实际功能链�
                     │
                     ├──────────────────▶ @skyroc/native-ui
                     ▼
-            @skyroc/web-ui  （shadcn 风格）
-                                                  │
-                                                  ▼
-                                       @skyroc/web-ui-antd
-                                       @skyroc/web-ui-compose
-                                                  │
-                                                  ▼
-                                       @skyroc/materials
-                                                  │
-                                                  ▼
-                                       @skyroc/web-admin-layouts
-                                                  │
-                                                  ▼
-                                            apps/admin
+            @skyroc/web-ui（shadcn 风格）      @shell/ui/compose
+                    │                                 │
+                    │                                 ▼
+                    │                           @shell/ui/antd
+                    └────────────────┬────────────────┘
+                                     ▼
+                              @shell/layouts
+                                     │
+                                     ▼
+                                apps/admin
 ```
 
 ### 5. 状态链路
@@ -75,7 +67,7 @@ description: 主题、请求、日志、UI、状态、表单等实际功能链�
 ```text
 jotai (npm)
    └─ @skyroc/core-state
-         └─ @skyroc/web-admin-theme / web-admin-i18n / web-admin-layouts ...
+         └─ @shell/i18n / @shell/layouts
                └─ apps/admin
 ```
 

@@ -7,28 +7,28 @@ description: 梳理 VITE_STORAGE_PREFIX、localStg、token、refreshToken、lang
 
 ## 适用场景
 
-| 场景                               | 重点位置                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------- |
-| 修改 localStorage 前缀             | `VITE_STORAGE_PREFIX`、`apps/admin/src/utils/storage.ts`               |
-| 排查 token、refreshToken、退出登录 | `features/auth`、`service/adapter.ts`、`service/request/index.ts`      |
-| 排查语言缓存                       | `apps/admin/src/locales/index.ts`                                      |
-| 排查 tabs 缓存                     | `@skyroc/web-admin-layouts`、`useAuth().clearAuth()`、`useInitLogin()` |
-| 排查主题缓存                       | `@skyroc/web-admin-theme` 的 `setupTheme()` 和 `ThemeEffect`           |
-| 清理 React Query 旧用户数据        | `queryClient.clear()`                                                  |
+| 场景                               | 重点位置                                                          |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| 修改 localStorage 前缀             | `VITE_STORAGE_PREFIX`、`apps/admin/src/utils/storage.ts`          |
+| 排查 token、refreshToken、退出登录 | `features/auth`、`service/adapter.ts`、`service/request/index.ts` |
+| 排查语言缓存                       | `apps/admin/src/locales/index.ts`                                 |
+| 排查 tabs 缓存                     | `@shell/layouts`、`useAuth().clearAuth()`、`useInitLogin()`       |
+| 排查主题缓存                       | `@shell/theme` 的 `setupTheme()` 和 `ThemeEffect`                 |
+| 清理 React Query 旧用户数据        | `queryClient.clear()`                                             |
 
 ## 当前实现位置
 
-| 文件                                                         | 职责                                                                       |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| `apps/admin/src/utils/storage.ts`                            | 创建应用级 `localStg`，默认前缀为 `SR_`，可由 `VITE_STORAGE_PREFIX` 覆盖。 |
-| `apps/admin/src/features/auth/use-auth.ts`                   | 登录态 atom、`setAuth()`、`initAuth()`、`clearAuth()`。                    |
-| `apps/admin/src/features/auth/use-login.ts`                  | 登录成功后按 `lastLoginUserId` 判断是否清理 `globalTabs`。                 |
-| `apps/admin/src/features/auth/shared.ts`                     | `getToken()`、`clearAuthStorage()`。                                       |
-| `apps/admin/src/service/adapter.ts`                          | 请求刷新 token、读取 token、清理 token、写入新 token。                     |
-| `apps/admin/src/locales/index.ts`                            | 把 i18n storage 接到 `localStg.get('lang')` 和 `localStg.set('lang')`。    |
-| `packages/web/admin-layouts/src/state/tabs/use-admin-tab.ts` | 使用布局 storage 读写 `globalTabs`。                                       |
-| `packages/web/admin-theme/src/setup.ts`                      | 主题初始化和主题 storage 创建。                                            |
-| `packages/web/admin-theme/src/components/ThemeEffect.tsx`    | 写入 `themeSettings`、`darkMode`、`themeColor`。                           |
+| 文件                                                     | 职责                                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `apps/admin/src/utils/storage.ts`                        | 创建应用级 `localStg`，默认前缀为 `SR_`，可由 `VITE_STORAGE_PREFIX` 覆盖。 |
+| `apps/admin/src/features/auth/use-auth.ts`               | 登录态 atom、`setAuth()`、`initAuth()`、`clearAuth()`。                    |
+| `apps/admin/src/features/auth/use-login.ts`              | 登录成功后按 `lastLoginUserId` 判断是否清理 `globalTabs`。                 |
+| `apps/admin/src/features/auth/shared.ts`                 | `getToken()`、`clearAuthStorage()`。                                       |
+| `apps/admin/src/service/adapter.ts`                      | 请求刷新 token、读取 token、清理 token、写入新 token。                     |
+| `apps/admin/src/locales/index.ts`                        | 把 i18n storage 接到 `localStg.get('lang')` 和 `localStg.set('lang')`。    |
+| `packages/web/admin/layouts/state/tabs/use-admin-tab.ts` | 使用布局 storage 读写 `globalTabs`。                                       |
+| `packages/web/admin/theme/setup.ts`                      | 主题初始化和主题 storage 创建。                                            |
+| `packages/web/admin/theme/components/ThemeEffect.tsx`    | 写入 `themeSettings`、`darkMode`、`themeColor`。                           |
 
 ## 应用级 storage
 
@@ -68,7 +68,7 @@ setupTheme({
 });
 ```
 
-没有把 `localStg` 传给主题包。因此 `@skyroc/web-admin-theme` 会使用自己的默认 storage 前缀 `SR_`。这和 `apps/admin/src/utils/storage.ts` 的默认值相同，但如果你把 `VITE_STORAGE_PREFIX` 改成别的值，应用级 `localStg` 会跟着变，主题包默认 storage 不会自动跟着变。
+没有把 `localStg` 传给主题包。因此 `@shell/theme` 会使用自己的默认 storage 前缀 `SR_`。这和 `apps/admin/src/utils/storage.ts` 的默认值相同，但如果你把 `VITE_STORAGE_PREFIX` 改成别的值，应用级 `localStg` 会跟着变，主题包默认 storage 不会自动跟着变。
 
 如果希望主题缓存也使用同一个前缀，需要在启动时显式传入：
 

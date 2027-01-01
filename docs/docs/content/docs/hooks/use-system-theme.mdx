@@ -42,6 +42,6 @@ const [isDarkMode, setIsDarkMode] = useState(() => {
 
 ## 与应用主题的关系
 
-这个 hook 只反映**系统偏好**，不代表应用当前主题——应用可能被用户显式锁定为亮色或暗色。后台的完整主题状态（含「跟随系统 / 强制亮 / 强制暗」三态、持久化、CSS 变量注入）在 [`@skyroc/web-admin-theme`](/docs/web/theme/admin-theme)，它内部消费的正是这个 hook。
+这个 hook 只反映**系统偏好**，不代表应用当前主题——应用可能被用户显式锁定为亮色或暗色。后台的完整主题状态（含「跟随系统 / 强制亮 / 强制暗」三态、持久化、CSS 变量注入）在 [`@shell/theme`](/docs/web/theme/admin-theme)，它内部消费的正是这个 hook。
 
-业务代码要读当前主题，用 `web-admin-theme` 的 hooks，不要直接用 `useSystemTheme`。
+业务代码要读当前主题，用 `@shell/theme` 的 hooks，不要直接用 `useSystemTheme`。

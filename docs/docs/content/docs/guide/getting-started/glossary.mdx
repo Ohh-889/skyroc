@@ -36,10 +36,10 @@ description: 阅读其它文档前的术语对齐
 | --------------------- | ------------------------------------------------------------------- |
 | **admin**             | `apps/admin`（包名 `skyroc-admin`），中后台主应用                   |
 | **playground**        | `apps/web-ui-playground`、`apps/native-ui-playground`，组件 demo 站 |
-| **AdminLayout**       | `@skyroc/materials` 提供的骨架布局组件                              |
-| **AdminShell**        | `@skyroc/web-admin-layouts` 集成版本（含状态、菜单、tab 等）        |
+| **AdminLayout**       | `@shell/layouts/materials` 提供的骨架布局组件                       |
+| **AdminShell**        | `@shell/layouts` 集成版本（含状态、菜单、tab 等）                   |
 | **Setup（setupXxx）** | 应用启动序列中的初始化函数（`setupTheme`、`setupI18n` 等）          |
-| **AntdProvider**      | `@skyroc/web-admin-theme` 提供的 antd ConfigProvider 封装           |
+| **AntdProvider**      | `@shell/theme` 提供的 antd ConfigProvider 封装                      |
 | **Theme Drawer**      | 主题设置抽屉，admin-layouts 内置                                    |
 | **TabBar**            | 多页签栏（持久化打开的页面）                                        |
 
@@ -62,9 +62,9 @@ description: 阅读其它文档前的术语对齐
 | **Color Palette** | 一个主色派生的 11 档色阶                                   |
 | **Design Token**  | 设计系统的原子（颜色、字号、间距、圆角）                   |
 | **HSL 变量**      | CSS 自定义属性，存的是 HSL 分量（兼容 antd 与 tailwind 4） |
-| **Materials**     | `@skyroc/materials`，纯结构骨架组件                        |
+| **Materials**     | `@shell/layouts/materials`，纯结构骨架组件                 |
 | **shadcn 风格**   | Radix UI + Tailwind 的组件风格；`@skyroc/web-ui` 即此风格  |
-| **Compose 组件**  | `@skyroc/web-ui-compose`，基于 antd 的组合组件             |
+| **Compose 组件**  | `@shell/ui/compose`，基于 antd 的组合组件                  |
 
 ## TypeScript
 

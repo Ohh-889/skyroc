@@ -106,7 +106,6 @@ description: package.json exports / 子入口 / 平台分支的统一规范
 
 - `@skyroc/web-ui/style.css` — 设计系统全局样式；
 - `@skyroc/tailwind-plugin/preset` — UnoCSS preset；
-- `@skyroc/web-admin-styles/reset.css` — 仅 reset 部分。
 
 ## tsdown entry 与 exports 的一致性
 
@@ -126,7 +125,7 @@ description: package.json exports / 子入口 / 平台分支的统一规范
 **约定**：
 
 - `react` / `react-dom` 一律 `peerDependencies`；
-- `antd` 一律 `peerDependencies`（仅在 ui-antd 等强绑包出现）；
+- `antd` 一律 `peerDependencies`（仅在强绑 antd 的包出现）；
 - 跨包依赖 `@skyroc/*` 一律 `dependencies`（外部化即可）；
 - 不要把构建工具（`tsdown` / `vite`）写到 `dependencies`。
 

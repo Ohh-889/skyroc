@@ -1,11 +1,11 @@
 ---
-title: '@skyroc/web-admin-theme'
-description: 'Web 管理端主题管理包 — Jotai 状态、React 组件、预设系统、副作用收口与 Ant Design 集成的完整解决方案'
+title: '@shell/theme'
+description: 'Web 管理端主题管理 — Jotai 状态、React 组件、预设系统、副作用收口与 Ant Design 集成的完整解决方案'
 ---
 
 ## 概述
 
-`@skyroc/web-admin-theme` 是面向应用层的主题管理包，构建于 `@skyroc/adapter-antd-theme` 之上，提供：
+`@shell/theme` 是面向应用层的主题管理模块，构建于 `@shell/theme/antd-algorithm` 之上，提供：
 
 - **全局状态**：单一 Jotai atom 作为 theme 唯一数据源，所有组件共享
 - **`useTheme` hook**：统一读写主题的入口，封装所有派生计算和 mutation
@@ -17,7 +17,8 @@ description: 'Web 管理端主题管理包 — Jotai 状态、React 组件、预
 ## 架构
 
 ```
-src/
+packages/web/admin/theme/
+├── antd-algorithm/           OKLCH 主题算法
 ├── antd/
 │   ├── AntdProvider.tsx      ConfigProvider + App + Watermark 统一封装
 │   ├── shared.ts             getAntdTheme()：theme 状态 → Ant Design theme 配置
@@ -45,13 +46,9 @@ src/
 └── setup.ts                  setupTheme / defineThemeOverrides
 ```
 
-## 安装
+## 引用方式
 
-```bash
-pnpm add @skyroc/web-admin-theme jotai antd
-```
-
-**Peer dependencies**：`antd >= 6.0.0`，`react >= 19.0.0`，`jotai >= 2.0.0`
+admin shell 随仓库源码分发，不单独发布、也不需要安装。仓库内经 `@shell/*` 别名引用 `packages/web/admin`；`pnpm create skyroc` 生成的项目里，同一份源码在 `src/framework`。
 
 ## 快速上手
 
@@ -60,7 +57,7 @@ pnpm add @skyroc/web-admin-theme jotai antd
 在 `main.tsx` 或 `app.tsx` 中，于任何渲染发生之前调用：
 
 ```ts
-import { setupTheme } from '@skyroc/web-admin-theme';
+import { setupTheme } from '@shell/theme';
 import { storagePrefix } from '@/utils/storage';
 
 setupTheme({
@@ -80,7 +77,7 @@ setupTheme({
 ### 2. 挂载 AntdProvider
 
 ```tsx
-import { AntdProvider } from '@skyroc/web-admin-theme';
+import { AntdProvider } from '@shell/theme';
 import { antdLocales } from '@/locales';
 
 const AppProvider = ({ children }: { children: ReactNode }) => {
@@ -105,7 +102,7 @@ const AppProvider = ({ children }: { children: ReactNode }) => {
 ### 3. 挂载 ThemeEffect
 
 ```tsx
-import { ThemeEffect } from '@skyroc/web-admin-theme';
+import { ThemeEffect } from '@shell/theme';
 
 const GlobalEffect = () => <ThemeEffect />;
 ```
@@ -117,7 +114,7 @@ const GlobalEffect = () => <ThemeEffect />;
 ### 4. 在组件中使用 useTheme
 
 ```tsx
-import { useTheme } from '@skyroc/web-admin-theme';
+import { useTheme } from '@shell/theme';
 
 const ThemePanel = () => {
   const { themeScheme, themeColor, darkMode, setThemeScheme, updateThemeColors, setThemeLayout, reset } = useTheme();
@@ -138,8 +135,8 @@ const ThemePanel = () => {
 ### 5. 使用预设
 
 ```ts
-import { getAllPresets, getPreset } from '@skyroc/web-admin-theme';
-import { useTheme } from '@skyroc/web-admin-theme';
+import { getAllPresets, getPreset } from '@shell/theme';
+import { useTheme } from '@shell/theme';
 
 const { setSettings } = useTheme();
 
@@ -158,7 +155,7 @@ if (preset) {
 ### 6. Ant Design UI 工具函数
 
 ```ts
-import { showSuccessMessage, showErrorMessage, showConfirmModal, showNotification } from '@skyroc/web-admin-theme';
+import { showSuccessMessage, showErrorMessage, showConfirmModal, showNotification } from '@shell/theme';
 
 // 消息提示
 showSuccessMessage('保存成功');
@@ -281,7 +278,7 @@ const themeSettingsAtom: PrimitiveAtom<Theme.ThemeSetting>;
 Jotai atom，是 theme 状态的唯一数据源。在 `useTheme` 之外直接操作（如在 Jotai store 中批量更新）：
 
 ```ts
-import { themeSettingsAtom } from '@skyroc/web-admin-theme';
+import { themeSettingsAtom } from '@shell/theme';
 import { setAtomValue } from '@skyroc/core-state';
 
 // 在非组件环境中直接写入
@@ -412,7 +409,7 @@ type PresetName = 'default' | 'dark' | 'azir' | 'compact' | 'shadcn';
 #### 具名导出
 
 ```ts
-import { defaultPreset, dark, azir, compact, shadcn, presets } from '@skyroc/web-admin-theme';
+import { defaultPreset, dark, azir, compact, shadcn, presets } from '@shell/theme';
 ```
 
 **预设列表：**

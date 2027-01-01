@@ -169,7 +169,7 @@ hasRoutePermission(staticData, userInfo);
 它只适合追加路由树之外的补充节点。普通页面菜单仍应放在 route 的 `staticData.menu` 中。没有补充节点时返回空数组。
 
 ```ts
-import type { MenuNodeCallback } from '@skyroc/web-admin-layouts';
+import type { MenuNodeCallback } from '@shell/layouts';
 
 export const menuNodeCallback: MenuNodeCallback = routeId => {
   if (routeId !== '/(admin)') return [];

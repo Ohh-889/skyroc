@@ -16,7 +16,7 @@ bootstrap.tsx
   -> setupTheme({ buildTime, storage, overrides? })
   -> App render
   -> AppAntdProvider
-  -> @skyroc/web-admin-theme/AntdProvider
+  -> @shell/theme 的 AntdProvider
   -> GlobalEffect
   -> ThemeEffect
 ```
@@ -29,9 +29,9 @@ bootstrap.tsx
 | ---------------------------------------------------------- | ----------------------------------------------------------------------- |
 | `apps/admin-example/src/bootstrap.tsx`                     | 在 React 渲染前调用 `setupTheme()`，并把应用级 `localStg` 交给主题包。  |
 | `apps/admin-example/src/utils/storage.ts`                  | 创建应用级 storage，默认前缀为 `SR_`，可由 `VITE_STORAGE_PREFIX` 覆盖。 |
-| `packages/web/admin-theme/src/setup.ts`                    | 读取默认主题、生产缓存和版本覆盖，初始化 `themeSettingsAtom.init`。     |
-| `packages/web/admin-theme/src/hooks/use-theme.ts`          | 暴露 `useTheme()` / `useSettingsTheme()`，统一读写主题状态。            |
-| `packages/web/admin-theme/src/components/ThemeEffect.tsx`  | 把主题状态同步到 DOM、localStorage、全局滤镜和水印定时器。              |
+| `packages/web/admin/theme/setup.ts`                        | 读取默认主题、生产缓存和版本覆盖，初始化 `themeSettingsAtom.init`。     |
+| `packages/web/admin/theme/hooks/use-theme.ts`              | 暴露 `useTheme()` / `useSettingsTheme()`，统一读写主题状态。            |
+| `packages/web/admin/theme/components/ThemeEffect.tsx`      | 把主题状态同步到 DOM、localStorage、全局滤镜和水印定时器。              |
 | `apps/admin-example/src/features/effects/GlobalEffect.tsx` | 挂载 `ThemeEffect` 和 `LangEffect`。                                    |
 
 ## `setupTheme` 的职责
@@ -98,7 +98,7 @@ setupTheme({
 | 只想让开发环境临时看一个颜色                  | 不适合，直接用主题抽屉或改共享默认值。 |
 | 每次启动都想强制重置用户主题                  | 不适合，`overrides` 不是重置机制。     |
 
-如果只是共享默认值本身要调整，应改 `packages/web/admin-theme/src/config/default.ts`。如果只是某个应用有自己的默认偏好，应在应用入口传 `overrides`，不要把应用专属配置写进共享主题包。
+如果只是共享默认值本身要调整，应改 `packages/web/admin/theme/config/default.ts`。如果只是某个应用有自己的默认偏好，应在应用入口传 `overrides`，不要把应用专属配置写进共享主题包。
 
 ## 主题缓存 key
 

@@ -1,11 +1,11 @@
 ---
-title: '@skyroc/materials'
+title: '@shell/layouts/materials'
 description: '管理后台 UI 材料库 — 提供完整的布局框架 AdminLayout 与多风格标签页 PageTab，支持响应式、暗色模式与 CSS 变量驱动的动态主题'
 ---
 
 ## 概述
 
-`@skyroc/materials` 是专为管理后台设计的 React UI 材料库，提供两个核心组件：
+`@shell/layouts/materials` 是专为管理后台设计的 React UI 材料库，提供两个核心组件：
 
 - **`AdminLayout`** — 完整的后台布局框架，通过插槽（`Header` / `Tab` / `Sider` / `Footer` / `children`）组合区域，内部用 CSS 变量驱动所有尺寸和层叠，支持两种布局模式、两种滚动模式与移动端适配
 - **`PageTab`** — 多风格标签页组件，支持 Button / Chrome / Slider 三种样式，配合路由标签系统使用
@@ -13,7 +13,7 @@ description: '管理后台 UI 材料库 — 提供完整的布局框架 AdminLay
 ## 架构
 
 ```
-src/
+packages/web/admin/layouts/materials/
 ├── types/
 │   └── index.ts          AdminLayoutProps、PageTabProps 及所有子配置类型
 ├── libs/
@@ -34,11 +34,9 @@ src/
 └── index.ts              公共导出
 ```
 
-## 安装
+## 引用方式
 
-```bash
-pnpm add @skyroc/materials
-```
+admin shell 随仓库源码分发，不单独发布、也不需要安装。仓库内经 `@shell/*` 别名引用 `packages/web/admin`；`pnpm create skyroc` 生成的项目里，同一份源码在 `src/framework`。
 
 **依赖**：`@skyroc/color`，`clsx`
 
@@ -66,7 +64,7 @@ AdminLayout 是一个**插槽式布局容器**，不内置任何业务逻辑，�
 ### 快速上手
 
 ```tsx
-import { AdminLayout, LAYOUT_SCROLL_EL_ID } from '@skyroc/materials';
+import { AdminLayout, LAYOUT_SCROLL_EL_ID } from '@shell/layouts/materials';
 
 const App = () => {
   const [siderCollapse, setSiderCollapse] = useState(false);
@@ -221,7 +219,7 @@ Mobile Mask    98  ← 移动端遮罩
 ### 编程式滚动
 
 ```ts
-import { LAYOUT_SCROLL_EL_ID } from '@skyroc/materials';
+import { LAYOUT_SCROLL_EL_ID } from '@shell/layouts/materials';
 
 // 获取滚动容器并滚动到顶部
 const scrollEl = document.querySelector(`#${LAYOUT_SCROLL_EL_ID}`);
@@ -239,7 +237,7 @@ PageTab 是一个**单个标签页单元**，通常配合路由标签列表使�
 ### 快速上手
 
 ```tsx
-import { PageTab } from '@skyroc/materials';
+import { PageTab } from '@shell/layouts/materials';
 
 // Chrome 风格（默认）
 <PageTab
@@ -382,7 +380,7 @@ function useTap(onClick: () => void) {
 ## 常量
 
 ```ts
-import { LAYOUT_SCROLL_EL_ID, LAYOUT_MAX_Z_INDEX } from '@skyroc/materials';
+import { LAYOUT_SCROLL_EL_ID, LAYOUT_MAX_Z_INDEX } from '@shell/layouts/materials';
 
 LAYOUT_SCROLL_EL_ID; // '__SCROLL_EL_ID__' — 滚动容器的默认 DOM id
 LAYOUT_MAX_Z_INDEX; // 100 — 布局层叠的默认最大值

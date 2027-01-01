@@ -65,27 +65,28 @@ import { fn, type Foo } from './module';
 
 ## 全局类型增强
 
-在 `web-app.json` 中通过 `types` 字段引入：
+来源有两处。第三方类型由 `web-app.json` 的 `types` 字段引入：
 
 ```jsonc
-"types": [
-  "vite/client",
-  "unplugin-icons",
-  "@skyroc/types",
-  "@skyroc/web-admin-theme"
-]
+"types": ["vite/client", "node", "unplugin-icons/types/react"]
+```
+
+业务和主题的全局类型声明在 admin shell 里，由应用 `tsconfig.json` 的 `include` 引入：
+
+```jsonc
+"include": ["./**/*.ts", "./**/*.tsx", "../../packages/web/admin/**/*.d.ts"]
 ```
 
 效果：
 
-| 命名空间        | 含义                                        | 来自                           |
-| --------------- | ------------------------------------------- | ------------------------------ |
-| `Api.*`         | 后端 API 请求 / 响应类型                    | `@skyroc/types` + 应用 typings |
-| `Router.*`      | 业务路由 meta / element key                 | `@skyroc/types`                |
-| `App.*`         | 应用级类型（service options 等）            | `@skyroc/types`                |
-| `Theme.*`       | 主题 token / palette / 配置                 | `@skyroc/web-admin-theme`      |
-| `ImportMetaEnv` | `import.meta.env.VITE_*`                    | `vite/client` + 应用增强       |
-| `~icons/*`      | `import IconHome from '~icons/lucide/home'` | `unplugin-icons`               |
+| 命名空间        | 含义                                        | 来自                                      |
+| --------------- | ------------------------------------------- | ----------------------------------------- |
+| `Api.*`         | 后端 API 请求 / 响应类型                    | `packages/web/admin/types` + 应用 typings |
+| `Router.*`      | 业务路由 meta / element key                 | `packages/web/admin/types`                |
+| `App.*`         | 应用级类型（service options 等）            | `packages/web/admin/types`                |
+| `Theme.*`       | 主题 token / palette / 配置                 | `@shell/theme`                            |
+| `ImportMetaEnv` | `import.meta.env.VITE_*`                    | `vite/client` + 应用增强                  |
+| `~icons/*`      | `import IconHome from '~icons/lucide/home'` | `unplugin-icons`                          |
 
 业务代码可以直接：
 

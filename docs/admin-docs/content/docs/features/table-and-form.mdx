@@ -1,13 +1,13 @@
 ---
 title: 表格与表单
-description: 使用 @skyroc/web-ui-compose 的 useTable / useTableOperate / useTableScroll 编写后台列表页
+description: 使用 @shell/ui/compose 的 useTable / useTableOperate / useTableScroll 编写后台列表页
 ---
 
-这一页说明后台管理列表页的标准写法。重点不是介绍 Ant Design `Table`，而是讲清楚项目已经封装好的 `@skyroc/web-ui-compose` 表格能力：请求分页、搜索表单、URL 同步、列显隐与拖拽排序、行选择和新增/编辑抽屉应该怎么接到业务页面。
+这一页说明后台管理列表页的标准写法。重点不是介绍 Ant Design `Table`，而是讲清楚项目已经封装好的 `@shell/ui/compose` 表格能力：请求分页、搜索表单、URL 同步、列显隐与拖拽排序、行选择和新增/编辑抽屉应该怎么接到业务页面。
 
 > 只想查 props、返回值和类型，直接看 [useTable API](./use-table-api)。
 
-事实源是 `packages/web/ui/compose/src/table` 下的实现，以及 `apps/admin-example/src/pages/(admin)/manage` 下三个真实列表页：
+事实源是 `packages/web/admin/ui/compose/table` 下的实现，以及 `apps/admin-example/src/pages/(admin)/manage` 下三个真实列表页：
 
 - `manage/user`：标准分页列表（搜索 + 分页 + 抽屉 + 行选择 + URL 同步）。
 - `manage/role`：与用户列表结构一致，演示带 `rowId` 的编辑抽屉。
@@ -28,22 +28,22 @@ description: 使用 @skyroc/web-ui-compose 的 useTable / useTableOperate / useT
 
 ## 实现位置
 
-| 文件                                                         | 职责                                                                                                     |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `packages/web/ui/compose/src/table/use-table.ts`             | 面向页面的 `useTable()`，组合 Form、URL 初始查询、分页、列管理，输出 `tableProps` 与 `searchProps`。     |
-| `packages/web/ui/compose/src/table/hooks.ts`                 | 核心数据 hook `useHookTable()`，维护 `data`、`loading`、`searchParams`、分页和列状态，并接 React Query。 |
-| `packages/web/ui/compose/src/table/use-table-operate.ts`     | `useTableOperate()`，管理新增/编辑抽屉、行选择和删除回调。                                               |
-| `packages/web/ui/compose/src/table/use-table-scroll.ts`      | `useTableScroll()`，根据容器尺寸算出表格滚动区域。                                                       |
-| `packages/web/ui/compose/src/table/TableHeaderOperation.tsx` | 表头操作栏：添加、批量删除、刷新、列设置入口。                                                           |
-| `packages/web/ui/compose/src/table/DragContent.tsx`          | 列设置弹层，基于 DnD Kit 做显隐切换、固定和拖拽排序。                                                    |
-| `packages/web/ui/compose/src/table/types.ts`                 | `TableConfig`、`TableColumn`、`TableSearchProps`、`GeneralPopupOperationProps` 等类型。                  |
-| `apps/admin-example/src/service/api/system-manage/*`         | 系统管理接口（`api.ts`）和 React Query hooks（`hooks.ts`）。                                             |
+| 文件                                                           | 职责                                                                                                     |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `packages/web/admin/ui/compose/table/use-table.ts`             | 面向页面的 `useTable()`，组合 Form、URL 初始查询、分页、列管理，输出 `tableProps` 与 `searchProps`。     |
+| `packages/web/admin/ui/compose/table/hooks.ts`                 | 核心数据 hook `useHookTable()`，维护 `data`、`loading`、`searchParams`、分页和列状态，并接 React Query。 |
+| `packages/web/admin/ui/compose/table/use-table-operate.ts`     | `useTableOperate()`，管理新增/编辑抽屉、行选择和删除回调。                                               |
+| `packages/web/admin/ui/compose/table/use-table-scroll.ts`      | `useTableScroll()`，根据容器尺寸算出表格滚动区域。                                                       |
+| `packages/web/admin/ui/compose/table/TableHeaderOperation.tsx` | 表头操作栏：添加、批量删除、刷新、列设置入口。                                                           |
+| `packages/web/admin/ui/compose/table/DragContent.tsx`          | 列设置弹层，基于 DnD Kit 做显隐切换、固定和拖拽排序。                                                    |
+| `packages/web/admin/ui/compose/table/types.ts`                 | `TableConfig`、`TableColumn`、`TableSearchProps`、`GeneralPopupOperationProps` 等类型。                  |
+| `apps/admin-example/src/service/api/system-manage/*`           | 系统管理接口（`api.ts`）和 React Query hooks（`hooks.ts`）。                                             |
 
-所有表格相关 API 都从 `@skyroc/web-ui-compose` 统一导出：
+所有表格相关 API 都从 `@shell/ui/compose` 统一导出：
 
 ```ts
-import { TableHeaderOperation, useTable, useTableOperate, useTableScroll } from '@skyroc/web-ui-compose';
-import type { TableColumn, TableDataWithIndex, TableSearchProps } from '@skyroc/web-ui-compose';
+import { TableHeaderOperation, useTable, useTableOperate, useTableScroll } from '@shell/ui/compose';
+import type { TableColumn, TableDataWithIndex, TableSearchProps } from '@shell/ui/compose';
 ```
 
 ## 核心模型
@@ -137,9 +137,9 @@ export function useUserListQuery<Data = Api.SystemManage.UserList>(
 ### 第二步：页面接入 `useTable`
 
 ```tsx
-import { useAdminState } from '@skyroc/web-admin-layouts';
-import { TableHeaderOperation, useTable, useTableOperate, useTableScroll } from '@skyroc/web-ui-compose';
-import type { TableColumn, TableDataWithIndex } from '@skyroc/web-ui-compose';
+import { useAdminState } from '@shell/layouts';
+import { TableHeaderOperation, useTable, useTableOperate, useTableScroll } from '@shell/ui/compose';
+import type { TableColumn, TableDataWithIndex } from '@shell/ui/compose';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import { Button, Card, Collapse, Popconfirm, Table, Tag } from 'antd';
 import { Suspense, lazy } from 'react';
@@ -479,7 +479,7 @@ useTable({
 | 列配置缺少 `key`                                               | 给每个可显示列补稳定 `key`，否则列设置面板无法识别。             |
 | 后端字段不是 `records/current/size/total`                      | 传入自定义 `transformer` 转换成 `PaginationData`。               |
 | 把接口 URL 写在页面里                                          | 在 `service/api/{module}` 里定义接口和查询 hook，页面只消费。    |
-| 从 `@/features/table` 导入                                     | 表格能力已迁移到 `@skyroc/web-ui-compose` 统一导出。             |
+| 从 `@/features/table` 导入                                     | 表格能力已迁移到 `@shell/ui/compose` 统一导出。                  |
 
 ## 相关链接
 

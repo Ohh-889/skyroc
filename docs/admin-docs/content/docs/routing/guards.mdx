@@ -14,7 +14,7 @@ description: 理解 guardAdminRoute、登录拦截、用户初始化、router co
 | 后台路由统一入口 | `apps/admin/src/pages/(admin)/layout.tsx` 的 `beforeLoad`。                                       |
 | 守卫函数         | `apps/admin/src/features/router/guard.ts` 的 `guardAdminRoute()`。                                |
 | 用户初始化       | `apps/admin/src/features/auth/use-auth.ts` 的 `initAuth()`。                                      |
-| 菜单和授权索引   | `@skyroc/web-admin-layouts` 的 `useMenus()`、`menuGenerator`、`quickReferenceMenus`。             |
+| 菜单和授权索引   | `@shell/layouts` 的 `useMenus()`、`menuGenerator`、`quickReferenceMenus`。                        |
 | 权限判定         | 委托给 `hasMatchedRoutePermission()` 和 `hasAuthorizedRoutePath()`，规则见 [权限](./permission)。 |
 | 路由模式         | `.env` 的 `VITE_AUTH_ROUTE_MODE`，当前默认为 `static`。                                           |
 

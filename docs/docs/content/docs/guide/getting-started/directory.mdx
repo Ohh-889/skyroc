@@ -3,7 +3,7 @@ title: 目录结构总览
 description: monorepo 顶层目录与各 workspace 的职责一览
 ---
 
-仓库共 **31 个包**（`packages/**` 28 个 + `internal/*` 3 个），外加 5 个应用（`apps/*`）和 3 个文档站（`docs/*`）。本页是这些 workspace 的权威清单——其它页面提到包数量或归属时，以这里为准。
+仓库共 **21 个包**（`packages/**` 18 个 + `internal/*` 3 个），外加 7 个应用（`apps/*`）和 4 个文档站（`docs/*`）。本页是这些 workspace 的权威清单——其它页面提到包数量或归属时，以这里为准。
 
 ## 顶层结构
 
@@ -14,14 +14,15 @@ soybean-admin-react/
 │   ├── admin-example/        # 示例 admin（页面更全）
 │   ├── web-ui-playground/    # Web UI 组件演练场 (skyroc-ui-playground)
 │   ├── native-ui-playground/ # Native UI / Expo 演练场
+│   ├── electron-vite-react/  # Electron 桌面端模板
+│   ├── expo-templete/        # Expo 移动端模板
 │   └── ruoyi-plus-fast/      # RuoYi-Plus 对接示例
 ├── packages/                 # 所有 workspace 包（按平台优先组织）
-│   ├── @core/                # 跨端运行时基础设施（9 个包）
-│   ├── shared/               # 跨端纯类型（ui-types / type-utils）
+│   ├── @core/                # 跨端运行时基础设施（10 个包）
 │   ├── hooks/                # 跨端 React hooks
 │   ├── primitives/           # 底层 primitive 库（如 @skyroc/form）
-│   ├── web/                  # Web 端能力包（UI / 主题 / 布局 / vite…）
-│   ├── native/               # React Native 端（@skyroc/native-ui）
+│   ├── web/                  # Web 端（组件库 / admin shell / vite 预设）
+│   ├── native/               # React Native 端（UI 与 Expo 模块）
 │   └── miniapp/              # 小程序端（预留，workspace glob 已就位）
 ├── internal/                 # 内部配置包（不发布）
 │   ├── tsconfig/             # @skyroc/tsconfig
@@ -29,6 +30,7 @@ soybean-admin-react/
 │   └── uno-config/           # @skyroc/uno-config
 ├── docs/                     # 文档站（fumadocs）
 │   ├── docs/                 # ← 主文档门户（本站点）
+│   ├── admin-docs/           # Admin 文档站
 │   ├── web-ui-docs/          # Web UI 组件站（独立部署）
 │   └── native-ui-docs/       # Native UI 组件站（独立部署）
 ├── scripts/                  # 仓库级脚本
@@ -41,41 +43,49 @@ soybean-admin-react/
 
 > 哪些目录会被识别成 workspace 包，由 `pnpm-workspace.yaml` 的 glob 决定，见 [Monorepo 与 pnpm workspace](/docs/guide/architecture/monorepo)。注意 `packages/web` 与 `packages/native` 本身不是包，只是平台目录。
 
-## packages/@core —— 基础设施层（9 个包）
+## packages/@core —— 基础设施层（10 个包）
 
-| 目录      | 包名                 | 职责                              |
-| --------- | -------------------- | --------------------------------- |
-| `types`   | `@skyroc/types`      | 全局类型声明（零依赖）            |
-| `utils`   | `@skyroc/utils`      | 通用工具函数（含 `./web` 子入口） |
-| `color`   | `@skyroc/color`      | 颜色处理 & 调色板                 |
-| `axios`   | `@skyroc/axios`      | 类型安全 HTTP 客户端              |
-| `state`   | `@skyroc/core-state` | Jotai 状态封装                    |
-| `logger`  | `@skyroc/logger`     | 跨端日志系统                      |
-| `service` | `@skyroc/service`    | 请求 & 查询基础设施               |
-| `scripts` | `@skyroc/scripts`    | 项目自动化 CLI（`sa`）            |
+| 目录              | 包名                      | 职责                              |
+| ----------------- | ------------------------- | --------------------------------- |
+| `utils`           | `@skyroc/utils`           | 通用工具函数（含 `./web` 子入口） |
+| `color`           | `@skyroc/color`           | 颜色处理 & 调色板                 |
+| `axios`           | `@skyroc/axios`           | 类型安全 HTTP 客户端              |
+| `state`           | `@skyroc/core-state`      | Jotai 状态封装                    |
+| `logger`          | `@skyroc/logger`          | 跨端日志系统                      |
+| `service`         | `@skyroc/service`         | 请求 & 查询基础设施               |
+| `scripts`         | `@skyroc/scripts`         | 项目自动化 CLI（`sa`）            |
+| `tailwind-plugin` | `@skyroc/tailwind-plugin` | 设计令牌与 Tailwind 主题插件      |
+| `cli`             | `@skyroc/cli`             | 查询 Skyroc UI 组件的 CLI / MCP   |
+| `create-skyroc`   | `create-skyroc`           | 项目脚手架                        |
 
 详见 [跨端核心总览](/docs/core)。
 
-## packages/web —— Web 端能力包（11 + 3 个包）
+## packages/web —— Web 端（3 个包）
 
-| 目录                 | 包名                             | 职责                              |
-| -------------------- | -------------------------------- | --------------------------------- |
-| `ui/shadcn`          | `@skyroc/web-ui`                 | Radix + Tailwind 设计系统         |
-| `ui/compose`         | `@skyroc/web-ui-compose`         | 无状态复合组件 + 表格工具         |
-| `ui/antd`            | `@skyroc/web-ui-antd`            | Ant Design 业务组件层             |
-| `materials`          | `@skyroc/materials`              | 插槽式布局材料                    |
-| `tailwind-plugin`    | `@skyroc/tailwind-plugin`        | Tailwind 主题插件                 |
-| `antd-theme`         | `@skyroc/adapter-antd-theme`     | OKLCH antd 主题算法               |
-| `admin-theme`        | `@skyroc/web-admin-theme`        | 应用层主题管理                    |
-| `admin-layouts`      | `@skyroc/web-admin-layouts`      | 完整 admin 布局壳                 |
-| `admin-i18n`         | `@skyroc/web-admin-i18n`         | i18n 运行时 + 语言 UI             |
-| `admin-notification` | `@skyroc/web-admin-notification` | 站内通知中心                      |
-| `admin-runtime`      | `@skyroc/web-admin-runtime`      | 启动期副作用插件                  |
-| `admin-styles`       | `@skyroc/web-admin-styles`       | 全局 CSS 资产                     |
-| `admin-vite`         | `@skyroc/web-admin-vite`         | Vite 配置预设                     |
-| `admin/devtools`     | `@shell/devtools`                | 随 Admin Shell 分发的开发调试模块 |
+| 目录         | 包名                      | 职责                                             |
+| ------------ | ------------------------- | ------------------------------------------------ |
+| `shadcn-ui`  | `@skyroc/web-ui`          | Radix + Tailwind 组件库                          |
+| `admin-vite` | `@skyroc/web-admin-vite`  | Vite 配置预设                                    |
+| `admin`      | `@skyroc/web-admin-shell` | admin shell 源码，不发布，经 `@shell/*` 别名引用 |
 
-详见 [Web 端包总览](/docs/web)。三个 `ui/*` 包的组件文档、实时 Demo 与 Props 表在独立的 [Web UI 站点](/docs/web/ui)。
+admin shell 内部按目录划分模块：
+
+| 目录                         | 引用方式                      | 职责                                                    |
+| ---------------------------- | ----------------------------- | ------------------------------------------------------- |
+| `admin/layouts`              | `@shell/layouts`              | 完整 admin 布局壳                                       |
+| `admin/layouts/materials`    | `@shell/layouts/materials`    | 插槽式布局材料                                          |
+| `admin/theme`                | `@shell/theme`                | 应用层主题管理                                          |
+| `admin/theme/antd-algorithm` | `@shell/theme/antd-algorithm` | OKLCH antd 主题算法                                     |
+| `admin/i18n`                 | `@shell/i18n`                 | i18n 运行时 + 语言 UI                                   |
+| `admin/notification`         | `@shell/notification`         | 站内通知中心                                            |
+| `admin/runtime`              | `@shell/runtime`              | 新版本检测                                              |
+| `admin/devtools`             | `@shell/devtools`             | 开发调试面板                                            |
+| `admin/styles`               | `@shell/styles/*.css`         | 全局 CSS 资产                                           |
+| `admin/ui/compose`           | `@shell/ui/compose`           | 无状态复合组件 + 表格工具                               |
+| `admin/ui/antd`              | `@shell/ui/antd`              | Ant Design 业务组件层                                   |
+| `admin/types`                | 全局，不需要 import           | `Api` / `Router` / `App` 等[全局类型](/docs/core/types) |
+
+详见 [Web 端包总览](/docs/web)。`@skyroc/web-ui` 的组件文档、实时 Demo 与 Props 表在独立的 [Web UI 站点](/docs/web/ui)。
 
 ## packages/hooks、primitives —— 跨端共享
 
@@ -90,9 +100,11 @@ soybean-admin-react/
 
 ## packages/native —— React Native 端
 
-| 目录        | 包名                | 职责                       |
-| ----------- | ------------------- | -------------------------- |
-| `native/ui` | `@skyroc/native-ui` | React Native / Expo 组件库 |
+| 目录               | 包名                     | 职责                          |
+| ------------------ | ------------------------ | ----------------------------- |
+| `native/ui`        | `@skyroc/native-ui`      | React Native / Expo 组件库    |
+| `native/bluetooth` | `@skyroc/expo-bluetooth` | 蓝牙可用性的 Expo 模块        |
+| `native/wechat`    | `@skyroc/expo-wechat`    | 微信开放平台 SDK 的 Expo 模块 |
 
 组件文档与 Expo Demo 在独立的 Native UI 站点。
 

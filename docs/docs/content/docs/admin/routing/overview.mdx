@@ -104,10 +104,10 @@ setupAdminLayouts({
 
 这个设计有两个结果：
 
-| 消费方                      | 使用 route tree 做什么                                                                             |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| TanStack Router             | 匹配 URL、执行 `beforeLoad`、渲染页面组件、处理 pending/error/notFound。                           |
-| `@skyroc/web-admin-layouts` | 在静态模式下从路由 `staticData` 生成菜单；在动态模式下仍用 route tree 识别布局分组和真实页面边界。 |
+| 消费方           | 使用 route tree 做什么                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| TanStack Router  | 匹配 URL、执行 `beforeLoad`、渲染页面组件、处理 pending/error/notFound。                           |
+| `@shell/layouts` | 在静态模式下从路由 `staticData` 生成菜单；在动态模式下仍用 route tree 识别布局分组和真实页面边界。 |
 
 动态路由模式不是“后端临时注册 React 页面组件”。后台返回的菜单 path 仍然必须能落到前端已经存在的 TanStack Route，否则会在适配阶段被过滤，不进入菜单和动态授权索引。
 
@@ -139,10 +139,10 @@ setupAdminLayouts({
 
 所有登录后访问的后台页面都挂在 `pages/(admin)` 下。`pages/(admin)/layout.tsx` 做两件事：
 
-| 职责         | 当前实现                                                                                          |
-| ------------ | ------------------------------------------------------------------------------------------------- |
-| 渲染后台布局 | 使用 `@skyroc/web-admin-layouts` 的 `AdminLayout`，注入 logo、footer、通知按钮、用户头像等 slot。 |
-| 进入前守卫   | `beforeLoad` 调用 `guardAdminRoute({ context, location, matches, preload })`。                    |
+| 职责         | 当前实现                                                                               |
+| ------------ | -------------------------------------------------------------------------------------- |
+| 渲染后台布局 | 使用 `@shell/layouts` 的 `AdminLayout`，注入 logo、footer、通知按钮、用户头像等 slot。 |
+| 进入前守卫   | `beforeLoad` 调用 `guardAdminRoute({ context, location, matches, preload })`。         |
 
 这意味着新增后台业务页面时，不需要在每个页面重复写登录校验。只要页面放在 `(admin)` 下面，就会经过后台 layout route 的守卫。
 
@@ -267,7 +267,7 @@ VITE_AUTH_ROUTE_MODE=static
 loadAdminDynamicRoutes;
 ```
 
-接口原始响应类型在 `packages/@core/types/src/api/route.d.ts` 中定义：
+接口原始响应类型在 `packages/web/admin/types/api/route.d.ts` 中定义：
 
 ```ts
 interface BackendRouteResponse {

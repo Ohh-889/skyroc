@@ -1,6 +1,6 @@
 ---
 title: 'API 参考'
-description: '@skyroc/web-admin-layouts 的导出项、初始化配置、布局 props、菜单 meta 和 hook 速查'
+description: '@shell/layouts 的导出项、初始化配置、布局 props、菜单 meta 和 hook 速查'
 ---
 
 ## 公共导出
@@ -23,9 +23,9 @@ import {
   useAdminTab,
   useMenus,
   useRoute
-} from '@skyroc/web-admin-layouts';
+} from '@shell/layouts';
 
-import type { AdminLayoutProps, AdminLayoutsOptions } from '@skyroc/web-admin-layouts';
+import type { AdminLayoutProps, AdminLayoutsOptions } from '@shell/layouts';
 ```
 
 主要导出：
@@ -67,7 +67,7 @@ import type { AdminLayoutProps, AdminLayoutsOptions } from '@skyroc/web-admin-la
 
 它内部会组合：
 
-- `@skyroc/materials` 的底层布局容器。
+- `@shell/layouts/materials` 的底层布局容器。
 - `AdminHeader`、`AdminSider`、`AdminMenu`、`AdminTab`、`AdminContent`。
 - `ThemeDrawer`、`AdminEffect` 和 tab effect。
 - `useSettingsTheme`、`useAdminState`、`useAdminMenus` 计算出的布局状态。
@@ -287,7 +287,7 @@ interface AdminRouteInfo {
 
 ## Router.Meta
 
-`@skyroc/web-admin-layouts` 依赖共享的 `Router.Meta` 类型描述路由菜单、权限和 tab 行为。
+`@shell/layouts` 依赖共享的 `Router.Meta` 类型描述路由菜单、权限和 tab 行为。
 
 ```ts
 interface Meta {

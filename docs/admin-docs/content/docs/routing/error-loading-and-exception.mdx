@@ -33,17 +33,17 @@ pages/(errors) 与 pages/(admin)/exception
 
 ## 当前实现位置
 
-| 文件                                                    | 职责                                                                           |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `apps/admin/src/bootstrap.tsx`                          | 在 React 根节点外包一层 `react-error-boundary`。                               |
-| `packages/web/ui/antd/src/components/ErrorBoundary.tsx` | 全局和路由错误的统一 fallback UI。                                             |
-| `apps/admin/src/pages/__root.tsx`                       | TanStack Router 根路由，注册 error、notFound、pending 组件，并驱动 NProgress。 |
-| `apps/admin/src/pages/error.tsx`                        | 路由级错误页，接收 TanStack Router 的 `error` 和 `reset`。                     |
-| `apps/admin/src/pages/not-found.tsx`                    | 根路由 404 组件。                                                              |
-| `apps/admin/src/pages/loading.tsx`                      | 根路由 pending/loading 组件。                                                  |
-| `packages/web/ui/antd/src/components/ExceptionBase.tsx` | 403 / 404 / 500 异常页基础组件。                                               |
-| `apps/admin/src/pages/(errors)`                         | 顶层 `/403`、`/404`、`/500`。                                                  |
-| `apps/admin/src/pages/(admin)/exception`                | 后台壳内的异常页示例。                                                         |
+| 文件                                                      | 职责                                                                           |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `apps/admin/src/bootstrap.tsx`                            | 在 React 根节点外包一层 `react-error-boundary`。                               |
+| `packages/web/admin/ui/antd/components/ErrorBoundary.tsx` | 全局和路由错误的统一 fallback UI。                                             |
+| `apps/admin/src/pages/__root.tsx`                         | TanStack Router 根路由，注册 error、notFound、pending 组件，并驱动 NProgress。 |
+| `apps/admin/src/pages/error.tsx`                          | 路由级错误页，接收 TanStack Router 的 `error` 和 `reset`。                     |
+| `apps/admin/src/pages/not-found.tsx`                      | 根路由 404 组件。                                                              |
+| `apps/admin/src/pages/loading.tsx`                        | 根路由 pending/loading 组件。                                                  |
+| `packages/web/admin/ui/antd/components/ExceptionBase.tsx` | 403 / 404 / 500 异常页基础组件。                                               |
+| `apps/admin/src/pages/(errors)`                           | 顶层 `/403`、`/404`、`/500`。                                                  |
+| `apps/admin/src/pages/(admin)/exception`                  | 后台壳内的异常页示例。                                                         |
 
 ## 全局 ErrorBoundary
 
@@ -57,7 +57,7 @@ root.render(
 );
 ```
 
-这里的 `FallbackRender` 来自 `@skyroc/web-ui-antd`。它是最后一层兜底，用来避免 React 渲染错误直接白屏。
+这里的 `FallbackRender` 来自 `@shell/ui/antd`。它是最后一层兜底，用来避免 React 渲染错误直接白屏。
 
 不要把普通业务错误都抛到这一层。接口错误、权限失败、404 和路由 pending 都有更靠近业务的处理位置。
 
@@ -119,7 +119,7 @@ NProgress 由 `setupAdminPlugins()` 配置。`pages/loading.tsx` 则负责完整
 如果要改全局错误 UI，优先改共享组件：
 
 ```text
-packages/web/ui/antd/src/components/ErrorBoundary.tsx
+packages/web/admin/ui/antd/components/ErrorBoundary.tsx
 ```
 
 如果只是 admin 应用想换 route error 的文案、重试逻辑或展示方式，改：

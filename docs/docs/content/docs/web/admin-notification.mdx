@@ -1,32 +1,30 @@
 ---
-title: '@skyroc/web-admin-notification'
+title: '@shell/notification'
 description: '站内通知中心：不依赖 React 的通知仓库、Provider、铃铛按钮与通知面板，含优先级排序、去重、音效、免打扰与浏览器原生通知'
 ---
 
 ## 概述
 
-| 项     | 值                                                                                                                                             |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 包名   | `@skyroc/web-admin-notification`                                                                                                               |
-| 目录   | `packages/web/admin-notification`                                                                                                              |
-| 版本   | 0.1.0                                                                                                                                          |
-| 依赖   | [`@skyroc/utils`](/docs/core/utils/overview)、[`@skyroc/web-ui-antd`](/docs/web/ui)、[`@skyroc/web-ui-compose`](/docs/web/ui)、`clsx`、`dayjs` |
-| peer   | `antd`、`i18next`、`react`、`react-dom`、`react-i18next`                                                                                       |
-| 子入口 | `.`                                                                                                                                            |
+| 项     | 值                                                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 模块   | `@shell/notification`                                                                                                                |
+| 目录   | `packages/web/admin/notification`                                                                                                    |
+| 依赖   | [`@skyroc/utils`](/docs/core/utils/overview)、[`@shell/ui/antd`](/docs/web/ui)、[`@shell/ui/compose`](/docs/web/ui)、`clsx`、`dayjs` |
+| 第三方 | `antd`、`i18next`、`react-i18next`                                                                                                   |
 
 通知中心分成两层：
 
 - **`NotificationStore`** —— 纯 TypeScript 类，不碰 React。负责去重排序的通知队列、运行时配置、音效与浏览器原生通知；
 - **`useNotification` / `NotificationProvider` / `NotificationButton` / `NotificationPanel`** —— React 侧，通过 `useSyncExternalStore` 订阅 store 的快照。
 
-数据从哪来（WebSocket、SSE、轮询、手动调用）这个包一概不管，留给宿主应用——否则包会被绑死在某一套后端协议上。
+数据从哪来（WebSocket、SSE、轮询、手动调用）这个模块一概不管，留给宿主应用——否则它会被绑死在某一套后端协议上。
 
 ## 用法
 
 ### 1. 装配 Provider
 
 ```tsx
-import { NotificationProvider } from '@skyroc/web-admin-notification';
+import { NotificationProvider } from '@shell/notification';
 
 import soundUrl from '@/assets/audio/wechat-style-notification.wav';
 
@@ -38,7 +36,7 @@ import soundUrl from '@/assets/audio/wechat-style-notification.wav';
 ### 2. Header 上放铃铛
 
 ```tsx
-import { NotificationButton } from '@skyroc/web-admin-notification';
+import { NotificationButton } from '@shell/notification';
 
 <NotificationButton
   className="px-12px"
@@ -57,7 +55,7 @@ import { NotificationButton } from '@skyroc/web-admin-notification';
 ### 3. 投递通知
 
 ```ts
-import { useNotificationContext } from '@skyroc/web-admin-notification';
+import { useNotificationContext } from '@shell/notification';
 
 const { addMessageNotification, addNotification, markAllAsRead, unreadCount } = useNotificationContext();
 
