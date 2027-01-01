@@ -24,7 +24,7 @@ function analyticsMiddleware({ getState }: AnalyticsMiddlewareCtx) {
     // the action before the middleware
     console.log('[middleware] before', action, 'state:', getState());
 
-    next(action); // run default logic first
+    const result = next(action); // run default logic first
 
     // the action after the middleware
     console.log('[middleware] after', action, 'state:', getState());
@@ -34,6 +34,10 @@ function analyticsMiddleware({ getState }: AnalyticsMiddlewareCtx) {
       // Report tracking event
       // report({ field: action.name, value: action.value });
     }
+
+    // Pass the result on, it carries the validation promise
+    // 把结果传回去，校验的 Promise 由它带回
+    return result;
   };
 }
 
@@ -47,8 +51,11 @@ const UseFormWithMiddleware = () => {
   const [form] = useForm<Inputs>();
 
   useEffect(() => {
-    // Register middleware: add analytics/tracing for form actions
-    form.use(analyticsMiddleware);
+    // Register middleware: add analytics/tracing for form actions.
+    // `use` returns a function that removes it; without this cleanup StrictMode registers it twice
+    // 注册中间件：为表单操作添加埋点/日志。
+    // `use` 返回移除函数；不清理的话，StrictMode 下会注册两次
+    return form.use(analyticsMiddleware);
   }, [form]);
 
   return (
@@ -80,7 +87,12 @@ const UseFormWithMiddleware = () => {
 
       <div className="flex flex-wrap gap-2">
         <Button type="submit">Submit</Button>
-        <Button onClick={() => form.setFieldValue('username', 'ohh-889')}>Set Username</Button>
+        <Button
+          type="button"
+          onClick={() => form.setFieldValue('username', 'ohh-889')}
+        >
+          Set Username
+        </Button>
       </div>
     </Form>
   );
