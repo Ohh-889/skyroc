@@ -192,7 +192,7 @@ describe('FormStore values and metadata', () => {
     expect(onValuesChange).toHaveBeenCalledTimes(1);
   });
 
-  it('should unregister non-preserved fields and clear their values', () => {
+  it('should unregister non-preserved fields and clear their values', async () => {
     const { form, hooks } = createHarness({ name: 'Ada' });
     const unregister = hooks.registerField({
       changeValue: vi.fn(),
@@ -203,6 +203,7 @@ describe('FormStore values and metadata', () => {
     expect(form.getFieldValue('name')).toBe('Ada');
 
     unregister();
+    await flushNotify();
 
     expect(form.getFieldValue('name')).toBeUndefined();
     expect(form.getFields()).toEqual({});

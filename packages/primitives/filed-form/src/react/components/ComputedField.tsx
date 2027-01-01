@@ -23,7 +23,10 @@ export type ComputedFieldProps<Values, T extends AllPathsKeys<Values> = AllPaths
   deps: T[];
   /** Name/path of this computed field */
   name: T;
-  /** Whether to preserve field value after component unmount */
+  /**
+   * Whether to preserve field value after component unmount, defaults to the form's `preserve` / 卸载后是否保留值，默认跟随表单的
+   * `preserve`
+   */
   preserve?: boolean;
   /** Validation rules for the computed field */
   rules?: Rule[];
@@ -65,7 +68,7 @@ function ComputedField<Values = any>({
   compute,
   deps,
   name,
-  preserve = true,
+  preserve,
   rules,
   valuePropName = 'value',
   ...rest

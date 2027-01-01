@@ -40,7 +40,10 @@ export type ListProps<Values = any, K extends ArrayKeys<Values> & string = Array
   /** Field name path pointing to array field in form */
   name: K;
 
-  /** Whether to preserve field state when component unmounts */
+  /**
+   * Whether to preserve the value when component unmounts, defaults to the form's `preserve` / 卸载后是否保留值，默认跟随表单的
+   * `preserve`
+   */
   preserve?: boolean;
 };
 
@@ -182,7 +185,7 @@ export type ListProps<Values = any, K extends ArrayKeys<Values> & string = Array
  */
 function List<Values = any>(props: ListProps<Values>) {
   // Destructure props with default values
-  const { children, initialValue, name, preserve = true } = props;
+  const { children, initialValue, name, preserve } = props;
 
   // Get form context to access array operations
   const fieldContext = useFieldContext<Values>();

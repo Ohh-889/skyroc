@@ -1,12 +1,70 @@
-import { render, renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 import type { FormInstance } from '../src/react';
 import {
+  ComputedField,
+  Field,
   Form,
+  List,
   useForm,
 } from '../src/react';
 
 const createForm = () => renderHook(() => useForm<any>()).result.current[0] as FormInstance<any>;
+
+const settle = (ms = 30) =>
+  act(async () => {
+    await new Promise(resolve => {
+      setTimeout(resolve, ms);
+    });
+  });
+
+interface ConditionalProps {
+  /** Form instance to inspect from the test / 供测试读取的表单实例 */
+  form: FormInstance<any>;
+  /** `preserve` of the form / 表单的 `preserve` */
+  formPreserve?: boolean;
+  /** Whether the fields are mounted / 是否挂载字段 */
+  show: boolean;
+}
+
+const Conditional = (props: ConditionalProps) => {
+  const { form, formPreserve, show } = props;
+
+  return (
+    <Form
+      form={form}
+      initialValues={{ kept: 'k', list: ['l'], plain: 'p' }}
+      preserve={formPreserve}
+    >
+      {show && (
+        <>
+          <Field name="plain">
+            <input aria-label="plain" />
+          </Field>
+          <Field
+            name="kept"
+            preserve
+          >
+            <input />
+          </Field>
+          <List name={'list' as any}>{() => null}</List>
+          <ComputedField
+            compute={() => 'c'}
+            deps={['plain']}
+            name="computed"
+          >
+            <input />
+          </ComputedField>
+        </>
+      )}
+    </Form>
+  );
+};
+
+const throwingValidator = async () => {
+  throw new Error('boom');
+};
 
 const schema = async (values: any) =>
   ['email', 'name'].filter(key => !values[key]).map(key => ({ message: `${key} required`, path: [key] }));
@@ -48,5 +106,139 @@ describe('schema validation results', () => {
 
     await expect(form.validateFields(['email'])).resolves.toBe(true);
     expect(form.getFieldError('name')).toEqual([]);
+  });
+});
+
+describe('form and field options', () => {
+  it('should use the preserve of the form unless the field sets its own', async () => {
+    const form = createForm();
+    const { rerender } = render(
+      <Conditional
+        show
+        form={form}
+        formPreserve={false}
+      />
+    );
+    rerender(
+      <Conditional
+        form={form}
+        formPreserve={false}
+        show={false}
+      />
+    );
+
+    await settle();
+
+    expect(form.getFieldsValue()).toEqual({ kept: 'k' });
+  });
+
+  it('should keep values by default', () => {
+    const form = createForm();
+    const { rerender } = render(
+      <Conditional
+        show
+        form={form}
+      />
+    );
+    rerender(
+      <Conditional
+        form={form}
+        show={false}
+      />
+    );
+
+    expect(form.getFieldsValue()).toEqual({ computed: 'c', kept: 'k', list: ['l'], plain: 'p' });
+  });
+
+  it('should keep initial values under StrictMode when preserve is false', async () => {
+    const form = createForm();
+    render(
+      <StrictMode>
+        <Conditional
+          show
+          form={form}
+          formPreserve={false}
+        />
+      </StrictMode>
+    );
+    await settle();
+
+    expect(screen.getByLabelText('plain')).toHaveValue('p');
+    expect(form.getFieldsValue()).toEqual({ computed: 'c', kept: 'k', list: ['l'], plain: 'p' });
+  });
+
+  it('should not validate on events when validateTrigger is false', async () => {
+    const form = createForm();
+    render(
+      <Form form={form}>
+        <Field
+          name="name"
+          rules={[{ debounceMs: 0, minLength: 5 }]}
+          validateTrigger={false}
+        >
+          <input aria-label="name" />
+        </Field>
+      </Form>
+    );
+
+    fireEvent.change(screen.getByLabelText('name'), { target: { value: 'a' } });
+    await settle();
+    expect(form.getFieldError('name')).toEqual([]);
+
+    await act(async () => {
+      await form.validateFields();
+    });
+    expect(form.getFieldError('name')).toHaveLength(1);
+  });
+
+  it('should apply the validation mode', async () => {
+    const form = createForm();
+    const validator = vi.fn(() => 'second');
+    render(
+      <Form
+        form={form}
+        initialValues={{ name: 'a' }}
+      >
+        <Field
+          name="name"
+          rules={[{ debounceMs: 0, message: 'first', minLength: 5 }, { validator }]}
+        >
+          <input />
+        </Field>
+      </Form>
+    );
+
+    await act(async () => {
+      await form.validateField('name', { mode: 'serial' });
+    });
+    expect(form.getFieldError('name')).toEqual(['first']);
+    expect(validator).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await form.validateField('name');
+    });
+    expect(form.getFieldError('name')).toEqual(['first', 'second']);
+  });
+
+  it('should settle parallelFirst when a validator throws', async () => {
+    const form = createForm();
+    render(
+      <Form
+        form={form}
+        initialValues={{ name: 'a' }}
+      >
+        <Field
+          name="name"
+          rules={[{ debounceMs: 0, validator: throwingValidator }]}
+        >
+          <input />
+        </Field>
+      </Form>
+    );
+
+    await act(async () => {
+      await expect(form.validateField('name', { mode: 'parallelFirst' })).resolves.toBe(false);
+    });
+    expect(form.getFieldError('name')).toEqual(['boom']);
   });
 });

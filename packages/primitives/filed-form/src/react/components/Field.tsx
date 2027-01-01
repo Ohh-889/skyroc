@@ -29,13 +29,19 @@ export type FieldProps<Values> = {
   name: AllPathsKeys<Values>;
   /** Function to normalize/transform the value after change */
   normalize?: (value: StoreValue, prevValue: StoreValue, allValues: Values) => StoreValue;
-  /** Whether to preserve field value after component unmount */
+  /**
+   * Whether to preserve field value after component unmount, defaults to the form's `preserve` / 卸载后是否保留值，默认跟随表单的
+   * `preserve`
+   */
   preserve?: boolean;
   /** Validation rules for the field */
   rules?: Rule[];
   /** Event name that triggers value change (default: 'onChange') */
   trigger?: string;
-  /** Event name(s) that trigger validation */
+  /**
+   * Event name(s) that trigger validation; `false` validates only on submit or manual calls / 触发校验的事件，`false`
+   * 表示只在提交或手动调用时校验
+   */
   validateTrigger?: string | string[] | false;
   /** Name of the prop to pass the field value (default: 'value') */
   valuePropName?: string;
@@ -72,7 +78,7 @@ function Field<Values = any>(props: FieldProps<Values>) {
     initialValue,
     name,
     normalize,
-    preserve = true,
+    preserve,
     rules,
     trigger = 'onChange',
     validateTrigger,
@@ -113,11 +119,10 @@ function Field<Values = any>(props: FieldProps<Values>) {
   // Get internal hooks for field registration and rule setting
   const { registerField, setFieldRules } = getInternalHooks();
 
-  // Merge field-level and form-level validation triggers
-  const mergedValidateTrigger = validateTrigger || fieldValidateTrigger;
-
-  // Convert validation triggers to array format
-  const validateTriggerList: string[] = toArray(mergedValidateTrigger);
+  // Field-level triggers replace the form-level ones; `false` means no event validates this field
+  // 字段级触发事件优先于表单级；`false` 表示任何事件都不触发该字段的校验
+  const validateTriggerList: string[] =
+    validateTrigger === false ? [] : toArray(validateTrigger || fieldValidateTrigger);
 
   // Helper function to create validation trigger handlers
   const make =

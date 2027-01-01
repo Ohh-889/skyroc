@@ -395,7 +395,7 @@ export async function runRulesWithMode(
 
   // Parallel first mode: return as soon as first error is found
   if (mode === 'parallelFirst') {
-    return await new Promise(resolve => {
+    return await new Promise((resolve, reject) => {
       let done = false;
       let remain = tasks.length;
       tasks.forEach(p =>
@@ -408,7 +408,9 @@ export async function runRulesWithMode(
             return;
           }
           if ((remain -= 1) === 0) resolve({ errors, warns });
-        })
+          // A throwing validator must settle the result, otherwise the caller waits forever
+          // 校验器抛错时也必须有结果，否则调用方会一直等待
+        }, reject)
       );
     });
   }

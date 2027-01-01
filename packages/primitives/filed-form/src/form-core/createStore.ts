@@ -527,7 +527,11 @@ class FormStore {
       // When rows move, the field of another row takes over this name later in the same commit.
       // Wait for it, so its value and state are not cleared.
       // 行移动时，另一行的字段会在同一次提交中接管该名称；等它注册完再判断，避免清掉它的值和状态。
-      if (this.getParentLists(name).length > 0) {
+      //
+      // The same goes for StrictMode, which unmounts and remounts the field at once: a field that does not preserve its
+      // value would lose its initial value.
+      // StrictMode 会立即卸载并重新挂载字段，同样需要等待，否则不保留值的字段会丢失初始值。
+      if (!preserve || this.getParentLists(name).length > 0) {
         microtask(() => this.releaseField(name, preserve));
       } else {
         this.releaseField(name, preserve);
@@ -967,7 +971,7 @@ class FormStore {
         const { errors: validErrors, warns: validWarns } = await runRulesWithMode(
           value,
           rules,
-          'parallelAll',
+          opts?.mode ?? 'parallelAll',
           this._store,
           this._validateMessages
         );
