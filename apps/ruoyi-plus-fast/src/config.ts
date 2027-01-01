@@ -1,6 +1,6 @@
 import type { AdminDevtoolsConfig } from '@shell/devtools';
 import { defaultThemeSettings } from '@shell/theme';
-import type { NProgress } from 'nprogress';
+import NProgress from 'nprogress';
 
 import { menuCategoryKeys } from './features/menus/menu-category';
 import { localStg } from './utils/storage';
@@ -30,16 +30,6 @@ export {
   showWarningModal,
   showWarningNotification
 } from '@shell/theme';
-
-// ============================================================================
-// NProgress
-// ============================================================================
-
-const _nprogress = { instance: null as NProgress | null };
-
-export function initNProgress(nprogress: NProgress) {
-  _nprogress.instance = nprogress;
-}
 
 // ============================================================================
 // Global Config
@@ -80,13 +70,7 @@ function createConfig() {
     routeMode: import.meta.env.VITE_AUTH_ROUTE_MODE,
 
     /** - Nprogress 实例 */
-    get nprogress(): NProgress {
-      if (!_nprogress.instance) {
-        console.error('nprogress is not initialized, please call initNProgress function first');
-        throw new Error('nprogress is not initialized');
-      }
-      return _nprogress.instance;
-    },
+    nprogress: NProgress,
 
     /// //////////////////////////////////////////////////////////////////////////////
     // ======Theme Config======

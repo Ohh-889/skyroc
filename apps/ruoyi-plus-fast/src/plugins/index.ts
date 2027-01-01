@@ -1,32 +1,23 @@
-import { setupAdminRuntimePlugins } from '@shell/runtime';
-import type { SetupDayjsOptions, SetupIconifyOfflineOptions, SetupNProgressOptions } from '@shell/runtime';
-
-import { initNProgress } from '@/config';
+import { addAPIProvider } from '@iconify/react';
+import { setupAppVersionNotification } from '@shell/runtime';
+import { extend } from 'dayjs';
+import localeData from 'dayjs/plugin/localeData';
+import NProgress from 'nprogress';
 
 import { createAdminAppVersionNotificationPluginOptions } from './app';
 
 export * from './app';
 
-const adminDayjsPluginOptions = {
-  withLocaleData: true
-} satisfies SetupDayjsOptions;
-
-const adminIconifyOfflinePluginOptions = {
-  apiUrl: import.meta.env.VITE_ICONIFY_URL
-} satisfies SetupIconifyOfflineOptions;
-
-const adminNProgressPluginOptions = {
-  easing: 'ease',
-  onReady: initNProgress,
-  parent: '.root',
-  speed: 500
-} satisfies SetupNProgressOptions;
-
 export function setupAdminPlugins() {
-  return setupAdminRuntimePlugins({
-    dayjs: adminDayjsPluginOptions,
-    appVersionNotification: createAdminAppVersionNotificationPluginOptions(),
-    iconifyOffline: adminIconifyOfflinePluginOptions,
-    nprogress: adminNProgressPluginOptions
-  });
+  extend(localeData);
+
+  NProgress.configure({ easing: 'ease', parent: '.root', speed: 500 });
+
+  // Use the self-hosted Iconify API when configured
+  // 配置了自建 Iconify API 时使用它
+  if (import.meta.env.VITE_ICONIFY_URL) {
+    addAPIProvider('', { resources: [import.meta.env.VITE_ICONIFY_URL] });
+  }
+
+  setupAppVersionNotification(createAdminAppVersionNotificationPluginOptions());
 }

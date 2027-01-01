@@ -59,7 +59,6 @@ declare global {
   const forwardRef: typeof import('react').forwardRef;
   const globalConfig: typeof import('../config').globalConfig;
   const initAntdProvider: typeof import('../config').initAntdProvider;
-  const initNProgress: typeof import('../config').initNProgress;
   const lazy: typeof import('react').lazy;
   const memo: typeof import('react').memo;
   const showConfirmModal: typeof import('../config').showConfirmModal;

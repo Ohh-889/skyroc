@@ -39,7 +39,6 @@ declare global {
   const destroyNotification: typeof import('../config').destroyNotification
   const forwardRef: typeof import('react').forwardRef
   const globalConfig: typeof import('../config').globalConfig
-  const initNProgress: typeof import('../config').initNProgress
   const lazy: typeof import('react').lazy
   const memo: typeof import('react').memo
   const showConfirmModal: typeof import('../config').showConfirmModal
