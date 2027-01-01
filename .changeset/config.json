@@ -8,7 +8,7 @@
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
   "bumpVersionsWithWorkspaceProtocolOnly": false,
-  "ignore": ["@skyroc/cli", "@skyroc/native-ui", "@skyroc/web-ui"],
+  "ignore": [],
   "privatePackages": {
     "version": false,
     "tag": false
