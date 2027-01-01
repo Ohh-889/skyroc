@@ -23,6 +23,7 @@ export interface ModuleData {
   /** Type aliases and interfaces by name. 按名称存放的类型别名与接口 */
   declarations: Map<string, Node>;
   file: string;
+  /** Imports by local name; `imported` is `*` for a namespace. 按本地名存放的引入，命名空间引入的 `imported` 为 `*` */
   imports: Map<string, { imported: string; specifier: string }>;
   program: Node;
   /** `tv()` calls by variable name. 按变量名存放的 `tv()` 调用 */
@@ -114,7 +115,8 @@ export function readModule(file: string): ModuleData {
   for (const node of program.body as Node[]) {
     if (node.type === 'ImportDeclaration') {
       for (const item of node.specifiers) {
-        const imported = item.type === 'ImportSpecifier' ? getKeyName(item.imported) : 'default';
+        const fallback = item.type === 'ImportNamespaceSpecifier' ? '*' : 'default';
+        const imported = item.type === 'ImportSpecifier' ? getKeyName(item.imported) : fallback;
 
         data.imports.set(item.local.name, { imported, specifier: node.source.value });
       }

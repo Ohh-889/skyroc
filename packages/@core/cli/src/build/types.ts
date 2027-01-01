@@ -306,7 +306,18 @@ export function readProps(module: ModuleData, name: string, componentNames: Set<
     }
 
     if (TRANSPARENT_TYPES.has(reference)) {
+      const existing = new Set(members.keys());
+
       visit({ ...target, node: args[0] }, except);
+
+      // Only the members added from the argument are affected.
+      // 只影响由该实参加入的成员
+      if (reference === 'Partial' || reference === 'Required') {
+        for (const [key, member] of members) {
+          if (!existing.has(key)) members.set(key, { ...member, optional: reference === 'Partial' });
+        }
+      }
+
       return true;
     }
 
@@ -360,8 +371,11 @@ export function readProps(module: ModuleData, name: string, componentNames: Set<
     const [namespace = '', ...path] = reference.split('.');
     const binding = current.imports.get(namespace);
 
-    if (binding) addInherited(`${[binding.imported, ...path].join('.')} from ${binding.specifier}`, except);
-    else isPartial = true;
+    if (binding) {
+      const imported = binding.imported === '*' ? namespace : binding.imported;
+
+      addInherited(`${[imported, ...path].join('.')} from ${binding.specifier}`, except);
+    } else isPartial = true;
   }
 
   function visit(target: BoundNode, except: Set<string>) {
