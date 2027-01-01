@@ -4,12 +4,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { ComputedField, Field, Form, List, useFieldError, useForm } from '../src/react';
 
 interface LoginValues {
-  /** 用户邮箱，用于验证错误展示和提交结果 */
+  /** User email, for checking displayed errors and the submitted result / 用户邮箱，用于验证错误展示和提交结果 */
   email: string;
 }
 
 interface NameValues {
-  /** 用户名，用于字段事件分支 */
+  /** User name, for the field event branches / 用户名，用于字段事件分支 */
   name: string;
 }
 
@@ -26,12 +26,12 @@ const CompanyError = () => {
 };
 
 interface VisibilityValues {
-  /** 名称字段，用于隐藏分支 */
+  /** Name field, for the hidden branch / 名称字段，用于隐藏分支 */
   name: string;
 }
 
 interface VisibilityExampleProps {
-  /** 初始字段值 */
+  /** Initial field value / 初始字段值 */
   initialName: string;
 }
 
@@ -58,11 +58,11 @@ const VisibilityExample = (props: VisibilityExampleProps) => {
 };
 
 interface ComputedVisibilityValues {
-  /** 数量，用于计算合计 */
+  /** Quantity, for computing the total / 数量，用于计算合计 */
   quantity: number;
-  /** 合计字段，用于隐藏 computed field */
+  /** Total field, for hiding a computed field / 合计字段，用于隐藏 computed field */
   total: number;
-  /** 单价，用于计算合计 */
+  /** Unit price, for computing the total / 单价，用于计算合计 */
   unitPrice: number;
 }
 
@@ -99,12 +99,12 @@ const ComputedVisibilityExample = () => {
 };
 
 interface ListVisibilityValues {
-  /** 动态列表，用于覆盖 List 隐藏分支 */
+  /** Dynamic list, covers the hidden branch of List / 动态列表，用于覆盖 List 隐藏分支 */
   items: { title: string }[];
 }
 
 interface StrictListValues {
-  /** 用户列表，用于覆盖 StrictMode 下的动态数组订阅 */
+  /** User list, covers dynamic array subscriptions under StrictMode / 用户列表，用于覆盖 StrictMode 下的动态数组订阅 */
   users: { age: number; name: string }[];
 }
 

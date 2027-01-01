@@ -18,24 +18,24 @@ import {
 } from '../src/react';
 
 interface HookValues {
-  /** 用户邮箱，用于多字段 watch */
+  /** User email, for watching multiple fields / 用户邮箱，用于多字段 watch */
   email: string;
-  /** 展示字段错误的邮箱 */
+  /** Email whose field errors are displayed / 展示字段错误的邮箱 */
   errorEmail: string;
-  /** 展示字段错误的用户名 */
+  /** User name whose field errors are displayed / 展示字段错误的用户名 */
   errorName: string;
-  /** 动态列表，用于数组字段 hook */
+  /** Dynamic list, for the array field hook / 动态列表，用于数组字段 hook */
   items: { title: string }[];
-  /** 用户名，用于 watch 和 effect 订阅 */
+  /** User name, for watch and effect subscriptions / 用户名，用于 watch 和 effect 订阅 */
   name: string;
-  /** 数量，用于 selector 派生计算 */
+  /** Quantity, for values derived by a selector / 数量，用于 selector 派生计算 */
   quantity: number;
-  /** 单价，用于 selector 派生计算 */
+  /** Unit price, for values derived by a selector / 单价，用于 selector 派生计算 */
   unitPrice: number;
 }
 
 interface WatchSelectorEffectPanelProps {
-  /** 接收 useEffectField 被触发时读取到的用户名 */
+  /** Receives the user name read when useEffectField fires / 接收 useEffectField 被触发时读取到的用户名 */
   onEffect: (value: string) => void;
 }
 
@@ -66,7 +66,7 @@ const WatchSelectorEffectPanel = (props: WatchSelectorEffectPanelProps) => {
 };
 
 interface ArrayFieldPanelProps {
-  /** 新增列表项标题 */
+  /** Title of the added list item / 新增列表项标题 */
   title: string;
 }
 
@@ -95,7 +95,7 @@ const ArrayFieldPanel = (props: ArrayFieldPanelProps) => {
 };
 
 interface ExternalWatchDisplayProps {
-  /** 外部 form 实例，用于覆盖非上下文传入的 hook 分支 */
+  /** External form instance, covers the hook branch that does not use the context / 外部 form 实例，用于覆盖非上下文传入的 hook 分支 */
   form: FormInstance<HookValues>;
 }
 
@@ -201,7 +201,7 @@ const AllErrors = () => {
 };
 
 interface ExternalErrorsProps {
-  /** 外部注入的表单实例，用于覆盖 useFieldError(form) 重载 */
+  /** Externally provided form instance, covers the useFieldError(form) overload / 外部注入的表单实例，用于覆盖 useFieldError(form) 重载 */
   form: FormInstance<HookValues>;
 }
 
@@ -253,14 +253,14 @@ const ErrorSummaryExample = () => {
 };
 
 interface UndoControlsProps {
-  /** 当前表单实例，用于注册 undo/redo 中间件 */
+  /** Current form instance, for registering the undo/redo middleware / 当前表单实例，用于注册 undo/redo 中间件 */
   form: FormInstance<UndoValues>;
 }
 
 interface UndoValues {
-  /** 动态列表，用于覆盖数组操作撤销 */
+  /** Dynamic list, covers undoing array operations / 动态列表，用于覆盖数组操作撤销 */
   items: { title: string }[];
-  /** 标题字段，用于覆盖字段值撤销 */
+  /** Title field, covers undoing field values / 标题字段，用于覆盖字段值撤销 */
   title: string;
 }
 
@@ -289,7 +289,7 @@ const UndoControls = (props: UndoControlsProps) => {
 };
 
 interface UndoExampleProps {
-  /** 标题初始值 */
+  /** Initial title / 标题初始值 */
   initialTitle: string;
 }
 
@@ -324,7 +324,7 @@ const UndoExample = (props: UndoExampleProps) => {
 };
 
 interface UndoArraySnapshotProps {
-  /** 输出当前数组标题，用于断言数组撤销结果 */
+  /** Label for the current array titles, for asserting the result of an array undo / 输出当前数组标题，用于断言数组撤销结果 */
   label: string;
 }
 
