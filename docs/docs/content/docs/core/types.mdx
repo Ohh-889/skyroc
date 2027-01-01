@@ -30,7 +30,6 @@ src/
 │   ├── router.d.ts
 │   ├── storage.d.ts
 │   └── union-key.d.ts
-├── locales/i18n.d.ts   # i18n Schema 与 key 推导
 ├── index.d.ts
 └── index.ts            # re-export 各 .d.ts 触发类型合并
 ```
@@ -50,11 +49,10 @@ src/
 | `Router`           | `RoutePath`、`RouteId`、`Meta`、`MenuBadge`、`MenuCategoryKey`                     | 路由（可扩展注册表）                 |
 | `StorageType`      | `Local`、`Session`                                                                 | 本地存储 key（纯扩展点，本包内为空） |
 | `UnionKey`         | `ThemeLayoutMode`、`LoginModule`、`ThemeScrollMode` 等                             | 联合字面量                           |
-| `I18n`             | `Schema`、`I18nKey`、`LangType`、`$T`                                              | i18n 类型推导                        |
 
 ## 可扩展的注册表模式
 
-`Router`、`StorageType`、`I18n` 等使用「空接口 + 模块增强」模式，让应用按需扩展。
+`Router`、`StorageType` 等使用「空接口 + 模块增强」模式，让应用按需扩展。
 本包只给出形状，具体成员由应用声明：
 
 ```ts
@@ -80,8 +78,9 @@ type RoutePath = keyof RoutePathRegistry extends never ? string : Extract<keyof 
 **好处**：没注册的应用照样能编译（退化成 `string`，不会到处报错）；注册了的应用立刻获得字面量收窄和自动补全。
 
 `Router` 下同样模式的注册表还有 `RouteIdRegistry`、`MenuExtraRegistry`、`MenuCategoryRegistry`；
-`StorageType.Local` / `StorageType.Session` 用来约束 localStorage / sessionStorage 的 key；
-`I18n.LangRegistry` 本包预置了 `'en-US'` 和 `'zh-CN'`，应用可继续追加。
+`StorageType.Local` / `StorageType.Session` 用来约束 localStorage / sessionStorage 的 key。
+
+全局 `I18n` 命名空间不在这里，它随 admin shell 定义在 `packages/web/admin/i18n/types/i18n.ts`。
 
 ## 使用
 
