@@ -25,23 +25,12 @@ const LayoutRoot = ({
 }: LayoutRootProps) => {
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const [openMobile, setOpenMobile] = useState(false);
-  // const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [open, setOpen] = useControllableState({
     caller: 'layout',
     defaultProp: defaultOpen,
     onChange: onOpenChange,
     prop: controlledOpen
   });
-
-  // Support controlled and uncontrolled mode
-  // const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
-
-  const handleOpenChange = (value: boolean) => {
-    if (controlledOpen === undefined) {
-      setOpen(value);
-    }
-    onOpenChange?.(value);
-  };
 
   const state = useMemo(() => {
     return open ? 'expanded' : 'collapsed';
@@ -70,7 +59,7 @@ const LayoutRoot = ({
       value={{
         collapsedSidebarWidth,
         isMobile,
-        onOpenChange: handleOpenChange,
+        onOpenChange: setOpen,
         onOpenMobileChange: (value: boolean) => {
           setOpenMobile(value);
         },
@@ -82,7 +71,7 @@ const LayoutRoot = ({
           if (isMobile) {
             setOpenMobile(!openMobile);
           } else {
-            handleOpenChange(!open);
+            setOpen(!open);
           }
         }
       }}
