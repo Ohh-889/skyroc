@@ -17,8 +17,15 @@ interface TreeRowSnapshot {
   elements: Map<string, HTMLElement>;
   /** Items the rows were rendered from */
   items: FlattenedItem<TreeItemData>[];
-  /** Position of every row, including the ones not rendered */
+  /** Measurements `starts` was read from */
   measurements: VirtualItem[];
+  /**
+   * Start of every row, including the ones not rendered. Copied because the virtualizer updates its measurements in
+   * place.
+   *
+   * 每一行的起始位置，包括未渲染的行。虚拟器会原地更新测量数据，因此需要拷贝。
+   */
+  starts: Map<string, number>;
 }
 
 export function useAutoAnimate(
@@ -134,6 +141,10 @@ export function useTreeRowAnimation<T extends TreeItemData>(
 
     const previous = snapshotRef.current;
     const measurements = virtualizer.measurementsCache;
+    const starts =
+      previous?.measurements === measurements
+        ? previous.starts
+        : new Map(measurements.map(row => [String(row.key), row.start]));
     const elements = new Map<string, HTMLElement>();
 
     for (const element of content.querySelectorAll<HTMLElement>(':scope > [data-index]')) {
@@ -141,11 +152,11 @@ export function useTreeRowAnimation<T extends TreeItemData>(
       if (item) elements.set(item._id, element);
     }
 
-    snapshotRef.current = { elements, items, measurements };
+    snapshotRef.current = { elements, items, measurements, starts };
 
     if (!previous || previous.items === items) return;
 
-    const previousStarts = new Map(previous.measurements.map(row => [String(row.key), row.start]));
+    const previousStarts = previous.starts;
     const ids = new Set(items.map(item => item._id));
 
     // A new array holding the same nodes is not an expand or collapse.

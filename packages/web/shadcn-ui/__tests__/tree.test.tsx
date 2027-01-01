@@ -67,6 +67,7 @@ const treeVirtualizerMock = vi.hoisted(() => {
         options.onChange?.({ scrollOffset: state.scrollOffset });
 
         return {
+          measurementsCache: [],
           getTotalSize: () =>
             Array.from({ length: options.count }).reduce<number>(
               (total, _, index) => total + options.estimateSize(index),

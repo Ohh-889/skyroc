@@ -115,6 +115,7 @@ vi.mock('@tanstack/react-virtual', () => ({
     options.onChange?.({ scrollOffset: 0 });
 
     return {
+      measurementsCache: [],
       getTotalSize: () => options.count * options.estimateSize(0),
       getVirtualItems: () =>
         Array.from({ length: options.count }, (_, index) => ({
