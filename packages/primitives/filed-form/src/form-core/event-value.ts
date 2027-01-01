@@ -3,6 +3,16 @@ import { isEventObject } from '@skyroc/utils';
 type EventLike = { target?: any };
 
 /**
+ * Default way to read a value: Web events are read from `target[valuePropName]` (`checked` for checkboxes), anything
+ * else is returned as is.
+ *
+ * The logic matches `getEventValue` of `@skyroc/utils/web`, but deliberately does not import it: that entry brings the
+ * whole web toolkit (`window` / `document` / `navigator`) into type checking, which fails with many errors in hosts
+ * without a DOM, such as React Native. Only duck typing is used here, without relying on the DOM lib.
+ *
+ * Non-Web hosts pass values in different shapes (RN uses `onChange(value)` or `nativeEvent.text`), so callers override
+ * this with `getValueFromEvent`.
+ *
  * 默认取值实现：Web 事件从 `target[valuePropName]` 取，checkbox 取 `checked`，其余原样返回。
  *
  * 逻辑与 `@skyroc/utils/web` 的 `getEventValue` 一致，但刻意不从那个入口引 —— 它会把整个 web 工具集（`window` / `document` / `navigator`）带进类型检查，

@@ -579,7 +579,7 @@ class FormStore {
     const k = keyOfName(name);
 
     const before = this._disabledKeys.has(k);
-    if (before === disabled) return; // 状态没变，避免多余通知
+    if (before === disabled) return; // Unchanged, avoid a redundant notification / 状态没变，避免多余通知
 
     disabled ? this._disabledKeys.add(k) : this._disabledKeys.delete(k);
 
@@ -591,7 +591,7 @@ class FormStore {
     const k = keyOfName(name);
 
     const before = this._hiddenKeys.has(k);
-    if (before === hidden) return; // 状态没变
+    if (before === hidden) return; // Unchanged / 状态没变
 
     hidden ? this._hiddenKeys.add(k) : this._hiddenKeys.delete(k);
 
