@@ -4,10 +4,21 @@
 
 React 的无样式表单状态库。它负责管理值、校验、动态列表和计算字段，并把它们注入你正在使用的输入组件。除了一个可选的 `<form>` 元素，它不渲染任何 UI。
 
-- **路径有类型**：`user.email`、`list.0.id` 这类字段名由表单值的类型推导而来。
-- **字段级更新**：每个字段只订阅自己的路径，编辑一个字段不会让其他字段重新渲染。
-- **两种校验方式**：内置规则，或任意支持 [Standard Schema](https://standardschema.dev) 的库（Zod、Valibot、ArkType 等）。
-- **内置**列表、计算字段、副作用、中间件和撤销/重做。
+## ✨ 特性
+
+- 🎯 **完整的类型支持** - 基于 TypeScript，`user.email`、`list.0.id` 这类字段路径由表单值的类型推导而来
+- 📦 **轻量级设计** - 核心功能精简，不绑定任何 UI 库
+- 🔄 **响应式状态管理** - 高效的表单状态订阅和更新机制
+- ✅ **强大的验证系统** - 支持同步/异步验证、内置规则和自定义验证器
+- 🌍 **天生跨平台** - 核心逻辑不依赖 DOM，同一套 API 可用于 Web 和 React Native，见[跨平台](#跨平台)
+- 🪝 **无限扩展的自定义 Hook** - 内置 Hook 所用的 `subscribeField` 订阅能力直接开放，可按业务场景任意封装，见[自定义 Hook](#自定义-hook)
+- 🎨 **灵活的组件设计** - 支持多态渲染和无头（Headless）模式
+- 📝 **动态数组字段** - 完整的数组字段管理（增删改查、排序等）
+- 🔌 **Schema 验证支持** - 兼容 Zod、Yup、Valibot、ArkType 等支持 [Standard Schema](https://standardschema.dev) 的验证库
+- ⚡ **性能优化** - 精确的字段订阅，编辑一个字段不会让其他字段重新渲染
+- 🧮 **计算字段与副作用** - 根据其他字段自动计算值，或在字段变化时执行副作用
+- 🔧 **中间件系统** - 支持扩展和自定义表单行为
+- ↩️ **Undo/Redo** - 内置撤销/重做功能
 
 ## 安装
 
@@ -228,6 +239,46 @@ const Order = () => (
 ```
 
 `deps` 按路径精确匹配。依赖 `items` 时，列表操作会触发重新计算，但编辑 `items.0.price` 不会。`ComputedField` 也支持 `rules`、`valuePropName` 和 `preserve`。
+
+## 跨平台
+
+状态、校验和订阅都不操作 DOM，`Field` 只向子元素注入 props，所以渲染什么组件由你决定。在 React Native 中：
+
+- **容器**：`Form` 默认渲染 `<form>`，改用 `component={View}`，或用 `component={false}` 不渲染容器。
+- **输入**：用 `trigger` 指定组件的变更回调，用 `validateTrigger` 指定触发校验的回调，如 `onChangeText`。
+- **提交**：没有原生的提交事件，调用 `form.submit()`。
+- **依赖**：`useSelector` 和 `useFieldState` 引用了 `react-dom`，因此仍需安装它。
+
+```tsx
+import { Field, Form, useForm } from '@skyroc/form';
+import { Button, TextInput, View } from 'react-native';
+
+const Login = () => {
+  const [form] = useForm<{ email: string }>();
+
+  return (
+    <Form
+      component={View}
+      form={form}
+      initialValues={{ email: '' }}
+      validateTrigger="onChangeText"
+      onFinish={values => console.log(values)}
+    >
+      <Field
+        name="email"
+        rules={[{ required: true, type: 'email' }]}
+        trigger="onChangeText"
+      >
+        <TextInput />
+      </Field>
+      <Button
+        title="登录"
+        onPress={() => form.submit()}
+      />
+    </Form>
+  );
+};
+```
 
 ## 校验
 

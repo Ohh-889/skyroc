@@ -4,10 +4,21 @@ English | [简体中文](./README.zh.md)
 
 Headless form state for React. It manages values, validation, dynamic lists and computed fields, and injects them into whatever input components you already use. It renders no UI of its own beyond an optional `<form>` element.
 
-- **Typed paths**: field names such as `user.email` or `list.0.id` are derived from your values type.
-- **Field-level updates**: each field subscribes to its own path, so editing one does not re-render the others.
-- **Two kinds of validation**: built-in rules, or any [Standard Schema](https://standardschema.dev) library (Zod, Valibot, ArkType and others).
-- **Lists, computed fields, effects, middleware and undo/redo** are included.
+## ✨ Features
+
+- 🎯 **Full TypeScript Support** - Built with TypeScript; field paths such as `user.email` or `list.0.id` are derived from your values type
+- 📦 **Lightweight Design** - Minimal core, not tied to any UI library
+- 🔄 **Reactive State Management** - Efficient form state subscription and update mechanism
+- ✅ **Powerful Validation System** - Supports sync/async validation, built-in rules, and custom validators
+- 🌍 **Cross-Platform by Design** - Core logic does not depend on the DOM, so the same API works on the web and in React Native. See [Cross-platform](#cross-platform)
+- 🪝 **Endlessly Extensible with Custom Hooks** - `subscribeField`, the subscription the built-in hooks use, is open to you, so you can build any hook your scenario needs. See [Custom hooks](#custom-hooks)
+- 🎨 **Flexible Component Design** - Supports polymorphic rendering and headless mode
+- 📝 **Dynamic Array Fields** - Complete array field management (CRUD, sorting, etc.)
+- 🔌 **Schema Validation Support** - Works with [Standard Schema](https://standardschema.dev) libraries such as Zod, Yup, Valibot and ArkType
+- ⚡ **Performance Optimized** - Precise field subscriptions, so editing one field does not re-render the others
+- 🧮 **Computed Fields and Effects** - Derive values from other fields, or run side effects when fields change
+- 🔧 **Middleware System** - Supports extension and custom form behavior
+- ↩️ **Undo/Redo** - Built-in undo/redo functionality
 
 ## Installation
 
@@ -228,6 +239,46 @@ const Order = () => (
 ```
 
 `deps` match exact paths. Depending on `items` reacts to list operations, but not to an edit of `items.0.price`. `ComputedField` also accepts `rules`, `valuePropName` and `preserve`.
+
+## Cross-platform
+
+State, validation and subscriptions never touch the DOM, and `Field` only injects props into its child, so you decide which components to render. In React Native:
+
+- **Container**: `Form` renders a `<form>` by default. Use `component={View}`, or `component={false}` for no container.
+- **Input**: set `trigger` to the component's change callback and `validateTrigger` to the callback that should validate, such as `onChangeText`.
+- **Submitting**: there is no native submit event, so call `form.submit()`.
+- **Dependency**: `useSelector` and `useFieldState` import `react-dom`, so it still has to be installed.
+
+```tsx
+import { Field, Form, useForm } from '@skyroc/form';
+import { Button, TextInput, View } from 'react-native';
+
+const Login = () => {
+  const [form] = useForm<{ email: string }>();
+
+  return (
+    <Form
+      component={View}
+      form={form}
+      initialValues={{ email: '' }}
+      validateTrigger="onChangeText"
+      onFinish={values => console.log(values)}
+    >
+      <Field
+        name="email"
+        rules={[{ required: true, type: 'email' }]}
+        trigger="onChangeText"
+      >
+        <TextInput />
+      </Field>
+      <Button
+        title="Log in"
+        onPress={() => form.submit()}
+      />
+    </Form>
+  );
+};
+```
 
 ## Validation
 
