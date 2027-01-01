@@ -6,8 +6,8 @@
  */
 
 import type { DeepPartial } from '@skyroc/utils/type';
-import type { ComponentPropsWithoutRef, ComponentRef, ElementType, HTMLProps, Ref } from 'react';
-import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef } from 'react';
+import type { ComponentPropsWithRef, ElementType, HTMLProps } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { FormSchema } from '../../form-core/resolver/resolver';
 import { extractSchemaValidator, resolveSchema } from '../../form-core/resolver/resolver';
 import type { ValidateMessages } from '../../form-core/validate';
@@ -47,7 +47,7 @@ export interface FormBaseProps<Values = any> extends RegisterCallbackOptions<Val
 
 /** Utility type for polymorphic component props */
 type PolymorphicProps<As extends ElementType, Own> = Own &
-  Omit<ComponentPropsWithoutRef<As>, keyof Own> & {
+  Omit<ComponentPropsWithRef<As>, keyof Own> & {
     /** Component type to render as (e.g., 'form', 'div', custom component) */
     component?: As;
   };
@@ -150,7 +150,7 @@ export type FormProps<Values = any, As extends ElementType = 'form'> =
  *   ```;
  */
 // eslint-disable-next-line prettier/prettier
-const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Values, As>, ref: Ref<As>) => {
+const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Values, As>) => {
   // Destructure props with default values
   const {
     children,
@@ -166,11 +166,10 @@ const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Va
     schema,
     validateMessages,
     validateTrigger = 'onChange',
+    // `ref` stays in rest and reaches the rendered element with the other props
+    // `ref` 留在 rest 里，随其余属性一起传给实际渲染的元素
     ...rest
   } = props;
-
-  // Reference to the native DOM element
-  const nativeElement = useRef<ComponentRef<As>>(null);
 
   // Get or create form instance
   const [formInstance] = useForm<Values>(form);
@@ -191,9 +190,6 @@ const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Va
     }),
     [formInstance, validateTrigger]
   );
-
-  // Forward ref to the native element
-  useImperativeHandle(ref as any, () => nativeElement.current);
 
   // Initialize form configuration on first mount
   if (!mountRef.current) {
@@ -255,7 +251,6 @@ const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Va
       <FieldContextProvider value={formContextValue}>
         <Component
           {...formProps}
-          ref={nativeElement as Ref<HTMLFormElement>}
           onReset={e => {
             // Prevent default form reset and use form instance reset
             e.preventDefault();
@@ -279,20 +274,11 @@ const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Va
   // Render as custom component
   return (
     <FieldContextProvider value={formContextValue}>
-      <Component
-        {...(rest as any)}
-        ref={nativeElement}
-      >
-        {children}
-      </Component>
+      <Component {...(rest as any)}>{children}</Component>
     </FieldContextProvider>
   );
 };
 
 Form.displayName = 'SkyrocForm';
 
-const SkyrocForm = forwardRef(Form) as <Values = any, As extends ElementType = 'form'>(
-  props: FormProps<Values, As> & { ref?: Ref<As> }
-) => React.ReactElement;
-
-export default SkyrocForm;
+export default Form;
