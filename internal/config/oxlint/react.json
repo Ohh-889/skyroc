@@ -3,6 +3,11 @@
   "extends": ["./base.json"],
   "plugins": ["node", "import", "unicorn", "typescript", "eslint", "oxc", "vitest", "react"],
   "rules": {
+    "react/capitalized-calls": "off",
+    "react/exhaustive-effect-dependencies": "off",
+    "react/hooks": "off",
+    "react/memo-dependencies": "off",
+    "react/no-unstable-nested-components": "warn",
     "no-restricted-imports": "error",
     "import/no-absolute-path": "warn",
     "import/no-empty-named-blocks": ["error"],
