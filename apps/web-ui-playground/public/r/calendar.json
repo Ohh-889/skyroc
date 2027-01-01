@@ -5,9 +5,9 @@
   "description": "Displays a month grid for picking a single date, several dates or a date range.",
   "dependencies": [
     "@skyroc/utils@^4.0.0",
-    "lucide-react@^0.545.0",
-    "react-day-picker@^9.14.0",
-    "tailwind-variants@^3.2.2"
+    "lucide-react@^1.98.0",
+    "react-day-picker@^10.0.3",
+    "tailwind-variants@^4.2.2"
   ],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
   "files": [

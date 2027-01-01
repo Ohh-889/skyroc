@@ -5,10 +5,10 @@
   "description": "Panels whose sizes can be changed by dragging the handle between them, for split layouts such as a sidebar next to a main area.",
   "dependencies": [
     "@skyroc/utils@^4.0.0",
-    "lucide-react@^0.545.0",
-    "radix-ui@^1.10.0",
-    "react-resizable-panels@^4.10.0",
-    "tailwind-variants@^3.2.2"
+    "lucide-react@^1.98.0",
+    "radix-ui@^1.10.1",
+    "react-resizable-panels@^4.28.2",
+    "tailwind-variants@^4.2.2"
   ],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [

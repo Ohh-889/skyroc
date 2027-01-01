@@ -3,7 +3,7 @@
   "name": "tag",
   "title": "Tag",
   "description": "A small inline label for marking the status, category or attributes of an item.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

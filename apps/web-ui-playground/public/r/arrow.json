@@ -3,7 +3,7 @@
   "name": "arrow",
   "title": "Arrow",
   "description": "An SVG arrow that points a floating element at its trigger.",
-  "dependencies": ["radix-ui@^1.10.0"],
+  "dependencies": ["radix-ui@^1.10.1"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
@@ -11,6 +11,12 @@
       "content": "import { Arrow as ArrowPrimitive } from 'radix-ui/internal';\n\nexport const Arrow = ArrowPrimitive.Arrow;\n\nexport type ArrowProps = ArrowPrimitive.ArrowProps;\n",
       "type": "registry:ui",
       "target": "components/arrow/index.ts"
+    },
+    {
+      "path": "src/components/arrow/README.md",
+      "content": "# Arrow\n\n> This component was copied into your project. Import it from its local path; the examples assume the `@/components` alias. `ConfigProvider` is not included, so its defaults do not apply.\n\nAn SVG arrow that points a floating element at its trigger. Re-exported from Radix UI without any styles.\n\nFor a tooltip, popover or hover card, use the `showArrow` prop of [`Tooltip`](https://web-ui-docs.skyroc.me/components/tooltip), [`Popover`](https://web-ui-docs.skyroc.me/components/popover) or [`HoverCard`](https://web-ui-docs.skyroc.me/components/hover-card), which also positions the arrow. Use `Arrow` when you build a floating element yourself.\n\n## Usage\n\nThe arrow points down. Set its size with `width` and `height`, and its color with `fill-*`.\n\n```tsx\nimport { Arrow } from '@/components/arrow';\n\nconst Demo = () => (\n  <div className=\"relative w-fit rounded-md bg-primary px-3 py-2 text-primary-foreground\">\n    Saved\n    <Arrow\n      aria-hidden\n      className=\"absolute top-full left-1/2 -translate-x-1/2 fill-primary\"\n      height={6}\n      width={12}\n    />\n  </div>\n);\n```\n\n### Direction\n\nRotate the arrow to point it another way.\n\n```tsx\n<Arrow className=\"rotate-180 fill-popover\" />\n```\n\n## API\n\n### Arrow\n\nAlso accepts the other native `<svg>` attributes. `ref` points to the `<svg>` element.\n\n| Prop        | Type               | Default | Description                                              |\n| ----------- | ------------------ | ------- | -------------------------------------------------------- |\n| `width`     | `number \\| string` | `10`    | Width                                                    |\n| `height`    | `number \\| string` | `5`     | Height                                                   |\n| `className` | `string`           | -       | Class of the `<svg>`, also used to set its color         |\n| `asChild`   | `boolean`          | `false` | Render the child element instead of the built-in `<svg>` |\n\n## Accessibility\n\n- The arrow is decorative. Add `aria-hidden` so that screen readers skip it.\n\n## Notes\n\n- `Arrow` does not position itself or follow the side of the floating element.\n- `viewBox` and `preserveAspectRatio` are fixed, so the arrow stretches to fill `width` and `height`.\n- `children` are ignored unless `asChild` is set.\n",
+      "type": "registry:file",
+      "target": "components/arrow/README.md"
     }
   ],
   "docs": "Import from the local path, such as `@/components/arrow`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/arrow",

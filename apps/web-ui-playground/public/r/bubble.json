@@ -3,7 +3,7 @@
   "name": "bubble",
   "title": "Bubble",
   "description": "Shows conversational content in a message bubble, with variants, alignment, grouping and reactions.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

@@ -3,7 +3,7 @@
   "name": "toggle-group",
   "title": "Toggle Group",
   "description": "A set of related toggle buttons, where one or several can be pressed, such as text alignment or text formatting.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/toggle.json"],
   "files": [
     {

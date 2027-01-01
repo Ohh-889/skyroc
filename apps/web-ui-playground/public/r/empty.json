@@ -3,7 +3,7 @@
   "name": "empty",
   "title": "Empty",
   "description": "A placeholder for when there is nothing to show, such as an empty list or a search without results.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

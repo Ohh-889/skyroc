@@ -3,7 +3,7 @@
   "name": "spinner",
   "title": "Spinner",
   "description": "A spinning icon that shows an action is in progress, such as saving or submitting.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

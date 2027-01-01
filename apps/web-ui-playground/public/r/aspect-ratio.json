@@ -3,7 +3,7 @@
   "name": "aspect-ratio",
   "title": "Aspect Ratio",
   "description": "Keeps its content at a fixed aspect ratio.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {
@@ -23,6 +23,12 @@
       "content": "import type { AspectRatioProps as _AspectRatioProps } from 'radix-ui/aspect-ratio';\nimport type { StyledComponentProps } from '../../types/shared';\n\n/**\n * Props for the aspect ratio component. Wraps content in a container that maintains a fixed aspect ratio.\n *\n * @example\n *   ```tsx\n *   <AspectRatio ratio={16 / 9}>\n *     <img\n *       src=\"/image.jpg\"\n *       alt=\"\"\n *     />\n *   </AspectRatio>;\n *   ```;\n */\nexport interface AspectRatioProps extends StyledComponentProps<_AspectRatioProps> {}\n",
       "type": "registry:ui",
       "target": "components/aspect-ratio/types.ts"
+    },
+    {
+      "path": "src/components/aspect-ratio/README.md",
+      "content": "# AspectRatio\n\n> This component was copied into your project. Import it from its local path; the examples assume the `@/components` alias. `ConfigProvider` is not included, so its defaults do not apply.\n\nKeeps its content at a fixed aspect ratio. The width follows the parent, and the height is calculated from it. Built on [Radix UI Aspect Ratio](https://www.radix-ui.com/primitives/docs/components/aspect-ratio).\n\n## Usage\n\nMake the content fill the container, and use `object-cover` so that images are cropped instead of stretched.\n\n```tsx\nimport { AspectRatio } from '@/components/aspect-ratio';\n\nconst Demo = () => (\n  <div className=\"w-80\">\n    <AspectRatio\n      className=\"overflow-hidden rounded-md\"\n      ratio={16 / 9}\n    >\n      <img\n        alt=\"Mountain lake\"\n        className=\"size-full object-cover\"\n        src=\"/lake.jpg\"\n      />\n    </AspectRatio>\n  </div>\n);\n```\n\n### Video\n\n```tsx\n<AspectRatio ratio={16 / 9}>\n  <iframe\n    allowFullScreen\n    className=\"size-full\"\n    src=\"https://www.youtube.com/embed/VIDEO_ID\"\n    title=\"Product tour\"\n  />\n</AspectRatio>\n```\n\n## API\n\n### AspectRatio\n\nAlso accepts the other native `<div>` attributes. `ref` points to the inner `<div>` that holds the content.\n\n| Prop        | Type         | Default | Description                  |\n| ----------- | ------------ | ------- | ---------------------------- |\n| `ratio`     | `number`     | `1`     | Width divided by height      |\n| `className` | `ClassValue` | -       | Class of the inner container |\n\n## Accessibility\n\n- The container has no role. Give images an `alt` and iframes a `title`.\n\n## Notes\n\n- The content is not resized for you. Add `size-full` to it.\n- The outer element always takes the full width of its parent, and `className` does not reach it. Set the width on a parent element. In a flex row, that parent also needs a width of its own.\n- The container is absolutely positioned, so `position`, `top`, `right`, `bottom` and `left` in `style` are overridden, and content that is too tall overflows. Add `overflow-hidden` or `overflow-auto` when needed.\n- `ConfigProvider` can only set `className` for all `AspectRatio` components, through `aspectRatio`.\n",
+      "type": "registry:file",
+      "target": "components/aspect-ratio/README.md"
     }
   ],
   "docs": "Import from the local path, such as `@/components/aspect-ratio`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/aspect-ratio",

@@ -3,7 +3,7 @@
   "name": "alert-dialog",
   "title": "Alert Dialog",
   "description": "A modal dialog that asks the user to confirm an important action, such as deleting data.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
   "files": [
     {

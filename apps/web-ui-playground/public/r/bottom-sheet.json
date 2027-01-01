@@ -3,7 +3,7 @@
   "name": "bottom-sheet",
   "title": "Bottom Sheet",
   "description": "A panel that slides up from the bottom of the screen and can be dragged down to close.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2", "vaul@^1.1.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2", "vaul@^1.1.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
   "files": [
     {

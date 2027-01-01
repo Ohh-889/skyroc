@@ -3,7 +3,7 @@
   "name": "hover-card",
   "title": "Hover Card",
   "description": "A card that appears when the pointer rests on an element, for previewing extra information such as a user profile or a link target.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

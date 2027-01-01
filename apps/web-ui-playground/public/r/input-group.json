@@ -3,7 +3,7 @@
   "name": "input-group",
   "title": "Input Group",
   "description": "Combines an input or textarea with icons, text and buttons inside one border.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
   "files": [
     {

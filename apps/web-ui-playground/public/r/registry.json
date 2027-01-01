@@ -8,7 +8,7 @@
       "type": "registry:style",
       "title": "Style",
       "extends": "none",
-      "dependencies": ["@skyroc/tailwind-plugin@^1.0.0", "tw-animate-css@^1.4.0"],
+      "dependencies": ["@skyroc/tailwind-plugin@^1.0.0", "tw-animate-css@^1.5.0"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/types.json"],
       "css": {
         "@import \"tw-animate-css\"": {},
@@ -39,7 +39,7 @@
       "type": "registry:block",
       "title": "Accordion",
       "description": "Groups content into collapsible panels.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -100,7 +100,7 @@
       "type": "registry:block",
       "title": "Alert",
       "description": "Shows a short, persistent message in the page, such as an operation result or a system status.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -156,7 +156,7 @@
       "type": "registry:block",
       "title": "Alert Dialog",
       "description": "A modal dialog that asks the user to confirm an important action, such as deleting data.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
@@ -237,13 +237,18 @@
       "type": "registry:block",
       "title": "Arrow",
       "description": "An SVG arrow that points a floating element at its trigger.",
-      "dependencies": ["radix-ui@^1.10.0"],
+      "dependencies": ["radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
           "path": "src/components/arrow/index.ts",
           "target": "components/arrow/index.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/arrow/README.md",
+          "target": "components/arrow/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/arrow`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/arrow"
@@ -253,7 +258,7 @@
       "type": "registry:block",
       "title": "Aspect Ratio",
       "description": "Keeps its content at a fixed aspect ratio.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -270,6 +275,11 @@
           "path": "src/components/aspect-ratio/types.ts",
           "target": "components/aspect-ratio/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/aspect-ratio/README.md",
+          "target": "components/aspect-ratio/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/aspect-ratio`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/aspect-ratio"
@@ -279,7 +289,7 @@
       "type": "registry:block",
       "title": "Attachment",
       "description": "Shows a file with its icon or preview, name, details, upload state and actions.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
@@ -360,7 +370,7 @@
       "type": "registry:block",
       "title": "Avatar",
       "description": "Shows a user or object as a circular image, with fallback content when the image is unavailable.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -431,7 +441,7 @@
       "type": "registry:block",
       "title": "Badge",
       "description": "Attaches a dot, count or short label to the corner of another element, such as a button or icon.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -477,7 +487,7 @@
       "type": "registry:block",
       "title": "Bottom Sheet",
       "description": "A panel that slides up from the bottom of the screen and can be dragged down to close.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2", "vaul@^1.1.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2", "vaul@^1.1.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
         {
@@ -553,7 +563,7 @@
       "type": "registry:block",
       "title": "Breadcrumb",
       "description": "Shows where the current page sits in the site hierarchy and links back to its parent pages.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/dropdown-menu.json"
@@ -627,7 +637,7 @@
       "type": "registry:block",
       "title": "Bubble",
       "description": "Shows conversational content in a message bubble, with variants, alignment, grouping and reactions.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -683,7 +693,7 @@
       "type": "registry:block",
       "title": "Button",
       "description": "Triggers an action such as submitting a form or opening a dialog.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/divider.json",
@@ -750,9 +760,9 @@
       "description": "Displays a month grid for picking a single date, several dates or a date range.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
-        "lucide-react@^0.545.0",
-        "react-day-picker@^9.14.0",
-        "tailwind-variants@^3.2.2"
+        "lucide-react@^1.98.0",
+        "react-day-picker@^10.0.3",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -794,7 +804,7 @@
       "type": "registry:block",
       "title": "Card",
       "description": "Groups related content and actions in a bordered container.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -863,9 +873,9 @@
       "dependencies": [
         "@skyroc/utils@^4.0.0",
         "embla-carousel-react@^8.6.0",
-        "lucide-react@^0.545.0",
-        "radix-ui@^1.10.0",
-        "tailwind-variants@^3.2.2"
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
@@ -932,7 +942,7 @@
       "type": "registry:block",
       "title": "Chat Message",
       "description": "Lays out one message in a conversation: avatar, side, header and footer.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -998,7 +1008,7 @@
       "type": "registry:block",
       "title": "Checkbox",
       "description": "Lets users select one or more options, or turn a single option on or off.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
         {
@@ -1069,7 +1079,7 @@
       "type": "registry:block",
       "title": "Code Block",
       "description": "Shows code, terminal output or a diff, with an optional title, line numbers, copy button and footer.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "shiki@^4.4.3", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "shiki@^4.8.3", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
@@ -1160,7 +1170,7 @@
       "type": "registry:block",
       "title": "Collapsible",
       "description": "Shows or hides a section of content.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1206,7 +1216,7 @@
       "type": "registry:block",
       "title": "Combobox",
       "description": "A select with a search box: the trigger opens a list that is filtered as the user types.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/command.json",
@@ -1262,7 +1272,7 @@
       "type": "registry:block",
       "title": "Command",
       "description": "A searchable list of commands, filtered as the user types.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "cmdk@^1.1.1", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "cmdk@^1.1.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/dialog.json",
@@ -1358,7 +1368,7 @@
       "type": "registry:block",
       "title": "Context Menu",
       "description": "A menu that opens at the pointer on right-click, or on long press on touch devices.",
-      "dependencies": ["radix-ui@^1.10.0"],
+      "dependencies": ["radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
         {
@@ -1464,7 +1474,7 @@
       "type": "registry:block",
       "title": "Dialog",
       "description": "A dialog that opens above the page, for forms, details and other general content.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
@@ -1540,7 +1550,7 @@
       "type": "registry:block",
       "title": "Divider",
       "description": "A line that separates content, horizontal or vertical, with an optional label.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1586,7 +1596,7 @@
       "type": "registry:block",
       "title": "Drawer",
       "description": "A panel that slides in from an edge of the screen, for details, forms or navigation that should not take the user away from the page.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/dialog.json"],
       "files": [
         {
@@ -1627,7 +1637,7 @@
       "type": "registry:block",
       "title": "Dropdown Menu",
       "description": "A menu that opens next to a button when it is clicked.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
         {
@@ -1733,7 +1743,7 @@
       "type": "registry:block",
       "title": "Empty",
       "description": "A placeholder for when there is nothing to show, such as an empty list or a search without results.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1799,7 +1809,7 @@
       "type": "registry:block",
       "title": "Form",
       "description": "Type-safe form state, validation and field layout.",
-      "dependencies": ["@skyroc/form@^0.1.0", "@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/form@^1.0.0", "@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
         {
@@ -1846,6 +1856,11 @@
           "path": "src/components/form/types.ts",
           "target": "components/form/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/form/README.md",
+          "target": "components/form/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/form`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/form"
@@ -1855,7 +1870,7 @@
       "type": "registry:block",
       "title": "Hover Card",
       "description": "A card that appears when the pointer rests on an element, for previewing extra information such as a user profile or a link target.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1901,7 +1916,7 @@
       "type": "registry:block",
       "title": "Icon",
       "description": "Renders an SVG icon from Iconify.",
-      "dependencies": ["@iconify/react@^6.0.2"],
+      "dependencies": ["@iconify/react@^6.0.5"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1918,6 +1933,11 @@
           "path": "src/components/icon/types.ts",
           "target": "components/icon/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/icon/README.md",
+          "target": "components/icon/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/icon`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/icon"
@@ -1927,7 +1947,7 @@
       "type": "registry:block",
       "title": "Input",
       "description": "A single-line text field with optional content on either side and a clear icon.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -1963,7 +1983,7 @@
       "type": "registry:block",
       "title": "Input Group",
       "description": "Combines an input or textarea with icons, text and buttons inside one border.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/button.json"],
       "files": [
         {
@@ -2024,7 +2044,7 @@
       "type": "registry:block",
       "title": "Input Otp",
       "description": "An input for one-time passwords and verification codes, with one box per character.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "input-otp@^1.4.2", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "input-otp@^1.5.0", "lucide-react@^1.98.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2080,7 +2100,7 @@
       "type": "registry:block",
       "title": "Keyboard Key",
       "description": "Displays keyboard keys and shortcuts.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2107,6 +2127,11 @@
           "path": "src/components/keyboard-key/use-keyboard-key.ts",
           "target": "components/keyboard-key/use-keyboard-key.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/keyboard-key/README.md",
+          "target": "components/keyboard-key/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/keyboard-key`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/keyboard-key"
@@ -2116,7 +2141,7 @@
       "type": "registry:block",
       "title": "Label",
       "description": "A caption for a form control.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2152,7 +2177,7 @@
       "type": "registry:block",
       "title": "Layout",
       "description": "An application layout with a sidebar, header, tabs, content and footer.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/button.json",
@@ -2239,6 +2264,11 @@
           "path": "src/hooks/use-media-query.ts",
           "target": "hooks/use-media-query.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/layout/README.md",
+          "target": "components/layout/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/layout`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/layout"
@@ -2248,7 +2278,7 @@
       "type": "registry:block",
       "title": "List",
       "description": "Displays a vertical list of items, each with a title, a description, and content on either side.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/divider.json"],
       "files": [
         {
@@ -2334,7 +2364,7 @@
       "type": "registry:block",
       "title": "Marker",
       "description": "Shows a status, system note, bordered row or labeled separator in a conversation.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2385,7 +2415,7 @@
       "type": "registry:block",
       "title": "Menu",
       "description": "The shared building blocks of DropdownMenu, ContextMenu and Menubar: panel, items, groups and submenus.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
         "https://ui-play.skyroc.me/r/keyboard-key.json"
@@ -2494,7 +2524,7 @@
       "type": "registry:block",
       "title": "Menubar",
       "description": "A horizontal bar of menus that stays visible, like the one at the top of a desktop app.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
       "files": [
         {
@@ -2638,9 +2668,9 @@
       "dependencies": [
         "@shadcn/react@^0.3.1",
         "@skyroc/utils@^4.0.0",
-        "lucide-react@^0.545.0",
-        "radix-ui@^1.10.0",
-        "tailwind-variants@^3.2.2"
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": [
         "https://ui-play.skyroc.me/r/style.json",
@@ -2711,7 +2741,7 @@
       "type": "registry:block",
       "title": "Navigation Menu",
       "description": "A site navigation bar whose entries are links, or triggers that open a panel of links.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2802,7 +2832,7 @@
       "type": "registry:block",
       "title": "Number Input",
       "description": "A number field with buttons to increase and decrease the value.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2843,7 +2873,7 @@
       "type": "registry:block",
       "title": "Pagination",
       "description": "Buttons for moving between the pages of a list or table.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -2924,7 +2954,7 @@
       "type": "registry:block",
       "title": "Password",
       "description": "A password field with a button to show or hide the value.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/input.json"],
       "files": [
         {
@@ -2955,7 +2985,7 @@
       "type": "registry:block",
       "title": "Popover",
       "description": "A panel that opens next to an element when it is clicked, for short forms, settings and other content users interact with.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3021,7 +3051,7 @@
       "type": "registry:block",
       "title": "Progress",
       "description": "A bar that shows how much of a task is complete, such as an upload or a multi-step form.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3057,7 +3087,7 @@
       "type": "registry:block",
       "title": "Radio",
       "description": "Lets users select one option from a set.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/label.json"],
       "files": [
         {
@@ -3125,10 +3155,10 @@
       "description": "Panels whose sizes can be changed by dragging the handle between them, for split layouts such as a sidebar next to a main area.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
-        "lucide-react@^0.545.0",
-        "radix-ui@^1.10.0",
-        "react-resizable-panels@^4.10.0",
-        "tailwind-variants@^3.2.2"
+        "lucide-react@^1.98.0",
+        "radix-ui@^1.10.1",
+        "react-resizable-panels@^4.28.2",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
@@ -3170,7 +3200,7 @@
       "type": "registry:block",
       "title": "Scroll Area",
       "description": "A scrollable area with a styled scrollbar that looks the same in every browser.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3231,7 +3261,7 @@
       "type": "registry:block",
       "title": "Segment",
       "description": "A row of options where one is selected at a time, for switching a view, a time range or a filter.",
-      "dependencies": ["radix-ui@^1.10.0"],
+      "dependencies": ["radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/tabs.json"],
       "files": [
         {
@@ -3262,7 +3292,7 @@
       "type": "registry:block",
       "title": "Select",
       "description": "Lets users pick one value from a dropdown list.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3333,7 +3363,7 @@
       "type": "registry:block",
       "title": "Skeleton",
       "description": "Placeholder shapes shown while content is loading.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3374,7 +3404,7 @@
       "type": "registry:block",
       "title": "Slider",
       "description": "Lets users pick a value or a range by dragging along a track, such as volume or a price range.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3430,7 +3460,7 @@
       "type": "registry:block",
       "title": "Sonner",
       "description": "Global messages, notifications and toasts.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "next-themes@^0.4.6", "sonner@^2.0.7"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "next-themes@^0.4.6", "sonner@^2.0.8"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3457,6 +3487,11 @@
           "path": "src/components/sonner/types.ts",
           "target": "components/sonner/types.ts",
           "type": "registry:ui"
+        },
+        {
+          "path": "src/components/sonner/README.md",
+          "target": "components/sonner/README.md",
+          "type": "registry:file"
         }
       ],
       "docs": "Import from the local path, such as `@/components/sonner`, not from `@skyroc/web-ui`.\n`ConfigProvider` is not included, so set props on each component.\nDocs: https://web-ui-docs.skyroc.me/components/sonner"
@@ -3466,7 +3501,7 @@
       "type": "registry:block",
       "title": "Spinner",
       "description": "A spinning icon that shows an action is in progress, such as saving or submitting.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^0.545.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "lucide-react@^1.98.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3502,7 +3537,7 @@
       "type": "registry:block",
       "title": "Switch",
       "description": "Turns a single setting on or off, usually with immediate effect.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3548,7 +3583,7 @@
       "type": "registry:block",
       "title": "Tabs",
       "description": "Switches between content panels in the same area, such as the sections of a settings page.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3604,7 +3639,7 @@
       "type": "registry:block",
       "title": "Tag",
       "description": "A small inline label for marking the status, category or attributes of an item.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3640,7 +3675,7 @@
       "type": "registry:block",
       "title": "Textarea",
       "description": "A multi-line text field with an optional character count.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3691,7 +3726,7 @@
       "type": "registry:block",
       "title": "Toggle",
       "description": "A button that stays pressed until it is clicked again, such as bold in a text editor.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3727,7 +3762,7 @@
       "type": "registry:block",
       "title": "Toggle Group",
       "description": "A set of related toggle buttons, where one or several can be pressed, such as text alignment or text formatting.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/toggle.json"],
       "files": [
         {
@@ -3768,7 +3803,7 @@
       "type": "registry:block",
       "title": "Tooltip",
       "description": "A short text label that appears when an element is hovered or focused, for explaining what it does.",
-      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+      "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [
         {
@@ -3815,11 +3850,11 @@
       "title": "Tree",
       "description": "Displays nested data that can be expanded and selected, such as file directories, organizations or categories.",
       "dependencies": [
-        "@formkit/auto-animate@^0.9.0",
+        "@formkit/auto-animate@^0.11.0",
         "@skyroc/utils@^4.0.0",
-        "@tanstack/react-virtual@^3.13.24",
-        "radix-ui@^1.10.0",
-        "tailwind-variants@^3.2.2"
+        "@tanstack/react-virtual@^3.15.7",
+        "radix-ui@^1.10.1",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/icon.json"],
       "files": [
@@ -3888,9 +3923,9 @@
       "description": "Renders long lists and large grids quickly by only mounting the items in view.",
       "dependencies": [
         "@skyroc/utils@^4.0.0",
-        "@tanstack/react-virtual@^3.13.24",
-        "radix-ui@^1.10.0",
-        "tailwind-variants@^3.2.2"
+        "@tanstack/react-virtual@^3.15.7",
+        "radix-ui@^1.10.1",
+        "tailwind-variants@^4.2.2"
       ],
       "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
       "files": [

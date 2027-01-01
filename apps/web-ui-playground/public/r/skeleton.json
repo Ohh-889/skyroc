@@ -3,7 +3,7 @@
   "name": "skeleton",
   "title": "Skeleton",
   "description": "Placeholder shapes shown while content is loading.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json"],
   "files": [
     {

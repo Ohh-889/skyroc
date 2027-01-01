@@ -3,7 +3,7 @@
   "name": "dropdown-menu",
   "title": "Dropdown Menu",
   "description": "A menu that opens next to a button when it is clicked.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
   "files": [
     {

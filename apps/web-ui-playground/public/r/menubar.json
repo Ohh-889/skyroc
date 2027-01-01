@@ -3,7 +3,7 @@
   "name": "menubar",
   "title": "Menubar",
   "description": "A horizontal bar of menus that stays visible, like the one at the top of a desktop app.",
-  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.0", "tailwind-variants@^3.2.2"],
+  "dependencies": ["@skyroc/utils@^4.0.0", "radix-ui@^1.10.1", "tailwind-variants@^4.2.2"],
   "registryDependencies": ["https://ui-play.skyroc.me/r/style.json", "https://ui-play.skyroc.me/r/menu.json"],
   "files": [
     {
