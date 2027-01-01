@@ -3,58 +3,199 @@
     {
       "releases": [
         {
-          "name": "@skyroc/form",
+          "name": "@skyroc/web-ui",
           "type": "major"
         }
       ],
-      "summary": "Form 1.0 开放字段订阅和服务端错误回填，支持跟踪异步提交进度，并修复嵌套字段、动态列表和并发校验中的状态同步问题。\n\n**从 0.1.0 升级**\n\n- 请将 `react` 和 `react-dom` 同步升级至 `^19.0.0`。React Native 项目仍需安装 `react-dom`。\n- `getFieldsValue(['user.name'])` 和 `useWatch(['user.name'])` 按路径返回嵌套对象。请把 `result['user.name']` 改为 `result.user.name`。`useFieldError(['user.name'])` 的错误对象仍使用 `errors['user.name']` 读取。\n- 向 `useWatch` 或 `useFieldState` 传入单元素数组也会返回对象。只取单个值或字段状态时，将 `['age']` 改为 `'age'`。\n- `Field`、`ComputedField` 和 `List` 继承表单的 `preserve` 设置，默认保留值。若表单设置了 `preserve={false}`，需要跨步骤保留的字段请单独设置 `preserve`。\n- 列表操作会忽略负数、非整数和无效的行下标。删除末项请将 `remove(-1)` 改为 `remove(fields.length - 1)`。追加请用 `insert(fields.length, item)`，超出末尾的整数插入位置也会追加。\n\n**新增能力**\n\n- 使用 `useFormState(state => state.isSubmitting, { form })` 跟踪提交进度。`onFinish` 应返回或等待保存请求的 Promise。校验和异步保存期间会忽略重复提交，请求失败后可以再次提交。当前这个 Hook 仅在 `isSubmitting` 变化时收到通知。\n- 使用 `form.setFieldError('email', ['该邮箱已注册'])` 回填单个字段的错误，或用 `form.setFieldsError` 批量设置。未列出的字段不受影响，传入 `[]` 清除指定字段的错误。该字段下次校验时会更新错误。\n- 使用 `form.subscribeField` 监听一个或多个字段，通过 `ChangeTag.Value | ChangeTag.Errors` 等组合筛选变化。设置 `includeChildren: true` 可监听子路径。订阅返回取消函数，便于封装自定义 Hook。\n- `form.use(middleware)` 现在返回移除中间件的函数。可在 `useEffect` 清理时调用，避免重复注册。中间件需返回 `next(action)` 的结果，确保校验调用方收到完整结果。\n\n**校验与重置**\n\n- 修复防抖校验与提交重叠时提交一直等待、异步校验阻塞其他字段通知，以及校验器抛错后状态未释放的问题。`validateTrigger={false}` 现在能关闭字段事件校验，仍可手动校验或提交。\n- 配置 Schema 时，`validateField` 和 `validateFields` 返回是否通过校验的布尔值。指定字段时只更新对应错误，重新校验通过后清除旧错误。已卸载字段不再执行自身规则，保留的值仍可能参与整表 Schema 校验。\n- 重置字段后，较早发起的异步校验不会把旧错误写回该字段。在校验阶段重置整个表单或卸载表单会跳过本次提交的成功和失败回调。已发出的保存请求仍由业务代码负责取消。\n\n**动态列表、字段联动与类型**\n\n- 移动或交换列表行时，错误、警告、交互状态、显隐、禁用状态和校验规则随行移动。嵌套列表、计算字段和订阅会跟随新路径，旧位置的异步校验结果不会写入其他行。\n- 列表值发生变化时会更新 `dirty` 和 `touched`，触发 `onValuesChange` 和 `onFieldsChange`。修复 Strict Mode 下撤销记录重复、无效操作进入历史以及撤销追加时删除错误行的问题。\n- 更新父路径时会通知受影响的子字段。`setFieldsValue` 将字符串和类实例作为完整值处理，提交时保留类实例和数组中的 `undefined` 项。\n- `ComputedField` 在显隐切换时及时刷新，重置时重新计算并向控件透传 `id` 和 `aria-*` 属性。修复 React Compiler 下整表监听读取旧值和回调引用首次渲染状态的问题。\n- 表单值类型优先从 `form` 实例推断，部分 `initialValues` 不再缩小提交值类型。`ref` 根据 `component` 实际渲染的元素或组件推断。中英文文档补充了 React Native 和自定义 Hook 示例。",
-      "id": "form-v1"
+      "summary": "Web UI 1.0 requires React 19, React DOM 19 and Tailwind CSS 4. Upgrade both React packages together. If you use `@types/react`, upgrade it to 19 as well. Components now receive `ref` as a prop. <!-- zh-CN: Web UI 1.0 要求 React 19、React DOM 19 和 Tailwind CSS 4。请同步升级 React 和 React DOM，使用 `@types/react` 的项目也需将其升至 19。组件现在直接通过 `ref` 属性接收引用。 -->",
+      "id": "web-ui-v1-01-react"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "In `ToggleGroup.classNames`, rename `groupRoot` to `root` and `toggle` to `item`. Replace the `as` prop on `Button` with `asChild` and wrap the target element, for example `<Button asChild><a href=\"/docs\">Docs</a></Button>`. Use `visible` or `defaultVisible` in place of `Password.type`. <!-- zh-CN: 将 `ToggleGroup.classNames` 的 `groupRoot` 改为 `root`，`toggle` 改为 `item`。`Button` 移除了 `as` 属性，改用 `asChild` 包裹目标元素，例如 `<Button asChild><a href=\"/docs\">文档</a></Button>`。`Password` 的 `type` 改用 `visible` 或 `defaultVisible` 控制显隐。 -->",
+      "id": "web-ui-v1-02-props"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "`ConfigProvider` now applies `theme` to the whole page, including portalled dialogs and popovers. To set only the default button color, use `button={{ color: 'primary' }}` instead of `theme.color`. Set `direction=\"rtl\"` and `<html dir=\"rtl\">` together so Radix controls and CSS follow the same direction. <!-- zh-CN: `ConfigProvider` 的 `theme` 现在作用于整个页面，包括挂载到页面外层的 Dialog 和 Popover。若只想设置按钮默认颜色，请将 `theme.color` 改为 `button={{ color: 'primary' }}`。从右到左布局需同时设置 `direction=\"rtl\"` 和 `<html dir=\"rtl\">`，让 Radix 控件与 CSS 方向一致。 -->",
+      "id": "web-ui-v1-03-config"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "Replace `ConfigProvider.menu` and `MenuConfig` with the configuration for the menu you use, such as `menubar` and `MenubarConfig`. Other keys include `navigationMenu`, `dropdownMenu` and `contextMenu`. For item data, use `MenubarOptionData`, `DropdownMenuOptionData` or `ContextMenuOptionData`. <!-- zh-CN: `ConfigProvider` 移除了 `menu` 和 `MenuConfig`，请改用对应菜单的配置和类型，例如 `menubar` 和 `MenubarConfig`。其他菜单可分别配置 `navigationMenu`、`dropdownMenu` 和 `contextMenu`。菜单项数据可使用 `MenubarOptionData`、`DropdownMenuOptionData` 或 `ContextMenuOptionData`。 -->",
+      "id": "web-ui-v1-04-menus"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "Form selections now preserve nesting. Read `getFieldsValue(['user.name'])` via `result.user.name` instead of `result['user.name']`. Passing `['age']` to `useWatch` or `useFieldState` returns an object. Pass `'age'` for an individual value or field state. Multi-field errors remain keyed by the full path. <!-- zh-CN: 表单按路径取值时保留嵌套结构。`getFieldsValue(['user.name'])` 的结果从 `result['user.name']` 改为 `result.user.name`。向 `useWatch` 或 `useFieldState` 传入 `['age']` 会返回对象，读取单个值或字段状态请传入 `'age'`。多字段错误仍按完整路径读取。 -->",
+      "id": "web-ui-v1-05-form-values"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "`Skeleton` now shows a placeholder by default and renders its children when `loading={false}`. To hide the default `TabsList` indicator, set `enableIndicator={false}`. Sonner stacks toasts, messages and notifications separately. Use `<Sonner expand />` to keep toasts and notifications expanded. <!-- zh-CN: `Skeleton` 默认显示占位块，`loading={false}` 时直接显示子内容。`TabsList` 默认显示指示器，传入 `enableIndicator={false}` 可关闭。Sonner 分别堆叠提示、消息和通知，使用 `<Sonner expand />` 可让提示和通知保持展开。 -->",
+      "id": "web-ui-v1-06-defaults"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "Move `Accordion.itemProps.value` to `items[].value` and remove `index` from `InputOTP.slotProps`. `Popover.title` now renders a visible heading. Use `contentProps.title` for the HTML attribute. `Card` now wraps JSX footers in `CardFooter`, so remove the extra wrapper and style it through `footerProps`. <!-- zh-CN: 将 `Accordion` 的 `itemProps.value` 移至 `items[].value`，移除 `InputOTP` 的 `slotProps.index`。`Popover.title` 现在渲染可见标题，原生 HTML 提示请改用 `contentProps.title`。`Card` 会自动为 JSX 页脚包裹 `CardFooter`，请移除重复的外层组件，通过 `footerProps` 设置样式。 -->",
+      "id": "web-ui-v1-07-composition"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "major"
+        }
+      ],
+      "summary": "Remove unused `classNames` keys `action` and `close` on `Alert`, `closeIcon` on `AlertDialog` and `itemChildren` on `Tree`. Style a custom `trailing` element, the cancel button via `cancelButtonProps.className`, or a tree row via `renderItem`. `BreadcrumbEllipsis` now renders a button, so use an `HTMLButtonElement` ref. <!-- zh-CN: 移除未生效的样式键，包括 `Alert` 的 `classNames.action` 和 `classNames.close`、`AlertDialog` 的 `classNames.closeIcon`、`Tree` 的 `classNames.itemChildren`。请分别在 `trailing` 自定义元素、`cancelButtonProps.className` 或 `renderItem` 中设置样式。`BreadcrumbEllipsis` 现在渲染为按钮，引用类型请改用 `HTMLButtonElement`。 -->",
+      "id": "web-ui-v1-08-slots"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "Added `Calendar` for single, multiple and range selection, `Combobox` for searching grouped options, and `InputGroup` for combining inputs with labels, icons and actions. `Empty` and `Spinner` provide empty and loading states. <!-- zh-CN: 新增 `Calendar`，支持单选、多选和日期范围选择。`Combobox` 可搜索分组选项，`InputGroup` 可组合输入框、标签、图标和操作按钮。新增 `Empty` 和 `Spinner`，用于空状态和加载反馈。 -->",
+      "id": "web-ui-v1-09-controls"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "Build conversations with `ChatMessage`, `Bubble`, `Attachment` and `Marker`. `MessageScroller` follows streaming replies, preserves the reading position when earlier messages load and can jump to a message. `CodeBlock` supports lazy syntax highlighting, diffs and copying. <!-- zh-CN: 新增 `ChatMessage`、`Bubble`、`Attachment` 和 `Marker`，用于组合消息、气泡、附件和会话标记。`MessageScroller` 可跟随流式回复、在加载历史消息时保持阅读位置，并跳转到指定消息。`CodeBlock` 支持按需语法高亮、差异展示和复制。 -->",
+      "id": "web-ui-v1-10-chat"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "Use `useFormState(state => state.isSubmitting)` to show submission progress. Compose field layouts with the newly exported `FormItem`, `FormLabel`, `FormDescription` and `FormMessage`. Computed fields now forward control IDs and accessibility attributes. <!-- zh-CN: 可用 `useFormState(state => state.isSubmitting)` 显示提交进度。新增导出 `FormItem`、`FormLabel`、`FormDescription` 和 `FormMessage`，方便自定义字段布局。计算字段会向控件传递 ID 和无障碍属性。 -->",
+      "id": "web-ui-v1-11-forms"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "Virtualized `Tree` rows now support keyboard navigation, focus tracking and animated expansion. `Dialog` accepts close button settings through `closeProps`. `Tooltip` and `HoverCard` accept `side` directly. `Popover` adds composable headers, titles and descriptions. <!-- zh-CN: 虚拟化 `Tree` 支持键盘导航、焦点跟踪和展开动画。`Dialog` 可通过 `closeProps` 配置关闭按钮，`Tooltip` 和 `HoverCard` 可直接设置 `side`。`Popover` 新增可组合的页头、标题和描述。 -->",
+      "id": "web-ui-v1-12-navigation"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "Set colors and corner radii at runtime with `ConfigProvider`, for example `theme={{ color: 'blue', radius: 0.75 }}`. Set defaults for groups and cards, including `CheckboxGroup`, `RadioCardGroup` and `ToggleGroup`. Individual component props take precedence. <!-- zh-CN: 可通过 `ConfigProvider` 的 `theme={{ color: 'blue', radius: 0.75 }}` 在运行时调整配色和圆角。`CheckboxGroup`、`RadioCardGroup` 和 `ToggleGroup` 等组合组件支持全局默认值，单个组件传入的属性优先。 -->",
+      "id": "web-ui-v1-13-theme"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "minor"
+        }
+      ],
+      "summary": "The `@skyroc/web-ui/ai` entry exposes a versioned JSON index of component APIs, examples, design tokens and guides. The npm package includes component documentation in English and Chinese, design guidance and both changelogs. <!-- zh-CN: 新增 `@skyroc/web-ui/ai` 入口，提供与安装版本对应的 JSON 索引，包含组件 API、示例、设计令牌和使用指南。npm 包随附组件中英文文档、设计指南和双语变更日志。 -->",
+      "id": "web-ui-v1-14-index"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "patch"
+        }
+      ],
+      "summary": "Clearing a controlled `Input` now notifies its owner. `NumberInput` preserves unfinished numeric input and responds to external value changes. Fixed focus handling in `Select`, state updates in uncontrolled `Checkbox` and empty form values in `Slider`. <!-- zh-CN: 清空受控 `Input` 时会通知调用方。`NumberInput` 可保留尚未输入完整的数字，并同步外部值变化。修复 `Select` 焦点异常、非受控 `Checkbox` 状态不同步和 `Slider` 无法处理表单空值的问题。 -->",
+      "id": "web-ui-v1-15-inputs"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "patch"
+        }
+      ],
+      "summary": "Disabled links in `Button` and `NavigationMenu` no longer navigate. Fixed duplicate layout toggle events, scrolling and sizing in overlays, and right-to-left positioning in `Badge`, `Carousel`, `Switch` and `Textarea`. <!-- zh-CN: 禁用的 `Button` 链接和 `NavigationMenu` 链接不再触发跳转。修复布局切换重复触发回调、弹层滚动和尺寸异常，以及 `Badge`、`Carousel`、`Switch` 和 `Textarea` 在从右到左布局中的定位问题。 -->",
+      "id": "web-ui-v1-16-interactions"
+    },
+    {
+      "releases": [
+        {
+          "name": "@skyroc/web-ui",
+          "type": "patch"
+        }
+      ],
+      "summary": "Bundlers now retain CSS imports during tree shaking. `@skyroc/web-ui/tailwind.css` scans compiled JavaScript as well as TypeScript, so Tailwind can find the classes used by the installed package. <!-- zh-CN: 构建工具在移除未使用的代码时会保留 CSS 导入。`@skyroc/web-ui/tailwind.css` 除 TypeScript 外也扫描编译后的 JavaScript，避免通过 npm 安装后缺少组件样式。 -->",
+      "id": "web-ui-v1-17-styles"
     }
   ],
   "releases": [
     {
-      "name": "@skyroc/form",
+      "name": "@skyroc/web-ui",
       "type": "major",
-      "oldVersion": "0.1.0",
+      "oldVersion": "0.4.0",
       "changesets": [
-        "form-v1"
+        "web-ui-v1-01-react",
+        "web-ui-v1-02-props",
+        "web-ui-v1-03-config",
+        "web-ui-v1-04-menus",
+        "web-ui-v1-05-form-values",
+        "web-ui-v1-06-defaults",
+        "web-ui-v1-07-composition",
+        "web-ui-v1-08-slots",
+        "web-ui-v1-09-controls",
+        "web-ui-v1-10-chat",
+        "web-ui-v1-11-forms",
+        "web-ui-v1-12-navigation",
+        "web-ui-v1-13-theme",
+        "web-ui-v1-14-index",
+        "web-ui-v1-15-inputs",
+        "web-ui-v1-16-interactions",
+        "web-ui-v1-17-styles"
       ],
       "newVersion": "1.0.0"
-    },
-    {
-      "name": "@skyroc/native-ui",
-      "type": "none",
-      "oldVersion": "1.2.1",
-      "changesets": [],
-      "newVersion": "1.2.1"
-    },
-    {
-      "name": "@skyroc/web-ui",
-      "type": "none",
-      "oldVersion": "0.4.0",
-      "changesets": [],
-      "newVersion": "0.4.0"
-    },
-    {
-      "name": "expo-templete",
-      "type": "none",
-      "oldVersion": "1.0.0",
-      "changesets": [],
-      "newVersion": "1.0.0"
-    },
-    {
-      "name": "native-ui-playground",
-      "type": "none",
-      "oldVersion": "1.0.0",
-      "changesets": [],
-      "newVersion": "1.0.0"
-    },
-    {
-      "name": "native-ui-docs",
-      "type": "none",
-      "oldVersion": "0.0.15",
-      "changesets": [],
-      "newVersion": "0.0.15"
     },
     {
       "name": "skyroc-admin",
