@@ -51,9 +51,17 @@ function createJsonContent(current: string, key: string, file: string) {
     );
   }
 
-  const servers = (config[key] ?? {}) as Record<string, unknown>;
+  // `config` is `null` when the file contains only `null`.
+  // 文件内容仅为 `null` 时，`config` 为 `null`
+  const servers = (config?.[key] ?? {}) as Record<string, unknown>;
 
-  if (typeof config !== 'object' || Array.isArray(config) || typeof servers !== 'object' || Array.isArray(servers)) {
+  if (
+    !config ||
+    typeof config !== 'object' ||
+    Array.isArray(config) ||
+    typeof servers !== 'object' ||
+    Array.isArray(servers)
+  ) {
     throw new CliError(`${file} has an unexpected structure, so it was left unchanged.`);
   }
 

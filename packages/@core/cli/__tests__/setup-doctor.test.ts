@@ -38,6 +38,16 @@ describe('setupClient', () => {
     expect(content).toMatch(/^model = "x"\n\n\[mcp_servers\.skyroc\]\ncommand = "npx"/);
     expect(setupClient(cwd, 'codex').status).toBe('unchanged');
   });
+
+  it('rejects unknown clients and configs with an unexpected structure', () => {
+    const cwd = createProject({ '.cursor/mcp.json': { mcpServers: [] }, '.mcp.json': [] });
+
+    expect(() => setupClient(cwd, 'vim')).toThrow(/Unknown client "vim"/);
+    expect(() => setupClient(cwd, 'claude')).toThrow(/unexpected structure/);
+    expect(() => setupClient(cwd, 'cursor')).toThrow(/unexpected structure/);
+    expect(fs.readFileSync(path.join(cwd, '.mcp.json'), 'utf-8')).toBe('[]');
+    expect(() => setupClient(createProject({ '.mcp.json': 'null' }), 'claude')).toThrow(/unexpected structure/);
+  });
 });
 
 describe('runDoctor', () => {
