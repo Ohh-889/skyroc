@@ -213,6 +213,44 @@ I want to keep using this library myself and improving it as I go. I'll keep at 
 
 I typed every line of v1 myself. By v3, AI was writing a lot of the code. I give it the tedious, repetitive work. When something needs designing from scratch, I decide how it should work. Even with a design I came up with myself, I often see it differently when I come back to it a while later. That's when I find better ways to write it.
 
+### v3.1.0 · Treating AI as another user of Web UI
+
+“Add a red, outlined Delete button to the user detail page. Ask for confirmation before deleting the user.”
+
+How much explanation could that possibly need? An AI that knows shadcn/ui might reach for `variant="destructive"` and get the very first prop wrong. In Skyroc, you can choose a [button’s](./packages/web/shadcn-ui/src/components/button/README.md) color and appearance independently. What I want here is `<Button color="destructive" variant="outline">Delete</Button>`.
+
+I could put that in every prompt. But I wrote the library. Why not make those details easy for AI to look up before it starts coding?
+
+#### Getting the components, guides and examples to agree
+
+I went through Web UI from one end to the other. Which defaults can I set through `ConfigProvider`? Which parts can I style through `classNames`? Which element does the `ref` actually point to? The examples need to agree with the code on all of these. All 65 component directories now have guides in English and Chinese. The build also [collects the APIs, examples and design guidance](./packages/@core/cli/src/build) into an index that ships with the npm package at `@skyroc/web-ui/ai`.
+
+I also added components for people building AI applications. Say an answer is still streaming in and I scroll up to check what I asked. It gets annoying pretty quickly if every new word pulls me back to the bottom. With auto-scroll enabled, [`MessageScroller`](./packages/web/shadcn-ui/src/components/message-scroller/README.md) pauses when I scroll away and keeps my place when older messages load. I can use `ChatMessage` for the layout, `Bubble` for the message body and `CodeBlock` for syntax highlighting.
+
+#### How does AI know what to look up, and where?
+
+Back to that Delete button. There’s a problem with handing AI the latest online docs. What if the project uses a version from six months ago? What if someone copied the component into the project and changed it?
+
+I wrote those decisions down in the [`skyroc-web-ui` Skill](./skills/skyroc-web-ui/SKILL.md). Start by checking how nearby pages import their components. For an npm install, look at the guides and types that came with that version. For a local copy, follow the source in the project. Run the type checker when you’re done.
+
+In a terminal, I can run `skyroc info button` with the [CLI](./packages/@core/cli/README.md) to see the props and common mistakes. Through [MCP](./packages/@core/cli/src/mcp/server.ts), an AI assistant doesn’t even need to know the component’s name. It can search for “confirm before deleting,” find [`AlertDialog`](./packages/web/shadcn-ui/src/components/alert-dialog/README.md) and look up its props and examples. Both tools read the same component index in the project.
+
+Even without those tools, an assistant can start with [`llms.txt`](https://web-ui-docs.skyroc.me/llms.txt) on the docs site. For a question about a button, it only needs to follow one link to the relevant Markdown page. The full set is available in [`llms-full.txt`](https://web-ui-docs.skyroc.me/llms-full.txt).
+
+#### Following form changes outside React
+
+I fixed a number of bugs in [`@skyroc/form`](./packages/primitives/filed-form/CHANGELOG.md). When two rows swap places, their errors should move with them. If someone resets the form while an async check is running, a late result shouldn’t bring back an error they just cleared.
+
+The change I’m most interested in is opening up the [field subscriptions](./packages/primitives/filed-form/README.md#custom-hooks) the form uses internally.
+
+Suppose I add an AI assistant to a sign-up form. The server says my email address is already registered, so the assistant suggests I sign in. Then I enter a different address. It would be a little awkward if the assistant kept telling me to sign in.
+
+I can now use `form.subscribeField` to watch just the email field, with `mask` set to `ChangeTag.Value | ChangeTag.Errors`. As soon as the address changes, the page can clear the old suggestion. When the next validation result comes back, the app can decide whether to ask the assistant for help. That decision can happen locally, without sending every keystroke to AI.
+
+The same API can watch several fields or include nested paths with `includeChildren: true`. Calling the returned function unsubscribes the listener. When I’m ready to make the assistant respond to form changes, I won’t have to edit every input’s `onChange` handler.
+
+[Web UI](./packages/web/shadcn-ui/CHANGELOG.md) and [Form](./packages/primitives/filed-form/CHANGELOG.md) both reached `1.0.0`. If you’re upgrading, check both migration guides for the React 19 requirements, renamed props and the new way to read nested form values.
+
 ## v4 ideas · If AI can do most frontend development on its own, what do we need Skyroc for?
 
 When I first started this project, I'd open Soybean Admin before building a feature to see how it handled something similar. These days, when I give AI a task, I want it to do the same.

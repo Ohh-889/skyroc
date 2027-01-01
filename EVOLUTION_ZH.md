@@ -213,6 +213,44 @@ v3 把令牌续签流程放进 [`@skyroc/service`](./packages/@core/service/READ
 
 v1 是我一行一行敲出来的。到了 v3，很多代码已经是 AI 写的了。繁琐、重复的活我会交给它，遇到需要从头设计的东西，我来定方案。过一段时间再回头看，哪怕是自己当时定下来的方案，我也常常会有新的理解，想出更好的写法。
 
+### v3.1.0 · 这次整理 Web UI，我把 AI 也当成了组件库的使用者
+
+「在用户详情页加个删除按钮，红色描边，点了以后先让用户确认一下。」
+
+这么简单的需求，有什么好交代的？可要是 AI 按照熟悉的 shadcn/ui 写法，给按钮传个 `variant="destructive"`，第一步就写错了。在 Skyroc 里，[按钮](./packages/web/shadcn-ui/src/components/button/README_zh.md)的颜色和外观可以分开选。这里要写的是 `<Button color="destructive" variant="outline">删除</Button>`。
+
+我当然可以每次都把这句话补到提示词里。可组件库是我自己写的，为什么不让 AI 在动手之前，就能查到这些细节呢？
+
+#### 先把组件、文档和示例对齐
+
+这次我把 Web UI 从头到尾过了一遍。哪些属性可以通过 `ConfigProvider` 统一设置，哪些样式可以通过 `classNames` 单独调整，`ref` 最后拿到的是哪个元素，都得在代码和示例里对得上。现在 65 个组件目录里都有了中英文使用指南，构建时还会把组件 API、示例和设计规范整理成一份跟着 npm 包一起发布的[索引](./packages/@core/cli/src/build)，可以从 `@skyroc/web-ui/ai` 读取。
+
+这次也给做 AI 应用的人补了一批组件。比如 AI 还在一行行地回复，我想往上翻，看看自己刚才问了什么。这时要是每来一个字，页面就把我拽回最底下，实在有点烦。用 [`MessageScroller`](./packages/web/shadcn-ui/src/components/message-scroller/README_zh.md) 开启自动跟随后，往上翻就会暂停跟随，加载更早的消息也会保持阅读位置。消息怎么排、气泡里放什么、代码怎么高亮，可以分别交给 `ChatMessage`、`Bubble` 和 `CodeBlock`。
+
+#### AI 去哪里查，又怎么知道该查什么
+
+还是那个删除按钮。哪怕 AI 把官网最新的文档从头读到尾，也可能写错。万一项目里装的是半年前的版本呢？要是组件源码已经拷进项目，还被人改过呢？
+
+我把这件事写进了 [`skyroc-web-ui` Skill](./skills/skyroc-web-ui/SKILL.md)。先看旁边的页面是怎么引入组件的。装了 npm 包，就优先看这个版本附带的文档和类型。拷了源码，就以项目里的实现为准。写完再跑类型检查。
+
+在终端里，我可以用 [CLI](./packages/@core/cli/README_zh.md) 跑一句 `skyroc info button --lang zh`，看看这个按钮有哪些属性、哪些地方容易用错。接入 [MCP](./packages/@core/cli/src/mcp/server.ts) 后，AI 连组件名都不用事先知道。拿「删除前确认」去搜，就能找到 [`AlertDialog`](./packages/web/shadcn-ui/src/components/alert-dialog/README_zh.md)，再查它的参数和用法。两边查的都是项目里那份组件索引。
+
+没装这些工具，也可以让 AI 从文档站的 [`llms.txt`](https://web-ui-docs.skyroc.me/llms.txt) 里找。只想查一个按钮，顺着目录读那一页 Markdown 就够了。需要整套文档时，还有 [`llms-full.txt`](https://web-ui-docs.skyroc.me/llms-full.txt)。
+
+#### 表单里改了什么，组件外也能知道
+
+这次还给 [`@skyroc/form`](./packages/primitives/filed-form/CHANGELOG_ZH.md) 修了一批问题。比如两行数据换了位置，错误提示也得跟着换。用户已经重置了表单，上一次异步校验的结果就算这时才回来，也不能把刚清掉的错误又写回去。
+
+我更想说的是，这次把表单内部一直在用的[字段订阅](./packages/primitives/filed-form/README.zh.md#自定义-hook)开放了出来。
+
+假设以后给注册表单加个 AI 助手。刚才服务端说「这个邮箱已经注册了」，助手建议我直接登录。我换了个邮箱，它还在旁边劝我登录，这就有点尴尬了。
+
+现在我可以用 `form.subscribeField` 订阅邮箱这一个字段，把 `mask` 设为 `ChangeTag.Value | ChangeTag.Errors`。邮箱一改，页面就可以撤掉旧建议。等新的校验结果回来，再决定要不要请助手帮忙。这个判断在本地就能做，没必要把用户敲的每个字都发给 AI。
+
+同一个接口也能订阅多个字段，设置 `includeChildren: true` 还可以监听子路径。调用返回的函数就能取消订阅。以后想让助手跟着表单的变化做点事，也不用挨个去改输入框的 `onChange` 了。
+
+这次 [Web UI](./packages/web/shadcn-ui/CHANGELOG_ZH.md) 和 [Form](./packages/primitives/filed-form/CHANGELOG_ZH.md) 都到了 `1.0.0`。从旧版升级时记得先看两份迁移说明，尤其是 React 19 的要求、组件属性改名和表单嵌套字段的取值方式。
+
 ## v4 构想 · 如果 AI 能独立完成大部分前端开发，Skyroc 还有什么用？
 
 刚开始写这个项目时，遇到一个功能，我总会先翻翻 Soybean Admin，看看类似的功能是怎么写的。现在把一个需求交给 AI，我也希望它先做这件事。
