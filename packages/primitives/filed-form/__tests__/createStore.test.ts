@@ -415,6 +415,29 @@ describe('FormStore validation and submit', () => {
     expect(onFieldsChange).toHaveBeenCalled();
   });
 
+  it('should set and clear field errors through the public API', async () => {
+    const { form, hooks } = createHarness({ email: 'ada@example.com', password: 'secret' });
+
+    registerField(hooks, 'email');
+    registerField(hooks, 'password');
+
+    form.setFieldError('password', ['Wrong password']);
+    expect(form.getFieldError('password')).toEqual(['Wrong password']);
+
+    form.setFieldsError({ email: ['Too many requests'] });
+    expect(form.getFieldError('email')).toEqual(['Too many requests']);
+    expect(form.getFieldError('password')).toEqual(['Wrong password']);
+
+    form.setFieldsError({});
+    expect(form.getFieldError('password')).toEqual(['Wrong password']);
+
+    form.setFieldError('email', []);
+    expect(form.getFieldError('email')).toEqual([]);
+
+    await expect(form.validateField('password')).resolves.toBe(true);
+    expect(form.getFieldError('password')).toEqual([]);
+  });
+
   it('should clear all external errors when schema validation succeeds', async () => {
     const { form, hooks } = createHarness({ email: 'ada@example.com', name: 'Ada' });
 

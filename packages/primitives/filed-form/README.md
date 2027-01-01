@@ -363,6 +363,8 @@ form.setFieldValue('username', 'John'); // Set field value
 form.setFieldsValue({ username: 'John', email: 'john@example.com' });
 form.resetFields(); // Reset all fields
 form.resetFields(['username']); // Reset specific fields
+form.setFieldError('username', ['Taken']); // Set a field error, e.g. from the server
+form.setFieldsError({ username: ['Taken'] }); // Set errors for several fields
 form.submit(); // Trigger submission
 form.validateFields(); // Validate all fields
 form.validateFields(['email']); // Validate specific fields

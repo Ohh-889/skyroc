@@ -1572,6 +1572,14 @@ class FormStore {
       isHidden: this.isHidden,
       resetFields: (names: string[] = []) => this.dispatch({ names, type: 'reset' }),
       setDisabled: this.setDisabled,
+      setFieldError: (name: string, errors: string[]) =>
+        this.dispatch({ entries: [[name, errors]], type: 'setExternalErrors' }),
+      setFieldsError: (entries: Record<string, string[]>) => {
+        const list = Object.entries(entries);
+        // Empty entries would make setExternalErrors clear every error, so an empty object must do nothing
+        // setExternalErrors 的空数组表示清空全部错误，这里传空对象应当什么都不做
+        if (list.length) this.dispatch({ entries: list, type: 'setExternalErrors' });
+      },
       setFieldsValue: (values: Store, validate = false) => this.dispatch({ type: 'setFieldsValue', validate, values }),
       setFieldValue: (name: string, value: StoreValue, validate = false) =>
         this.dispatch({ name, type: 'setFieldValue', validate, value }),

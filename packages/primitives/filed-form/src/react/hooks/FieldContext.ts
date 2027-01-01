@@ -119,6 +119,19 @@ export interface ValuesOptions<Values = any> {
   getFieldValue: <T extends AllPathsKeys<Values>>(name: T) => PathToDeepType<Values, T>;
   /** Set disabled state for a specific field */
   setDisabled: (name: AllPathsKeys<Values>, disabled: boolean) => void;
+  /**
+   * Set errors for a specific field from outside the rules, e.g. server-side failures. An empty array clears the
+   * field's errors; the next validation of that field (such as on change) replaces them with the rule results.
+   *
+   * 在校验规则之外设置字段错误，例如服务端返回的错误。空数组会清除该字段的错误；字段下次校验时会被规则结果覆盖。
+   */
+  setFieldError: (name: AllPathsKeys<Values>, errors: string[]) => void;
+  /**
+   * Set errors for multiple fields at once; fields not listed are left unchanged
+   *
+   * 一次设置多个字段的错误，未列出的字段不受影响
+   */
+  setFieldsError: (entries: Partial<Record<AllPathsKeys<Values>, string[]>>) => void;
   /** Set values for multiple fields */
   setFieldsValue: (values: DeepPartial<Values>) => void;
   /** Set value for a specific field */

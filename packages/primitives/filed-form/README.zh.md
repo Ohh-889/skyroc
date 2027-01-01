@@ -363,6 +363,8 @@ form.setFieldValue('username', 'John'); // 设置字段值
 form.setFieldsValue({ username: 'John', email: 'john@example.com' });
 form.resetFields(); // 重置所有字段
 form.resetFields(['username']); // 重置指定字段
+form.setFieldError('username', ['Taken']); // 设置字段错误，如服务端返回的错误
+form.setFieldsError({ username: ['Taken'] }); // 批量设置字段错误
 form.submit(); // 触发提交
 form.validateFields(); // 验证所有字段
 form.validateFields(['email']); // 验证指定字段
