@@ -52,4 +52,38 @@ describe('MCP server', () => {
     expect(text).toContain('Not a heading');
     expect(text).not.toContain('Use a grid');
   });
+
+  it.each([
+    ['list_components', { category: 'overlay' }, 'alert-dialog'],
+    ['search_components', { query: '删除确认' }, 'alert-dialog'],
+    ['get_example', { example: 'loading', name: 'button' }, 'ButtonLoading'],
+    ['get_styling', { name: 'dialog' }, '`content`'],
+    ['get_tokens', { group: 'color' }, '#000'],
+    ['get_install', { install: 'source', name: 'button' }, 'shadcn@latest add'],
+    ['get_changelog', {}, 'No changelog is available']
+  ])('answers %s', async (name, args, expected) => {
+    const client = await connect();
+    const result = await client.callTool({ arguments: args, name });
+
+    expect(result.isError).toBeFalsy();
+    expect(JSON.stringify(result.content)).toContain(expected);
+  });
+
+  it('reads a component resource', async () => {
+    const client = await connect();
+    const { contents } = await client.readResource({ uri: 'skyroc://web-ui/components/button' });
+
+    expect(JSON.stringify(contents)).toContain('## Pitfalls');
+  });
+
+  it.each([
+    ['build-page', { description: 'A login page' }, 'A login page'],
+    ['review-ui', { target: 'src/pages' }, 'lint src/pages'],
+    ['migrate-from-shadcn', { target: 'src/pages' }, 'lint src/pages']
+  ])('fills in the arguments of the %s prompt', async (name, args, expected) => {
+    const client = await connect();
+    const { messages } = await client.getPrompt({ arguments: args, name });
+
+    expect(JSON.stringify(messages)).toContain(expected);
+  });
 });
