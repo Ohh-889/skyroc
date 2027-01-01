@@ -83,6 +83,7 @@ const Login = () => {
 | `schema`           | -            | Standard Schema object or validation function, see [Schema validation](#schema-validation) |
 | `validateTrigger`  | `'onChange'` | Default event(s) that validate a field                                                     |
 | `validateMessages` | -            | Overrides the default messages                                                             |
+| `preserve`         | `true`       | Keeps the values of unmounted fields. A field can override it                              |
 | `clearOnDestroy`   | `false`      | Clears the values when the form unmounts                                                   |
 | `component`        | `'form'`     | Element or component to render. `false` renders no wrapper                                 |
 
@@ -94,18 +95,18 @@ Other props go to the rendered element. Native submit and reset events are handl
 
 `Field` takes a single child element and injects the value, the change handler and `disabled` into it.
 
-| Prop                | Default      | Description                                                                         |
-| ------------------- | ------------ | ----------------------------------------------------------------------------------- |
-| `name`              | Required     | Field path, such as `user.email`                                                    |
-| `rules`             | -            | Validation rules, see [Rules](#rules)                                               |
-| `initialValue`      | -            | Used when the form has no initial value for this field                              |
-| `valuePropName`     | `'value'`    | Prop that receives the value, such as `checked`                                     |
-| `trigger`           | `'onChange'` | Event prop that updates the value                                                   |
-| `validateTrigger`   | From `Form`  | Event prop(s) that validate this field                                              |
-| `getValueFromEvent` | -            | Reads the value from the event arguments                                            |
-| `getValueProps`     | -            | Converts the stored value to the **value** passed to the child (not a props object) |
-| `normalize`         | -            | `(value, prevValue, allValues) => value`, applied before storing                    |
-| `preserve`          | `true`       | Keeps the value after the field unmounts                                            |
+| Prop                | Default      | Description                                                                              |
+| ------------------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `name`              | Required     | Field path, such as `user.email`                                                         |
+| `rules`             | -            | Validation rules, see [Rules](#rules)                                                    |
+| `initialValue`      | -            | Used when the form has no initial value for this field                                   |
+| `valuePropName`     | `'value'`    | Prop that receives the value, such as `checked`                                          |
+| `trigger`           | `'onChange'` | Event prop that updates the value                                                        |
+| `validateTrigger`   | From `Form`  | Event prop(s) that validate this field. `false` validates only on submit or manual calls |
+| `getValueFromEvent` | -            | Reads the value from the event arguments                                                 |
+| `getValueProps`     | -            | Converts the stored value to the **value** passed to the child (not a props object)      |
+| `normalize`         | -            | `(value, prevValue, allValues) => value`, applied before storing                         |
+| `preserve`          | From `Form`  | Keeps the value after the field unmounts                                                 |
 
 By default the value comes from `event.target[valuePropName]`, from `event.target.checked` for checkboxes, or is the first argument itself when it is not an event.
 
@@ -320,7 +321,7 @@ const Profile = () => (
 
 - With a schema, field events run the **schema only**. Submitting runs both `rules` and the schema.
 - `onFinish` receives the form values, not the schema output, so Zod transforms and defaults are not applied.
-- `validateField` and `validateFields` resolve to `undefined` instead of a boolean. Read the result with `getFieldError` or `getFieldsError`.
+- `validateField` and `validateFields` run the schema only, and resolve to whether the requested fields passed.
 
 ### Server errors
 
@@ -406,7 +407,7 @@ const Address = () => {
 - **`useSelector`**: always pass `deps`. Without them it does not react to single-field changes. Add `includeChildren: true` to react to nested paths, and `eq` when the selector returns a new object each time.
 - **`useFieldState`**: re-renders on state changes, not on value changes. Pass `mask: { value: true, errors: true }` to choose what to follow.
 - **`useFormState`**: notified only when `isSubmitting` changes, so do not rely on it for live `isDirty` or `isValid`.
-- **Arrays of names** in `useWatch` and `useFieldError`: use two or more top-level names. Nested paths and single-item arrays do not return usable values, so call the hook once per path instead.
+- **Arrays of names**: `useWatch` returns nested values (`{ user: { name } }`), while `useFieldError` uses the full path as the key (`{ 'user.name': [] }`).
 
 ## Form instance
 
@@ -418,7 +419,9 @@ const Address = () => {
 | Display | `setDisabled`, `isDisabled`, `setHidden`, `isHidden`                                                               |
 | Actions | `validateField`, `validateFields`, `resetFields`, `submit`, `use`                                                  |
 
-`validateFields(names?, { dirty: true })` checks only modified fields. `resetFields(names?)` resets the given fields, or the whole form.
+`getFieldsValue(['info.age'])` returns only those fields, nested like the form values: `{ info: { age } }`.
+
+`validateFields(names?, { dirty: true })` checks only modified fields. Its `mode` option sets how the rules of a field run: `parallelAll` (default) collects every error, `parallelFirst` keeps the first error to arrive, and `serial` runs them in order and stops at the first error. `resetFields(names?)` resets the given fields, or the whole form.
 
 `getFormState()` returns a snapshot with `isDirty`, `isValid`, `isValidating`, `isSubmitting`, `isSubmitted`, `isSubmitSuccessful`, `submitCount`, `values`, `errors` and the per-field maps.
 
@@ -433,26 +436,21 @@ import { useEffect } from 'react';
 const Logged = () => {
   const [form] = useForm();
 
-  useEffect(() => {
-    form.use(({ getState }) => next => action => {
-      const result = next(action);
-      console.log(action.type, getState());
-      return result;
-    });
-  }, [form]);
+  useEffect(
+    () =>
+      form.use(({ getState }) => next => action => {
+        const result = next(action);
+        console.log(action.type, getState());
+        return result;
+      }),
+    [form]
+  );
 
   return <Form form={form} />;
 };
 ```
 
-Always return the result of `next`, which carries the validation promise. Middleware cannot be removed, so register it once per instance.
-
-## Known limitations
-
-- `useUndoRedo` records each change twice under React `StrictMode` in development, so undo and redo give wrong results there.
-- `preserve` on `Form` has no effect. Set it on each `Field`.
-- `validateTrigger={false}` on `Field` falls back to the form's trigger instead of turning validation off.
-- The `mode` validation option is ignored. All rules of a field always run.
+Always return the result of `next`, which carries the validation promise. `form.use` returns a function that removes the middleware, which the effect above uses as its cleanup.
 
 ## License
 

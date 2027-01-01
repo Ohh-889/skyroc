@@ -83,6 +83,7 @@ const Login = () => {
 | `schema`           | -            | Standard Schema 对象或校验函数，见 [Schema 校验](#schema-校验)                  |
 | `validateTrigger`  | `'onChange'` | 触发字段校验的默认事件，可传数组                                                |
 | `validateMessages` | -            | 覆盖默认的校验文案                                                              |
+| `preserve`         | `true`       | 字段卸载后保留值，单个字段可以覆盖                                              |
 | `clearOnDestroy`   | `false`      | 表单卸载时清空值                                                                |
 | `component`        | `'form'`     | 渲染的元素或组件，`false` 表示不渲染外层元素                                    |
 
@@ -94,18 +95,18 @@ const Login = () => {
 
 `Field` 接收单个子元素，向它注入值、变更处理函数和 `disabled`。
 
-| 属性                | 默认值       | 说明                                                  |
-| ------------------- | ------------ | ----------------------------------------------------- |
-| `name`              | 必填         | 字段路径，如 `user.email`                             |
-| `rules`             | -            | 校验规则，见[规则](#规则)                             |
-| `initialValue`      | -            | 表单没有为该字段提供初始值时使用                      |
-| `valuePropName`     | `'value'`    | 接收值的属性名，如 `checked`                          |
-| `trigger`           | `'onChange'` | 更新值的事件属性                                      |
-| `validateTrigger`   | 继承 `Form`  | 触发该字段校验的事件属性，可传数组                    |
-| `getValueFromEvent` | -            | 从事件参数中取值                                      |
-| `getValueProps`     | -            | 把存储的值转换成传给子元素的**值**（不是 props 对象） |
-| `normalize`         | -            | `(value, prevValue, allValues) => value`，写入前转换  |
-| `preserve`          | `true`       | 字段卸载后保留值                                      |
+| 属性                | 默认值       | 说明                                                                     |
+| ------------------- | ------------ | ------------------------------------------------------------------------ |
+| `name`              | 必填         | 字段路径，如 `user.email`                                                |
+| `rules`             | -            | 校验规则，见[规则](#规则)                                                |
+| `initialValue`      | -            | 表单没有为该字段提供初始值时使用                                         |
+| `valuePropName`     | `'value'`    | 接收值的属性名，如 `checked`                                             |
+| `trigger`           | `'onChange'` | 更新值的事件属性                                                         |
+| `validateTrigger`   | 继承 `Form`  | 触发该字段校验的事件属性，可传数组。`false` 表示只在提交或手动调用时校验 |
+| `getValueFromEvent` | -            | 从事件参数中取值                                                         |
+| `getValueProps`     | -            | 把存储的值转换成传给子元素的**值**（不是 props 对象）                    |
+| `normalize`         | -            | `(value, prevValue, allValues) => value`，写入前转换                     |
+| `preserve`          | 继承 `Form`  | 字段卸载后保留值                                                         |
 
 默认从 `event.target[valuePropName]` 取值，复选框取 `event.target.checked`；第一个参数不是事件对象时，直接把它当作值。
 
@@ -320,7 +321,7 @@ const Profile = () => (
 
 - 使用 schema 后，字段事件**只执行 schema**，提交时才会同时执行 `rules` 和 schema。
 - `onFinish` 收到的是表单值，不是 schema 的输出，因此 Zod 的 transform 和默认值不会生效。
-- `validateField` 和 `validateFields` 的结果是 `undefined`，不是布尔值。请用 `getFieldError` 或 `getFieldsError` 读取结果。
+- `validateField` 和 `validateFields` 只执行 schema，返回所请求的字段是否通过。
 
 ### 服务端错误
 
@@ -406,7 +407,7 @@ const Address = () => {
 - **`useSelector`**：始终传 `deps`，否则单个字段变化时不会更新。需要响应嵌套路径时加 `includeChildren: true`；selector 每次返回新对象时传 `eq`。
 - **`useFieldState`**：状态变化时重新渲染，值变化时不会。用 `mask: { value: true, errors: true }` 指定要关注的内容。
 - **`useFormState`**：只在 `isSubmitting` 变化时收到通知，不要用它实时获取 `isDirty` 或 `isValid`。
-- **字段名数组**（`useWatch` 和 `useFieldError`）：只适用于两个及以上的顶层字段。嵌套路径和单元素数组得不到可用的结果，请改为每个路径调用一次。
+- **字段名数组**：`useWatch` 返回嵌套的值（`{ user: { name } }`），`useFieldError` 以完整路径为 key（`{ 'user.name': [] }`）。
 
 ## 表单实例
 
@@ -418,7 +419,9 @@ const Address = () => {
 | 显示 | `setDisabled`、`isDisabled`、`setHidden`、`isHidden`                                                                |
 | 操作 | `validateField`、`validateFields`、`resetFields`、`submit`、`use`                                                   |
 
-`validateFields(names?, { dirty: true })` 只校验修改过的字段。`resetFields(names?)` 重置指定字段，不传则重置整个表单。
+`getFieldsValue(['info.age'])` 只返回指定字段，结构与表单值一样是嵌套的：`{ info: { age } }`。
+
+`validateFields(names?, { dirty: true })` 只校验修改过的字段。`mode` 选项决定同一字段的规则如何执行：`parallelAll`（默认）收集全部错误，`parallelFirst` 只保留最先得到的错误，`serial` 按顺序执行并在第一个错误处停止。`resetFields(names?)` 重置指定字段，不传则重置整个表单。
 
 `getFormState()` 返回一份快照，包含 `isDirty`、`isValid`、`isValidating`、`isSubmitting`、`isSubmitted`、`isSubmitSuccessful`、`submitCount`、`values`、`errors` 以及各字段的状态映射。
 
@@ -433,26 +436,21 @@ import { useEffect } from 'react';
 const Logged = () => {
   const [form] = useForm();
 
-  useEffect(() => {
-    form.use(({ getState }) => next => action => {
-      const result = next(action);
-      console.log(action.type, getState());
-      return result;
-    });
-  }, [form]);
+  useEffect(
+    () =>
+      form.use(({ getState }) => next => action => {
+        const result = next(action);
+        console.log(action.type, getState());
+        return result;
+      }),
+    [form]
+  );
 
   return <Form form={form} />;
 };
 ```
 
-务必返回 `next` 的结果，校验的 Promise 由它带回。中间件无法移除，每个实例只注册一次。
-
-## 已知限制
-
-- 开发环境的 React `StrictMode` 下，`useUndoRedo` 会把每次变更记录两遍，撤销和重做的结果不正确。
-- `Form` 上的 `preserve` 不起作用，请在每个 `Field` 上设置。
-- `Field` 的 `validateTrigger={false}` 不会关闭校验，而是回退到表单的触发事件。
-- 校验选项 `mode` 会被忽略，字段的所有规则始终都会执行。
+务必返回 `next` 的结果，校验的 Promise 由它带回。`form.use` 返回移除该中间件的函数，上面的 effect 用它来清理。
 
 ## 许可证
 
