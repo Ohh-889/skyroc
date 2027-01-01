@@ -890,6 +890,27 @@ describe('FormStore validation and submit', () => {
     await expect(validation).resolves.toBe(true);
   });
 
+  it('should keep the value of an unmounted field but not validate it', async () => {
+    const { form, hooks } = createHarness({ city: '' });
+    const onFinish = vi.fn();
+    const rules = [{ debounceMs: 0, required: true }];
+
+    const { unregister } = registerField(hooks, 'city');
+    hooks.setCallbacks({ onFinish });
+    hooks.setFieldRules('city', rules);
+    unregister();
+
+    await form.submit();
+    expect(onFinish).toHaveBeenCalledWith({ city: '' });
+
+    registerField(hooks, 'city');
+    hooks.setFieldRules('city', rules);
+
+    await form.submit();
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(form.getFieldError('city')).toHaveLength(1);
+  });
+
   it('should keep submitting until an async onFinish settles and ignore repeated submits', async () => {
     const pending = Promise.withResolvers<void>();
     const onFinish = vi.fn(() => pending.promise);
@@ -1300,6 +1321,26 @@ describe('FormStore consistency between writes', () => {
     await expect(validation).resolves.toBe(false);
     await vi.advanceTimersByTimeAsync(100);
     expect(form.getFormState()).toMatchObject({ errors: {}, validatedFields: {}, validatingFields: {} });
+  });
+
+  it('should not let a field that unmounts during a submit fail it', async () => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ city: 'a' });
+    const onFinish = vi.fn();
+    const { unregister } = registerField(hooks, 'city');
+
+    hooks.setCallbacks({ onFinish });
+    hooks.setFieldRules('city', [slowRule('bad')]);
+
+    const submit = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    unregister();
+    await submit;
+    await vi.advanceTimersByTimeAsync(100);
+
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(form.getFormState().errors).toEqual({});
   });
 
   it('should recompute computed fields but not run effects on reset', () => {

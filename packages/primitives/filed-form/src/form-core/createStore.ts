@@ -598,18 +598,22 @@ class FormStore {
   private releaseField = (name: string, preserve: boolean) => {
     if (this._mountedFields.has(name)) return;
 
+    // `preserve` only keeps the value: a field the user cannot see must not be validated on submit
+    // `preserve` 只保留值：用户看不到的字段不能在提交时参与校验
+    this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
+    this._rules.delete(name);
+
     if (this.isMissingListItem(this._store, name)) {
-      // The row is gone: a remaining entity would still be validated on submit
-      // 该行已不存在：残留的字段在提交时仍会被校验
-      this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
-      this._rules.delete(name);
       this.arrayKeyMap.delete(name);
     } else if (!preserve) {
-      this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
       this._initial = deepUnset(this._initial, name);
       this._store = deepUnset(this._store, name);
       this.arrayKeyMap.delete(name);
     }
+
+    // An unmounted field no longer takes part in validation, so it must not fail a submit that waits for it
+    // 已卸载的字段不再参与校验，不能让正在等待它的提交失败
+    this.discardValidation(name, true);
 
     this._errors.delete(name);
     this._warnings.delete(name);

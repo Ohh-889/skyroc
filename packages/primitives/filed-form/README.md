@@ -355,6 +355,7 @@ The error stays until the field is next validated. Pass `[]` to clear it, or use
 - `isSubmitting` stays `true` until the promise returned by `onFinish` settles. Further submits are ignored meanwhile.
 - Disabled and hidden fields (`form.setDisabled`, `form.setHidden`) are left out of the values passed to `onFinish`. They are **still validated**, so a hidden required field blocks submitting.
 - Errors thrown by `onFinish` are not caught. Handle request failures inside it.
+- Unmounted fields are not validated, even when `preserve` keeps their value.
 
 ## Hooks
 

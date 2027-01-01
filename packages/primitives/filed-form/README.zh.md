@@ -355,6 +355,7 @@ const SignUp = () => {
 - `onFinish` 返回的 Promise 结束前，`isSubmitting` 一直为 `true`，期间的重复提交会被忽略。
 - 禁用和隐藏的字段（`form.setDisabled`、`form.setHidden`）不会出现在 `onFinish` 的值里，但**仍会校验**，因此隐藏的必填字段会阻止提交。
 - `onFinish` 抛出的错误不会被捕获，请在函数内部处理请求失败。
+- 已卸载的字段不参与校验，即使 `preserve` 保留了它的值。
 
 ## Hooks
 
