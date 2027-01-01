@@ -40,11 +40,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build and publish packages
+      - name: Build and pack only the versions in the release plan
+        run: |
+          pnpm release:build
+          pnpm exec changeset publish-plan --output "$RUNNER_TEMP/unpublished.json"
+          jq --slurpfile batch .changeset/release-plan.json '
+            ($batch[0].releases | map(select(.type != "none") | {key: .name, value: .newVersion}) | from_entries) as $versions
+            | .plan |= (map(map(select($versions[.name] == .version))) | map(select(length > 0)))
+          ' "$RUNNER_TEMP/unpublished.json" > "$RUNNER_TEMP/scoped.json"
+          pnpm exec changeset pack --from-publish-plan "$RUNNER_TEMP/scoped.json" --out-dir "$RUNNER_TEMP/packed"
+
+      - name: Publish packages
         uses: changesets/action/publish@v2
         with:
           create-github-releases: true
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: pnpm release:publish
+          script: pnpm exec changeset publish --from-pack-dir ${{ runner.temp }}/packed
         env:
           NPM_CONFIG_PROVENANCE: 'true'
