@@ -136,6 +136,10 @@ catalogs:
     # 文件处理工具
     'fast-glob': ^3.3.3
     picomatch: ^4.0.7
+    # 源码解析
+    oxc-parser: ^0.126.0
+    # MCP 服务
+    '@modelcontextprotocol/sdk': ^1.32.3
 
   # ==================== Web 前端专用 ====================
   web:
