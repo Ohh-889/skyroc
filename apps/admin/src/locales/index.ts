@@ -4,6 +4,8 @@ import type { LocaleSetupOptions } from '@shell/i18n';
 import { globalConfig } from '@/config';
 import { localStg } from '@/utils/storage';
 
+import { localeMessages } from './langs';
+
 export { $t } from '@shell/i18n';
 
 /** Setup plugin i18n */
@@ -12,6 +14,7 @@ export async function setupI18n(options: LocaleSetupOptions<I18n.LangType> = {})
     defaultLocale: globalConfig.defaultLang,
     fallbackLocale: 'en-US',
     localeOptions: globalConfig.defaultLangOptions,
+    messages: localeMessages,
     missingWarn: import.meta.env.DEV,
     storage: {
       getLocale: () => localStg.get('lang'),
