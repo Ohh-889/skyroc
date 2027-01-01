@@ -201,7 +201,7 @@ const cleanup = setupAdminRuntimePlugins({
 cleanup();
 ```
 
-当前主要用于清理应用更新检测创建的 interval 和 `visibilitychange` 监听。普通 SPA 启动只会执行一次，通常不需要手动调用；测试、微前端卸载或重复挂载场景可以调用它。
+当前主要用于清理应用更新检测创建的 interval 以及 `visibilitychange`、`focus` 监听。普通 SPA 启动只会执行一次，通常不需要手动调用；测试、微前端卸载或重复挂载场景可以调用它。
 
 ## 单项 API
 
@@ -354,7 +354,6 @@ setupAppVersionNotification({
 import type { SetupAppVersionNotificationOptions } from '@skyroc/web-admin-runtime';
 
 import { destroyNotification, globalConfig, showNotification } from '@/config';
-import { router } from '@/features/router';
 
 import { $t } from '../locales';
 
@@ -375,7 +374,7 @@ export function createAdminAppVersionNotificationPluginOptions(): SetupAppVersio
       }
 
       function handleOk() {
-        router.navigate({ to: '.' });
+        window.location.reload();
       }
 
       showNotification({
@@ -408,6 +407,7 @@ export function createAdminAppVersionNotificationPluginOptions(): SetupAppVersio
 
 注意事项：
 
+- 除定时检测外，页面从后台切回前台、窗口重新获得焦点时也会立即检测一次。
 - `enabled` 为 `false` 时不会注册任何 interval 或事件监听。
 - 非浏览器环境没有 `document` 时会直接 no-op，适合 SSR 或测试环境。
 - 当前 helper 读取的是 `<meta name="buildTime" content="...">`。如果 Vite HTML 插件改了 meta 名称，更新检测也需要同步调整。
@@ -635,7 +635,8 @@ import '../styles/css/global.css';
 runtime 包只告诉宿主应用有新版本。确认动作由宿主应用决定，常见策略有：
 
 - `window.location.reload()`，强制刷新整个页面。
-- `router.navigate({ to: '.' })`，让当前路由重新加载。
-- 跳转到首页或登录页。
+- 通过 `window.location.href` 跳转到首页或登录页。
+
+必须触发整页加载才能用上新构建。`router.navigate()` 只是 SPA 内部跳转，运行的仍是旧 JS。
 
 如果当前应用有路由缓存、tab 缓存或权限状态，建议在宿主应用中统一处理，而不是放到 runtime 包里。

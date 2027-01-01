@@ -203,6 +203,38 @@ describe('setupAppVersionNotification - 可见性', () => {
   });
 });
 
+describe('setupAppVersionNotification - 聚焦', () => {
+  it('页面一直可见时，窗口重新聚焦立即检查一次，cleanup 后不再检查', async () => {
+    const { cleanup } = setup();
+
+    window.dispatchEvent(new Event('focus'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetch).toHaveBeenCalledTimes(1);
+
+    cleanup?.();
+
+    window.dispatchEvent(new Event('focus'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('切回标签页同时触发 visibilitychange 和 focus 时只检查一次', async () => {
+    const { cleanup } = setup();
+
+    setVisibility('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+
+    setVisibility('visible');
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('focus'));
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(fetch).toHaveBeenCalledTimes(1);
+
+    cleanup?.();
+  });
+});
+
 describe('setupAppVersionNotification - 清理', () => {
   it('cleanup 后停止轮询并注销 visibilitychange 监听', async () => {
     const removeSpy = vi.spyOn(document, 'removeEventListener');

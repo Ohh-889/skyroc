@@ -1,7 +1,6 @@
 import type { SetupAppVersionNotificationOptions } from '@shell/runtime';
 
 import { destroyNotification, globalConfig, showNotification } from '@/config';
-import { router } from '@/features/router';
 
 import { $t } from '../locales';
 
@@ -23,7 +22,9 @@ export function createAdminAppVersionNotificationPluginOptions(): SetupAppVersio
       };
 
       const handleOk = () => {
-        router.navigate({ to: '.' });
+        // A full reload is required to load the new build; client-side navigation keeps running the old JS
+        // 必须整页刷新才能加载新构建，路由内跳转仍会运行旧 JS
+        window.location.reload();
       };
 
       showNotification({

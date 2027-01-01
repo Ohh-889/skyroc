@@ -8,6 +8,7 @@ const MAX_TICK_INTERVAL = 30_000;
 
 const CHECK_TASK = 'check-update';
 const VISIBILITY_TASK = 'visibility';
+const FOCUS_TASK = 'focus';
 
 interface GetHtmlBuildTimeOptions {
   /** HTML entry base URL, usually Vite's base URL. */
@@ -129,6 +130,16 @@ export function setupAppVersionNotification(options: SetupAppVersionNotification
     hub.trigger(CHECK_TASK);
   }
 
+  /**
+   * Covers refocusing a window that stayed visible (e.g. split screen), where visibilitychange never fires. When both
+   * events fire on tab switch, TaskHub skips the trigger while a check is still in flight.
+   *
+   * 覆盖窗口一直可见、只是重新获得焦点的场景（如分屏），此时不会触发 visibilitychange。 切换标签页时两个事件会接连触发，检查仍在途时 TaskHub 会跳过重复的 trigger。
+   */
+  function handleFocus() {
+    hub.trigger(CHECK_TASK);
+  }
+
   hub.register({
     // 启动那一刻检查没有意义：比对的正是刚加载进来的这份构建
     immediate: false,
@@ -143,6 +154,13 @@ export function setupAppVersionNotification(options: SetupAppVersionNotification
     name: VISIBILITY_TASK,
     // 监听器的注册与「此刻是否可见」无关：在后台加载的页面切到前台时同样要能恢复轮询
     run: () => document.addEventListener('visibilitychange', handleVisibilityChange),
+    type: 'listener'
+  });
+
+  hub.register({
+    cleanup: () => window.removeEventListener('focus', handleFocus),
+    name: FOCUS_TASK,
+    run: () => window.addEventListener('focus', handleFocus),
     type: 'listener'
   });
 
