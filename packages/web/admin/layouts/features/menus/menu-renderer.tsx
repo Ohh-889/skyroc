@@ -71,7 +71,7 @@ function renderMenu(menu: GeneratedMenu): Menu.CommonMenu {
       <SvgIcon
         icon={menu.icon || defaultIcon}
         localIcon={menu.localIcon}
-        style={{ fontSize: '20px' }}
+        style={{ fontSize: '16px' }}
       />
     ),
     key: menu.key,
