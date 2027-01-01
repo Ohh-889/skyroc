@@ -132,6 +132,13 @@ function useWatch<Values = any, T extends AllPathsKeys<Values> = AllPathsKeys<Va
   names?: T[] | T | FormInstance<Values>,
   opts?: UseWatchOpts<Values>
 ) {
+  // Opt out of React Compiler: the whole-form branch reads the live store via `form.getFieldsValue()` on every
+  // re-render triggered by the subscription. The compiler would cache that call keyed on the stable `form` instance and
+  // return the first snapshot forever.
+  // 跳过 React Compiler：监听整个表单时，每次重新渲染都要通过 `form.getFieldsValue()` 读取最新值。
+  // 编译器会以稳定的 `form` 实例为 key 缓存这次调用，导致一直返回第一次的快照。
+  'use no memo';
+
   // Check if watching a single field (string parameter)
   const isSingleField = isString(names);
   const isFormInstance = isObject(names) && 'getFieldsValue' in names;
