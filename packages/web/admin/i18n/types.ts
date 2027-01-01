@@ -1,4 +1,4 @@
-import type { InitOptions, Resource } from 'i18next';
+import type { InitOptions, ResourceLanguage } from 'i18next';
 
 /** Supported language code. */
 export type LangType = 'en-US' | 'zh-CN';
@@ -42,12 +42,16 @@ export interface LocaleSetupOptions<TLang extends string = LangType> {
   i18nextOptions?: Omit<InitOptions, 'fallbackLng' | 'lng' | 'resources'>;
   /** Language options exposed to shared hooks. */
   localeOptions?: LangOption<TLang>[];
+  /**
+   * App-owned messages per language, deep merged over the shared ones. The app wins on the same key.
+   *
+   * 各应用自己的文案，按语言提供，会深度合并到公共文案之上；key 相同时以应用为准。
+   */
+  messages?: Partial<Record<TLang, ResourceLanguage>>;
   /** Whether missing translation keys should be logged. */
   missingWarn?: boolean;
   /** Side effects that must run after a locale changes. */
   onLocaleChange?: LocaleChangeHandler<TLang>;
-  /** Preloaded i18next resources. */
-  resources?: Resource;
   /** App-owned persistence adapter. */
   storage?: LocaleStorage<TLang>;
 }

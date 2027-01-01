@@ -1,5 +1,6 @@
 import { setAtomValue } from '@skyroc/core-state';
 import i18next from 'i18next';
+import type { ResourceLanguage } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import { fallbackLangAtom, langAtom, localeOptionsAtom } from './atoms/lang';
@@ -48,6 +49,12 @@ interface RuntimeConfig {
    */
   localeOptions: LangOption[];
   /**
+   * App-owned messages, merged over the shared ones.
+   *
+   * 应用自己的文案，合并到公共文案之上。
+   */
+  messages?: Partial<Record<LangType, ResourceLanguage>>;
+  /**
    * Called after every language load, including the initial one.
    *
    * 每次语言加载完成后调用，包括首次初始化。
@@ -84,6 +91,7 @@ function normalizeLocale(lang: string) {
 function configureRuntime(options: LocaleSetupOptions<LangType>) {
   runtimeConfig.fallbackLocale = options.fallbackLocale ?? runtimeConfig.fallbackLocale;
   runtimeConfig.localeOptions = options.localeOptions ?? runtimeConfig.localeOptions;
+  runtimeConfig.messages = options.messages ?? runtimeConfig.messages;
   runtimeConfig.storage = options.storage ?? runtimeConfig.storage;
   runtimeConfig.onLocaleChange = options.onLocaleChange ?? runtimeConfig.onLocaleChange;
 
@@ -102,12 +110,20 @@ function resolveInitialLocale(options: LocaleSetupOptions<LangType>) {
 }
 
 /**
- * Get the messages bundled with the admin package.
+ * Register the shared messages of a language, then the app's own ones.
  *
- * 获取 admin 包内置的语言包。
+ * 注册某个语言的公共文案，再注册应用自己的文案。
  */
-function loadAdminLocaleMessages(lang: LangType) {
-  return localeResources[lang];
+function registerLocaleMessages(lang: LangType) {
+  i18n.addResourceBundle(lang, 'translation', localeResources[lang], true, true);
+
+  const appMessages = runtimeConfig.messages?.[lang];
+
+  if (appMessages) {
+    // Deep merge and overwrite: the app wins over the shared messages on the same key.
+    // 深度合并并覆盖：key 相同时，应用文案优先于公共文案。
+    i18n.addResourceBundle(lang, 'translation', appMessages, true, true);
+  }
 }
 
 /**
@@ -176,7 +192,6 @@ export async function setupI18n(options: LocaleSetupOptions<LangType> = {}) {
       react: {
         useSuspense: false
       },
-      resources: options.resources,
       // i18next calls `missingKeyHandler` only when `saveMissing` is enabled.
       // 只有启用 `saveMissing`，i18next 才会调用 `missingKeyHandler`。
       saveMissing: options.missingWarn,
@@ -185,6 +200,10 @@ export async function setupI18n(options: LocaleSetupOptions<LangType> = {}) {
       ...options.i18nextOptions
     });
   }
+
+  // The fallback language is never switched to, so register it here or missing keys have nothing to fall back to.
+  // 回退语言不会被主动切换到，需在此注册，否则缺失的 key 无内容可回退。
+  registerLocaleMessages(runtimeConfig.fallbackLocale);
 
   await loadLocaleMessages(locale);
 }
@@ -197,11 +216,8 @@ export async function setupI18n(options: LocaleSetupOptions<LangType> = {}) {
  */
 export async function loadLocaleMessages(lang: LangType) {
   const locale = normalizeLocale(lang);
-  const messages = await loadAdminLocaleMessages(locale);
 
-  // Deep merge and overwrite: admin messages win over `options.resources` on the same key.
-  // 深度合并并覆盖：key 相同时，admin 语言包优先于 `options.resources`。
-  i18n.addResourceBundle(locale, 'translation', messages, true, true);
+  registerLocaleMessages(locale);
 
   saveLocale(locale);
 
