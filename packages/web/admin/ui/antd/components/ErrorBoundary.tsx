@@ -30,7 +30,11 @@ const ErrorPage = (props: ErrorBoundaryProps) => {
       <div className="flex text-400px text-primary">
         <SvgIcon localIcon="error" />
       </div>
-      {isDev ? <Text code>{error.message}</Text> : <Title level={3}>{errorHint}</Title>}
+      {isDev ? (
+        <Text code>{error instanceof Error ? error.message : String(error)}</Text>
+      ) : (
+        <Title level={3}>{errorHint}</Title>
+      )}
       <Button
         style={themeColor ? { backgroundColor: themeColor } : undefined}
         type="primary"
