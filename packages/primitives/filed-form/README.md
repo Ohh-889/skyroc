@@ -196,6 +196,7 @@ const Team = () => (
 | `replace(index, item)` | Replaces an item                               |
 
 - Operations take the numeric **index**, not `field.name`.
+- Invalid indexes are ignored. `insert` past the end appends.
 - They do nothing unless the value is already an array, so give the list an initial value, even if it is `[]`.
 - Errors, touched state and other field state follow the items when they move.
 - `List` also accepts `initialValue` and `preserve`.

@@ -1554,4 +1554,22 @@ describe('FormStore consistency between writes', () => {
 
     expect(Object.keys(form.getFormState().dirtyFields)).toEqual(['date', 'rows', 'rows.0.name', 'tags']);
   });
+
+  it('should ignore invalid list indexes', () => {
+    const { form } = createHarness({ items: [1, 2] });
+    const ops = form.arrayOp('items');
+    const before = form.getFieldsValue();
+
+    ops.remove(-1);
+    ops.remove(2);
+    ops.remove('items.0');
+    ops.replace(2, 9);
+    ops.swap(0, 2);
+    ops.move(-1, 0);
+    ops.insert(-1, 9);
+    expect(form.getFieldsValue()).toBe(before);
+
+    ops.insert(10, 3);
+    expect(form.getFieldValue('items')).toEqual([1, 2, 3]);
+  });
 });

@@ -1390,6 +1390,18 @@ class FormStore {
   private arrayOp = (name: NamePath, args: ArrayOpArgs): void => {
     const arr = this.getFieldValue(name);
     if (!Array.isArray(arr)) return;
+
+    // Ignore invalid indexes: `splice` counts negative ones from the end, and a swap would leave holes
+    // 忽略无效下标：`splice` 会把负数当作从末尾计数，交换则会留下空位
+    const isItem = (index: number) => Number.isInteger(index) && index >= 0 && index < arr.length;
+
+    if (args.op === 'insert') {
+      // Past the end appends / 超过末尾时追加
+      if (!Number.isInteger(args.index) || args.index < 0) return;
+    } else if ('from' in args) {
+      if (!isItem(args.from) || !isItem(args.to)) return;
+    } else if (!isItem(args.index)) return;
+
     const next = arr.slice();
     const ak = keyOfName(name);
 

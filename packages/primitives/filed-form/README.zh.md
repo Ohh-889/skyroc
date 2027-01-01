@@ -196,6 +196,7 @@ const Team = () => (
 | `replace(index, item)` | 替换一项                           |
 
 - 操作方法接收的是数字**下标**，不是 `field.name`。
+- 无效的下标会被忽略，`insert` 超过末尾时追加。
 - 当前值不是数组时，这些操作不会生效，所以要给列表一个初始值，哪怕是 `[]`。
 - 列表项移动时，错误、touched 等字段状态会跟着移动。
 - `List` 也支持 `initialValue` 和 `preserve`。
