@@ -91,6 +91,7 @@
     "@unocss/preset-wind3": "catalog:dev",
     "@unocss/transformer-directives": "catalog:dev",
     "@unocss/transformer-variant-group": "catalog:dev",
+    "axios": "catalog:utils",
     "eslint-plugin-react": "catalog:dev",
     "eslint-plugin-react-hooks": "catalog:dev",
     "eslint-plugin-react-refresh": "catalog:dev",
@@ -100,7 +101,8 @@
     "sass": "catalog:web",
     "tsx": "catalog:dev",
     "typescript": "catalog:core",
-    "unocss": "^66.5.11",
+    "unocss": "^66.15.0",
+    "unplugin-icons": "catalog:dev",
     "vite": "catalog:core"
   },
   "engines": {

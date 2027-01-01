@@ -91,6 +91,7 @@
     "@skyroc/axios": "workspace:*",
     "@tanstack/react-query": "catalog:core",
     "axios": "catalog:utils",
+    "axios-retry": "catalog:utils",
     "node-forge": "catalog:utils"
   },
   "devDependencies": {

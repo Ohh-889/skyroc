@@ -63,6 +63,7 @@
     "clsx": "catalog:utils",
     "dayjs": "catalog:utils",
     "defu": "catalog:utils",
+    "echarts": "catalog:web",
     "i18next": "catalog:i18n",
     "jotai": "catalog:core",
     "jotai-devtools": "catalog:web",
@@ -102,7 +103,8 @@
     "sass": "catalog:web",
     "tsx": "catalog:dev",
     "typescript": "catalog:core",
-    "unocss": "^66.5.11",
+    "unocss": "^66.15.0",
+    "unplugin-icons": "catalog:dev",
     "vite": "catalog:core"
   },
   "engines": {

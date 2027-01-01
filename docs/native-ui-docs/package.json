@@ -41,7 +41,7 @@
     "remark-gfm": "^4.0.1",
     "remark-rehype": "^11.1.2",
     "unist-util-visit": "^5.1.0",
-    "uniwind": "^1.2.7",
+    "uniwind": "catalog:native",
     "zod": "^4.4.3"
   },
   "devDependencies": {

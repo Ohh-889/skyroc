@@ -108,6 +108,7 @@
     "eslint-plugin-sort": "catalog:dev",
     "expo-haptics": "catalog:native",
     "expo-image": "catalog:native",
+    "fast-glob": "catalog:dev",
     "oxlint": "catalog:dev",
     "react": "catalog:native",
     "react-native": "catalog:native",

@@ -35,10 +35,20 @@ overrides:
   'native-ui-playground>@types/react': catalog:native
   'native-ui-docs>@types/react': catalog:native
   'native-ui-docs>@types/react-dom': catalog:native
-  antd: 6.5.3
-  jotai-devtools: 0.14.0
+  antd: 6.7.5
+  jotai-devtools: 0.15.1
   lightningcss: 1.30.1
-  typescript: 7.0.2
+  typescript: 7.1.2
+
+# These libraries use React types without declaring them, so they would pick up the web version of `@types/react`
+# 这些库用到了 React 类型却没有声明，会误用 Web 端版本的 `@types/react`
+packageExtensions:
+  '@rn-primitives/slot':
+    peerDependencies:
+      '@types/react': '*'
+  react-native-confirmation-code-field:
+    peerDependencies:
+      '@types/react': '*'
 
 catalogs:
   # ==================== 核心基础依赖 ====================
@@ -46,122 +56,122 @@ catalogs:
     # React 生态核心
     react: 19.3.1
     react-dom: 19.3.1
-    'react-error-boundary': 6.0.0
+    'react-error-boundary': 6.1.7
 
     # TypeScript 和构建工具
-    typescript: 7.0.2
-    vite: ^8.2.2
+    typescript: 7.1.2
+    vite: ^8.4.6
 
     # 状态管理
-    jotai: 2.20.3
-    '@tanstack/react-query': ^5.90.12
+    jotai: 3.1.2
+    '@tanstack/react-query': ^5.109.0
 
   # ==================== 开发工具 ====================
   dev:
     # 类型定义
-    '@types/node': ^24.10.2
+    '@types/node': ^26.6.12
     '@types/react': ^19.3.4
     '@types/react-dom': ^19.3.0
     '@types/babel__core': ^7.20.5
     '@types/crypto-js': ^4.2.2
     '@types/node-forge': ^1.3.14
     '@types/nprogress': ^0.2.3
-    '@types/qs': ^6.14.0
+    '@types/qs': ^6.15.1
 
     # 构建和打包工具
-    '@babel/core': ^8.0.1
-    '@babel/template': ^7.28.6
-    tsdown: ^0.22.14
-    tsx: ^4.21.0
-    turbo: ^2.11.17
-    rimraf: ^6.0.1
+    '@babel/core': ^8.1.9
+    '@babel/template': ^8.1.5
+    tsdown: ^0.23.13
+    tsx: ^4.23.18
+    turbo: ^2.11.19
+    rimraf: ^6.1.7
 
     # 代码质量工具
     eslint: ^9.39.2
-    '@soybeanjs/eslint-config': ^1.7.4
-    oxlint: ^1.60.0
+    '@soybeanjs/eslint-config': ^1.7.5
+    oxlint: ^1.100.0
 
     # 测试工具
     vitest: ^5.1.2
     '@vitest/coverage-v8': ^5.1.2
     '@vitest/ui': ^5.1.2
-    jsdom: ^28.0.0
-    happy-dom: 20.11.12
-    '@playwright/test': ^1.59.1
-    '@testing-library/react': ^16.3.2
-    '@testing-library/jest-dom': ^6.9.1
-    '@testing-library/user-event': ^14.6.1
-    msw: ^2.7.0
+    jsdom: ^29.1.1
+    happy-dom: 21.0.4
+    '@playwright/test': ^1.66.1
+    '@testing-library/react': ^16.3.3
+    '@testing-library/jest-dom': ^8.0.0
+    '@testing-library/user-event': ^14.6.15
+    msw: ^3.0.13
 
     # ESLint 插件
     'eslint-plugin-react': ^7.37.5
-    'eslint-plugin-react-hooks': ^7.0.1
-    'eslint-plugin-react-refresh': ^0.4.24
+    'eslint-plugin-react-hooks': ^7.1.1
+    'eslint-plugin-react-refresh': ^0.5.8
     'eslint-plugin-sort': ^4.0.0
 
     # UnoCSS 相关
-    '@unocss/core': ^66.5.10
-    '@unocss/eslint-config': ^66.5.10
-    '@unocss/preset-icons': ^66.5.10
-    '@unocss/preset-mini': ^66.5.10
-    '@unocss/preset-uno': ^66.5.10
-    '@unocss/preset-wind3': ^66.5.10
-    '@unocss/transformer-directives': ^66.5.10
-    '@unocss/transformer-variant-group': ^66.5.10
+    '@unocss/core': ^66.15.0
+    '@unocss/eslint-config': ^66.15.0
+    '@unocss/preset-icons': ^66.15.0
+    '@unocss/preset-mini': ^66.15.0
+    '@unocss/preset-uno': ^66.15.0
+    '@unocss/preset-wind3': ^66.15.0
+    '@unocss/transformer-directives': ^66.15.0
+    '@unocss/transformer-variant-group': ^66.15.0
 
     # Vite 插件
-    '@rolldown/plugin-babel': ^0.2.3
-    'vite-plugin-inspect': ^12.0.0-beta.2
+    '@rolldown/plugin-babel': ^0.3.2
+    'vite-plugin-inspect': ^12.1.0
     'vite-plugin-remove-console': ^2.2.0
     'vite-plugin-svg-icons': ^2.0.1
 
     # 其他开发工具
     'babel-plugin-react-compiler': ^1.0.0
-    'jotai-babel': ^0.1.0
-    'unplugin-auto-import': ^20.3.0
-    'unplugin-icons': ^22.5.0
+    'jotai-babel': ^0.4.0
+    'unplugin-auto-import': ^21.1.0
+    'unplugin-icons': ^24.0.1
     typed-css-modules: ^0.9.1
 
     # 工程化工具
     # Git 工具
-    'simple-git-hooks': ^2.13.1
-    '@soybeanjs/changelog': ^0.3.24
+    'simple-git-hooks': ^2.14.0
+    '@soybeanjs/changelog': ^0.5.4
     # 包管理工具
-    bumpp: ^10.0.3
-    'npm-check-updates': ^17.1.14
+    bumpp: ^12.3.0
+    'npm-check-updates': ^22.2.9
     # 配置和执行工具
-    '@clack/prompts': ^1.7.0
-    c12: ^2.0.4
-    cac: ^6.7.14
-    confbox: ^0.1.8
+    '@clack/prompts': ^1.9.1
+    c12: ^3.3.4
+    cac: ^7.1.1
+    confbox: ^0.3.2
     enquirer: ^2.4.1
-    execa: ^9.5.2
+    execa: ^10.2.1
     # 终端美化工具
-    boxen: ^8.0.1
+    boxen: ^9.0.0
     'gradient-string': ^3.0.0
     kolorist: ^1.8.0
     # 文件处理工具
     'fast-glob': ^3.3.3
     picomatch: ^4.0.7
     # 源码解析
-    oxc-parser: ^0.126.0
+    oxc-parser: ^0.165.1
     # MCP 服务
     '@modelcontextprotocol/sdk': ^1.32.3
 
   # ==================== Web 前端专用 ====================
   web:
     # React Web 专用
-    '@vitejs/plugin-react': 6.0.2
-    '@tanstack/react-router': ^1.140.0
-    '@tanstack/router-generator': ^1.140.0
-    '@tanstack/router-plugin': ^1.140.0
+    '@vitejs/plugin-react': 6.4.0
+    '@tanstack/react-router': ^1.172.1
+    '@tanstack/router-generator': ^1.169.3
+    '@tanstack/router-plugin': ^1.170.3
 
     # UI 组件库
-    antd: 6.5.3
+    antd: 6.7.5
 
     # 样式工具
-    '@unocss/vite': ^66.5.10
-    sass: ^1.96.0
+    '@unocss/vite': ^66.15.0
+    sass: ^2.3.0
 
     # 数据可视化
     echarts: ^6.1.0
@@ -174,28 +184,28 @@ catalogs:
     '@svgr/plugin-jsx': ^8.1.0
 
     # 开发者工具
-    'jotai-devtools': 0.14.0
-    '@tanstack/react-query-devtools': ^5.91.1
-    '@tanstack/react-devtools': ^0.8.4
-    '@tanstack/devtools-vite': ^0.7.0
-    '@tanstack/react-router-devtools': ^1.140.0
+    'jotai-devtools': 0.15.1
+    '@tanstack/react-query-devtools': ^5.109.0
+    '@tanstack/react-devtools': ^0.10.17
+    '@tanstack/devtools-vite': ^0.8.8
+    '@tanstack/react-router-devtools': ^1.167.7
 
   # ==================== @skyroc/web-ui 组件底座 ====================
   web-ui:
-    '@formkit/auto-animate': ^0.9.0
+    '@formkit/auto-animate': ^0.11.0
     '@shadcn/react': ^0.3.1
-    '@tanstack/react-virtual': ^3.13.24
+    '@tanstack/react-virtual': ^3.15.7
     cmdk: ^1.1.1
     embla-carousel-react: ^8.6.0
-    input-otp: ^1.4.2
-    lucide-react: ^0.545.0
+    input-otp: ^1.5.0
+    lucide-react: ^1.98.0
     next-themes: ^0.4.6
-    radix-ui: ^1.10.0
-    react-day-picker: ^9.14.0
-    react-resizable-panels: ^4.10.0
-    shiki: ^4.4.3
-    sonner: ^2.0.7
-    tw-animate-css: ^1.4.0
+    radix-ui: ^1.10.1
+    react-day-picker: ^10.0.3
+    react-resizable-panels: ^4.28.2
+    shiki: ^4.8.3
+    sonner: ^2.0.8
+    tw-animate-css: ^1.5.0
     vaul: ^1.1.2
 
   # ==================== Native 端专用 ====================
@@ -208,13 +218,15 @@ catalogs:
     'react-native': 0.86.0
 
     # 样式方案：Tailwind CSS v4 for React Native
-    uniwind: ^1.10.1
+    # Stay on 1.12: 1.13+ needs an export missing from react-native-web 0.21, and 0.22 drops one that other libraries use
+    # 停在 1.12：1.13 起依赖 react-native-web 0.21 没有的导出，而 0.22 又移除了其他库在用的导出
+    uniwind: ~1.12.2
 
     # 图标（版本跟随 Expo SDK 57 的锁定值）
     '@expo/vector-icons': 15.1.1
 
     # 图片底座：Image 基于其封装（版本跟随 Expo SDK 57 的锁定值）
-    'expo-image': ~57.0.3
+    'expo-image': ~57.0.5
 
     # 动画与手势翻页（版本跟随 Expo SDK 57 的锁定值）
     'react-native-reanimated': 4.5.1
@@ -230,7 +242,7 @@ catalogs:
     # 长列表底座：feature/list 的 List 基于其封装。v2 只跑在新架构上，没有老架构回退。
     # 这里不跟 Expo SDK 57 的锁定值（2.0.2），直接用 npm latest——2.0.2 之后修了一批回收与
     # 布局的 bug。代价是 `expo install --check` 会报一条 outdated，属预期
-    '@shopify/flash-list': 2.3.2
+    '@shopify/flash-list': 2.3.3
 
     # 弹出层底座：Popup 基于其封装。npm latest 即为该 rc 版本
     'react-native-modal': 14.0.0-rc.1
@@ -240,14 +252,14 @@ catalogs:
     '@gorhom/bottom-sheet': ^5.2.14
 
     # 触感反馈：Picker 滚动吸附时调用（版本跟随 Expo SDK 57 的锁定值）
-    'expo-haptics': ~57.0.1
+    'expo-haptics': ~57.0.3
 
     # 验证码格子输入底座：PasswordInput 基于其封装。纯 JS 无原生模块，直接进 native-ui 的 dependencies
-    'react-native-confirmation-code-field': 9.0.0
+    'react-native-confirmation-code-field': 9.0.3
 
     # 月历底座：Calendar 基于其封装。纯 JS 无原生模块，直接进 native-ui 的 dependencies；
     # 它自带的默认 classNames 用的就是 shadcn 那套语义 token，与本仓库的 tailwind-plugin 同名
-    'react-native-ui-datepicker': ^3.1.2
+    'react-native-ui-datepicker': ^3.3.0
 
     # 2D 图形引擎：Signature 的画布基于其封装。含原生模块，走 devDep + peerDep。
     # 它的预编译二进制（~700M）由 scripts/skia-prebuilt.sh 装，不走官方 postinstall——
@@ -257,65 +269,65 @@ catalogs:
   # ==================== 共享工具库 ====================
   utils:
     # 通用工具
-    dayjs: ^1.11.19
-    date-fns: ^4.1.0
-    nanoid: ^6.0.1
+    dayjs: ^1.11.23
+    date-fns: ^4.4.0
+    nanoid: ^6.0.2
     clsx: ^2.1.1
-    colord: ^2.9.3
+    colord: ^2.14.1
     klona: ^2.0.6
     radash: ^12.1.1
     'crypto-js': ^4.2.0
-    'node-forge': ^1.4.0
+    'node-forge': ^1.7.0
     localforage: ^1.10.0
-    'tailwind-merge': ^3.4.0
-    'tailwind-variants': ^3.2.2
+    'tailwind-merge': ^3.7.3
+    'tailwind-variants': ^4.2.2
     defu: ^6.1.7
     json5: ^2.2.3
-    ahooks: ^3.9.6
-    zod: ^4.1.13
+    ahooks: ^3.11.0
+    zod: ^4.6.7
 
     # 网络请求
-    axios: ^1.20.0
+    axios: ^1.23.0
     'axios-retry': ^4.5.0
-    qs: ^6.15.3
+    qs: ^6.17.2
 
   # ==================== UI 组件共享 ====================
   ui-shared:
     # Radix UI
-    '@radix-ui/react-scroll-area': 1.2.10
-    '@radix-ui/react-slot': 1.2.3
-    '@radix-ui/react-tooltip': 1.2.7
+    '@radix-ui/react-scroll-area': 1.4.7
+    '@radix-ui/react-slot': 1.5.6
+    '@radix-ui/react-tooltip': 1.5.3
     # 动画
-    motion: ^12.23.26
+    motion: ^15.1.0
 
     # 图标
-    '@iconify/react': ^6.0.2
-    '@iconify/json': ^2.2.416
+    '@iconify/react': ^6.0.5
+    '@iconify/json': ^2.2.575
     '@iconify/types': ^2.0.0
-    '@iconify/utils': ^3.1.0
+    '@iconify/utils': ^3.1.8
 
     # 其他 UI 工具
     nprogress: ^0.2.0
 
   # ==================== 国际化 ====================
   i18n:
-    i18next: 25.7.2
-    react-i18next: 16.4.0
+    i18next: 27.2.17
+    react-i18next: 18.0.6
 
   # ==================== CSS / PostCSS ====================
   css:
-    tailwindcss: ^4.1.18
-    '@tailwindcss/cli': ^4.1.18
-    '@tailwindcss/postcss': ^4.1.13
-    '@tailwindcss/vite': ^4.1.18
-    postcss: ^8.5.26
+    tailwindcss: ^4.3.5
+    '@tailwindcss/cli': ^4.3.5
+    '@tailwindcss/postcss': ^4.3.5
+    '@tailwindcss/vite': ^4.3.5
+    postcss: ^8.5.35
 
   # ==================== Electron 桌面端专用 ====================
   electron:
-    electron: ^42.1.0
-    electron-builder: ^26.8.1
-    electron-updater: ^6.8.3
-    'vite-plugin-electron': ^1.0.1
+    electron: ^45.8.3
+    electron-builder: ^26.18.0
+    electron-updater: ^6.8.11
+    'vite-plugin-electron': ^1.2.0
     'vite-plugin-electron-renderer': ^1.0.0
 
   # ==================== peer 依赖管理 ====================
@@ -325,3 +337,7 @@ catalogs:
 
 patchedDependencies:
   '@shopify/react-native-skia@2.4.18': patches/@shopify__react-native-skia@2.4.18.patch
+
+minimumReleaseAgeExclude:
+  - jotai@3.1.2
+  - react-i18next@18.0.6

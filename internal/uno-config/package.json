@@ -78,6 +78,6 @@
     "rimraf": "catalog:dev",
     "tsdown": "catalog:dev",
     "typescript": "catalog:core",
-    "unocss": "^66.5.11"
+    "unocss": "^66.15.0"
   }
 }
