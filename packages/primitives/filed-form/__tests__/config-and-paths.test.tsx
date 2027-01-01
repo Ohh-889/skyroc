@@ -7,7 +7,10 @@ import {
   Field,
   Form,
   List,
+  useFieldError,
+  useFieldState,
   useForm,
+  useWatch
 } from '../src/react';
 
 const createForm = () => renderHook(() => useForm<any>()).result.current[0] as FormInstance<any>;
@@ -240,5 +243,74 @@ describe('form and field options', () => {
       await expect(form.validateField('name', { mode: 'parallelFirst' })).resolves.toBe(false);
     });
     expect(form.getFieldError('name')).toEqual(['boom']);
+  });
+});
+
+describe('hooks with arrays of names', () => {
+  it('should support nested paths and single-item arrays', async () => {
+    const form = createForm();
+    render(
+      <Form
+        form={form}
+        initialValues={{ age: 1, user: { name: 'Ada' } }}
+      >
+        <Field name="user.name">
+          <input />
+        </Field>
+        <Field name="age">
+          <input />
+        </Field>
+      </Form>
+    );
+    const { result } = renderHook(() => ({
+      allErrors: useFieldError(form),
+      errors: useFieldError<any, any>(['user.name', 'age'], { form }),
+      oneError: useFieldError<any, any>(['age'], { form }),
+      oneState: useFieldState<any, any>(['age'], { form }),
+      oneValue: useWatch<any, any>(['age'], { form }),
+      values: useWatch<any, any>(['user.name', 'age'], { form })
+    }));
+    await settle();
+
+    expect(result.current.values).toEqual({ age: 1, user: { name: 'Ada' } });
+    expect(result.current.oneValue).toEqual({ age: 1 });
+    expect(result.current.oneState).toMatchObject({ age: { name: 'age', value: 1 } });
+
+    act(() => {
+      form.setFieldValue('user.name', 'Grace');
+      form.setFieldsError({ age: ['bad age'], 'user.name': ['bad name'] });
+    });
+    await settle();
+
+    expect(result.current.values).toEqual({ age: 1, user: { name: 'Grace' } });
+    expect(result.current.errors).toEqual({ age: ['bad age'], 'user.name': ['bad name'] });
+    expect(result.current.allErrors).toEqual({ age: ['bad age'], 'user.name': ['bad name'] });
+    expect(result.current.oneError).toEqual({ age: ['bad age'] });
+  });
+});
+
+describe('nested fields without an initial value', () => {
+  it('should be readable before and after they are set', async () => {
+    const form = createForm();
+    const path = 'info.familyInfo.phone';
+    render(
+      <Form
+        form={form}
+        initialValues={{ info: { age: 24 } }}
+      >
+        <Field name={path}>
+          <input aria-label="phone" />
+        </Field>
+      </Form>
+    );
+
+    expect(form.getFieldValue(path)).toBeUndefined();
+    expect(form.getFieldsValue([path]).info.familyInfo.phone).toBeUndefined();
+
+    act(() => form.setFieldValue(path, '123'));
+    await settle();
+
+    expect(form.getFieldsValue([path, 'info.age'])).toEqual({ info: { age: 24, familyInfo: { phone: '123' } } });
+    expect(screen.getByLabelText('phone')).toHaveValue('123');
   });
 });

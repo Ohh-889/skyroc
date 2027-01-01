@@ -167,8 +167,8 @@ describe('FormStore values and metadata', () => {
     await flushNotify();
 
     expect(form.getFieldsValue(['profile.name', 'items.0.name'])).toEqual({
-      'items.0.name': '',
-      'profile.name': 'Grace'
+      items: [{ name: '' }],
+      profile: { name: 'Grace' }
     });
     await expect(form.validateField('items.0.name')).resolves.toBe(false);
     expect(form.getFieldError('items.0.name')).toEqual(['Item name is required']);

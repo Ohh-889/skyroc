@@ -723,7 +723,10 @@ class FormStore {
   private getFieldsValue = (names: NamePath[]) => {
     if (!names || names.length === 0) return this._store;
 
-    return Object.fromEntries(names.map(n => [keyOfName(n), deepGet(this._store, keyOfName(n))]));
+    // Nested like the form values, so `getFieldsValue(['info.age'])` is read as `result.info.age`. Parents of a missing
+    // value still exist, so reading it gives `undefined` instead of throwing.
+    // 与表单值一样是嵌套结构，`getFieldsValue(['info.age'])` 用 `result.info.age` 读取。没有值时父级仍然存在，读到 `undefined` 而不会报错。
+    return names.reduce<Store>((acc, n) => deepSet(acc, keyOfName(n), deepGet(this._store, keyOfName(n))), {});
   };
 
   private setFieldsValue = (values: Store, validate = false) => {
@@ -853,6 +856,9 @@ class FormStore {
 
     return acc;
   };
+
+  /** Names of all registered fields / 所有已注册字段的名称 */
+  private getFieldNames = () => this._fieldEntities.map(e => e.name as string);
 
   private getField = (name: NamePath) => {
     const key = keyOfName(name);
@@ -1679,6 +1685,7 @@ class FormStore {
       destroyForm: this.destroyForm,
       dispatch: this.dispatch,
       getArrayFields: this.getArrayFields,
+      getFieldNames: this.getFieldNames,
       getInitialValue: this.getInitialValue,
       initField: this.initField,
       registerComputed: this.registerComputed,

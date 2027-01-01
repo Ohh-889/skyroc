@@ -1,6 +1,6 @@
 'use client';
 
-import { isObject, isString } from '@skyroc/utils';
+import { deepSet, isArray, isObject, isString } from '@skyroc/utils';
 import type { AllPathsKeys, PathToDeepType, ShapeFromPaths } from '@skyroc/utils/type';
 import type { FormInstance } from './FieldContext';
 import { useFieldContext } from './FieldContext';
@@ -150,9 +150,11 @@ function useWatch<Values = any, T extends AllPathsKeys<Values> = AllPathsKeys<Va
 
   // Return single field value or object of field values
   if (isSingleField) return state.value; // For single field, return the value directly
-  if (isFormInstance || names === undefined) return form?.getFieldsValue();
+  if (!form || !isArray(names)) return form?.getFieldsValue();
 
-  return Object.fromEntries(Object.entries(state).map(([key, value]) => [key, value.value])); // For multiple fields, extract values from state objects
+  // Multiple fields: read each path, because nested paths are not top-level keys of the state
+  // 多个字段：按路径逐个取值，因为嵌套路径不是 state 的顶层 key
+  return names.reduce<Record<string, any>>((acc, name) => deepSet(acc, name, form.getFieldValue(name)), {});
 }
 
 export { useWatch };

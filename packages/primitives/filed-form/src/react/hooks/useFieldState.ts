@@ -105,7 +105,7 @@ function useFieldState<Values = any>(
     // names empty → return Map shape
     return state;
   }
-  if (subscribeNames.length === 1) {
+  if (!isArray(names)) {
     // Single field → return that field's meta directly
     return deepGet(state, subscribeNames[0]);
   }

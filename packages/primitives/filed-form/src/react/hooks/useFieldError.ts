@@ -5,10 +5,11 @@
  * patterns
  */
 
-import { isString } from '@skyroc/utils';
+import { isArray, isObject, isString } from '@skyroc/utils';
 import type { AllPathsKeys } from '@skyroc/utils/type';
 
-import type { FormInstance } from './FieldContext';
+import type { FormInstance, InternalFormInstance } from './FieldContext';
+import { useFieldContext } from './FieldContext';
 import { useFieldState } from './useFieldState';
 
 /** Options for useFieldError hook */
@@ -172,16 +173,28 @@ function useFieldError<Values = any, T extends AllPathsKeys<Values> = AllPathsKe
   names?: T[] | T | FormInstance<Values>,
   opts?: UseWatchOpts<Values>
 ) {
+  // Opt out of React Compiler: errors are read from the live store, and the compiler would cache those reads keyed on
+  // the stable `form` instance.
+  // 跳过 React Compiler：错误直接从 store 读取，编译器会以稳定的 `form` 实例为 key 缓存这些读取。
+  'use no memo';
+
   // Determine if requesting errors for a single field
   const isSingleField = isString(names);
+  const contextForm = useFieldContext<Values>();
+  const form = isObject(names) && 'getFields' in names ? names : (opts?.form ?? contextForm);
 
   // Get field state with error mask to optimize performance
   const state = useFieldState<Values>(names as any, { ...opts, mask: { errors: true } });
 
-  // Return appropriate format based on input type
-  return isSingleField
-    ? state.errors // Single field: return error array directly
-    : Object.fromEntries(Object.entries(state).map(([key, value]) => [key, value.errors])); // Multiple fields: return error map
+  // Single field: return error array directly
+  if (isSingleField) return state.errors;
+
+  const internalForm = form as unknown as InternalFormInstance<Values>;
+  const fieldNames = isArray(names) ? names : internalForm.getInternalHooks().getFieldNames();
+
+  // Multiple fields: return error map keyed by the full path, such as `user.name`
+  // 多个字段：返回以完整路径（如 `user.name`）为 key 的错误对象
+  return Object.fromEntries(fieldNames.map(name => [name, internalForm.getFieldError(name)]));
 }
 
 export { useFieldError };

@@ -261,6 +261,8 @@ export interface InternalFieldHooks<Values = any> {
   dispatch: (action: Action) => void;
   /** Get array field items with stable keys */
   getArrayFields: (name: ArrayKeys<Values>, initialValue?: StoreValue[], disabled?: boolean) => ListRenderItem[];
+  /** Get the names of all registered fields / 获取所有已注册字段的名称 */
+  getFieldNames: () => AllPathsKeys<Values>[];
   /** Get initial value for a field */
   getInitialValue: <T extends AllPathsKeys<Values>>(name: T) => PathToDeepType<Values, T>;
   /** Add a field entity and write its initial value, without listening to changes */
