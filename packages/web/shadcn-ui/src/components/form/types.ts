@@ -46,16 +46,20 @@ type FormSharedProps = StyledComponentProps<{
  *     name="email"
  *     label="Email Address"
  *     description="Enter your email"
- *     error={errors.email}
- *     component={Input}
- *   />;
+ *   >
+ *     <Input />
+ *   </FormField>;
  *   ```;
  *
  * @template Values - The shape of form values object
  */
 export type FormFieldProps<Values = any> = FieldProps<Values> &
   FormSharedProps & {
-    /** The React component or HTML element to render as the form input. Examples: Input, Select, Textarea, etc. */
+    /**
+     * Component that binds the field to the form, `Field` by default. Pass the input itself as `children`.
+     *
+     * 负责把字段绑定到表单的组件，默认为 `Field`。输入控件请作为 `children` 传入。
+     */
     component?: ElementType;
   };
 

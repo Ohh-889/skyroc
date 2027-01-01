@@ -59,14 +59,16 @@ Form 系统分为三层：
       { required: true, message: '请输入邮箱' },
       { type: 'email', message: '邮箱格式不正确' }
     ]}
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <FormField
     name="password"
     label="密码"
     rules={[{ required: true }, { minLength: 6, message: '至少 6 个字符' }]}
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <button type="submit">提交</button>
 </Form>
 ```
@@ -133,13 +135,15 @@ const schema = z.object({
   <FormField
     name="username"
     label="用户名"
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <FormField
     name="age"
     label="年龄"
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <button type="submit">提交</button>
 </Form>;
 ```
@@ -161,20 +165,23 @@ const schema = z.object({
   <FormField
     name="price"
     label="单价"
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <FormField
     name="quantity"
     label="数量"
-    component={Input}
-  />
+  >
+    <Input />
+  </FormField>
   <FormComputedField
     name="total"
     label="总价"
     deps={['price', 'quantity']}
     compute={get => (get('price') || 0) * (get('quantity') || 0)}
-    component={Input}
-  />
+  >
+    <Input />
+  </FormComputedField>
 </Form>
 ```
 
@@ -194,13 +201,15 @@ const schema = z.object({
             <FormField
               name={`${field.name}.name`}
               label="姓名"
-              component={Input}
-            />
+            >
+              <Input />
+            </FormField>
             <FormField
               name={`${field.name}.email`}
               label="邮箱"
-              component={Input}
-            />
+            >
+              <Input />
+            </FormField>
             <button
               type="button"
               onClick={() => remove(index)}
@@ -403,7 +412,7 @@ const { canUndo, canRedo, undo, redo } = useUndoRedo(form);
     },
     {
       name: 'component',
-      description: '渲染为表单输入的组件（如 Input、Select、Textarea）',
+      description: '负责绑定表单值的底层组件，一般无需设置；输入控件请作为 children 传入',
       type: 'ElementType',
       default: 'Field'
     },
