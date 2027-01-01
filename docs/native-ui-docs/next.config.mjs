@@ -14,6 +14,11 @@ const nextConfig = {
   // 在预览里完全不显示；而声明式 <Dialog show={false} /> 因为后续 show 变化触发了重渲染，反而正常。
   // 生产构建不受影响（StrictMode 不会重复执行 effect），这里只影响 dev 预览。
   reactStrictMode: false,
+  experimental: {
+    // TypeScript 7 has no JavaScript API, so Next has to type check through `tsc`.
+    // TypeScript 7 不再提供 JavaScript API，需要让 Next 通过 `tsc` 做类型检查
+    useTypeScriptCli: true
+  },
   // 这里必须列全 @skyroc/native-ui 会拉到的整套 RN 依赖，原因有三条，缺一条都会炸：
   //
   // 1. node_modules 默认按外部模块处理、不做 JSX / TS 转换。@rn-primitives/slot 的 dist/index.mjs

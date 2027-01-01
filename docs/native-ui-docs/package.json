@@ -20,6 +20,7 @@
     "@openrouter/ai-sdk-provider": "^3.0.0",
     "@skyroc/native-ui": "workspace:*",
     "ai": "^7.0.62",
+    "canvaskit-wasm": "0.40.0",
     "class-variance-authority": "^0.7.1",
     "cnfast": "^0.1.0",
     "expo": "^57.0.1",
@@ -29,7 +30,7 @@
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.14.4",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "lucide-react": "^1.31.0",
-    "next": "16.3.0",
+    "next": "16.5.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.0",
@@ -44,7 +45,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.20.2",
+    "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/node": "^4",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/hast": "^3.0.5",
@@ -58,6 +59,6 @@
     "tailwindcss": "^4.3.3",
     "typescript": "catalog:core",
     "uniwind-turbo-plugin-next": "0.1.0",
-    "wrangler": "4.123.0"
+    "wrangler": "4.177.0"
   }
 }
