@@ -23,7 +23,7 @@ const NotificationButtonBase = (props: NotificationButtonProps) => {
   const { className, onViewAll, style } = props;
 
   const { t } = useTranslation();
-  const { markAllAsRead, markAsRead, notifications, unreadCount } = useNotificationContext();
+  const { markAllAsRead, notifications, openNotification, unreadCount } = useNotificationContext();
   const [open, setOpen] = useState(false);
 
   const hasUnread = unreadCount > 0;
@@ -35,7 +35,13 @@ const NotificationButtonBase = (props: NotificationButtonProps) => {
   }
 
   function handleNotificationClick(id: string) {
-    markAsRead(id);
+    const hasLink = notifications.some(item => item.id === id && item.link);
+
+    // 要跳走了就收起面板，没有 link 的留着，方便接着看下一条
+    // Close the panel before navigating. Keep it open for items without a link so the user can continue reading.
+    if (hasLink) setOpen(false);
+
+    openNotification(id);
   }
 
   function handleMarkAllRead() {

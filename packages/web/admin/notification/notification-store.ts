@@ -328,10 +328,24 @@ export class NotificationStore {
     this.add({ ...options, content, title, type: 'message' });
 
   /**
-   * 用户点开某条通知时调。已经是已读的原样返回，避免白重建一次快照、让整棵订阅树重渲染。
+   * 用户在面板里点击某条通知时调：标记已读，带 link 的再跳转过去。
    *
-   * Mark a notification as read when opened. Skip items already read to avoid rebuilding the snapshot and
-   * rendering subscribers again.
+   * Open a notification clicked in the panel. Mark it as read, then follow its link if it has one.
+   */
+  open = (id: string): void => {
+    const item = this.queue.get(id);
+
+    if (!item) return;
+
+    this.markAsRead(id);
+    this.navigate(item);
+  };
+
+  /**
+   * 只标记已读，不跳转。已经是已读的原样返回，避免白重建一次快照、让整棵订阅树重渲染。
+   *
+   * Mark a notification as read without following its link. Skip items already read to avoid rebuilding the snapshot
+   * and rendering subscribers again.
    */
   markAsRead = (id: string): void => {
     this.queue.update(id, prev => (prev.read ? prev : { ...prev, read: true }));
@@ -515,6 +529,23 @@ export class NotificationStore {
   }
 
   /**
+   * 打开通知的 link，没有 link 就什么都不做。优先交给宿主的 onNavigate 走前端路由，没注入才硬跳。
+   *
+   * Follow a notification's link, if any. Prefer the host's onNavigate handler and fall back to browser navigation.
+   */
+  private navigate(notification: NotificationItem): void {
+    const { link } = notification;
+
+    if (!link) return;
+
+    if (this.options.onNavigate) {
+      this.options.onNavigate(link, notification);
+    } else {
+      window.location.href = link;
+    }
+  }
+
+  /**
    * 播一次提示音。新通知进队列时由 add 调。
    *
    * 播放前把 currentTime 归零，上一条还没播完时也能重新触发。 用户还没和页面交互过时浏览器会拒绝 play，所以失败是常态而不是异常，交给宿主决定要不要提示。
@@ -572,11 +603,10 @@ export class NotificationStore {
   /**
    * 弹一条浏览器原生通知（页面切到后台也能看到）。新通知进队列时由 add 调。
    *
-   * 开头四道闸门任意一道不过就安静跳过，面板里那条通知不受影响。 点击后聚焦回本页；带 link 的优先交给宿主的 onNavigate 走前端路由，没注入才硬跳。
+   * 开头四道闸门任意一道不过就安静跳过，面板里那条通知不受影响。 点击后聚焦回本页，带 link 的再跳转，见 navigate。
    *
-   * Show a native browser alert when add queues a notification, even in a background tab. If any of the four
-   * checks fails, skip the alert and keep the panel item. Clicking focuses this page and opens any link via the
-   * host's onNavigate handler or falls back to browser navigation.
+   * Show a native browser alert when add queues a notification, even in a background tab. If any of the four checks
+   * fails, skip the alert and keep the panel item. Clicking focuses this page and follows any link through navigate.
    */
   private showBrowserNotification(notification: NotificationItem): void {
     if (!this.config.browserNotificationEnabled || this.isDoNotDisturbTime()) {
@@ -603,15 +633,7 @@ export class NotificationStore {
 
       browserNotification.addEventListener('click', () => {
         window.focus();
-
-        if (notification.link) {
-          if (this.options.onNavigate) {
-            this.options.onNavigate(notification.link, notification);
-          } else {
-            window.location.href = notification.link;
-          }
-        }
-
+        this.navigate(notification);
         browserNotification.close();
       });
     } catch (error) {

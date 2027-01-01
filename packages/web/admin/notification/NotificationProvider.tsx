@@ -17,7 +17,7 @@ export interface NotificationProviderProps {
   onBrowserNotificationError?: (error: unknown) => void;
   /** Callback fired when the current browser has no Notification API. */
   onBrowserNotificationUnsupported?: () => void;
-  /** Callback fired when a browser notification link should be opened. */
+  /** Callback fired when a notification link should be opened, from the panel or a browser notification. */
   onNavigate?: (link: string, notification: NotificationItem) => void;
   /** Callback fired when the notification sound cannot be played. */
   onPlaySoundError?: (error: unknown) => void;

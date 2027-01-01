@@ -329,3 +329,50 @@ describe('NotificationStore: 提示音', () => {
     expect(browserNotification).toHaveBeenCalledTimes(1);
   });
 });
+
+// ==================== 打开通知 / Opening ====================
+
+describe('NotificationStore: 打开通知', () => {
+  it('带 link 的标记已读并交给 onNavigate', () => {
+    const onNavigate = vi.fn();
+    const store = new NotificationStore({ onNavigate });
+
+    store.add(input({ id: 'a', link: '/home' }));
+    store.open('a');
+
+    expect(store.getSnapshot().unreadCount).toBe(0);
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(onNavigate).toHaveBeenCalledWith('/home', expect.objectContaining({ id: 'a' }));
+  });
+
+  it('已读的通知再点仍然会跳转', () => {
+    const onNavigate = vi.fn();
+    const store = new NotificationStore({ onNavigate });
+
+    store.add(input({ id: 'a', link: '/home', read: true }));
+    store.open('a');
+
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('没有 link 的只标记已读', () => {
+    const onNavigate = vi.fn();
+    const store = new NotificationStore({ onNavigate });
+
+    store.add(input({ id: 'a' }));
+    store.open('a');
+
+    expect(store.getSnapshot().unreadCount).toBe(0);
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('markAsRead 只标记已读，不跳转', () => {
+    const onNavigate = vi.fn();
+    const store = new NotificationStore({ onNavigate });
+
+    store.add(input({ id: 'a', link: '/home' }));
+    store.markAsRead('a');
+
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+});

@@ -39,9 +39,9 @@ export interface NotificationItem {
    */
   id: string;
   /**
-   * 点击浏览器通知后跳转的目标地址。
+   * 点击通知后跳转的目标地址，面板和浏览器通知都适用。
    *
-   * Destination URL opened when the user clicks the browser notification.
+   * Destination URL opened when the user clicks the notification in the panel or the browser.
    */
   link?: string;
   /**
@@ -188,9 +188,9 @@ export interface NotificationStoreOptions {
    */
   onBrowserNotificationUnsupported?: () => void;
   /**
-   * 点击浏览器通知并需要打开链接时触发的回调。
+   * 点击带链接的通知时触发的回调，面板和浏览器通知都适用。不传则整页跳转。
    *
-   * Called when a browser notification click opens a link.
+   * Called when the user clicks a notification with a link in the panel or the browser. Falls back to a full page load.
    */
   onNavigate?: (link: string, notification: NotificationItem) => void;
   /**

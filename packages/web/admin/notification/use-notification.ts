@@ -49,6 +49,7 @@ export function useNotification(options: UseNotificationOptions = {}) {
     markAsRead: store.markAsRead,
     notificationPermission: snapshot.permission,
     notifications: snapshot.notifications,
+    openNotification: store.open,
     removeNotification: store.remove,
     requestNotificationPermission: store.requestPermission,
     store,
