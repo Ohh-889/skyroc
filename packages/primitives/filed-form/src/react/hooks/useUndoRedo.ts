@@ -199,6 +199,8 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
 
   /** Applies a batch of patches in the specified direction (undo or redo) */
   const applyBatch = (batch: Patch[], dir: 'redo' | 'undo') => {
+    // The path in a patch is a runtime string that cannot be narrowed to AllPathsKeys<Values> statically,
+    // so this deliberately falls back to InternalFormInstance<any> to access the internal hooks.
     // patch 里的 path 是运行时字符串，静态上无法收敛到 AllPathsKeys<Values>，
     // 因此这里刻意退到 InternalFormInstance<any> 来访问内部 hooks。
     const context = formInstance as unknown as InternalFormInstance;

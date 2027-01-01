@@ -80,6 +80,13 @@ function ComputedField<Values = any>({
   const { getFieldsValue, getFieldValue, getInternalHooks, isHidden, setFieldValue } =
     fieldContext as unknown as InternalFormInstance<Values>;
 
+  // Keep the computed value in state instead of reading it with getFieldValue during render.
+  //
+  // React Compiler would memoize such a read entirely: the cache key of `getFieldValue(name)` is (getFieldValue, name).
+  // The former is a bound arrow on the store instance and the latter a constant string, so neither ever changes and value
+  // is frozen at the result of the first render. Same value → same slotProps → same returned element → React bails out,
+  // the child never renders, and the field never shows the computed result.
+  //
   // 计算值放在 state 里，而不是在渲染期调 getFieldValue 现读。
   //
   // 现读的写法在 React Compiler 下会被整个记忆化掉：`getFieldValue(name)` 的缓存键是
@@ -88,6 +95,7 @@ function ComputedField<Values = any>({
   // React 直接 bailout，子组件根本不进 render，字段永远显示不出计算结果。
   const [value, setValue] = useState(() => getFieldValue(name));
 
+  // The hidden flag is state as well: hiding does not change value, so updating only value would not re-render
   // 隐藏状态同样放进 state：隐藏时 value 不变，只更新 value 不会触发重新渲染
   const [fieldIsHidden, setFieldIsHidden] = useState(() => isHidden(name));
 
@@ -110,6 +118,7 @@ function ComputedField<Values = any>({
       preserve
     });
 
+    // Catch up on a hidden change that may have happened between the first render and the registration
     // 补上首次渲染到注册完成之间可能发生的隐藏变更
     setFieldIsHidden(isHidden(name));
 
