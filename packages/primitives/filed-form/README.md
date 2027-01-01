@@ -412,15 +412,90 @@ const Address = () => {
 - **`useFormState`**: notified only when `isSubmitting` changes, so do not rely on it for live `isDirty` or `isValid`.
 - **Arrays of names**: `useWatch` returns nested values (`{ user: { name } }`), while `useFieldError` uses the full path as the key (`{ 'user.name': [] }`).
 
+### Custom hooks
+
+Custom hooks are built on `form.subscribeField`. It subscribes to exactly the field changes you name and never re-renders by itself, so you decide when the UI updates. Built-in hooks such as `useWatch`, `useFieldState` and `useSelector` use it for their field subscriptions too. Together with the instance methods for reading, writing, validating and submitting, it covers any scenario: linked fields, drafts, permissions, analytics or multi-step flows can each become a hook of your own, reused across forms without changing the library.
+
+```tsx
+import type { FormInstance } from '@skyroc/form';
+import { ChangeTag } from '@skyroc/form';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
+
+interface SignUpValues {
+  email: string;
+  password: string;
+}
+
+// Re-render when the state changes
+export const useEmailTouched = (form: FormInstance<SignUpValues>) => {
+  const subscribe = useCallback(
+    (notify: () => void) => form.subscribeField('email', notify, { mask: ChangeTag.Touched }),
+    [form]
+  );
+  const getTouched = () => form.getFieldTouched('email');
+
+  return useSyncExternalStore(subscribe, getTouched, getTouched);
+};
+
+// Run a side effect without re-rendering
+export const useValuesChange = (form: FormInstance<SignUpValues>, onChange: (values: SignUpValues) => void) => {
+  useEffect(
+    () =>
+      form.subscribeField(undefined, (_value, _name, values) => onChange(values), {
+        includeChildren: true,
+        mask: ChangeTag.Value
+      }),
+    [form, onChange]
+  );
+};
+```
+
+`subscribeField(name, callback, options)` returns an unsubscribe function:
+
+- **`name`**: a field path or an array of paths. For the whole form, pass `undefined` and set `includeChildren: true`.
+- **`callback`**: `(value, name, values, mask) => void`. Changes made in the same synchronous run are batched. For the whole form, read from `values`.
+- **`mask`**: the kinds of change to follow, all by default. Combine them with `|`, as in `ChangeTag.Value | ChangeTag.Errors`.
+- **`includeChildren`**: also respond to changes in nested paths.
+- **`notifyCurrent`**: notify once with the current value right after subscribing (asynchronously).
+
+When you do not need to subscribe directly, combine the built-in hooks:
+
+```tsx
+import type { FormInstance } from '@skyroc/form';
+import { useFieldError, useFormState, useWatch } from '@skyroc/form';
+
+interface SignUpValues {
+  email: string;
+  password: string;
+}
+
+// Gather the state and actions one field needs
+export const useEmailField = (form: FormInstance<SignUpValues>) => {
+  const value = useWatch('email', { form });
+  const errors = useFieldError('email', { form });
+  const submitting = useFormState(state => state.isSubmitting, { form });
+
+  return {
+    disabled: submitting,
+    error: errors[0],
+    setValue: (next: string) => form.setFieldValue('email', next),
+    value
+  };
+};
+```
+
+Take `form` as a parameter and the hook works both inside and outside `Form`. To intercept value changes, resets or validation, use [middleware](#middleware).
+
 ## Form instance
 
-| Group   | Methods                                                                                                            |
-| ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Values  | `getFieldValue`, `getFieldsValue`, `setFieldValue`, `setFieldsValue`, `arrayOp(name)`                              |
-| Errors  | `getFieldError`, `getFieldsError`, `getFieldWarning`, `getFieldsWarning`, `setFieldError`, `setFieldsError`        |
-| State   | `getField`, `getFields`, `getFormState`, and `getField(s)Touched`, `getField(s)Validated`, `getField(s)Validating` |
-| Display | `setDisabled`, `isDisabled`, `setHidden`, `isHidden`                                                               |
-| Actions | `validateField`, `validateFields`, `resetFields`, `submit`, `use`                                                  |
+| Group     | Methods                                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------------------ |
+| Values    | `getFieldValue`, `getFieldsValue`, `setFieldValue`, `setFieldsValue`, `arrayOp(name)`                              |
+| Errors    | `getFieldError`, `getFieldsError`, `getFieldWarning`, `getFieldsWarning`, `setFieldError`, `setFieldsError`        |
+| State     | `getField`, `getFields`, `getFormState`, and `getField(s)Touched`, `getField(s)Validated`, `getField(s)Validating` |
+| Display   | `setDisabled`, `isDisabled`, `setHidden`, `isHidden`                                                               |
+| Actions   | `validateField`, `validateFields`, `resetFields`, `submit`, `use`                                                  |
+| Subscribe | `subscribeField`, see [Custom hooks](#custom-hooks)                                                                |
 
 `getFieldsValue(['info.age'])` returns only those fields, nested like the form values: `{ info: { age } }`.
 

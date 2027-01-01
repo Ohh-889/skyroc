@@ -412,6 +412,80 @@ const Address = () => {
 - **`useFormState`**：只在 `isSubmitting` 变化时收到通知，不要用它实时获取 `isDirty` 或 `isValid`。
 - **字段名数组**：`useWatch` 返回嵌套的值（`{ user: { name } }`），`useFieldError` 以完整路径为 key（`{ 'user.name': [] }`）。
 
+### 自定义 Hook
+
+自定义 Hook 的核心是 `form.subscribeField`：它精确订阅字段变化，本身不触发重新渲染，由你决定何时更新界面。`useWatch`、`useFieldState`、`useSelector` 等内置 Hook 的字段订阅也基于它。配合实例的读写、校验和提交方法，联动、草稿、权限、埋点、分步表单等业务逻辑，都可以封装成自己的 Hook，在不同表单间复用，无需修改库本身。
+
+```tsx
+import type { FormInstance } from '@skyroc/form';
+import { ChangeTag } from '@skyroc/form';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
+
+interface SignUpValues {
+  email: string;
+  password: string;
+}
+
+// 状态变化时重新渲染
+export const useEmailTouched = (form: FormInstance<SignUpValues>) => {
+  const subscribe = useCallback(
+    (notify: () => void) => form.subscribeField('email', notify, { mask: ChangeTag.Touched }),
+    [form]
+  );
+  const getTouched = () => form.getFieldTouched('email');
+
+  return useSyncExternalStore(subscribe, getTouched, getTouched);
+};
+
+// 只执行副作用，不重新渲染
+export const useValuesChange = (form: FormInstance<SignUpValues>, onChange: (values: SignUpValues) => void) => {
+  useEffect(
+    () =>
+      form.subscribeField(undefined, (_value, _name, values) => onChange(values), {
+        includeChildren: true,
+        mask: ChangeTag.Value
+      }),
+    [form, onChange]
+  );
+};
+```
+
+`subscribeField(name, callback, options)` 返回取消订阅函数：
+
+- **`name`**：字段路径或路径数组。监听整个表单时传 `undefined`，并设置 `includeChildren: true`。
+- **`callback`**：`(value, name, values, mask) => void`，同一轮同步代码中的多次变化会合并通知。监听整个表单时，从 `values` 取值。
+- **`mask`**：关注的变化类型，默认全部。用 `|` 组合，如 `ChangeTag.Value | ChangeTag.Errors`。
+- **`includeChildren`**：同时响应嵌套路径的变化。
+- **`notifyCurrent`**：订阅后立即用当前值通知一次（异步）。
+
+不需要直接订阅时，也可以组合内置 Hook：
+
+```tsx
+import type { FormInstance } from '@skyroc/form';
+import { useFieldError, useFormState, useWatch } from '@skyroc/form';
+
+interface SignUpValues {
+  email: string;
+  password: string;
+}
+
+// 把一个字段需要的状态和操作收拢到一起
+export const useEmailField = (form: FormInstance<SignUpValues>) => {
+  const value = useWatch('email', { form });
+  const errors = useFieldError('email', { form });
+  const submitting = useFormState(state => state.isSubmitting, { form });
+
+  return {
+    disabled: submitting,
+    error: errors[0],
+    setValue: (next: string) => form.setFieldValue('email', next),
+    value
+  };
+};
+```
+
+把 `form` 作为参数传入，Hook 就可以在 `Form` 内部或外部使用。需要拦截赋值、重置或校验时，用[中间件](#中间件)。
+
 ## 表单实例
 
 | 分组 | 方法                                                                                                                |
@@ -421,6 +495,7 @@ const Address = () => {
 | 状态 | `getField`、`getFields`、`getFormState`，以及 `getField(s)Touched`、`getField(s)Validated`、`getField(s)Validating` |
 | 显示 | `setDisabled`、`isDisabled`、`setHidden`、`isHidden`                                                                |
 | 操作 | `validateField`、`validateFields`、`resetFields`、`submit`、`use`                                                   |
+| 订阅 | `subscribeField`，见[自定义 Hook](#自定义-hook)                                                                     |
 
 `getFieldsValue(['info.age'])` 只返回指定字段，结构与表单值一样是嵌套的：`{ info: { age } }`。
 
