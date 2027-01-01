@@ -62,8 +62,18 @@ const Reset = () => {
       </FormField>
 
       <div className="flex gap-x-1">
-        <Button onClick={handleReset}>Reset All</Button>
-        <Button onClick={handleResetUsername}>Reset Username</Button>
+        <Button
+          type="button"
+          onClick={handleReset}
+        >
+          Reset All
+        </Button>
+        <Button
+          type="button"
+          onClick={handleResetUsername}
+        >
+          Reset Username
+        </Button>
       </div>
     </Form>
   );

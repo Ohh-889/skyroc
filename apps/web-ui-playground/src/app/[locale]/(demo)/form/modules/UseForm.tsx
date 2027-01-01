@@ -117,6 +117,7 @@ const UseForm = () => {
         className="w-[480px] space-y-4 max-sm:w-full"
         form={form}
         initialValues={initialValues}
+        onFinish={values => showToastCode('You submitted the following values', values)}
       >
         <FormField
           label="Username"
