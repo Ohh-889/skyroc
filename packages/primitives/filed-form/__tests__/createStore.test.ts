@@ -1468,4 +1468,18 @@ describe('FormStore consistency between writes', () => {
     expect(watcher).toHaveBeenCalledTimes(1);
     expect(watcher.mock.calls[0][0]).toBeUndefined();
   });
+
+  it('should drop schema errors without a field once the schema passes', async () => {
+    const { form, hooks } = createHarness({ a: '' });
+    let issues = [{ message: 'mismatch', path: ['form'] }];
+
+    hooks.setSchemaValidator(async () => issues);
+
+    await form.submit();
+    expect(form.getFieldError('form')).toEqual(['mismatch']);
+
+    issues = [];
+    await form.submit();
+    expect(form.getFormState()).toMatchObject({ errors: {}, isSubmitSuccessful: true, isValid: true });
+  });
 });

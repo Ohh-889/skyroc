@@ -1614,11 +1614,16 @@ class FormStore {
       let schemaOk = true;
       if (this._schemaValidator) {
         const issues = await this._schemaValidator(this._store);
-        if (issues.length > 0) {
-          schemaOk = false;
-          const entries = toEntries(issues);
-          this.baseDispatch({ entries, type: 'setExternalErrors' });
-        }
+        schemaOk = issues.length === 0;
+
+        // No field clears an error whose path has no field, so drop the ones of the previous submit here
+        // 没有对应字段的错误不会被任何字段清除，因此在这里去掉上次提交留下的
+        const fieldNames = new Set(this.getFieldNames());
+        const stale = Array.from(this._errors.keys()).filter(k => !fieldNames.has(k));
+        const entries = [...stale.map((k): [string, string[]] => [k, []]), ...toEntries(issues)];
+
+        // An empty array would clear every error / 空数组会清除全部错误
+        if (entries.length > 0) this.baseDispatch({ entries, type: 'setExternalErrors' });
       }
 
       ok = rulesOk && schemaOk;
