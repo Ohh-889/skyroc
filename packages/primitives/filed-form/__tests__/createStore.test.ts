@@ -1482,4 +1482,68 @@ describe('FormStore consistency between writes', () => {
     await form.submit();
     expect(form.getFormState()).toMatchObject({ errors: {}, isSubmitSuccessful: true, isValid: true });
   });
+
+  it.each(['reset', 'unmount'])('should cancel a submit on %s during its validation', async type => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ code: 'a' });
+    const onFinish = vi.fn();
+    const onFinishFailed = vi.fn();
+    const { unregister } = registerField(hooks, 'code');
+    const cancel = () => {
+      if (type === 'reset') {
+        form.resetFields();
+      } else {
+        // React cleans up the form before its fields / React 先清理表单，再清理字段
+        hooks.destroyForm();
+        unregister();
+      }
+    };
+
+    hooks.setCallbacks({ onFinish, onFinishFailed });
+    hooks.setFieldRules('code', [slowRule()]);
+
+    const submit = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    cancel();
+    await submit;
+
+    expect(onFinish).not.toHaveBeenCalled();
+    expect(onFinishFailed).not.toHaveBeenCalled();
+    expect(form.getFormState()).toMatchObject({ errors: {}, isSubmitting: false });
+  });
+
+  it('should not write schema errors of a submit back after a reset', async () => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ a: '', b: '' });
+    const onFinishFailed = vi.fn();
+
+    registerField(hooks, 'a');
+    registerField(hooks, 'b');
+    hooks.setCallbacks({ onFinishFailed });
+    hooks.setSchemaValidator(
+      () =>
+        new Promise(resolve => {
+          setTimeout(() => resolve(['a', 'b'].map(name => ({ message: 'bad', path: [name] }))), 50);
+        })
+    );
+
+    const whole = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    form.resetFields();
+    await vi.advanceTimersByTimeAsync(50);
+    await whole;
+    expect(onFinishFailed).not.toHaveBeenCalled();
+    expect(form.getFormState().errors).toEqual({});
+
+    // Resetting one field only drops its own error / 只重置一个字段时，只丢弃它的错误
+    const partial = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    form.resetFields(['a']);
+    await vi.advanceTimersByTimeAsync(50);
+    await partial;
+    expect(onFinishFailed).toHaveBeenCalledTimes(1);
+    expect(form.getFormState().errors).toEqual({ b: ['bad'] });
+  });
 });

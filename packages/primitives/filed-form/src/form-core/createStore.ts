@@ -28,7 +28,7 @@ import { anyOn, isOn } from './flag-set';
 import type { Action, ArrayOpArgs, Middleware, ValidateFieldsOptions } from './middleware';
 import { compose } from './middleware';
 import type { StandardSchemaV1NormalizedIssue } from './resolver/standard';
-import { toEntries } from './resolver/utils';
+import { createResetTracker, toEntries } from './resolver/utils';
 import type { Callbacks, FieldEntity, Meta, Store, StoreValue } from './types';
 import { type ValidateMessages, defaultValidateMessages } from './validate';
 import { runRulesWithMode } from './validation';
@@ -201,6 +201,9 @@ class FormStore {
 
   /** Flag to preserve field values after unmount */
   private _preserve = false;
+
+  /** Resets that happen while a submit validates / 提交校验期间发生的重置 */
+  private _resetTracker = createResetTracker();
 
   private _submitCount = 0;
   private _isSubmitting = false;
@@ -419,6 +422,8 @@ class FormStore {
       ChangeTag.Warnings |
       ChangeTag.Validating |
       ChangeTag.Validated;
+
+    this._resetTracker.reset(names);
 
     if (names.length === 0) {
       this.updateStore(this._initial);
@@ -1588,9 +1593,11 @@ class FormStore {
 
   /**
    * Submits the form after validation Calls onFinish if validation passes, onFinishFailed if it fails. `isSubmitting`
-   * stays true until an async onFinish settles, and submits during that time are ignored.
+   * stays true until an async onFinish settles, and submits during that time are ignored. Resetting or unmounting the
+   * form during validation cancels the submit, without calling either callback.
    *
    * 校验通过后调用 onFinish，失败则调用 onFinishFailed。异步 onFinish 结束前 `isSubmitting` 保持为 true，期间的重复提交会被忽略。
+   * 校验期间重置整个表单或卸载表单会取消本次提交，两个回调都不会调用。
    */
   private submit = async (prune: boolean = true) => {
     if (this._isSubmitting) return;
@@ -1603,24 +1610,31 @@ class FormStore {
     this.setSubmitting(true);
 
     let ok = false;
+    const resets = this._resetTracker.start();
 
     // isSubmitting must be released even if validation or onFinish throws, otherwise the form can never submit again
     // 校验或 onFinish 抛错时也必须释放 isSubmitting，否则表单再也无法提交
     try {
       // Run internal rules validation
       const rulesOk = await this.validateFields();
+      if (resets.isFormReset()) return;
 
       // Run schema validation if a schema validator is registered
       let schemaOk = true;
       if (this._schemaValidator) {
         const issues = await this._schemaValidator(this._store);
+        if (resets.isFormReset()) return;
+
         schemaOk = issues.length === 0;
 
         // No field clears an error whose path has no field, so drop the ones of the previous submit here
         // 没有对应字段的错误不会被任何字段清除，因此在这里去掉上次提交留下的
         const fieldNames = new Set(this.getFieldNames());
         const stale = Array.from(this._errors.keys()).filter(k => !fieldNames.has(k));
-        const entries = [...stale.map((k): [string, string[]] => [k, []]), ...toEntries(issues)];
+        const entries = [
+          ...stale.map((k): [string, string[]] => [k, []]),
+          ...toEntries(issues).filter(([k]) => !resets.isReset(k))
+        ];
 
         // An empty array would clear every error / 空数组会清除全部错误
         if (entries.length > 0) this.baseDispatch({ entries, type: 'setExternalErrors' });
@@ -1637,6 +1651,7 @@ class FormStore {
         this._isSubmitSuccessful = true;
       }
     } finally {
+      resets.stop();
       this.setSubmitting(false);
     }
 
@@ -1658,6 +1673,9 @@ class FormStore {
     this._warnings.clear();
     this._validating.clear();
     this._validated.clear();
+    // Cancels a submit that is still validating: the fields unmount, so it can no longer be validated
+    // 取消仍在校验的提交：字段都会卸载，已无法完成校验
+    this._resetTracker.reset();
     this.discardAllValidations();
     this._exactListeners.clear();
     this._prefixListeners.clear();

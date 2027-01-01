@@ -356,6 +356,7 @@ The error stays until the field is next validated. Pass `[]` to clear it, or use
 - Disabled and hidden fields (`form.setDisabled`, `form.setHidden`) are left out of the values passed to `onFinish`. They are **still validated**, so a hidden required field blocks submitting.
 - Errors thrown by `onFinish` are not caught. Handle request failures inside it.
 - Unmounted fields are not validated, even when `preserve` keeps their value.
+- Resetting the whole form or unmounting it during validation cancels the submit. Neither `onFinish` nor `onFinishFailed` is called.
 
 ## Hooks
 

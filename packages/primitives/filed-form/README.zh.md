@@ -356,6 +356,7 @@ const SignUp = () => {
 - 禁用和隐藏的字段（`form.setDisabled`、`form.setHidden`）不会出现在 `onFinish` 的值里，但**仍会校验**，因此隐藏的必填字段会阻止提交。
 - `onFinish` 抛出的错误不会被捕获，请在函数内部处理请求失败。
 - 已卸载的字段不参与校验，即使 `preserve` 保留了它的值。
+- 校验期间重置整个表单或卸载表单会取消本次提交，`onFinish` 和 `onFinishFailed` 都不会调用。
 
 ## Hooks
 
