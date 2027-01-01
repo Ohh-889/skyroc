@@ -7,6 +7,15 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", "build/**", ".next/**", "!.next/cache/**", ".vercel/**"]
     },
+    "@skyroc/web-ui#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/web-ui-playground/src/app/*/*demo*/*/modules/**",
+        "$TURBO_ROOT$/docs/web-ui-docs/content/docs/**"
+      ],
+      "outputs": ["dist/**"]
+    },
     "build:web": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
