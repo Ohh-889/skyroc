@@ -788,6 +788,32 @@ class FormStore {
     return names.reduce<Store>((acc, n) => deepSet(acc, keyOfName(n), deepGet(this._store, keyOfName(n))), {});
   };
 
+  /**
+   * Paths below the key that someone uses (fields, subscribers, dependencies) and whose value differs between the stores
+   *
+   * key 之下被使用（字段、订阅、依赖）且在两份 store 中值不同的路径
+   */
+  private getChangedChildren = (key: string, before: Store, after: Store) => {
+    const used = new Set([...this.getFieldNames(), ...this._exactListeners.keys(), ...this._depIndex.keys()]);
+
+    return Array.from(used).filter(
+      k => k !== key && isUnderPrefix(k, key) && !isEqual(deepGet(before, k), deepGet(after, k))
+    );
+  };
+
+  /** Updates the state of changed children and notifies them / 更新值有变化的子路径的状态并通知 */
+  private notifyChildren = (keys: string[]) => {
+    const fieldNames = new Set(this.getFieldNames());
+
+    keys.forEach(k => {
+      const mask = fieldNames.has(k)
+        ? this.updateMetaState(k, this.getFieldValue(k), this.getInitialValue(k))
+        : ChangeTag.Value;
+
+      this.enqueueNotify([k], mask);
+    });
+  };
+
   private setFieldsValue = (values: Store, validate = false) => {
     if (!values) return;
 
@@ -820,14 +846,25 @@ class FormStore {
       walk(values);
 
       // 1. Update store
-      this.updateStore(assign(this._store, values));
+      const before = this._store;
+      this.updateStore(assign(before, values));
+
+      // Children missing from `values`, such as those of rows dropped by a shorter array
+      // `values` 中没有的子路径，例如数组变短后被去掉的行
+      const walked = new Set(changedKeys);
+      const children = Object.keys(values)
+        .flatMap(k => this.getChangedChildren(k, before, this._store))
+        .filter(k => !walked.has(k));
+
+      this.notifyChildren(children);
+      const affectedKeys = [...changedKeys, ...children];
 
       // 2. Callback
       this._callbacks.onValuesChange?.(values, this._store);
-      this.triggerOnFieldsChange(changedKeys);
+      this.triggerOnFieldsChange(affectedKeys);
 
       // 3. Recompute dependencies
-      const affected = this.collectDependents(changedKeys);
+      const affected = this.collectDependents(affectedKeys);
       this.recomputeTargets(affected);
 
       // 4. Batch validate
@@ -840,9 +877,9 @@ class FormStore {
   private setFieldValue = (name: string, value: StoreValue, validate = false) => {
     const key = keyOfName(name);
 
-    const before = deepGet(this._store, key);
+    const storeBefore = this._store;
 
-    if (isEqual(before, value)) return; // no change
+    if (isEqual(deepGet(storeBefore, key), value)) return; // no change
 
     const initV = this.getInitialValue(key);
 
@@ -855,12 +892,15 @@ class FormStore {
     // 3. Notify subscribers
     this.enqueueNotify([name], mask);
 
+    const children = this.getChangedChildren(key, storeBefore, this._store);
+    this.notifyChildren(children);
+
     // 4. Execute callbacks
     this._callbacks.onValuesChange?.(deepSet({}, key, value), this._store);
-    this.triggerOnFieldsChange([key]);
+    this.triggerOnFieldsChange([key, ...children]);
 
     // 5. Trigger dependency computation
-    const affected = this.collectDependents([key]);
+    const affected = this.collectDependents([key, ...children]);
     this.recomputeTargets(affected);
 
     // 6. Validate immediately if requested
@@ -1444,13 +1484,15 @@ class FormStore {
    */
   triggerOnFieldsChange = (nameList: NamePath[]) => {
     if (this._callbacks?.onFieldsChange) {
-      const fields = this.getFields();
+      // A flat list: `getFields` nests its result by path
+      // 扁平列表：`getFields` 的结果按路径嵌套
+      const changedKeys = new Set(nameList.map(keyOfName));
+      const allFields = this._fieldEntities.map(e => this.getField(e.name));
 
-      const changedFields = Object.values(fields).filter(field => {
-        return nameList.includes(field.name);
-      });
-
-      this._callbacks?.onFieldsChange?.(changedFields, Object.values(fields));
+      this._callbacks.onFieldsChange(
+        allFields.filter(field => changedKeys.has(field.name)),
+        allFields
+      );
     }
   };
 

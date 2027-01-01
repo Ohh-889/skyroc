@@ -1366,4 +1366,51 @@ describe('FormStore consistency between writes', () => {
     form.resetFields(['total']);
     expect(form.getFieldValue('total')).toBe(10);
   });
+
+  it('should report nested fields in onFieldsChange', () => {
+    const { form, hooks } = createHarness({ age: 1, user: { name: '' } });
+    const onFieldsChange = vi.fn();
+
+    registerField(hooks, 'user.name');
+    registerField(hooks, 'age');
+    hooks.setCallbacks({ onFieldsChange });
+
+    form.setFieldValue('user.name', 'Ada');
+
+    const [changed, all] = onFieldsChange.mock.calls[0];
+    expect(changed).toEqual([expect.objectContaining({ name: 'user.name', value: 'Ada' })]);
+    expect(all.map((field: any) => field.name)).toEqual(['user.name', 'age']);
+  });
+
+  it('should update changed children when a parent is set', async () => {
+    const { form, hooks } = createHarness({ user: { age: 1, name: 'a' } });
+    const name = registerField(hooks, 'user.name');
+    const age = registerField(hooks, 'user.age');
+    const watcher = vi.fn();
+
+    hooks.subscribeField('user.name', watcher);
+    hooks.registerComputed('greeting', ['user.name'], (get: any) => `Hi ${get('user.name')}`);
+
+    form.setFieldValue('user', { age: 1, name: 'b' });
+    await flushNotify();
+
+    expect(name.changeValue).toHaveBeenCalledTimes(1);
+    expect(watcher).toHaveBeenCalledTimes(1);
+    expect(age.changeValue).not.toHaveBeenCalled();
+    expect(form.getFieldValue('greeting')).toBe('Hi b');
+    expect(form.getFormState().dirtyFields).toMatchObject({ 'user.name': true });
+    expect(form.getFormState().dirtyFields).not.toHaveProperty(['user.age']);
+  });
+
+  it('should notify children dropped by a shorter array', async () => {
+    const { form, hooks } = createHarness({ items: [{ name: 'a' }, { name: 'b' }] });
+    const watcher = vi.fn();
+
+    hooks.subscribeField('items.1.name', watcher);
+    form.setFieldsValue({ items: [{ name: 'a' }] });
+    await flushNotify();
+
+    expect(watcher).toHaveBeenCalledTimes(1);
+    expect(watcher.mock.calls[0][0]).toBeUndefined();
+  });
 });
