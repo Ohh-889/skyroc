@@ -276,13 +276,7 @@ pnpm --filter skyroc-admin build:admin-vite
 
 如果 devtools、Jotai 面板或 Router 面板异常，先确认是否改动了入口顺序。`@shell/devtools/jotai` 需要在应用 Provider 挂载前加载，否则 Jotai 调试能力可能拿不到正确上下文。
 
-NProgress 也依赖初始化顺序。`globalConfig.nprogress` 读取前，必须先由 `setupAdminPlugins()` 调用 `initNProgress()`。如果提前读取，会触发：
-
-```text
-nprogress is not initialized, please call initNProgress function first
-```
-
-这类问题不要通过吞错误处理。应回到 `bootstrap.tsx` 和 `plugins` 初始化链路，确认初始化发生在路由和页面副作用之前。
+NProgress 的动画和容器在 `setupAdminPlugins()` 中配置，必须早于首次渲染，否则会按默认配置显示。
 
 ## 修改后仍无效
 

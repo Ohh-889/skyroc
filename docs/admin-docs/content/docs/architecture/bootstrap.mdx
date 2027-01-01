@@ -86,7 +86,7 @@ bootstrap();
 | 4    | `await setupI18n()`                     | 初始化 `@skyroc/web-admin-i18n`，读取默认语言、fallback 语言、语言选项和本地缓存。                         |
 | 5    | `createRoot(container).render(...)`     | 在 `ErrorBoundary` 下渲染 `App`。                                                                          |
 
-这个顺序不能随意打乱。主题必须早于任何组件读取主题 atom；布局配置必须早于 `WebAdminLayout` 和菜单 hooks 使用；NProgress 必须早于根路由调用 `globalConfig.nprogress`；i18n 必须早于页面和 layout 读取翻译。
+这个顺序不能随意打乱。主题必须早于任何组件读取主题 atom；布局配置必须早于 `WebAdminLayout` 和菜单 hooks 使用；NProgress 的配置必须早于根路由调用 `globalConfig.nprogress`；i18n 必须早于页面和 layout 读取翻译。
 
 `bootstrap.tsx` 还会静态导入 `./plugins/assets`。这个文件注册全局资源：
 
@@ -237,15 +237,15 @@ const App = () => (
 
 ## 常见误区
 
-| 误区                                                     | 正确做法                                                                                            |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 把所有启动逻辑都放进 `main.tsx`                          | `main.tsx` 只做环境相关入口加载；应用初始化放在 `bootstrap.tsx`。                                   |
-| 在组件里第一次读取主题时才初始化主题                     | `setupTheme` 必须在 React 渲染前完成，否则主题 atom 初始值可能不稳定。                              |
-| 在 `WebAdminLayout` 里硬编码菜单、路由模式或动态路由加载 | 这些属于布局运行时配置，应通过 `setupAdminLayouts` 和 `features/menus` 注入。                       |
-| 未初始化 i18n 就渲染 App                                 | `setupI18n()` 是异步初始化，当前启动链路会先 `await` 再 render。                                    |
-| 把用户信息和菜单请求提前到 `bootstrap.tsx`               | 用户信息和菜单依赖登录态，应留在 `useAuth`、根路由和后台路由守卫里。                                |
-| 修改 NProgress 后只看根路由                              | NProgress 实例由 `setupAdminPlugins()` 通过 `initNProgress` 写入 `globalConfig`，根路由只是消费它。 |
-| 复制旧 Vue 文档的 Pinia、NaiveUI 或 Elegant Router 说明  | 当前实现以 React、Jotai、Ant Design 和 TanStack Router 为准。                                       |
+| 误区                                                     | 正确做法                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 把所有启动逻辑都放进 `main.tsx`                          | `main.tsx` 只做环境相关入口加载；应用初始化放在 `bootstrap.tsx`。                           |
+| 在组件里第一次读取主题时才初始化主题                     | `setupTheme` 必须在 React 渲染前完成，否则主题 atom 初始值可能不稳定。                      |
+| 在 `WebAdminLayout` 里硬编码菜单、路由模式或动态路由加载 | 这些属于布局运行时配置，应通过 `setupAdminLayouts` 和 `features/menus` 注入。               |
+| 未初始化 i18n 就渲染 App                                 | `setupI18n()` 是异步初始化，当前启动链路会先 `await` 再 render。                            |
+| 把用户信息和菜单请求提前到 `bootstrap.tsx`               | 用户信息和菜单依赖登录态，应留在 `useAuth`、根路由和后台路由守卫里。                        |
+| 修改 NProgress 后只看根路由                              | NProgress 在 `setupAdminPlugins()` 中配置，根路由只是通过 `globalConfig.nprogress` 使用它。 |
+| 复制旧 Vue 文档的 Pinia、NaiveUI 或 Elegant Router 说明  | 当前实现以 React、Jotai、Ant Design 和 TanStack Router 为准。                               |
 
 ## 排查顺序
 
@@ -259,7 +259,7 @@ const App = () => (
 | 菜单或 tabs 异常         | `setupAdminLayouts` 的 `routeMode`、`routeTree`、`menuCategories`、`loadDynamicRoutes` 和 `storage` 是否正确。                      |
 | 登录后菜单没有生成       | `useAuth().initAuth()` 是否成功拿到用户信息，`initMenus(data)` 是否执行。                                                           |
 | 语言或日期本地化异常     | `setupI18n()` 是否完成，`GlobalEffect` 是否挂载，`syncLocales` 是否把语言映射到 Dayjs locale。                                      |
-| 路由切换进度条异常       | `setupAdminPlugins()` 是否初始化 NProgress，根路由 `pages/__root.tsx` 是否能读取 `globalConfig.nprogress`。                         |
+| 路由切换进度条异常       | `setupAdminPlugins()` 是否配置 NProgress，根路由 `pages/__root.tsx` 是否能读取 `globalConfig.nprogress`。                           |
 
 ## 相关位置
 

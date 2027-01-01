@@ -210,12 +210,12 @@ menu: {
 VITE_ICONIFY_URL=https://iconify.example.com
 ```
 
-应用启动时 `setupAdminPlugins()` 会把它传给 `setupAdminRuntimePlugins()`：
+应用启动时 `setupAdminPlugins()` 会用它配置默认 Iconify provider：
 
 ```ts
-const adminIconifyOfflinePluginOptions = {
-  apiUrl: import.meta.env.VITE_ICONIFY_URL
-};
+if (import.meta.env.VITE_ICONIFY_URL) {
+  addAPIProvider('', { resources: [import.meta.env.VITE_ICONIFY_URL] });
+}
 ```
 
 这只影响 Iconify provider，不会替代本地 SVG sprite。业务定制图标仍建议放到 `assets/svg-icon`。

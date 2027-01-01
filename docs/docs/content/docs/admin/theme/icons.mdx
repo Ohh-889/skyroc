@@ -24,14 +24,14 @@ src/plugins/assets.ts
   -> import 'virtual:svg-icons-register'
 
 src/plugins/index.ts
-  -> setupAdminRuntimePlugins()
-    -> setupIconifyOffline()
+  -> setupAdminPlugins()
+    -> addAPIProvider()
 
 @skyroc/web-ui-compose
   -> SvgIcon
 ```
 
-构建期的 `@skyroc/web-admin-vite` 负责把 `src/assets/svg-icon` 注册成资源；运行时的 `setupIconifyOffline()` 负责配置 Iconify provider；页面里真正渲染时通常用 `SvgIcon`。
+构建期的 `@skyroc/web-admin-vite` 负责把 `src/assets/svg-icon` 注册成资源；运行时由 `setupAdminPlugins()` 负责配置 Iconify provider；页面里真正渲染时通常用 `SvgIcon`。
 
 ## 使用场景速查
 

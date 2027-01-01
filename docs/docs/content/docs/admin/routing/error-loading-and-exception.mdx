@@ -99,7 +99,7 @@ useEffect(() => {
 }, [pathname]);
 ```
 
-NProgress 实例由 `setupAdminPlugins()` 初始化。`pages/loading.tsx` 则负责完整页面的 pending UI：读取默认主题色、必要时同步暗色 class，并展示 `SystemLogo` 和 loading 动画。
+NProgress 由 `setupAdminPlugins()` 配置。`pages/loading.tsx` 则负责完整页面的 pending UI：读取默认主题色、必要时同步暗色 class，并展示 `SystemLogo` 和 loading 动画。
 
 因此进度条异常时先看启动链路；loading 页面样式异常时再看 `pages/loading.tsx`、主题默认值和 `SystemLogo`。
 
@@ -152,7 +152,7 @@ apps/admin/src/pages/(errors)/502.tsx
 | ----------------------------------------- | --------------------------------------------------------------------------- |
 | 把所有错误都交给全局 ErrorBoundary        | 权限走守卫，404 走 notFound，接口错误走请求层，渲染兜底才走全局边界。       |
 | 新建 `error.tsx` 期望自动变成路由错误边界 | 当前插件忽略该文件；需要在 route 配置里显式传 `errorComponent`。            |
-| 修改 NProgress 只看 root route            | NProgress 实例由 `setupAdminPlugins()` 注入，root route 只是消费。          |
+| 修改 NProgress 只看 root route            | NProgress 在 `setupAdminPlugins()` 中配置，root route 只是使用。            |
 | 把 `/exception/404` 当成真实 404          | 它是后台壳内示例；真实未匹配路由走根 `notFoundComponent`。                  |
 | 顶层错误页放到 `(admin)` 下               | 顶层 `/403`、`/404`、`/500` 应放 `pages/(errors)`，避免受后台壳和守卫影响。 |
 
