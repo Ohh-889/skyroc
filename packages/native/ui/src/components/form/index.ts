@@ -6,6 +6,7 @@ export {
   useFieldError,
   useFieldState,
   useForm,
+  useFormState,
   useSelector,
   useUndoRedo,
   useWatch
