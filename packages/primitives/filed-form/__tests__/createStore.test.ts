@@ -734,6 +734,88 @@ describe('FormStore validation and submit', () => {
     expect(onFinish).toHaveBeenCalledWith({});
   });
 
+  it('should not leave fields validating after a submit', async () => {
+    vi.useFakeTimers();
+    const { form, hooks } = createHarness({ name: 'Ada', note: '' });
+    const seen: boolean[] = [];
+
+    registerField(hooks, 'name');
+    registerField(hooks, 'note');
+    hooks.setFieldRules('name', [{ required: true }]);
+    hooks.subscribeField('name', () => seen.push(form.getFieldValidating('name')), {
+      mask: addTag(0, ChangeTag.Validating)
+    });
+
+    const submitted = form.submit();
+    expect(form.getFieldValidating('name')).toBe(true);
+    expect(form.getFieldValidating('note')).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(200);
+    await submitted;
+
+    expect(form.getFormState().isValidating).toBe(false);
+    // Whoever follows only `validating` is told when it ends
+    // 只关注 `validating` 的订阅者也会收到结束通知
+    expect(seen.at(-1)).toBe(false);
+  });
+
+  it('should not mark fields whose rules do not match the trigger', async () => {
+    const { form, hooks } = createHarness({ name: 'Ada' });
+
+    registerField(hooks, 'name');
+    hooks.setFieldRules('name', [{ required: true, validateTrigger: 'onBlur' }]);
+
+    await form.validateFields(['name'], { trigger: 'onChange' });
+
+    expect(form.getFieldValidating('name')).toBe(false);
+  });
+
+  it('should finish a submit when the field is validated again during its debounce', async () => {
+    vi.useFakeTimers();
+    const onFinish = vi.fn();
+    const { form, hooks } = createHarness({ name: 'Ada' });
+
+    registerField(hooks, 'name');
+    hooks.setFieldRules('name', [{ minLength: 3 }]);
+    hooks.setCallbacks({ onFinish });
+
+    const submitted = form.submit();
+    await vi.advanceTimersByTimeAsync(50);
+
+    form.setFieldValue('name', 'Grace');
+    form.validateField('name', { trigger: 'onChange' });
+    await vi.advanceTimersByTimeAsync(200);
+    await submitted;
+
+    expect(onFinish).toHaveBeenCalledWith({ name: 'Grace' });
+    expect(form.getFormState().isSubmitting).toBe(false);
+  });
+
+  it('should still run every rule for a submit replaced by a trigger validation', async () => {
+    vi.useFakeTimers();
+    const onFinish = vi.fn();
+    const onFinishFailed = vi.fn();
+    const { form, hooks } = createHarness({ name: 'Ada' });
+
+    registerField(hooks, 'name');
+    hooks.setFieldRules('name', [
+      { minLength: 1, validateTrigger: 'onChange' },
+      { message: 'Too short', minLength: 10, validateTrigger: 'onBlur' }
+    ]);
+    hooks.setCallbacks({ onFinish, onFinishFailed });
+
+    const submitted = form.submit();
+    await vi.advanceTimersByTimeAsync(50);
+
+    form.validateField('name', { trigger: 'onChange' });
+    await vi.advanceTimersByTimeAsync(200);
+    await submitted;
+
+    expect(onFinish).not.toHaveBeenCalled();
+    expect(onFinishFailed).toHaveBeenCalledTimes(1);
+    expect(form.getFieldError('name')).toEqual(['Too short']);
+  });
+
   it('should keep submitting until an async onFinish settles and ignore repeated submits', async () => {
     const pending = Promise.withResolvers<void>();
     const onFinish = vi.fn(() => pending.promise);

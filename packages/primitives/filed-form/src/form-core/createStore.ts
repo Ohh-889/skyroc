@@ -39,6 +39,20 @@ type Listener = {
   mask: ChangeMask;
 };
 
+/**
+ * A debounced validation that has not started yet
+ *
+ * 等待防抖、尚未开始的校验
+ */
+type PendingValidation = {
+  /** Whether a caller asked for all rules, not only those of a trigger / 是否有调用方要求执行全部规则，而不只是某个事件的规则 */
+  allRules: boolean;
+  /** Settles the promises of every caller waiting for the result / 让所有等待结果的调用方得到结果 */
+  resolvers: ((result: Promise<boolean>) => void)[];
+  /** Debounce timer / 防抖定时器 */
+  timer: ReturnType<typeof setTimeout>;
+};
+
 export type ArrayField = {
   id: number;
   keys: number[];
@@ -123,8 +137,8 @@ class FormStore {
   // Validation control
   /** Token map for managing concurrent validations */
   private _validateToken = new Map<string, number>();
-  /** Timer map for validation debouncing */
-  private _debounceTimer = new Map<string, any>();
+  /** Debounced validations that have not started yet, by field name */
+  private _pendingValidations = new Map<string, PendingValidation>();
 
   // Subscription management
   /** Exact match subscribers */
@@ -886,7 +900,7 @@ class FormStore {
     const key = keyOfName(name);
 
     const allRules = this._rules.get(key) || [];
-    const rules = opts?.trigger ? allRules.filter(r => matchTrigger(r, opts?.trigger)) : allRules;
+    let rules = opts?.trigger ? allRules.filter(r => matchTrigger(r, opts?.trigger)) : allRules;
     // 1) No rules: clear old errors/warnings, but notify only if changed
     if (allRules.length === 0) {
       const prevErrors = this._errors.get(key) || [];
@@ -914,12 +928,22 @@ class FormStore {
       const hasError = (this._errors.get(key) || []).length > 0;
       return !hasError;
     }
+
+    // This call replaces a validation still waiting for its debounce. Its callers (such as a submit) must still get a
+    // result, and the rules they asked for must still run.
+    // 本次调用会取代仍在等待防抖的校验。之前的调用方（如提交）仍需得到结果，它们要求的规则也必须执行。
+    const pending = this._pendingValidations.get(key);
+    const needAllRules = !opts?.trigger || Boolean(pending?.allRules);
+    if (needAllRules) rules = allRules;
+
     // Pick the smallest debounce
     const msList = rules.map(r => r?.debounceMs ?? Infinity);
     const debounceMs = Math.min(...msList) === Infinity ? 160 : Math.min(...msList);
 
-    const prevTimer = this._debounceTimer.get(key);
-    if (prevTimer) clearTimeout(prevTimer);
+    if (pending) {
+      clearTimeout(pending.timer);
+      this._pendingValidations.delete(key);
+    }
 
     const run = async (): Promise<boolean> => {
       const token = (this._validateToken.get(key) || 0) + 1;
@@ -978,7 +1002,7 @@ class FormStore {
       if (this._validating.has(key)) {
         this._validating.delete(key);
         this._validated.add(key);
-        mask |= ChangeTag.Validated;
+        mask |= ChangeTag.Validated | ChangeTag.Validating;
         needFieldsChange = true; // meta changed
       }
       if (errorsChanged) {
@@ -998,11 +1022,19 @@ class FormStore {
     };
 
     return await new Promise<boolean>(resolve => {
+      const resolvers = [...(pending?.resolvers ?? []), resolve];
+
+      const start = () => {
+        this._pendingValidations.delete(key);
+        const result = run();
+        resolvers.forEach(settle => settle(result));
+      };
+
       if (debounceMs > 0) {
-        const t = setTimeout(async () => resolve(await run()), debounceMs);
-        this._debounceTimer.set(key, t);
+        const timer = setTimeout(start, debounceMs);
+        this._pendingValidations.set(key, { allRules: needAllRules, resolvers, timer });
       } else {
-        run().then(resolve);
+        start();
       }
     });
   };
@@ -1030,10 +1062,13 @@ class FormStore {
 
     if (!list.length) return true;
 
-    // Mark validating
+    // Mark validating, but only the fields that have rules to run: nothing would clear the mark of the others
+    // 标记为校验中，但只标记有规则要执行的字段：其他字段的标记不会有人清除
     this.transaction(() => {
       for (const k of list) {
-        if (!this._validating.has(k)) {
+        const hasRules = this._rules.get(k)?.some(rule => !opts?.trigger || matchTrigger(rule, opts.trigger));
+
+        if (hasRules && !this._validating.has(k)) {
           this._validating.add(k);
           this.enqueueNotify([k], ChangeTag.Validating);
         }
