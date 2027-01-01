@@ -4,6 +4,10 @@
     "strict": true,
     "paths": {
       "@/*": ["./*"],
+      // Pin React types to this project's own version; libraries without an @types/react peer would otherwise pick up the web version
+      // 固定用本项目自己的 React 类型；没把 @types/react 声明为 peer 的库否则会取到 Web 端的版本
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
       "react-native": ["./node_modules/react-native"]
     }
   },
