@@ -817,6 +817,79 @@ describe('FormStore validation and submit', () => {
     expect(form.getFieldError('name')).toEqual(['Too short']);
   });
 
+  it('should finish a submit when the field is validated again while its rules run', async () => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ code: 'ok' });
+    const onFinish = vi.fn();
+    const onFinishFailed = vi.fn();
+    let submitRuleError: string | undefined;
+
+    registerField(hooks, 'code');
+    hooks.setCallbacks({ onFinish, onFinishFailed });
+    hooks.setFieldRules('code', [
+      {
+        debounceMs: 0,
+        validateTrigger: 'onBlur',
+        validator: () =>
+          new Promise(resolve => {
+            setTimeout(() => resolve(undefined), 50);
+          })
+      },
+      { debounceMs: 0, validateTrigger: 'onSubmit', validator: () => submitRuleError }
+    ]);
+
+    const passing = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    form.validateField('code', { trigger: 'onBlur' });
+    await vi.advanceTimersByTimeAsync(50);
+    await passing;
+
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(onFinishFailed).not.toHaveBeenCalled();
+
+    // The newer run must include the rules of the submit, not only those of its trigger
+    // 接管的校验必须包含提交要求的规则，而不只是自身事件的规则
+    submitRuleError = 'taken';
+    const failing = form.submit();
+    await vi.advanceTimersByTimeAsync(10);
+    form.validateField('code', { trigger: 'onBlur' });
+    await vi.advanceTimersByTimeAsync(50);
+    await failing;
+
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(onFinishFailed).toHaveBeenCalledTimes(1);
+    expect(form.getFieldError('code')).toEqual(['taken']);
+  });
+
+  it('should notify other fields while async rules run', async () => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ code: 'ok', name: '' });
+
+    registerField(hooks, 'code');
+    const { changeValue } = registerField(hooks, 'name');
+    hooks.setFieldRules('code', [
+      {
+        debounceMs: 0,
+        validator: () =>
+          new Promise(resolve => {
+            setTimeout(() => resolve(undefined), 50);
+          })
+      }
+    ]);
+
+    const validation = form.validateFields();
+    await vi.advanceTimersByTimeAsync(10);
+    form.setFieldValue('name', 'Ada');
+    await flushNotify();
+
+    expect(changeValue).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(50);
+    await expect(validation).resolves.toBe(true);
+  });
+
   it('should keep submitting until an async onFinish settles and ignore repeated submits', async () => {
     const pending = Promise.withResolvers<void>();
     const onFinish = vi.fn(() => pending.promise);
@@ -1139,7 +1212,8 @@ describe('FormStore lifecycle and transactions', () => {
 
     await vi.advanceTimersByTimeAsync(20);
 
-    await expect(first).resolves.toBe(false);
+    // The newer run answers both callers / 两个调用方都得到最新一次校验的结果
+    await expect(first).resolves.toBe(true);
     await expect(second).resolves.toBe(true);
   });
 

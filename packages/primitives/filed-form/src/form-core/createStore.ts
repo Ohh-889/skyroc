@@ -48,10 +48,17 @@ type PendingValidation = {
   /** Whether a caller asked for all rules, not only those of a trigger / 是否有调用方要求执行全部规则，而不只是某个事件的规则 */
   allRules: boolean;
   /** Settles the promises of every caller waiting for the result / 让所有等待结果的调用方得到结果 */
-  resolvers: ((result: Promise<boolean>) => void)[];
+  resolvers: ((result: boolean | Promise<boolean>) => void)[];
   /** Debounce timer / 防抖定时器 */
   timer: ReturnType<typeof setTimeout>;
 };
+
+/**
+ * A validation whose rules are running
+ *
+ * 规则正在执行的校验
+ */
+type RunningValidation = Pick<PendingValidation, 'allRules' | 'resolvers'>;
 
 export type ArrayField = {
   id: number;
@@ -139,6 +146,8 @@ class FormStore {
   private _validateToken = new Map<string, number>();
   /** Debounced validations that have not started yet, by field name */
   private _pendingValidations = new Map<string, PendingValidation>();
+  /** Validations whose rules are running, by field name */
+  private _runningValidations = new Map<string, RunningValidation>();
 
   // Subscription management
   /** Exact match subscribers */
@@ -916,6 +925,35 @@ class FormStore {
     this._rules.set(keyOfName(name), rules);
   };
 
+  /** Drops the result of a running validation, and gives its callers `result` instead / 作废执行中的校验，调用方改为得到 `result` */
+  private discardRunningValidation = (key: string, result: boolean) => {
+    this._validateToken.set(key, (this._validateToken.get(key) || 0) + 1);
+
+    const running = this._runningValidations.get(key);
+
+    this._runningValidations.delete(key);
+    running?.resolvers.forEach(done => done(result));
+  };
+
+  /** Same as above, and also cancels a validation waiting for its debounce / 同上，并取消仍在等待防抖的校验 */
+  private discardValidation = (key: string, result: boolean) => {
+    const pending = this._pendingValidations.get(key);
+
+    if (pending) {
+      clearTimeout(pending.timer);
+      this._pendingValidations.delete(key);
+      pending.resolvers.forEach(done => done(result));
+    }
+
+    if (this._runningValidations.has(key)) this.discardRunningValidation(key, result);
+  };
+
+  private discardAllValidations = () => {
+    const keys = new Set([...this._pendingValidations.keys(), ...this._runningValidations.keys()]);
+
+    keys.forEach(key => this.discardValidation(key, false));
+  };
+
   private validateField = async (name: NamePath, opts?: ValidateOptions): Promise<boolean> => {
     const key = keyOfName(name);
 
@@ -999,7 +1037,8 @@ class FormStore {
         errors = [String(e?.message ?? e)];
       }
 
-      // Concurrency elimination: if token changes, skip persisting results
+      // Concurrency elimination: if token changes, skip persisting results. The callers were handed to the newer run.
+      // token 已变化则不写入结果，调用方已移交给更新的那次校验
       if (this._validateToken.get(key) !== token) return false;
 
       // === Compare new vs old; only persist & notify on change ===
@@ -1046,8 +1085,30 @@ class FormStore {
 
       const start = () => {
         this._pendingValidations.delete(key);
+
+        // Take over the callers of a validation that is still running, and the rules they asked for. Otherwise a submit
+        // would fail without any error when the field is validated again.
+        // 接管仍在执行的校验的调用方及其要求的规则，否则字段再次校验时，提交会在没有任何错误的情况下失败。
+        const previous = this._runningValidations.get(key);
+        const current: RunningValidation = {
+          allRules: needAllRules || Boolean(previous?.allRules),
+          resolvers: [...(previous?.resolvers ?? []), ...resolvers]
+        };
+
+        if (current.allRules) rules = allRules;
+        this._runningValidations.set(key, current);
+
         const result = run();
-        resolvers.forEach(settle => settle(result));
+        const settle = () => {
+          // A newer validation took over the callers, or the row moved
+          // 调用方已由更新的校验接管，或该行已移动
+          if (this._runningValidations.get(key) !== current) return;
+
+          this._runningValidations.delete(key);
+          current.resolvers.forEach(done => done(result));
+        };
+
+        result.then(settle, settle);
       };
 
       if (debounceMs > 0) {
@@ -1095,7 +1156,9 @@ class FormStore {
       }
     });
 
-    const results = await this.transactionAsync(() => Promise.all(list.map(n => this.validateField(n, opts))));
+    // Not in a transaction: it would hold back every notification of the form, such as typing, until the rules finish
+    // 不能放在事务里：否则规则执行完之前，整个表单的通知（如输入）都会被压住
+    const results = await Promise.all(list.map(n => this.validateField(n, opts)));
 
     return results.every(Boolean);
   };
@@ -1215,7 +1278,7 @@ class FormStore {
       Array.from(this._validating).filter(key => {
         if (toNewKey(key) === key) return true;
 
-        this._validateToken.set(key, (this._validateToken.get(key) || 0) + 1);
+        this.discardRunningValidation(key, false);
 
         return false;
       })
@@ -1492,6 +1555,8 @@ class FormStore {
     this._errors.clear();
     this._warnings.clear();
     this._validating.clear();
+    this._validated.clear();
+    this.discardAllValidations();
     this._exactListeners.clear();
     this._prefixListeners.clear();
     this._pending.clear();
