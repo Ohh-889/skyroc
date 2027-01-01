@@ -266,7 +266,7 @@ describe('standard schema resolver', () => {
       getState: () => ({ email: 'bad' })
     })(vi.fn());
 
-    await middleware({ name: ['user.email', '[object Object]'], type: 'validateFields' } as any);
+    await middleware({ type: 'validateFields' } as any);
 
     expect(dispatch).toHaveBeenCalledWith({
       entries: [

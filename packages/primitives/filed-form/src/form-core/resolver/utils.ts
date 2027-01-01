@@ -78,15 +78,32 @@ export function createGenericResolver<Values = any>(
           dispatch({ entries: [[name, []]], type: 'setExternalErrors' });
         }
 
-        return;
+        return filtered.length === 0;
       }
 
       // Handle multiple fields validation
       if (action.type === 'validateFields') {
+        const names = action.name?.length ? action.name.map(keyOfName) : undefined;
         // Run validation for all specified fields (or all fields if none specified)
-        const issues = await validate(state, action.name?.map(keyOfName));
-        // Dispatch all validation issues
-        dispatchIssues(dispatch, issues);
+        const issues = await validate(state, names);
+
+        if (names) {
+          // The schema checks the whole form: only report the requested fields, and clear the ones that pass now
+          // schema 会校验整个表单：只上报请求的字段，并清除其中已通过的字段的错误
+          const errors = new Map<string, string[]>(toEntries(issues));
+          const entries = names.map(name => [name, errors.get(name) ?? []] as [AllPathsKeys<Values>, string[]]);
+
+          dispatch({ entries, type: 'setExternalErrors' });
+
+          return entries.every(([, messages]) => messages.length === 0);
+        }
+
+        // Empty entries clear every error, so that fields that pass now do not keep an old one
+        // 空数组会清除全部错误，避免已通过的字段残留旧错误
+        dispatch({ entries: [], type: 'setExternalErrors' });
+        if (issues.length > 0) dispatchIssues(dispatch, issues);
+
+        return issues.length === 0;
       }
     };
 }
