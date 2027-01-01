@@ -189,6 +189,55 @@ describe('resolver utilities', () => {
   });
 });
 
+describe('resolver resets', () => {
+  const setup = () => {
+    let finish: (() => void) | undefined;
+    const dispatch = vi.fn();
+    const issues = ['a', 'b'].map(name => ({ message: 'bad', path: [name] }));
+    const middleware = createGenericResolver(
+      () =>
+        new Promise(resolve => {
+          finish = () => resolve(issues);
+        })
+    );
+    const run = middleware({ dispatch, getState: () => ({}) })(vi.fn()) as (action: any) => Promise<any>;
+
+    return { dispatch, finish: () => finish?.(), run };
+  };
+
+  it.each([
+    { name: 'a', type: 'validateField' },
+    { name: ['a', 'b'], type: 'validateFields' },
+    { type: 'validateFields' }
+  ])('should drop the result of $type after the form is reset', async action => {
+    const { dispatch, finish, run } = setup();
+    const result = run(action);
+
+    run({ names: [], type: 'reset' });
+    finish();
+
+    await expect(result).resolves.toBe(false);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('should only drop the results of the fields that were reset', async () => {
+    const { dispatch, finish, run } = setup();
+    const named = run({ name: ['a', 'b'], type: 'validateFields' });
+
+    run({ names: ['a'], type: 'reset' });
+    finish();
+    await expect(named).resolves.toBe(false);
+    expect(dispatch.mock.calls).toEqual([[{ entries: [['b', ['bad']]], type: 'setExternalErrors' }]]);
+
+    dispatch.mockClear();
+    const single = run({ name: ['a'], type: 'validateFields' });
+    run({ names: ['a'], type: 'reset' });
+    finish();
+    await expect(single).resolves.toBe(false);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+});
+
 describe('standard schema resolver', () => {
   it('should detect and normalize standard schema validation issues', async () => {
     const schema = {
