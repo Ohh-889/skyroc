@@ -183,6 +183,7 @@ export function presetSoybeanAdmin(): Preset<PresetWind3Theme> {
     shortcuts: allShortcuts,
     rules: [
       ...textVariantsRules,
+      ['bg-secondary', { 'background-color': 'var(--color-fill-secondary)' }],
       ...radiusVariantsRules,
       ['radius', { 'border-radius': `var(--border-radius)` }],
       // Accordion animations
