@@ -1546,4 +1546,12 @@ describe('FormStore consistency between writes', () => {
     expect(onFinishFailed).toHaveBeenCalledTimes(1);
     expect(form.getFormState().errors).toEqual({ b: ['bad'] });
   });
+
+  it('should treat strings and class instances in setFieldsValue as whole values', () => {
+    const { form } = createHarness();
+
+    form.setFieldsValue({ date: new Date(0), rows: [{ name: 'a' }], tags: ['xyz'] });
+
+    expect(Object.keys(form.getFormState().dirtyFields)).toEqual(['date', 'rows', 'rows.0.name', 'tags']);
+  });
 });

@@ -795,9 +795,10 @@ class FormStore {
   };
 
   /**
-   * Paths below the key that someone uses (fields, subscribers, dependencies) and whose value differs between the stores
+   * Paths below the key that someone uses (fields, subscribers, dependencies) and whose value differs between the
+   * stores
    *
-   * key 之下被使用（字段、订阅、依赖）且在两份 store 中值不同的路径
+   * Key 之下被使用（字段、订阅、依赖）且在两份 store 中值不同的路径
    */
   private getChangedChildren = (key: string, before: Store, after: Store) => {
     const used = new Set([...this.getFieldNames(), ...this._exactListeners.keys(), ...this._depIndex.keys()]);
@@ -826,11 +827,20 @@ class FormStore {
     this.transaction(() => {
       const changedKeys: string[] = [];
 
-      const walk = (obj: any, prefix: string[] = []) => {
-        Object.keys(obj || {}).forEach(k => {
-          const path = [...prefix, k];
-          const key = keyOfName(path);
-          const v = obj[k];
+      const walk = (node: any, path: string[] = []) => {
+        if (isArray(node)) {
+          node.forEach((item, i) => walk(item, [...path, String(i)]));
+          return;
+        }
+
+        // Strings, Date, File and the like are values without child fields
+        // 字符串、Date、File 等是完整的值，没有子字段
+        if (path.length > 0 && !isPlainObject(node)) return;
+
+        Object.keys(node).forEach(k => {
+          const childPath = [...path, k];
+          const key = keyOfName(childPath);
+          const v = node[k];
 
           changedKeys.push(key);
 
@@ -839,13 +849,7 @@ class FormStore {
           const mask = this.updateMetaState(key, v, initV);
           this.enqueueNotify([key], mask);
 
-          if (v && isArray(v)) {
-            v.forEach((item, i) => {
-              walk(item, [...path, String(i)]);
-            });
-          } else if (v && typeof v === 'object') {
-            walk(v, path);
-          }
+          walk(v, childPath);
         });
       };
 
