@@ -1,4 +1,4 @@
-import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import FormStore from '../src/form-core/createStore';
 import type { FormInstance } from '../src/react';
@@ -719,6 +719,26 @@ describe('form hooks', () => {
     await waitFor(() => {
       expect(titles).toHaveTextContent('A|B|C');
     });
+  });
+
+  it('should undo an insert past the end and skip ignored list operations', () => {
+    const { result } = renderHook(() => {
+      const [form] = useForm<any>();
+
+      return { form, history: useUndoRedo<any>(form) };
+    });
+    const { form } = result.current;
+
+    act(() => form.setFieldValue('items', ['a']));
+    act(() => form.arrayOp('items').insert(10, 'b'));
+    act(() => form.arrayOp('items').remove(5));
+    expect(form.getFieldValue('items')).toEqual(['a', 'b']);
+
+    act(() => result.current.history.undo());
+    expect(form.getFieldValue('items')).toEqual(['a']);
+
+    act(() => result.current.history.redo());
+    expect(form.getFieldValue('items')).toEqual(['a', 'b']);
   });
 
   it('should handle empty undo/redo calls and setFieldsValue patches', async () => {

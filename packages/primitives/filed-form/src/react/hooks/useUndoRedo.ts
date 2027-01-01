@@ -152,7 +152,9 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
           switch (args.op) {
             case 'insert':
               // Inverse of insert is remove at the same index
-              inverse = { index: args.index, op: 'remove' };
+              // An index past the end appends, so remove the last item then
+              // 下标超过末尾时是追加，撤销时要移除的是最后一项
+              inverse = { index: Math.min(args.index, arr.length), op: 'remove' };
               break;
             case 'remove':
               // Inverse of remove is insert the removed item back at the same index
@@ -185,7 +187,9 @@ export function useUndoRedo<Values = any>(form?: FormInstance<Values>) {
       const ret = next(action);
 
       // If we tracked any changes, add them to the undo stack
-      if (batch.length > 0) {
+      // An ignored action, such as a list operation with an invalid index, leaves nothing to undo
+      // 被忽略的操作（如下标无效的列表操作）没有可撤销的内容
+      if (batch.length > 0 && getState() !== stateBefore) {
         undoStackRef.current.push(batch);
 
         // Clear redo stack when a new operation is performed
