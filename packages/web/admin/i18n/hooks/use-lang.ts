@@ -1,4 +1,4 @@
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtomValue } from 'jotai';
 import { currentLangOptionAtom, fallbackLangAtom, langAtom, localeOptionsAtom } from '../atoms/lang';
 import { getFallbackLocale, getLocaleOptions, loadLocaleMessages } from '../i18n';
 import type { LangOption, LangType } from '../types';
@@ -23,17 +23,21 @@ export interface UseLangReturn {
   setLocale: (lang: LangType) => void;
 }
 
+/**
+ * Switch the language. `langAtom` is updated by `loadLocaleMessages` once the translations are ready.
+ *
+ * 切换语言。`langAtom` 由 `loadLocaleMessages` 在翻译就绪后更新。
+ */
+function changeLocale(lang: LangType) {
+  loadLocaleMessages(lang);
+}
+
 /** Hook for language management */
 export function useLang(): UseLangReturn {
-  const [locale, setLocale] = useAtom(langAtom);
+  const locale = useAtomValue(langAtom);
   const currentOption = useAtomValue(currentLangOptionAtom);
   const localeOptions = useAtomValue(localeOptionsAtom);
   const fallbackLang = useAtomValue(fallbackLangAtom);
-
-  function changeLocale(lang: LangType) {
-    setLocale(lang);
-    loadLocaleMessages(lang);
-  }
 
   return {
     locale,
