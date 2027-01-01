@@ -1,297 +1,293 @@
 # AGENTS.md
 
-本文件为编码智能体（Claude Code、Codex 等）在本仓库工作时提供指导。
+This file guides coding agents such as Claude Code and Codex when working in this repository.
 
-> `CLAUDE.md` 是指向本文件的符号链接，全仓库只有一份事实来源。
-> 修改本文件，永远不要直接编辑 `CLAUDE.md`。
+> Git tracks `CLAUDE.md` as a symbolic link to this file. Keep `AGENTS.md` as the single source of truth for repository-wide guidance.
+> Edit this file. Never edit `CLAUDE.md` directly.
 
-## 规范索引
+## Where to find the rules
 
-本文件只包含**跨端通用、随时可能被违反**的规则。平台专属规范放在对应子树，
-工作涉及该子树时才需要阅读：
+This file covers cross-platform rules that are easy to overlook. Read the more specific guides only when your work involves the corresponding part of the repository.
 
-| 范围                                     | 文件                        |
-| ---------------------------------------- | --------------------------- |
-| Native 样式（Uniwind / 语义色 / 安全区） | `packages/native/AGENTS.md` |
-| Web 样式（UnoCSS / 色阶 / antd）         | `packages/web/AGENTS.md`    |
-| 包布局与命名（平台优先分层）             | `packages/ARCHITECTURE.md`  |
+| Scope                                                   | File                        |
+| ------------------------------------------------------- | --------------------------- |
+| Native styling (Uniwind, semantic colors, safe areas)   | `packages/native/AGENTS.md` |
+| Web styling (UnoCSS, color scales, antd)                | `packages/web/AGENTS.md`    |
+| Package layout and naming (platform-first organization) | `packages/ARCHITECTURE.md`  |
 
-## Skills 调用规则（关键）
+## Finding and using skills
 
-技能位于 `.agents/skills/`（`.claude/skills/` 为镜像）。
-**权威清单以该目录为准**，此处不做枚举——手工维护的列表必然过期。
+Skills live in `.agents/skills/`, with a mirror in `.claude/skills/`.
+**Use `.agents/skills/` as the authoritative list.** A separate list maintained here would quickly go out of date.
 
-## 思考顺序
+## How to approach a task
 
-你是一位经验丰富的软件架构师与工程师。回应任何任务时，严格遵循以下顺序：
+Work as an experienced software architect and engineer. Follow the sequence for the task at hand.
 
-1. **功能开发**：先分析架构 → 描述系统结构、职责与交互 → 架构明确后才动手实现。
-2. **代码重构**：先定义代码的理想终态 → 描述目标结构、抽象与边界 → 朝终态增量重构。
-3. **调试修复**：先梳理已知信息 → 明确区分「事实 vs 假设」「症状 vs 根因」 → 问题空间厘清前不提修复方案。
+1. **Feature development.** Analyze the architecture first. Describe the system’s structure, responsibilities, and interactions. Start implementing only once the architecture is clear.
+2. **Refactoring.** Define the desired end state first. Describe the target structure, abstractions, and boundaries, then refactor incrementally toward that design.
+3. **Debugging.** Gather what you know. Separate facts from assumptions and symptoms from root causes. Understand the problem before proposing a fix.
 
-信息不完整时请求澄清。不要急于写代码。行动前审慎且透明地推理。
+Ask for clarification when information is missing. Take time to understand the task and explain the rationale for your approach before you start coding.
 
 ---
 
-## React 组件规范
+## React component rules
 
-以下规则定义的是**强制开发工作流**，不是建议、不是偏好、不是「最佳实践」。
-违反这些规则的代码即视为**缺陷**，即使功能正常也必须修正。
+These rules define a **mandatory development workflow**.
+Any violation is a **defect** and must be fixed even if the code works as intended.
 
-## 组件定义
+## Defining components
 
-### 必须使用箭头函数
+### Always use arrow functions
 
 ```tsx
-// ✅ 正确
+// ✅ Correct
 const Portal = (props: PortalProps) => { ... };
 
-// ❌ 禁止 function 声明式组件
+// ❌ Function declarations are prohibited for components
 function Portal(props: PortalProps) { ... }
 ```
 
-### 必须有独立的 Props 接口
+### Define a separate props interface
 
-用 `interface`，禁止在函数签名里内联。每个字段必须有 JSDoc 注释说明**意图**（不是重复类型）：
+Use an `interface`. Never declare the props type inline in the function signature. Every property must have a JSDoc comment explaining **its purpose**. Repeating the type is insufficient.
 
 ```tsx
 interface PortalProps {
-  /** 是否在容器不存在时自动创建 */
+  /** Whether to create the container automatically if it does not exist. */
   autoCreate?: boolean;
-  /** 传送门内容 */
+  /** Content to render inside the portal. */
   children: ReactNode;
 }
 ```
 
-### Props 在函数体内解构
+### Destructure props inside the function body
 
-**禁止**在参数位置解构，解构必须是函数体第一行：
+**Never** destructure props in the parameter list. Destructure them on the first line of the function body.
 
 ```tsx
-// ✅ 正确
+// ✅ Correct
 const Portal = (props: PortalProps) => {
   const { autoCreate = false, children, container } = props;
   ...
 };
 
-// ❌ 禁止
+// ❌ Prohibited
 const Portal = ({ autoCreate, children }: PortalProps) => { ... };
 ```
 
-理由：保持单一可预测的入口、便于调试重构、防止 prop 意外遮蔽。
+This keeps the component’s entry point predictable, makes debugging and refactoring easier, and prevents accidental prop shadowing.
 
-## Hooks 规则
+## Hook rules
 
-### `useCallback` — 禁止使用
+### Never use `useCallback`
 
-`useCallback` **不得**出现在组件代码中。以下用法一律禁止：
+`useCallback` **must never appear in component code**. The following uses are all prohibited.
 
-- 为传给子组件的函数「稳定」引用
-- 配合 `React.memo` 阻止子组件重渲染
-- 用来消除 `exhaustive-deps` 告警
-- 任何预防性 / 防御性优化
+- Stabilizing a function reference passed to a child component.
+- Combining it with `React.memo` to prevent a child from re-rendering.
+- Silencing an `exhaustive-deps` warning.
+- Optimizing preemptively or defensively.
 
-若某处看起来「必须」用它，说明**设计有问题**，改设计而不是加 hook：
+If `useCallback` seems necessary, **revisit the design**.
 
-- 函数不闭包任何东西 → 提到组件外
-- 命令式且不应影响渲染 → 改用 `ref`
-- 其余 → 重划组件边界，让该函数不再跨界
+- If the function captures nothing from the component, move it outside the component.
+- If the logic is imperative and should have no effect on rendering, use a `ref`.
+- In all other cases, redraw the component boundaries so the function no longer needs to cross them.
 
-> Web 端另有一层理由：`packages/web/admin-vite` 默认启用 React Compiler，
-> 手动 memo 不仅多余，还可能干扰编译器优化。Native 端（Expo）未启用编译器，
-> 但禁令同样成立——理由见文末「核心理念」。
+> On the web, `packages/web/admin-vite` enables React Compiler by default. Manual memoization is redundant and can interfere with compiler optimizations.
+> The same prohibition applies to Native (Expo), where the compiler is disabled. See [Core principles](#core-principles) for the rationale.
 
-### `useMemo` — 仅限两种场景
+### Use `useMemo` only in two cases
 
-1. **从逻辑派生值**：memo 结果是一个**值**（不是函数），且逻辑非平凡
-2. **高开销计算**：可证明的高开销，非预防性优化
+1. **Deriving a value.** The calculation involves nontrivial logic and produces a **value**. Functions do not qualify.
+2. **Expensive computation.** You can demonstrate that the computation is expensive. Speculative performance gains do not qualify.
 
-其余场景**禁止**使用。
+All other uses are **prohibited**.
 
 ### `react-hooks/exhaustive-deps`
 
-默认**不允许**禁用。仅当确认理解依赖模型、且行为是有意为之时可禁用，
-且必须写在**文件顶部**，禁止行内禁用：
+Keep this rule enabled by default. Disable it only when you understand the dependency model and the behavior is intentional.
+The directive **must appear at the top of the file**. Inline suppressions are prohibited.
 
 ```ts
 /* eslint-disable react-hooks/exhaustive-deps */
 ```
 
-## 组件内部排列顺序
+## Declaration order in components
 
-组件内部声明必须按以下顺序排列，不得随意穿插：
+Keep declarations in the following order. Do not interleave the groups.
 
-| 顺序 | 内容                       | 说明                              |
-| ---- | -------------------------- | --------------------------------- |
-| 0    | 常量                       | 组件**外部**，与实例无关的纯值    |
-| 1    | 路由 / 安全区 / 环境 hooks | 环境上下文，最先获取              |
-| 2    | `useState`                 | 组件自有状态                      |
-| 3    | `useRef`                   | 命令式引用                        |
-| 4    | 自定义 hooks               | 业务逻辑封装                      |
-| 5    | 网络 hooks                 | query / mutation                  |
-| 6    | 计算变量                   | 由以上状态派生                    |
-| 7    | 函数声明                   | 事件处理、辅助逻辑                |
-| 8    | `useEffect`                | 副作用，放在函数之后、return 之前 |
-| 9    | `return`                   | JSX 渲染                          |
+| Order | Declaration                               | Purpose                                                                     |
+| ----- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| 0     | Constants                                 | Pure values independent of any instance, declared **outside** the component |
+| 1     | Routing, safe area, and environment hooks | Read the environment first                                                  |
+| 2     | `useState`                                | Component-local state                                                       |
+| 3     | `useRef`                                  | Imperative references                                                       |
+| 4     | Custom hooks                              | Encapsulate business logic                                                  |
+| 5     | Data fetching hooks                       | Queries and mutations                                                       |
+| 6     | Derived values                            | Compute values from the state above                                         |
+| 7     | Function declarations                     | Event handlers and helpers                                                  |
+| 8     | `useEffect`                               | Declare effects after functions and before the return statement             |
+| 9     | `return`                                  | Render JSX                                                                  |
 
 ```tsx
-const CODE_LENGTH = 6;                                    // 0. 常量在组件外
+const CODE_LENGTH = 6;                                    // 0. Constants outside the component
 
 const MyScreen = (props: MyScreenProps) => {
   const { title } = props;
 
-  const router = useRouter();                             // 1. 环境
+  const router = useRouter();                             // 1. Environment
   const insets = useSafeAreaInsets();
 
-  const [value, setValue] = useState('');                 // 2. state
-  const inputRef = useRef<TextInput>(null);               // 3. ref
+  const [value, setValue] = useState('');                 // 2. State
+  const inputRef = useRef<TextInput>(null);               // 3. Ref
 
-  const { count, start } = useCountDownTimer(60);         // 4. 自定义 hooks
-  const { data: profile } = useMyProfileQuery();          // 5. 网络 hooks
+  const { count, start } = useCountDownTimer(60);         // 4. Custom hooks
+  const { data: profile } = useMyProfileQuery();          // 5. Data fetching hooks
   const { mutate: submit, isPending } = useSubmitMutation();
 
-  const canSubmit = value.length > 0 && !isPending;       // 6. 计算变量
+  const canSubmit = value.length > 0 && !isPending;       // 6. Derived values
 
-  function handleSubmit() { ... }                         // 7. 函数声明
+  function handleSubmit() { ... }                         // 7. Function declarations
 
-  useEffect(() => { ... }, []);                           // 8. 副作用
+  useEffect(() => { ... }, []);                           // 8. Effects
 
   return ( ... );                                         // 9. JSX
 };
 ```
 
-> **原则**：数据流自上而下——先声明数据源，再派生，再处理，最后渲染。
-> 后面的可以引用前面的，前面的不应依赖后面的。
+> **Data flows from top to bottom.** Declare data sources first, derive values, handle events, and finally render.
+> Later declarations may reference earlier ones. Earlier declarations should never depend on later ones.
 
-### 例外：初始值依赖上游数据
+### Exception for state initialized from upstream data
 
-当 `useState` 的初始值需要由 hook / 网络接口的返回值决定时，允许把该 `useState`
-下移到数据源之后：
+When the initial value of `useState` depends on data from a hook or an API call, you may place that `useState` call after its data source.
 
 ```tsx
 const { data: profile } = useMyProfileQuery();
 const profilePhone = profile?.phone_number ?? '';
 
-// ✅ 初始值依赖 profilePhone，放在数据源之后
+// ✅ The initial value depends on profilePhone, so declare the state after it
 const [phone, setPhone] = useState(phoneParam ?? profilePhone);
 ```
 
-**判断标准**：初始值表达式引用了前面的 hook 返回值或派生变量，则该 state
-跟随其依赖的位置，而非固定在第 2 层。
+**Apply this exception** when the initializer references a value returned by an earlier hook or derived from it. In that case, place the state declaration after its dependency even if that takes it out of group 2.
 
-## 内部函数
+## Helper functions
 
-组件内的辅助函数必须使用 **function 声明**（不是箭头函数）；可复用的应提到组件外：
+Use **function declarations** for helpers inside components. Arrow functions are prohibited here. Move reusable helpers outside the component.
 
 ```tsx
-// ✅ function 声明
+// ✅ Function declaration
 function findTargetElement() { ... }
 
-// ❌ 禁止箭头函数
+// ❌ Arrow functions are prohibited for helpers inside components
 const findTargetElement = () => { ... };
 ```
 
-理由：执行意图清晰、栈追踪更好。
+Named function declarations make the intent clear and produce more useful stack traces.
 
-## State vs Ref
+## State vs. refs
 
-| 用途                        | Hook       |
-| --------------------------- | ---------- |
-| 影响渲染的状态              | `useState` |
-| 命令式 / 不触发渲染的可变值 | `useRef`   |
+| Use case                                                                  | Hook       |
+| ------------------------------------------------------------------------- | ---------- |
+| State that affects rendering                                              | `useState` |
+| Mutable values for imperative operations that should not trigger a render | `useRef`   |
 
-绝不混淆职责。
+Keep these responsibilities strictly separate.
 
-## useEffect
+## `useEffect`
 
-仅用于：生命周期绑定、外部系统同步、DOM / 命令式集成。
+Use effects only for lifecycle management, synchronization with external systems, and DOM or other imperative integrations.
 
-目的必须一读即明；副作用必须局部化；**创建了资源必须有 cleanup**。
+Make the purpose of each effect clear at a glance. Keep side effects local. **Always clean up resources created by an effect.**
 
-## Boolean 条件规则
+## Boolean conditions
 
-- 只需判断真值时，一律写 `Boolean(value)`
-- 不要仅为得到布尔条件而写 `value !== undefined`、`value != null`
-- 仅当 `undefined` 必须与 `0`、空字符串、`false`、`null` 区分开时，才允许显式空值比较
+- Always use `Boolean(value)` when all you need is a truthiness check.
+- Do not use `value !== undefined` or `value != null` just to obtain a boolean.
+- Use explicit null or undefined checks only when you must distinguish `undefined` from `0`, an empty string, `false`, or `null`.
 
 ---
 
-## 命名规范
+## Naming conventions
 
-### 文件命名
+### File names
 
-| 类型            | 格式                    | 示例                                        |
-| --------------- | ----------------------- | ------------------------------------------- |
-| 组件文件        | **PascalCase**          | `TreeRoot.tsx`, `CheckboxGroup.tsx`         |
-| 测试文件        | kebab-case + `.test`    | `button-group.test.tsx`                     |
-| Hook 文件       | kebab-case，`use-` 前缀 | `use-auth.ts`                               |
-| 类型文件        | kebab-case              | `types.ts`, `types.d.ts`                    |
-| 常量 / 工具文件 | kebab-case              | `service-config.ts`, `atom-with-storage.ts` |
+| File type               | Format                           | Examples                                    |
+| ----------------------- | -------------------------------- | ------------------------------------------- |
+| Components              | **PascalCase**                   | `TreeRoot.tsx`, `CheckboxGroup.tsx`         |
+| Tests                   | kebab-case with a `.test` suffix | `button-group.test.tsx`                     |
+| Hooks                   | kebab-case with a `use-` prefix  | `use-auth.ts`                               |
+| Types                   | kebab-case                       | `types.ts`, `types.d.ts`                    |
+| Constants and utilities | kebab-case                       | `service-config.ts`, `atom-with-storage.ts` |
 
-> 组件文件是 PascalCase，**与文件内导出的组件名一致**；只有测试和非组件模块用 kebab-case。
+> Component files use PascalCase and **must match the name of the component they export**. Reserve kebab-case for tests and non-component modules.
 
-### 导出命名
+### Export names
 
-| 类型        | 格式                  | 示例                               |
-| ----------- | --------------------- | ---------------------------------- |
-| 组件        | PascalCase            | `Button`, `PasswordInput`          |
-| Hook        | camelCase，`use` 前缀 | `useAuth`, `useLoginMutation`      |
-| 常量        | UPPER_SNAKE_CASE      | `AUTH_URLS`, `SERVICE_CODES`       |
-| 类型 / 接口 | PascalCase            | `AuthTokens`, `LoginParams`        |
-| 工具函数    | camelCase             | `createAppRequest`, `getAtomValue` |
+| Export               | Format                        | Examples                           |
+| -------------------- | ----------------------------- | ---------------------------------- |
+| Components           | PascalCase                    | `Button`, `PasswordInput`          |
+| Hooks                | camelCase with a `use` prefix | `useAuth`, `useLoginMutation`      |
+| Constants            | UPPER_SNAKE_CASE              | `AUTH_URLS`, `SERVICE_CODES`       |
+| Types and interfaces | PascalCase                    | `AuthTokens`, `LoginParams`        |
+| Utility functions    | camelCase                     | `createAppRequest`, `getAtomValue` |
 
-### API 相关命名
+### API naming conventions
 
-| 类型          | 规则                   | 示例                              |
-| ------------- | ---------------------- | --------------------------------- |
-| URL 常量      | `MODULE_URLS`          | `AUTH_URLS`, `MONITOR_CACHE_URLS` |
-| Query Keys    | `MODULE_QUERY_KEYS`    | `AUTH_QUERY_KEYS`                 |
-| Mutation Keys | `MODULE_MUTATION_KEYS` | `AUTH_MUTATION_KEYS`              |
-| Fetch 函数    | `fetchXxx`             | `fetchLogin`, `fetchCaptcha`      |
-| Query Hook    | `useXxxQuery`          | `useCacheInfoQuery`               |
-| Mutation Hook | `useXxxMutation`       | `useAssignRoleMembersMutation`    |
+| Item            | Pattern                | Examples                          |
+| --------------- | ---------------------- | --------------------------------- |
+| URL constants   | `MODULE_URLS`          | `AUTH_URLS`, `MONITOR_CACHE_URLS` |
+| Query keys      | `MODULE_QUERY_KEYS`    | `AUTH_QUERY_KEYS`                 |
+| Mutation keys   | `MODULE_MUTATION_KEYS` | `AUTH_MUTATION_KEYS`              |
+| Fetch functions | `fetchXxx`             | `fetchLogin`, `fetchCaptcha`      |
+| Query hooks     | `useXxxQuery`          | `useCacheInfoQuery`               |
+| Mutation hooks  | `useXxxMutation`       | `useAssignRoleMembersMutation`    |
 
-### API 类型
+### API types
 
-定义在 `packages/@core/types/src/api/*.d.ts`，写在 `declare global` 内、用**点号分段**的
-namespace，字段一律 **camelCase**，每个字段必须有注释：
+Define API types in `packages/@core/types/src/api/*.d.ts`. Use **dot-separated namespaces** inside `declare global`.
+Every field must use **camelCase** and have a comment.
 
 ```ts
 declare global {
   namespace Api.Auth {
-    /** 账号密码登录 */
+    /** Sign in with a username and password. */
     type PwdLoginParams = LoginContext & {
-      /** 图形验证码内容 */
+      /** Text entered for the image CAPTCHA. */
       code?: string;
-      /** 密码 */
+      /** Password. */
       password: string;
-      /** 用户名 */
+      /** Username. */
       userName: string;
     };
   }
 }
 ```
 
-后端返回 snake_case 时在 service 层转换，**不要把 snake_case 带进类型定义**。
+When the backend returns snake_case fields, convert them in the service layer. **Keep snake_case out of type definitions.**
 
-### Feature 模块结构
+### Feature module structure
 
 ```
 features/<name>/
-├── components/        # 该 feature 私有的组件
-├── use-xxx.ts         # hooks 平铺，不套 hooks/ 目录
-└── types.ts           # 需要时才建
+├── components/        # Components private to this feature
+├── use-xxx.ts         # Keep hooks at the module root without a hooks/ directory
+└── types.ts           # Create only when needed
 ```
 
-不使用 `core/` 子目录；hooks 直接平铺在模块根下。
+Do not create a `core/` subdirectory. Keep hooks directly in the feature module root.
 
 ---
 
-## 核心理念
+## Core principles
 
-- React **不是**关于「防止 re-render」
-- Hooks 是**语义工具**，不是性能 hack
-- 可读性 > 过早优化
-- **架构错误不能用 hooks 来打补丁**
+- **Preventing re-renders is not the goal of React.**
+- Use hooks for their **semantics**. Avoid treating them as performance tricks.
+- Prioritize readability over premature optimization.
+- **Never use hooks to patch over architectural mistakes.**
 
-如果某个 hook 让你觉得「必须要用」，先质疑设计。
+If a hook feels indispensable, question the design first.

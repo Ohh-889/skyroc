@@ -261,7 +261,7 @@ I want Skyroc to give AI infrastructure it can use right away and a clear sense 
 
 **“Add recent sign-in history to the user detail page.”**
 
-That's the kind of task I might give AI during development. I'd like it to read [the existing page](./apps/admin-example/src/pages/%28admin%29/manage/user/$id.tsx) and [the project's coding conventions](./AGENTS.md#api-相关命名) and know where to look for an existing request function. If we do need a new endpoint, it should know how to name the function, cache the query results, and fetch the data on the page. The next time I ask it to add a feature to another page, I shouldn't have to explain those conventions all over again.
+That's the kind of task I might give AI during development. I'd like it to read [the existing page](./apps/admin-example/src/pages/%28admin%29/manage/user/$id.tsx) and [the project's coding conventions](./AGENTS.md#api-naming-conventions) and know where to look for an existing request function. If we do need a new endpoint, it should know how to name the function, cache the query results, and fetch the data on the page. The next time I ask it to add a feature to another page, I shouldn't have to explain those conventions all over again.
 
 **“When did user 42 last sign in?”**
 
