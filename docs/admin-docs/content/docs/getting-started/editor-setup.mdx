@@ -11,7 +11,7 @@ description: 对齐当前 .vscode、OXC/Oxlint、i18n Ally、UnoCSS 和生成文
 | -------------------------------------- | ----------------------------------------------------------------------------------- |
 | 第一次打开仓库，想装必要插件           | `.vscode/extensions.json`                                                           |
 | 保存时格式化、修复和排序行为不符合预期 | `.vscode/settings.json` 的 lint 与 format 配置                                      |
-| i18n Ally 找不到语言资源               | `packages/web/admin-i18n/src/langs` 和 `{locale}/{namespace}.json`                  |
+| i18n Ally 找不到语言资源               | `packages/web/admin/i18n/langs` 和 `{locale}/{namespace}.json`                      |
 | UnoCSS/Tailwind 类名提示不工作         | `unocss.root`、`tailwindCSS.classAttributes`、`tailwindCSS.experimental.classRegex` |
 | 路由生成文件被误改                     | `files.readonlyInclude`、`files.watcherExclude` 中的 `routeTree.gen.ts`             |
 
@@ -77,7 +77,7 @@ pnpm format
 当前语言资源已经收敛到共享包：
 
 ```text
-packages/web/admin-i18n/src/langs
+packages/web/admin/i18n/langs
   zh-cn/{namespace}.json
   en-us/{namespace}.json
 ```
@@ -86,7 +86,7 @@ VS Code 配置对应：
 
 ```json
 {
-  "i18n-ally.localesPaths": ["packages/web/admin-i18n/src/langs"],
+  "i18n-ally.localesPaths": ["packages/web/admin/i18n/langs"],
   "i18n-ally.pathMatcher": "{locale}/{namespace}.json",
   "i18n-ally.namespace": true,
   "i18n-ally.enabledFrameworks": ["react-i18next"],
@@ -94,7 +94,7 @@ VS Code 配置对应：
 }
 ```
 
-`localesPaths` 必须是仓库相对路径，不要写成 `/packages/web/admin-i18n/src/langs`。前导斜杠会指向文件系统根目录，i18n Ally 就找不到当前 workspace 的语言文件。
+`localesPaths` 必须是仓库相对路径，不要写成 `/packages/web/admin/i18n/langs`。前导斜杠会指向文件系统根目录，i18n Ally 就找不到当前 workspace 的语言文件。
 
 ## UnoCSS 和类名提示
 
@@ -142,7 +142,7 @@ Tailwind CSS 插件也被配置成识别常见 class 字段和 `cva()`、`tv()` 
 | 误区                                                | 正确做法                                                                     |
 | --------------------------------------------------- | ---------------------------------------------------------------------------- |
 | 按旧 quick-start 安装 Prettier 并设成默认 formatter | 当前仓库默认 formatter 是 `oxc.oxc-vscode`，Prettier 已禁用。                |
-| i18n Ally 仍然指向 `apps/admin/src/locales/langs`   | 当前语言 JSON 在 `packages/web/admin-i18n/src/langs`。                       |
+| i18n Ally 仍然指向 `apps/admin/src/locales/langs`   | 当前语言 JSON 在 `packages/web/admin/i18n/langs`。                           |
 | 把 `routeTree.gen.ts` 当作普通源码修改              | 改 `apps/admin/src/pages`，让路由插件重新生成。                              |
 | 只看插件列表判断代码质量链路                        | 以 `apps/admin/package.json` 的脚本、根脚本和 `.vscode/settings.json` 为准。 |
 | 为了提示扩大 `unocss.root` 到整个仓库               | 先确认目标页面是否属于 `apps/admin`，避免污染其他 workspace 包。             |

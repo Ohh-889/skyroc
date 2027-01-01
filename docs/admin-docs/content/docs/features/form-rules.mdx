@@ -11,13 +11,13 @@ description: 使用 apps/admin 的 useAuthFormRules、Ant Design Form 和共享�
 
 ## 适用场景
 
-| 场景                   | 重点位置                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| 登录页用户名和密码校验 | `pages/(auth)/login/index.tsx`、`formRules.userName`、`formRules.pwd`                     |
-| 注册或重置密码校验     | `pages/(auth)/login/register.tsx`、`pages/(auth)/login/reset-pwd.tsx`                     |
-| 验证码登录             | `pages/(auth)/login/code-login.tsx`、`formRules.phone`、`formRules.code`                  |
-| 新增认证字段规则       | `features/auth/use-auth-form-rules.ts`、`@skyroc/utils` 正则常量                          |
-| 修改校验文案           | `packages/web/admin-i18n/src/langs/*/form.json`、`apps/admin/src/types/locales/form.d.ts` |
+| 场景                   | 重点位置                                                                 |
+| ---------------------- | ------------------------------------------------------------------------ |
+| 登录页用户名和密码校验 | `pages/(auth)/login/index.tsx`、`formRules.userName`、`formRules.pwd`    |
+| 注册或重置密码校验     | `pages/(auth)/login/register.tsx`、`pages/(auth)/login/reset-pwd.tsx`    |
+| 验证码登录             | `pages/(auth)/login/code-login.tsx`、`formRules.phone`、`formRules.code` |
+| 新增认证字段规则       | `features/auth/use-auth-form-rules.ts`、`@skyroc/utils` 正则常量         |
+| 修改校验文案           | `packages/web/admin/i18n/langs/*/form.json`                              |
 
 ## 当前实现位置
 
@@ -25,21 +25,21 @@ description: 使用 apps/admin 的 useAuthFormRules、Ant Design Form 和共享�
 | ----------------------------------------------------- | --------------------------------------------------------------------------- |
 | `apps/admin/src/features/auth/use-auth-form-rules.ts` | 创建认证页使用的 Ant Design Form 规则。                                     |
 | `packages/@core/utils/src/reg.ts`                     | 提供 `REG_USER_NAME`、`REG_PWD`、`REG_PHONE`、`REG_EMAIL`、`REG_CODE_SIX`。 |
-| `packages/web/admin-i18n/src/langs/zh-cn/form.json`   | 中文校验文案。                                                              |
-| `packages/web/admin-i18n/src/langs/en-us/form.json`   | 英文校验文案。                                                              |
-| `apps/admin/src/types/locales/form.d.ts`              | 约束表单文案 key 的类型。                                                   |
+| `packages/web/admin/i18n/langs/zh-cn/form.json`       | 中文校验文案。                                                              |
+| `packages/web/admin/i18n/langs/en-us/form.json`       | 英文校验文案。                                                              |
+| `packages/web/admin/i18n/types/i18n.ts`               | `I18n.Form` 从 `form.json` 推导，约束表单文案 key 的类型。                  |
 | `apps/admin/src/pages/(auth)/login/*`                 | 当前真实消费表单规则的页面。                                                |
 
 ## 为什么不放进 admin-i18n
 
-`packages/web/admin-i18n` 只负责 i18next 初始化、语言状态、语言切换 UI 和 locale 资源。`form.json` 放在那里是因为它是翻译资源；Ant Design `FormRule`、字段名和确认密码逻辑不属于 i18n 运行时。
+`packages/web/admin/i18n` 只负责 i18next 初始化、语言状态、语言切换 UI 和 locale 资源。`form.json` 放在那里是因为它是翻译资源；Ant Design `FormRule`、字段名和确认密码逻辑不属于 i18n 运行时。
 
 `useAuthFormRules()` 同时依赖三类东西：
 
 | 依赖                                            | 所属边界                                    |
 | ----------------------------------------------- | ------------------------------------------- |
 | `REG_PHONE`、`REG_PWD` 等正则                   | `@skyroc/utils` 的纯校验常量。              |
-| `t('form.*')` 文案                              | `@skyroc/web-admin-i18n` 提供资源和运行时。 |
+| `t('form.*')` 文案                              | `@shell/i18n` 提供资源和运行时。 |
 | `FormRule`、`FormInstance`、`password` 字段约定 | `apps/admin` 的认证表单实现。               |
 
 因此当前最佳位置是 `apps/admin/src/features/auth`。如果未来多个页面、多个应用或多个包都需要通用规则工厂，再考虑抽出纯工厂能力，例如 `createRequiredRule(message)`、`createPatternRule(options)`、`createConfirmFieldRule(options)`；认证字段集合仍应留在应用或认证模块里。
@@ -181,10 +181,9 @@ const isValidPhone = REG_PHONE.test(phone);
 新增一个认证字段规则时，按这个顺序做：
 
 1. 如果需要新正则，先在 `@skyroc/utils` 增加或复用常量。
-2. 在 `packages/web/admin-i18n/src/langs/*/form.json` 增加 required / invalid 文案。
-3. 在 `apps/admin/src/types/locales/form.d.ts` 增加类型。
-4. 在 `apps/admin/src/features/auth/use-auth-form-rules.ts` 增加 `patternRules` 和 `formRules`。
-5. 在页面里只消费 `useAuthFormRules()`，不要复制正则和文案。
+2. 在 `packages/web/admin/i18n/langs/*/form.json` 增加 required / invalid 文案。
+3. 在 `apps/admin/src/features/auth/use-auth-form-rules.ts` 增加 `patternRules` 和 `formRules`。
+4. 在页面里只消费 `useAuthFormRules()`，不要复制正则和文案。
 
 ## 常见误区
 
