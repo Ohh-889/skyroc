@@ -17,6 +17,7 @@ import {
   isArray,
   isEqual,
   isNil,
+  isPlainObject,
   isUnderPrefix,
   keyOfName,
   microtask,
@@ -1509,27 +1510,32 @@ class FormStore {
 
   /** Removes disabled and hidden fields from values before submission */
   private _pruneForSubmit(values: Store): Store {
-    const disabled = Array.from(this._disabledKeys);
-    const hidden = Array.from(this._hiddenKeys);
-    const blocked = (k: string) => [...disabled, ...hidden].some(b => isUnderPrefix(k, b));
-    const walk = (node: any, prefix: PathTuple = []): any => {
-      const k = keyOfName(prefix);
-      if (blocked(k)) return undefined;
-      if (Array.isArray(node)) {
-        const out = node.map((it, i) => walk(it, [...prefix, String(i)])).filter(v => v !== undefined);
-        return out;
+    const blockedKeys = [...this._disabledKeys, ...this._hiddenKeys];
+    const isBlocked = (key: string) => blockedKeys.some(b => isUnderPrefix(key, b));
+
+    const walk = (node: any, prefix: PathTuple): any => {
+      const isBlockedChild = (key: string) => isBlocked(keyOfName([...prefix, key]));
+
+      if (isArray(node)) {
+        return node.flatMap((item, i) => (isBlockedChild(String(i)) ? [] : [walk(item, [...prefix, String(i)])]));
       }
-      if (node && typeof node === 'object') {
-        const out: any = {};
-        Object.keys(node).forEach(key => {
-          const v = walk(node[key], [...prefix, key]);
-          if (v !== undefined) out[key] = v;
-        });
-        return out;
+
+      // Date, File and other class instances are values: copying their keys would destroy them. Only walk into one when
+      // it contains a blocked field.
+      // Date、File 等类实例是值，逐个复制属性会破坏它们；只有内部存在被屏蔽的字段时才递归。
+      const path = keyOfName(prefix);
+      const hasBlockedChild = blockedKeys.some(b => isUnderPrefix(b, path));
+
+      if (isPlainObject(node) || (hasBlockedChild && node && typeof node === 'object')) {
+        const entries = Object.entries(node).filter(([key]) => !isBlockedChild(key));
+
+        return Object.fromEntries(entries.map(([key, value]) => [key, walk(value, [...prefix, key])]));
       }
+
       return node;
     };
-    return walk(values, []) ?? {};
+
+    return isBlocked('') ? {} : walk(values, []);
   }
 
   /**

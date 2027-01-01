@@ -911,6 +911,40 @@ describe('FormStore validation and submit', () => {
     expect(form.getFieldError('city')).toHaveLength(1);
   });
 
+  it('should submit class instances and undefined items unchanged', async () => {
+    const file = new File(['x'], 'x.txt');
+    const date = new Date(0);
+    const { form, hooks } = createHarness({ date, files: [{ file, note: 'n' }], tags: [1, undefined, 2] });
+    const onFinish = vi.fn();
+
+    hooks.setCallbacks({ onFinish });
+    form.setHidden('files.0.note', true);
+
+    await form.submit();
+
+    const values = onFinish.mock.calls[0][0];
+    expect(values.date).toBe(date);
+    expect(values.files[0].file).toBe(file);
+    expect(values.files[0]).not.toHaveProperty('note');
+    expect(values.tags).toEqual([1, undefined, 2]);
+  });
+
+  it('should omit hidden fields inside class instances', async () => {
+    class Address {
+      city = 'Paris';
+      street = 'Main';
+    }
+
+    const { form, hooks } = createHarness({ address: new Address() });
+    const onFinish = vi.fn();
+
+    hooks.setCallbacks({ onFinish });
+    form.setHidden('address.street', true);
+
+    await form.submit();
+    expect(onFinish).toHaveBeenCalledWith({ address: { city: 'Paris' } });
+  });
+
   it('should keep submitting until an async onFinish settles and ignore repeated submits', async () => {
     const pending = Promise.withResolvers<void>();
     const onFinish = vi.fn(() => pending.promise);
