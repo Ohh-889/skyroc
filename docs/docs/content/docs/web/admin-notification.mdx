@@ -12,7 +12,7 @@ description: '站内通知中心：不依赖 React 的通知仓库、Provider、
 | 版本   | 0.1.0                                                                                                                                          |
 | 依赖   | [`@skyroc/utils`](/docs/core/utils/overview)、[`@skyroc/web-ui-antd`](/docs/web/ui)、[`@skyroc/web-ui-compose`](/docs/web/ui)、`clsx`、`dayjs` |
 | peer   | `antd`、`i18next`、`react`、`react-dom`、`react-i18next`                                                                                       |
-| 子入口 | `.`、`./mock`                                                                                                                                  |
+| 子入口 | `.`                                                                                                                                            |
 
 通知中心分成两层：
 
@@ -86,7 +86,7 @@ interface NotificationItem {
   icon?: string;
   /** 稳定唯一标识，去重靠它 */
   id: string;
-  /** 点击浏览器通知后跳转的地址 */
+  /** 点击通知后跳转的地址，面板和浏览器通知都适用 */
   link?: string;
   /** 调用方自定义的扩展元数据 */
   meta?: Record<string, unknown>;
@@ -126,7 +126,7 @@ interface NotificationItem {
 
 优先级权重 `urgent(0) < high(1) < normal(2) < low(3)`，越小越靠前；没标优先级的按 `normal` 算。已读与否**不参与排序**——否则点一下已读整个列表会跳动。
 
-超出 `maxNotifications`（默认 99）时由队列自动挤掉末尾。
+超出 `maxNotifications`（默认 99）时由队列自动挤掉末尾。新通知一入队就被挤掉时，不响也不弹。
 
 ## 运行时配置
 
@@ -136,7 +136,7 @@ interface NotificationConfig {
   browserNotificationEnabled: boolean;
   /** 免打扰 */
   doNotDisturb: boolean;
-  /** 免打扰时段，HH:mm，支持跨午夜 */
+  /** 免打扰时段，HH:mm，支持跨午夜；不传则全天 */
   doNotDisturbTime?: { end: string; start: string };
   /** 队列容量上限 */
   maxNotifications: number;
@@ -173,7 +173,8 @@ interface NotificationConfig {
 | `notificationPermission`                                                                                                        | 浏览器授权状态                            |
 | `addNotification(input)`                                                                                                        | 通用投递，返回 id                         |
 | `addInfoNotification` / `addSuccessNotification` / `addWarningNotification` / `addErrorNotification` / `addMessageNotification` | `(title, content, options?)` 语义快捷方法 |
-| `markAsRead(id)` / `markAllAsRead()`                                                                                            | 标记已读                                  |
+| `openNotification(id)`                                                                                                          | 标记已读并打开 `link`，等同于点击面板通知 |
+| `markAsRead(id)` / `markAllAsRead()`                                                                                            | 只标记已读                                |
 | `removeNotification(id)` / `clearAllNotifications()` / `clearReadNotifications()`                                               | 删除                                      |
 | `updateConfig(partial)`                                                                                                         | 改运行时配置                              |
 | `requestNotificationPermission()`                                                                                               | 弹浏览器授权框，返回是否授权              |
@@ -190,7 +191,7 @@ interface NotificationProviderProps {
   defaultConfig?: Partial<NotificationConfig>;
   onBrowserNotificationError?: (error: unknown) => void;
   onBrowserNotificationUnsupported?: () => void;
-  /** 点击带 link 的浏览器通知时调，交给前端路由 */
+  /** 点击带 link 的通知时调（面板和浏览器通知），交给前端路由 */
   onNavigate?: (link: string, notification: NotificationItem) => void;
   onPlaySoundError?: (error: unknown) => void;
   onRequestPermissionError?: (error: unknown) => void;
@@ -200,7 +201,7 @@ interface NotificationProviderProps {
 }
 ```
 
-五个 `onXxx` 回调都是"失败了怎么办交给宿主决定"：包内部不弹 toast、不打 console，全部往外抛。`onNavigate` 没注入时，带 `link` 的浏览器通知点击后走 `window.location.href` 硬跳。
+五个 `onXxx` 回调都是"失败了怎么办交给宿主决定"：包内部不弹 toast、不打 console，全部往外抛。`onNavigate` 没注入时，带 `link` 的通知点击后走 `window.location.href` 硬跳。
 
 ## React 树之外投递
 
@@ -208,7 +209,7 @@ interface NotificationProviderProps {
 
 ```ts
 // notification-store.ts
-export const notificationStore = new NotificationStore({ soundUrl });
+export const notificationStore = new NotificationStore();
 
 // 推送侧，直接调
 socket.on('message', payload => {
@@ -218,10 +219,15 @@ socket.on('message', payload => {
 
 ```tsx
 // App.tsx
-<NotificationProvider store={notificationStore}>{children}</NotificationProvider>
+<NotificationProvider
+  soundUrl={soundUrl}
+  store={notificationStore}
+>
+  {children}
+</NotificationProvider>
 ```
 
-传了 `store` 之后 `defaultConfig` 不再生效——配置在 `new NotificationStore({ defaultConfig })` 时给。
+传了 `store` 之后 `defaultConfig` 不再生效——配置在 `new NotificationStore({ defaultConfig })` 时给。`soundUrl` 和各个回调则要传给 Provider，它会覆盖 store 构造时传入的值。
 
 ## 浏览器原生通知
 
@@ -237,22 +243,11 @@ socket.on('message', payload => {
 
 用户还没和页面交互过时浏览器会拒绝 `play()`，所以播放失败是常态而不是异常，交给 `onPlaySoundError` 由宿主决定要不要提示。
 
-## 子入口 `./mock`
-
-```ts
-import { useMockNotifications } from '@skyroc/web-admin-notification/mock';
-
-const { mockNotifications } = useMockNotifications();
-```
-
-返回 8 条覆盖全部 5 种 `type`、4 档 `priority` 的示例数据（`AddNotificationInput[]`），供本地调试和演示页使用。`apps/admin-example` 的通知演示页就是消费的它。
-
 ## 目录结构
 
 ```text
 src/
 ├── index.ts
-├── mock.ts                    # 子入口
 ├── notification-store.ts      # NotificationStore + DEFAULT_NOTIFICATION_CONFIG
 ├── use-notification.ts        # useSyncExternalStore 订阅
 ├── NotificationProvider.tsx

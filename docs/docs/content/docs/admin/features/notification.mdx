@@ -11,28 +11,28 @@ description: 使用 @skyroc/web-admin-notification 接入后台 header 通知按
 
 ## 适用场景
 
-| 场景                           | 重点位置                                                                                             |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| 在后台 header 显示通知入口     | `pages/(admin)/layout.tsx`、`NotificationButton`                                                     |
-| 让业务页面发通知               | `useNotificationContext()`                                                                           |
-| 修改通知声音                   | `App.tsx`、`assets/audio/wechat-style-notification.wav`、`NotificationProvider.soundUrl`             |
-| 控制浏览器通知、声音、勿扰模式 | `NotificationConfig`、`updateConfig()`                                                               |
-| 做通知演示或调试               | `apps/admin-example` 的 `pages/(admin)/interaction/notification/index.tsx`、`useMockNotifications()` |
-| 扩展通知包能力                 | `packages/web/admin-notification/src/*`                                                              |
+| 场景                           | 重点位置                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| 在后台 header 显示通知入口     | `pages/(admin)/layout.tsx`、`NotificationButton`                                         |
+| 让业务页面发通知               | `useNotificationContext()`                                                               |
+| 修改通知声音                   | `App.tsx`、`assets/audio/wechat-style-notification.wav`、`NotificationProvider.soundUrl` |
+| 控制浏览器通知、声音、勿扰模式 | `NotificationConfig`、`updateConfig()`                                                   |
+| 做通知演示或调试               | `apps/admin-example` 的 `pages/(admin)/interaction/notification/index.tsx`               |
+| 扩展通知包能力                 | `packages/web/admin-notification/src/*`                                                  |
 
 ## 当前实现位置
 
-| 文件                                                                      | 职责                                                                                                                                          |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/admin/src/App.tsx`                                                  | 在 `AntdProvider` 内挂载 `NotificationProvider`，并注入应用自己的通知音频。                                                                   |
-| `apps/admin/src/pages/(admin)/layout.tsx`                                 | 把 `NotificationButton` 注入 `WebAdminLayout` 的 `headerMiddleActions`。                                                                      |
-| `apps/admin-example/src/pages/(admin)/interaction/notification/index.tsx` | 通知系统演示页，展示不同类型、优先级、批量操作、权限和配置控制；用 `@skyroc/web-admin-notification/mock` 的 `useMockNotifications()` 造数据。 |
-| `apps/admin/src/assets/audio/wechat-style-notification.wav`               | 当前应用注入的通知声音资源。                                                                                                                  |
-| `packages/web/admin-notification/src/NotificationProvider.tsx`            | 通知上下文 Provider，封装 `useNotification()`。                                                                                               |
-| `packages/web/admin-notification/src/NotificationButton.tsx`              | Header 通知按钮，展示未读角标并弹出通知面板。                                                                                                 |
-| `packages/web/admin-notification/src/NotificationPanel.tsx`               | 通知面板 UI。                                                                                                                                 |
-| `packages/web/admin-notification/src/use-notification.ts`                 | 通知状态、声音、浏览器通知、权限和勿扰模式逻辑。                                                                                              |
-| `packages/web/admin-notification/src/types.ts`                            | 通知项、优先级、类型和运行时配置类型。                                                                                                        |
+| 文件                                                                      | 职责                                                                                       |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `apps/admin/src/App.tsx`                                                  | 在 `AntdProvider` 内挂载 `NotificationProvider`，并注入应用自己的通知音频。                |
+| `apps/admin/src/pages/(admin)/layout.tsx`                                 | 把 `NotificationButton` 注入 `WebAdminLayout` 的 `headerMiddleActions`。                   |
+| `apps/admin-example/src/pages/(admin)/interaction/notification/index.tsx` | 通知系统演示页，展示不同类型、优先级、批量操作、权限和配置控制；示例数据就写在页面文件里。 |
+| `apps/admin/src/assets/audio/wechat-style-notification.wav`               | 当前应用注入的通知声音资源。                                                               |
+| `packages/web/admin-notification/src/NotificationProvider.tsx`            | 通知上下文 Provider，封装 `useNotification()`。                                            |
+| `packages/web/admin-notification/src/NotificationButton.tsx`              | Header 通知按钮，展示未读角标并弹出通知面板。                                              |
+| `packages/web/admin-notification/src/NotificationPanel.tsx`               | 通知面板 UI。                                                                              |
+| `packages/web/admin-notification/src/use-notification.ts`                 | 通知状态、声音、浏览器通知、权限和勿扰模式逻辑。                                           |
+| `packages/web/admin-notification/src/types.ts`                            | 通知项、优先级、类型和运行时配置类型。                                                     |
 
 ## 接入链路
 
@@ -65,7 +65,10 @@ import wechatStyleNotification from './assets/audio/wechat-style-notification.wa
 const App = () => (
   <Provider>
     <AntdProvider>
-      <NotificationProvider soundUrl={wechatStyleNotification}>
+      <NotificationProvider
+        soundUrl={wechatStyleNotification}
+        onNavigate={openNotificationLink}
+      >
         <LazyAnimate>
           <RouterProvider />
           <GlobalEffect />
@@ -83,7 +86,7 @@ const App = () => (
 | `@skyroc/web-admin-notification` 提供运行时和 UI | 通知列表、角标、面板、声音播放和浏览器通知逻辑可复用。 |
 | `apps/admin` 注入 `soundUrl`                     | 音频资源属于宿主应用，不应该硬编码进共享包。           |
 
-如果通知点击需要走 TanStack Router，而不是默认 `window.location.href`，可以给 `NotificationProvider` 传 `onNavigate`，在应用侧调用 router 跳转。
+点击带 `link` 的通知时会调用 `onNavigate`。应用里的 `openNotificationLink` 让站内地址走 TanStack Router，外链开新标签页。不传 `onNavigate` 会用 `window.location.href` 整页跳转，内存里的通知也会清空。
 
 ## Header 通知按钮
 
@@ -101,14 +104,14 @@ const App = () => (
 
 `NotificationButton` 做的事情包括：
 
-| 能力           | 当前行为                                            |
-| -------------- | --------------------------------------------------- |
-| 未读角标       | `unreadCount > 99` 时显示 `99+`。                   |
-| 按钮动画       | 有未读时使用 `swing`，无未读时使用 `scale`。        |
-| 面板打开       | Ant Design `Dropdown`，点击按钮打开通知面板。       |
-| 标记已读       | 点击通知项时调用 `markAsRead(id)`。                 |
-| 删除通知       | 调用 `removeNotification(id)`。                     |
-| 全部已读和清空 | 调用 `markAllAsRead()`、`clearAllNotifications()`。 |
+| 能力           | 当前行为                                                            |
+| -------------- | ------------------------------------------------------------------- |
+| 未读角标       | `unreadCount > 99` 时显示 `99+`。                                   |
+| 按钮动画       | 有未读时使用 `swing`，无未读时使用 `scale`。                        |
+| 面板打开       | Ant Design `Dropdown`，点击按钮打开通知面板。                       |
+| 点击通知项     | 调用 `openNotification(id)`：标记已读，有 `link` 则收起面板并跳转。 |
+| 删除通知       | 调用 `removeNotification(id)`。                                     |
+| 全部已读和清空 | 调用 `markAllAsRead()`、`clearAllNotifications()`。                 |
 
 Header 只负责展示入口。业务通知的创建不应该写在 layout 里。
 
@@ -172,10 +175,10 @@ addNotification({
 | `title`                   | 通知标题。                                                   |
 | `content`                 | 通知正文。                                                   |
 | `type`                    | 视觉类型：`info`、`success`、`warning`、`error`、`message`。 |
-| `priority`                | 优先级：`low`、`normal`、`high`、`urgent`。                  |
+| `priority`                | 优先级：`low`、`normal`、`high`、`urgent`，只影响排序。      |
 | `read`                    | 是否已读；新增时默认 `false`。                               |
 | `timestamp`               | 创建时间；新增时默认 `Date.now()`。                          |
-| `link`                    | 浏览器通知点击后的目标地址。                                 |
+| `link`                    | 点击通知后的目标地址，面板和浏览器通知都适用。               |
 | `silent`                  | 跳过通知声音。                                               |
 | `showBrowserNotification` | 是否触发浏览器原生通知。                                     |
 | `meta`                    | 业务自定义数据。                                             |
@@ -206,14 +209,14 @@ addNotification()
 
 副作用会被这些条件拦截：
 
-| 条件                                                     | 影响                               |
-| -------------------------------------------------------- | ---------------------------------- |
-| `silent: true`                                           | 不播放声音，也不会触发浏览器通知。 |
-| `showBrowserNotification: false`                         | 只创建应用内通知。                 |
-| `config.soundEnabled === false`                          | 不播放声音。                       |
-| `config.browserNotificationEnabled === false`            | 不触发浏览器通知。                 |
-| `config.doNotDisturb` 且当前时间在 `doNotDisturbTime` 内 | 不播放声音，也不触发浏览器通知。   |
-| 浏览器通知权限不是 `granted`                             | 不触发浏览器通知。                 |
+| 条件                                                                       | 影响                               |
+| -------------------------------------------------------------------------- | ---------------------------------- |
+| `silent: true`                                                             | 不播放声音，也不会触发浏览器通知。 |
+| `showBrowserNotification: false`                                           | 只创建应用内通知。                 |
+| `config.soundEnabled === false`                                            | 不播放声音。                       |
+| `config.browserNotificationEnabled === false`                              | 不触发浏览器通知。                 |
+| `config.doNotDisturb` 且当前时间在 `doNotDisturbTime` 内（没设时段则全天） | 不播放声音，也不触发浏览器通知。   |
+| 浏览器通知权限不是 `granted`                                               | 不触发浏览器通知。                 |
 
 请求浏览器通知权限用：
 
@@ -234,11 +237,11 @@ const granted = await requestNotificationPermission();
 | 静音通知                         | `silent: true`                                                           |
 | 仅应用内通知                     | `showBrowserNotification: false`                                         |
 | 带链接通知                       | `link`                                                                   |
-| 批量添加模拟通知                 | `useMockNotifications()`                                                 |
+| 批量添加模拟通知                 | 循环调用 `addNotification()`                                             |
 | 全部已读、清理已读、清空         | `markAllAsRead()`、`clearReadNotifications()`、`clearAllNotifications()` |
 | 配置切换                         | `updateConfig()`                                                         |
 
-在自己的应用里接通知中心时，把这一页当作 API 用法清单看即可：`NotificationProvider` 已经在 `App.tsx` 里挂好（两个应用一致），页面只要 `useNotificationContext()` 就能用；`useMockNotifications()` 只用于演示造数，接真实接口时整体替换掉。
+在自己的应用里接通知中心时，把这一页当作 API 用法清单看即可：`NotificationProvider` 已经在 `App.tsx` 里挂好（两个应用一致），页面只要 `useNotificationContext()` 就能用；页面里的 `MOCK_NOTIFICATIONS` 只用于演示造数，不要一起搬走。
 
 ## 常见误区
 

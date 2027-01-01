@@ -30,16 +30,16 @@ description: 区分 apps/admin 的起步页面与 apps/admin-example 的演示�
 
 ### 能力演示页（学用法，不要整页复制）
 
-| 路由                        | 文件                                 | 演示什么                                                                                                                             |
-| --------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `/interaction/feedback`     | `interaction/feedback/index.tsx`     | Ant Design message / notification / modal 的全局包装函数，从 `@/config` 导入 `showMessage`、`showConfirmModal` 等。                  |
-| `/interaction/notification` | `interaction/notification/index.tsx` | 站内通知中心：`useNotificationContext()` 的全部方法，配合 `@skyroc/web-admin-notification/mock` 的 `useMockNotifications()` 造数据。 |
-| `/interaction/theme`        | `interaction/theme/index.tsx`        | UnoCSS 设计系统、主题色阶、渐变色板展示。                                                                                            |
-| `/function/*`               | `function/`                          | 多标签页、事件总线、请求、权限切换、超级页面等运行时能力。                                                                           |
-| `/plugin/*`                 | `plugin/`                            | ECharts、编辑器、甘特图、地图、打印、Excel、条码等第三方库接入。                                                                     |
-| `/keep-alive-form`          | `keep-alive-form.tsx`                | 验证 `staticData.keepAlive` 在 tabs 切换时是否保留表单状态。                                                                         |
-| `/exception/*`              | `exception/`                         | 后台壳内的 403 / 404 / 500 异常页示例，区别于顶层 `(errors)` 错误页。                                                                |
-| `/document/*`               | `document/`                          | 外链路由（`staticData.href`）与 iframe 路由（`staticData.url`）两种形态。                                                            |
+| 路由                        | 文件                                 | 演示什么                                                                                                            |
+| --------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `/interaction/feedback`     | `interaction/feedback/index.tsx`     | Ant Design message / notification / modal 的全局包装函数，从 `@/config` 导入 `showMessage`、`showConfirmModal` 等。 |
+| `/interaction/notification` | `interaction/notification/index.tsx` | 站内通知中心：`useNotificationContext()` 的全部方法，示例数据写在页面文件里。                                       |
+| `/interaction/theme`        | `interaction/theme/index.tsx`        | UnoCSS 设计系统、主题色阶、渐变色板展示。                                                                           |
+| `/function/*`               | `function/`                          | 多标签页、事件总线、请求、权限切换、超级页面等运行时能力。                                                          |
+| `/plugin/*`                 | `plugin/`                            | ECharts、编辑器、甘特图、地图、打印、Excel、条码等第三方库接入。                                                    |
+| `/keep-alive-form`          | `keep-alive-form.tsx`                | 验证 `staticData.keepAlive` 在 tabs 切换时是否保留表单状态。                                                        |
+| `/exception/*`              | `exception/`                         | 后台壳内的 403 / 404 / 500 异常页示例，区别于顶层 `(errors)` 错误页。                                               |
+| `/document/*`               | `document/`                          | 外链路由（`staticData.href`）与 iframe 路由（`staticData.url`）两种形态。                                           |
 
 演示页的共同特征是：数据是 mock 的、没有真实接口、样式为了展示而堆砌。**只迁移其中的 API 用法，不要整页复制。**
 
@@ -81,13 +81,13 @@ apps/admin/src/pages/(admin)/manage/user/
 
 ## 常见误区
 
-| 误区                                           | 正确做法                                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------- |
-| 在 `apps/admin` 里找 `manage/user` 等页面      | 它们在 `apps/admin-example`。精简模板刻意不带业务页。                              |
-| 把 `interaction/theme` 当成主题接入最佳实践    | 它只是 UnoCSS 色板展示，真正的主题接入见 [主题系统](../theme/overview)。           |
-| 直接复制 `interaction/feedback` 作为业务页骨架 | 只把 `showMessage` / `showConfirmModal` 这类调用方式迁移出来。                     |
-| 只改菜单标题，不改权限和 i18n                  | `staticData.permissions`、`i18nKey`、语言文件和菜单显示要一起对齐。                |
-| 演示页里的 mock 数据可以留着                   | `useMockNotifications()` 一类 mock 入口只在 example 里用，接真实接口时要整体换掉。 |
+| 误区                                           | 正确做法                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
+| 在 `apps/admin` 里找 `manage/user` 等页面      | 它们在 `apps/admin-example`。精简模板刻意不带业务页。                        |
+| 把 `interaction/theme` 当成主题接入最佳实践    | 它只是 UnoCSS 色板展示，真正的主题接入见 [主题系统](../theme/overview)。     |
+| 直接复制 `interaction/feedback` 作为业务页骨架 | 只把 `showMessage` / `showConfirmModal` 这类调用方式迁移出来。               |
+| 只改菜单标题，不改权限和 i18n                  | `staticData.permissions`、`i18nKey`、语言文件和菜单显示要一起对齐。          |
+| 演示页里的 mock 数据可以留着                   | `MOCK_NOTIFICATIONS` 一类示例数据只在 example 里用，接真实接口时要整体换掉。 |
 
 ## 相关链接
 

@@ -91,22 +91,20 @@ description: package.json exports / 子入口 / 平台分支的统一规范
 >
 > **统一约定：跨平台代码用显式子路径（`./web`、`./native`），不用 condition 字段。**
 
-## 资源 / 样式 / mock 子入口
+## 资源 / 样式子入口
 
-部分包还需要暴露非 TS 内容（CSS / 模板 / mock）：
+部分包还需要暴露非 TS 内容（CSS / 模板）：
 
 ```jsonc
 "exports": {
   ".":      { "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
-  "./style.css": "./dist/style.css",
-  "./mock":  { "types": "./dist/mock.d.mts",  "default": "./dist/mock.mjs" }
+  "./style.css": "./dist/style.css"
 }
 ```
 
 例子：
 
 - `@skyroc/web-ui/style.css` — 设计系统全局样式；
-- `@skyroc/web-admin-notification/mock` — 通知中心 mock 数据；
 - `@skyroc/tailwind-plugin/preset` — UnoCSS preset；
 - `@skyroc/web-admin-styles/reset.css` — 仅 reset 部分。
 

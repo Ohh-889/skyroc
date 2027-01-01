@@ -17,7 +17,7 @@ description: 使用 @skyroc/web-admin-notification 接入后台 header 通知按
 | 让业务页面发通知               | `useNotificationContext()`                                                               |
 | 修改通知声音                   | `App.tsx`、`assets/audio/wechat-style-notification.wav`、`NotificationProvider.soundUrl` |
 | 控制浏览器通知、声音、勿扰模式 | `NotificationConfig`、`updateConfig()`                                                   |
-| 做通知演示或调试               | `pages/(admin)/manage/user/index.tsx`、`useMockNotifications()`                          |
+| 做通知演示或调试               | `pages/(admin)/manage/user/index.tsx`                                                    |
 | 扩展通知包能力                 | `packages/web/admin-notification/src/*`                                                  |
 
 ## 当前实现位置
@@ -234,7 +234,7 @@ const granted = await requestNotificationPermission();
 | 静音通知                         | `silent: true`                                                           |
 | 仅应用内通知                     | `showBrowserNotification: false`                                         |
 | 带链接通知                       | `link`                                                                   |
-| 批量添加模拟通知                 | `useMockNotifications()`                                                 |
+| 批量添加模拟通知                 | 循环调用 `addNotification()`                                             |
 | 全部已读、清理已读、清空         | `markAllAsRead()`、`clearReadNotifications()`、`clearAllNotifications()` |
 | 配置切换                         | `updateConfig()`                                                         |
 
