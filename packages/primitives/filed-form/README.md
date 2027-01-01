@@ -426,6 +426,7 @@ All hooks except `useForm` use the surrounding `Form`, or the instance you pass 
 | `useEffectField(deps, effect, form)`    | Nothing. Runs `effect(get, values)` when a dependency changes, not on mount |
 | `useArrayField(name, form)`             | The `List` operations, for use outside the list                             |
 | `useUndoRedo(form)`                     | `{ undo, redo, canUndo, canRedo }`                                          |
+| `useFieldContext()`                     | The instance of the enclosing `Form`, or `null`                             |
 
 ```tsx
 import { Field, Form, useEffectField, useForm, useSelector, useWatch } from '@skyroc/form';
@@ -469,7 +470,7 @@ Custom hooks are built on `form.subscribeField`. It subscribes to exactly the fi
 
 ```tsx
 import type { FormInstance } from '@skyroc/form';
-import { ChangeTag } from '@skyroc/form';
+import { ChangeTag, useFieldContext } from '@skyroc/form';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 interface SignUpValues {
@@ -477,13 +478,18 @@ interface SignUpValues {
   password: string;
 }
 
-// Re-render when the state changes
-export const useEmailTouched = (form: FormInstance<SignUpValues>) => {
+// Re-render when the state changes; form is optional inside Form
+export const useEmailTouched = (form?: FormInstance<SignUpValues>) => {
+  const contextForm = useFieldContext<SignUpValues>();
+  const target = form ?? contextForm;
+
+  if (!target) throw new Error('Use this hook inside Form, or pass form');
+
   const subscribe = useCallback(
-    (notify: () => void) => form.subscribeField('email', notify, { mask: ChangeTag.Touched }),
-    [form]
+    (notify: () => void) => target.subscribeField('email', notify, { mask: ChangeTag.Touched }),
+    [target]
   );
-  const getTouched = () => form.getFieldTouched('email');
+  const getTouched = () => target.getFieldTouched('email');
 
   return useSyncExternalStore(subscribe, getTouched, getTouched);
 };
@@ -535,7 +541,7 @@ export const useEmailField = (form: FormInstance<SignUpValues>) => {
 };
 ```
 
-Take `form` as a parameter and the hook works both inside and outside `Form`. To intercept value changes, resets or validation, use [middleware](#middleware).
+`useFieldContext()` returns the instance of the enclosing `Form`, or `null` outside one. Make `form` optional and fall back to it, as `useEmailTouched` does, and your hook works like the built-in ones: call it directly inside `Form`, or pass an instance outside. To intercept value changes, resets or validation, use [middleware](#middleware).
 
 ## Form instance
 

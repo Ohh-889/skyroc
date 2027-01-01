@@ -8,6 +8,7 @@ import {
   List,
   useArrayField,
   useEffectField,
+  useFieldContext,
   useFieldError,
   useFieldState,
   useForm,
@@ -436,6 +437,18 @@ const ForceUndoRedoExample = () => {
 };
 
 describe('form hooks', () => {
+  it('should expose the enclosing form to custom hooks, and null outside a form', () => {
+    const useName = () => useFieldContext<HookValues>()?.getFieldValue('name') ?? null;
+
+    const inside = renderHook(useName, {
+      wrapper: ({ children }) => <Form initialValues={{ name: 'Ada' }}>{children}</Form>
+    });
+    const outside = renderHook(useName);
+
+    expect(inside.result.current).toBe('Ada');
+    expect(outside.result.current).toBeNull();
+  });
+
   it('should reuse an externally provided form instance', () => {
     const external = new FormStore().getForm() as unknown as FormInstance<HookValues>;
     const replacement = new FormStore().getForm() as unknown as FormInstance<HookValues>;

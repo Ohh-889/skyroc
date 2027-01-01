@@ -14,6 +14,8 @@ export { default as List } from './components/List';
 
 export type { ListProps } from './components/List';
 
+export { useFieldContext } from './hooks/FieldContext';
+
 export type { FormInstance, ValidateErrorEntity } from './hooks/FieldContext';
 
 export { useArrayField } from './hooks/useFieldArray';

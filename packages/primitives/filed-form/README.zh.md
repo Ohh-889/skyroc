@@ -426,6 +426,7 @@ const SignUp = () => {
 | `useEffectField(deps, effect, form)`    | 无。依赖变化时执行 `effect(get, values)`，挂载时不执行              |
 | `useArrayField(name, form)`             | `List` 的操作方法，用于在列表外部操作                               |
 | `useUndoRedo(form)`                     | `{ undo, redo, canUndo, canRedo }`                                  |
+| `useFieldContext()`                     | 外层 `Form` 的实例，不在 `Form` 内时为 `null`                       |
 
 ```tsx
 import { Field, Form, useEffectField, useForm, useSelector, useWatch } from '@skyroc/form';
@@ -469,7 +470,7 @@ const Address = () => {
 
 ```tsx
 import type { FormInstance } from '@skyroc/form';
-import { ChangeTag } from '@skyroc/form';
+import { ChangeTag, useFieldContext } from '@skyroc/form';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
 interface SignUpValues {
@@ -477,13 +478,18 @@ interface SignUpValues {
   password: string;
 }
 
-// 状态变化时重新渲染
-export const useEmailTouched = (form: FormInstance<SignUpValues>) => {
+// 状态变化时重新渲染；在 Form 内部可以不传 form
+export const useEmailTouched = (form?: FormInstance<SignUpValues>) => {
+  const contextForm = useFieldContext<SignUpValues>();
+  const target = form ?? contextForm;
+
+  if (!target) throw new Error('请在 Form 内使用，或传入 form');
+
   const subscribe = useCallback(
-    (notify: () => void) => form.subscribeField('email', notify, { mask: ChangeTag.Touched }),
-    [form]
+    (notify: () => void) => target.subscribeField('email', notify, { mask: ChangeTag.Touched }),
+    [target]
   );
-  const getTouched = () => form.getFieldTouched('email');
+  const getTouched = () => target.getFieldTouched('email');
 
   return useSyncExternalStore(subscribe, getTouched, getTouched);
 };
@@ -535,7 +541,7 @@ export const useEmailField = (form: FormInstance<SignUpValues>) => {
 };
 ```
 
-把 `form` 作为参数传入，Hook 就可以在 `Form` 内部或外部使用。需要拦截赋值、重置或校验时，用[中间件](#中间件)。
+`useFieldContext()` 返回外层 `Form` 的实例，不在 `Form` 内时返回 `null`。像 `useEmailTouched` 那样把 `form` 设为可选参数并以它兜底，用法就和内置 Hook 一致：在 `Form` 内部直接调用，在外部传入实例。需要拦截赋值、重置或校验时，用[中间件](#中间件)。
 
 ## 表单实例
 
