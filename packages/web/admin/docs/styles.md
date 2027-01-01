@@ -14,4 +14,4 @@ import '@shell/styles/global.css';
 | `@shell/styles/reset.css`     | Browser reset and base element normalization.                      |
 | `@shell/styles/nprogress.css` | NProgress bar and spinner styles.                                  |
 
-The package only owns CSS assets. Runtime setup such as `setupNProgress()` stays in `@shell/runtime`, and the host app should import these styles explicitly from its asset entry.
+The package only owns CSS assets. The host app configures NProgress itself and should import these styles explicitly from its asset entry.

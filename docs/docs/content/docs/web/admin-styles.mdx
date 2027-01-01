@@ -78,15 +78,15 @@ import './plugins/assets';
 - 顶部 2px 高、`z-index: 1031` 固定条，末端 `peg` 带同色发光；
 - 保留 spinner，同样用主题色描边。
 
-配合 [`@skyroc/web-admin-runtime`](/docs/web/admin-runtime) 的 `setupNProgress` 使用：JS 在那个包里，样式在这个包里。
+NProgress 的 JS 配置在应用的 `src/plugins/index.ts`，样式在这个包里。
 
 ## 为什么单独成包
 
-| 原因           | 说明                                                               |
-| -------------- | ------------------------------------------------------------------ |
-| 可按需引入     | 不用 NProgress 的项目可以只引 `reset.css` + 自己的全局样式         |
-| 样式与逻辑解耦 | nprogress 的 JS 在 `admin-runtime`，视觉在这里，改配色不用碰运行时 |
-| 多应用共享     | `apps/admin` 与 `apps/admin-example` 共用同一份基线                |
+| 原因           | 说明                                                         |
+| -------------- | ------------------------------------------------------------ |
+| 可按需引入     | 不用 NProgress 的项目可以只引 `reset.css` + 自己的全局样式   |
+| 样式与逻辑解耦 | nprogress 的 JS 配置在应用侧，视觉在这里，改配色不用碰运行时 |
+| 多应用共享     | `apps/admin` 与 `apps/admin-example` 共用同一份基线          |
 
 ## 与其它样式来源的分工
 
