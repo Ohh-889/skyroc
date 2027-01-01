@@ -93,6 +93,8 @@ class FormStore {
   private _initial: Store = {};
   /** Registry of field entities */
   private _fieldEntities: FieldEntity[] = [];
+  /** Listeners of the currently mounted fields, by field name */
+  private _mountedFields = new Map<string, Set<Listener>>();
 
   private arrayKeyMap = new Map<string, ArrayField>();
 
@@ -377,8 +379,12 @@ class FormStore {
 
       const childKeys = collectDeepKeys(initialValue, key);
 
+      // Registered child fields without an initial value are not part of `_initial`
+      // 没有初始值的已注册子字段不在 `_initial` 中，需要单独收集
+      const childFieldKeys = this._fieldEntities.map(e => e.name as string).filter(k => isUnderPrefix(k, key));
+
       // Collect parent field + its child fields together
-      const allKeys = [key, ...childKeys];
+      const allKeys = new Set([key, ...childKeys, ...childFieldKeys]);
 
       for (const subKey of allKeys) {
         // Reset meta state
@@ -404,55 +410,133 @@ class FormStore {
   // Field Registration and Visibility Control
   // ------------------------------------------------
 
-  /** Registers a new field entity and sets up its initial state and listeners */
+  /** Lists that contain the key, as the list name and the index of the item */
+  private getParentLists = (key: string) => {
+    const lists: { index: number; name: string }[] = [];
+
+    for (const name of this.arrayKeyMap.keys()) {
+      if (key === name || !isUnderPrefix(key, name)) continue;
+
+      const index = Number(key.slice(name.length + 1).split('.')[0]);
+
+      if (Number.isInteger(index)) lists.push({ index, name });
+    }
+
+    return lists;
+  };
+
+  /** Whether the key belongs to a list item that does not exist in the source */
+  private isMissingListItem = (source: Store, key: string) => {
+    return this.getParentLists(key).some(({ index, name }) => {
+      const list: unknown = deepGet(source, name);
+
+      return !isArray(list) || index >= list.length;
+    });
+  };
+
+  /** Adds a field entity and writes its initial value, without listening to changes */
+  private initField = (entity: FieldEntity) => {
+    const name = keyOfName(entity.name);
+
+    if (this._fieldEntities.some(e => e.name === name)) return;
+
+    this._fieldEntities.push({
+      ...entity,
+      name
+    });
+
+    // Without its own initial value a field must leave the store alone: it may mount after its value was
+    // written (an inserted list item, a setFieldValue call), and that value has to survive.
+    // 字段自身没有初始值时不能写 store：它可能在值写入之后才挂载（列表新增项、setFieldValue），这个值必须保留。
+    if (!isNil(this.getInitialValue(name)) || isNil(entity.initialValue)) return;
+
+    if (isNil(this.getFieldValue(name))) {
+      this.updateStore(deepSet(this._store, name, entity.initialValue));
+    }
+
+    // An item added later is not part of the initial list, otherwise a reset would bring it back
+    // 后来新增的列表项不属于初始列表，否则重置后它还会出现
+    if (!this.isMissingListItem(this._initial, name)) {
+      this._initial = deepSet(this._initial, name, entity.initialValue);
+    }
+  };
+
+  /** Registers a mounted field: sets up its initial state and listens to its changes */
   private registerField = (entity: FieldEntity) => {
     const name = keyOfName(entity.name);
 
     const preserve = this.isMergedPreserve(entity.preserve);
 
-    const oldEntity = this._fieldEntities.find(e => e.name === name);
+    this.initField(entity);
 
-    if (!oldEntity) {
-      this._fieldEntities.push({
-        ...entity,
-        name
-      });
+    const listener: Listener = {
+      cb: entity.changeValue,
+      mask: ChangeTag.Value | ChangeTag.Disabled | ChangeTag.Hidden
+    };
 
-      const initialValue = this.getInitialValue(name);
+    let mounted = this._mountedFields.get(name);
 
-      if (isNil(initialValue)) {
-        this.updateStore(deepSet(this._store, name, entity.initialValue));
-        this._initial = deepSet(this._initial, name, entity.initialValue);
-      }
+    if (!mounted) {
+      mounted = new Set();
+      this._mountedFields.set(name, mounted);
+
+      // Rules of the field that used this name before
+      // 之前使用该名称的字段留下的规则
+      this._rules.delete(name);
     }
 
-    const listeners = this._exactListeners.get(name);
+    mounted.add(listener);
 
-    if (listeners) {
-      listeners.add({ cb: entity.changeValue, mask: ChangeTag.Value | ChangeTag.Disabled | ChangeTag.Hidden });
-    } else {
-      this._exactListeners.set(
-        name,
-        new Set([{ cb: entity.changeValue, mask: ChangeTag.Value | ChangeTag.Disabled | ChangeTag.Hidden }])
-      );
-    }
+    const listeners = this._exactListeners.get(name) ?? new Set();
+
+    listeners.add(listener);
+    this._exactListeners.set(name, listeners);
 
     return () => {
-      if (!preserve) {
-        this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
-        this._initial = deepUnset(this._initial, name);
-        this._store = deepUnset(this._store, name);
-        this.arrayKeyMap.delete(name);
+      // Only remove this listener: watchers and other fields may listen to the same name
+      // 只移除自己的监听：watch 或其他字段可能也在监听同一个名称
+      const current = this._exactListeners.get(name);
+
+      current?.delete(listener);
+      if (current?.size === 0) this._exactListeners.delete(name);
+
+      mounted.delete(listener);
+      if (mounted.size === 0 && this._mountedFields.get(name) === mounted) this._mountedFields.delete(name);
+
+      // When rows move, the field of another row takes over this name later in the same commit.
+      // Wait for it, so its value and state are not cleared.
+      // 行移动时，另一行的字段会在同一次提交中接管该名称；等它注册完再判断，避免清掉它的值和状态。
+      if (this.getParentLists(name).length > 0) {
+        microtask(() => this.releaseField(name, preserve));
+      } else {
+        this.releaseField(name, preserve);
       }
-      this._exactListeners.delete(name);
-      this._prefixListeners.delete(name);
-      this._errors.delete(name);
-      this._warnings.delete(name);
-      this._touched.delete(name);
-      this._dirty.delete(name);
-      this._validating.delete(name);
-      this._validated.delete(name);
     };
+  };
+
+  /** Clears what an unmounted field leaves behind, unless another mounted field uses the name */
+  private releaseField = (name: string, preserve: boolean) => {
+    if (this._mountedFields.has(name)) return;
+
+    if (this.isMissingListItem(this._store, name)) {
+      // The row is gone: a remaining entity would still be validated on submit
+      // 该行已不存在：残留的字段在提交时仍会被校验
+      this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
+      this._rules.delete(name);
+      this.arrayKeyMap.delete(name);
+    } else if (!preserve) {
+      this._fieldEntities = this._fieldEntities.filter(e => e.name !== name);
+      this._initial = deepUnset(this._initial, name);
+      this._store = deepUnset(this._store, name);
+      this.arrayKeyMap.delete(name);
+    }
+
+    this._errors.delete(name);
+    this._warnings.delete(name);
+    this._touched.delete(name);
+    this._dirty.delete(name);
+    this._validating.delete(name);
+    this._validated.delete(name);
   };
 
   /** Sets the disabled state of a field */
@@ -1018,6 +1102,75 @@ class FormStore {
     return mgr;
   };
 
+  /**
+   * Moves the state of list items to their new index, and drops the state of removed items
+   *
+   * @param name - Key of the list
+   * @param before - Item keys before the operation
+   * @param after - Item keys after the operation
+   */
+  private moveListState = (name: string, before: number[], after: number[]) => {
+    const changed = new Set<string>();
+
+    /** Returns the new key, or `undefined` when the item was removed */
+    const toNewKey = (key: string): string | undefined => {
+      if (key === name || !isUnderPrefix(key, name)) return key;
+
+      const [index, ...rest] = key.slice(name.length + 1).split('.');
+      const itemKey = before[Number(index)];
+
+      if (itemKey === undefined) return key;
+
+      const nextIndex = after.indexOf(itemKey);
+      const nextKey = nextIndex === -1 ? undefined : [name, nextIndex, ...rest].join('.');
+
+      if (nextKey !== key) {
+        changed.add(key);
+        if (nextKey) changed.add(nextKey);
+      }
+
+      return nextKey;
+    };
+
+    const moveMap = <T>(source: Map<string, T>) => {
+      const next = new Map<string, T>();
+
+      source.forEach((value, key) => {
+        const nextKey = toNewKey(key);
+        if (nextKey !== undefined) next.set(nextKey, value);
+      });
+
+      return next;
+    };
+
+    const moveSet = (source: Set<string>) => {
+      return new Set(Array.from(source, toNewKey).filter(key => key !== undefined));
+    };
+
+    // A running validation would write its result to the old index, so discard it
+    // 进行中的校验会把结果写到旧下标上，因此作废
+    this._validating = new Set(
+      Array.from(this._validating).filter(key => {
+        if (toNewKey(key) === key) return true;
+
+        this._validateToken.set(key, (this._validateToken.get(key) || 0) + 1);
+
+        return false;
+      })
+    );
+
+    this._errors = moveMap(this._errors);
+    this._warnings = moveMap(this._warnings);
+    this._touched = moveSet(this._touched);
+    this._dirty = moveSet(this._dirty);
+    this._validated = moveSet(this._validated);
+    this._disabledKeys = moveSet(this._disabledKeys);
+    this._hiddenKeys = moveSet(this._hiddenKeys);
+    this.arrayKeyMap = moveMap(this.arrayKeyMap);
+
+    if (changed.size > 0) this.enqueueNotify(Array.from(changed), ChangeTag.All);
+  };
+
   /** Performs array operations on form fields (insert, remove, move, swap, replace) */
   private arrayOp = (name: NamePath, args: ArrayOpArgs): void => {
     const arr = this.getFieldValue(name);
@@ -1027,8 +1180,10 @@ class FormStore {
 
     const keyMgr = this.getArrayKeyManager(ak);
 
-    const affected3 = this.collectDependents([ak]);
-    this.recomputeTargets(affected3);
+    // One key per item, so that the state can follow the items
+    // 保证每一项都有 key，状态才能跟随列表项移动
+    keyMgr.keys = arr.map((_item, i) => keyMgr.keys[i] ?? keyMgr.id++);
+    const keysBefore = keyMgr.keys.slice();
 
     const mark = (mask: ChangeMask = ChangeTag.Value) => this.enqueueNotify([name], mask);
 
@@ -1036,7 +1191,7 @@ class FormStore {
       case 'insert': {
         const { index, item } = args;
         next.splice(index, 0, item);
-        keyMgr.keys.splice(index, 0, (keyMgr.id += 1));
+        keyMgr.keys.splice(index, 0, keyMgr.id++);
         this._store = deepSet(this._store, name, next);
         this._validated.delete(ak);
         mark();
@@ -1081,8 +1236,20 @@ class FormStore {
         break;
       }
       default:
-        break;
+        return;
     }
+
+    this.moveListState(ak, keysBefore, keyMgr.keys);
+
+    // The values of the fields in the list changed as well, and so did those of their watchers
+    // 列表内各字段的值也变了，需要通知它们以及监听它们的 watch
+    const childKeys = Array.from(this._exactListeners.keys()).filter(key => key !== ak && isUnderPrefix(key, ak));
+
+    if (childKeys.length > 0) this.enqueueNotify(childKeys, ChangeTag.Value);
+
+    // Recompute last, so that computed fields read the updated list
+    // 最后再重新计算，确保计算字段读到的是更新后的列表
+    this.recomputeTargets(this.collectDependents([ak]));
   };
 
   private getArrayFields = (name: NamePath, initialValue?: StoreValue[], disabled?: boolean) => {
@@ -1128,7 +1295,7 @@ class FormStore {
   private _pruneForSubmit(values: Store): Store {
     const disabled = Array.from(this._disabledKeys);
     const hidden = Array.from(this._hiddenKeys);
-    const blocked = (k: string) => disabled.some(d => k.startsWith(d)) || hidden.some(h => k.startsWith(h));
+    const blocked = (k: string) => [...disabled, ...hidden].some(b => isUnderPrefix(k, b));
     const walk = (node: any, prefix: PathTuple = []): any => {
       const k = keyOfName(prefix);
       if (blocked(k)) return undefined;
@@ -1424,6 +1591,7 @@ class FormStore {
       dispatch: this.dispatch,
       getArrayFields: this.getArrayFields,
       getInitialValue: this.getInitialValue,
+      initField: this.initField,
       registerComputed: this.registerComputed,
       registerEffect: this.registerEffect,
       registerField: this.registerField,

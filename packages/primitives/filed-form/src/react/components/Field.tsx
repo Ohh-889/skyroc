@@ -203,7 +203,9 @@ function Field<Values = any>(props: FieldProps<Values>) {
     return () => {
       unregister();
     };
-  }, []);
+    // The name changes when the row of a list moves
+    // 列表行移动时 name 会改变
+  }, [name]);
 
   if (fieldIsHidden) return null;
 

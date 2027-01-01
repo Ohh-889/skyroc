@@ -9,6 +9,7 @@
 
 import type { AllPathsKeys, ArrayElementValue, ArrayKeys } from '@skyroc/utils/type';
 import React, { useEffect, useRef, useState } from 'react';
+import type { FieldEntity } from '../../form-core/types';
 import type { InternalFormInstance, ListRenderItem } from '../hooks/FieldContext';
 import { useFieldContext } from '../hooks/FieldContext';
 
@@ -187,51 +188,53 @@ function List<Values = any>(props: ListProps<Values>) {
   const fieldContext = useFieldContext<Values>();
 
   // Extract array operations and internal hooks
-  const { arrayOp, getInternalHooks, isDisabled, isHidden } = fieldContext as unknown as InternalFormInstance<Values>;
+  const { arrayOp, getFieldValue, getInternalHooks, isDisabled, isHidden } =
+    fieldContext as unknown as InternalFormInstance<Values>;
 
   const fieldIsHidden = isHidden(name as AllPathsKeys<Values>);
   const fieldIsDisabled = isDisabled(name as AllPathsKeys<Values>);
 
   // Get methods for array field management
-  const { getArrayFields, registerField } = getInternalHooks();
+  const { getArrayFields, initField, registerField } = getInternalHooks();
 
   // State for forcing re-renders when array changes
   const [_, forceUpdate] = useState({});
 
+  // Whether the initial value has been written to the store
+  const initializedRef = useRef(false);
+
+  const entity: FieldEntity = {
+    changeValue: () => {
+      // Force re-render when array field changes
+      forceUpdate({});
+    },
+    initialValue,
+    name,
+    preserve
+  };
+
+  // The initial value must be in the store before the fields of the rows register
+  // 初始值必须先于各行字段的注册写入 store
+  if (!initializedRef.current) {
+    initField(entity);
+    initializedRef.current = true;
+  }
+
   // Get current array fields with stable keys
   const fields = getArrayFields(name, initialValue, fieldIsDisabled);
 
-  // Reference to cleanup function for field registration
-  const unregisterRef = useRef<() => void>(null);
+  // Value used by this render, to detect changes made before the list is registered
+  const renderedValue = getFieldValue(name as AllPathsKeys<Values>);
 
-  function registerListField() {
-    unregisterRef.current = registerField({
-      changeValue: () => {
-        // Force re-render when array field changes
-        forceUpdate({});
-      },
-      initialValue,
-      name,
-      preserve
-    });
-  }
-
-  // Register field entity if not already registered
-  if (!unregisterRef.current) {
-    registerListField();
-  }
-
-  // Cleanup field registration when component unmounts
   useEffect(() => {
-    if (!unregisterRef.current) {
-      registerListField();
-    }
+    const unregister = registerField(entity);
 
-    return () => {
-      unregisterRef.current?.();
-      unregisterRef.current = null;
-    };
-  }, []);
+    if (getFieldValue(name as AllPathsKeys<Values>) !== renderedValue) forceUpdate({});
+
+    return unregister;
+    // The name changes when the row of an outer list moves
+    // 外层列表的行移动时 name 会改变
+  }, [name]);
 
   if (fieldIsHidden) return null;
 

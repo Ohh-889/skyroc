@@ -19,6 +19,12 @@ const EmailError = () => {
   return <output aria-label="Email error">{errors.join(', ')}</output>;
 };
 
+const CompanyError = () => {
+  const errors = useFieldError<any, any>('info.company');
+
+  return <output aria-label="Company error">{errors.join(', ')}</output>;
+};
+
 interface VisibilityValues {
   /** 名称字段，用于隐藏分支 */
   name: string;
@@ -727,5 +733,127 @@ describe('Form callbacks', () => {
     await waitFor(() => expect(onFinish).toHaveBeenCalledTimes(1));
     expect(onFinish).toHaveBeenCalledWith(5);
     expect(onValuesChange).toHaveBeenCalledWith(5);
+  });
+});
+
+describe('List inserted values', () => {
+  it.each([
+    ['end', 1, [{ title: 'A' }, { id: 7, title: 'New' }]],
+    ['start', 0, [{ id: 7, title: 'New' }, { title: 'A' }]]
+  ])('should submit an untouched item inserted at the %s', async (_position, index, expected) => {
+    const onFinish = vi.fn();
+
+    render(
+      <Form
+        initialValues={{ items: [{ title: 'A' }] }}
+        onFinish={onFinish}
+      >
+        <List name="items">
+          {(fields, ops) => (
+            <>
+              {fields.map((field, i) => (
+                <Field
+                  key={field.key}
+                  name={`${field.name}.title`}
+                >
+                  <input aria-label={`Title ${i}`} />
+                </Field>
+              ))}
+              <button
+                type="button"
+                onClick={() => ops.insert(index, { id: 7, title: 'New' })}
+              >
+                Insert item
+              </button>
+            </>
+          )}
+        </List>
+        <button type="submit">Submit list</button>
+        <button type="reset">Reset list</button>
+      </Form>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Insert item' }));
+    await waitFor(() => expect(screen.getByLabelText('Title 1')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Submit list' }));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ items: expected }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset list' }));
+    await waitFor(() => expect(screen.queryByLabelText('Title 1')).not.toBeInTheDocument());
+    expect(screen.getByLabelText('Title 0')).toHaveValue('A');
+  });
+
+  it('should keep a value set before the field mounts', async () => {
+    const onFinish = vi.fn();
+
+    const Example = () => {
+      const [form] = useForm<any>();
+      const [visible, setVisible] = useState(false);
+
+      return (
+        <Form
+          form={form}
+          onFinish={onFinish}
+        >
+          {visible ? (
+            <Field
+              initialValue="Default"
+              name="name"
+            >
+              <input aria-label="Late name" />
+            </Field>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => {
+              form.setFieldValue('name', 'Written');
+              setVisible(true);
+            }}
+          >
+            Write and show
+          </button>
+          <button type="submit">Submit late</button>
+        </Form>
+      );
+    };
+
+    render(<Example />);
+    fireEvent.click(screen.getByRole('button', { name: 'Write and show' }));
+    expect(await screen.findByLabelText('Late name')).toHaveValue('Written');
+    fireEvent.click(screen.getByRole('button', { name: 'Submit late' }));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ name: 'Written' }));
+  });
+});
+
+describe('Reset of a parent path', () => {
+  it('should clear the error of a child field without an initial value', async () => {
+    const Example = () => {
+      const [form] = useForm<any>();
+
+      return (
+        <Form form={form}>
+          <Field
+            name="info.company"
+            rules={[{ message: 'Company is required', required: true }]}
+          >
+            <input aria-label="Company" />
+          </Field>
+          <CompanyError />
+          <button type="submit">Submit info</button>
+          <button
+            type="button"
+            onClick={() => form.resetFields(['info'])}
+          >
+            Reset info
+          </button>
+        </Form>
+      );
+    };
+
+    render(<Example />);
+    fireEvent.click(screen.getByRole('button', { name: 'Submit info' }));
+    expect(await screen.findByText('Company is required')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset info' }));
+    await waitFor(() => expect(screen.queryByText('Company is required')).not.toBeInTheDocument());
   });
 });

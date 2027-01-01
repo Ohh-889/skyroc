@@ -99,7 +99,7 @@ function useFieldState<Values = any>(
     );
 
     return unregister;
-  }, []);
+  }, [subscribeNames?.join('|')]);
 
   if (!subscribeNames) {
     // names empty → return Map shape

@@ -245,6 +245,8 @@ export interface InternalFieldHooks<Values = any> {
   getArrayFields: (name: ArrayKeys<Values>, initialValue?: StoreValue[], disabled?: boolean) => ListRenderItem[];
   /** Get initial value for a field */
   getInitialValue: <T extends AllPathsKeys<Values>>(name: T) => PathToDeepType<Values, T>;
+  /** Add a field entity and write its initial value, without listening to changes */
+  initField: (entity: FieldEntity) => void;
   /** Register a computed field with dependencies */
   registerComputed: <T extends AllPathsKeys<Values>>(
     name: T,

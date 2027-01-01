@@ -120,13 +120,16 @@ function ComputedField<Values = any>({
       name,
       compute(dep => getFieldValue(dep), getFieldsValue() as Values)
     );
+    setValue(getFieldValue(name));
 
     // Cleanup: unregister computed field and field entity
     return () => {
       unregister();
       unsub();
     };
-  }, []);
+    // The names change when the row of a list moves
+    // 列表行移动时这些名称会改变
+  }, [name, deps.join('|')]);
 
   // Prepare props to pass to child component
   const slotProps = {

@@ -129,8 +129,16 @@ export function useSelector<Values = any, R = unknown>(
       notifyCurrent: Boolean(opts?.form)
     });
 
+    // The dependencies changed with the props, for example because a list row moved
+    // 依赖随 props 变化，例如列表行移动
+    const next = compute();
+    if (!eq(prevRef.current, next)) {
+      prevRef.current = next;
+      setVal(next);
+    }
+
     return unregister;
-  }, []);
+  }, [deps?.join('|')]);
 
   // Return the current selected value
   return val;
