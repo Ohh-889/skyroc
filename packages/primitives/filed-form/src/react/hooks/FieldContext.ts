@@ -220,8 +220,13 @@ export interface RegisterCallbackOptions<Values = any> {
     allFields: Meta<AllPathsKeys<Values>, PathToDeepType<Values, AllPathsKeys<Values>>>[]
   ) => void;
 
-  /** Called when form submission succeeds validation */
-  onFinish?: (values: Values) => void;
+  /**
+   * Called when form submission succeeds validation. Return a Promise (e.g. an async request) to keep `isSubmitting`
+   * true until it settles; repeated submits are ignored meanwhile.
+   *
+   * 校验通过后调用。返回 Promise（如异步请求）时，`isSubmitting` 在其结束前保持为 true，期间的重复提交会被忽略。
+   */
+  onFinish?: (values: Values) => unknown;
 
   /** Called when form submission fails validation */
   onFinishFailed?: (errorInfo: ValidateErrorEntity<Values>) => void;
@@ -287,6 +292,12 @@ export interface InternalFieldHooks<Values = any> {
     cb: (value: PathToDeepType<Values, T>, name: T, values: Values, mask: ChangeMask) => void,
     opt?: { includeChildren?: boolean; mask?: ChangeMask; notifyCurrent?: boolean }
   ) => () => void;
+  /**
+   * Subscribe to form-level state changes (currently `isSubmitting`); returns an unsubscribe function
+   *
+   * 订阅表单级状态变化（目前为 `isSubmitting`），返回取消订阅函数
+   */
+  subscribeFormState: (cb: () => void) => () => void;
   /** Execute function within a transaction for batched updates */
   transaction: <T>(fn: () => T) => T;
   /** Execute async function within a transaction for batched updates */

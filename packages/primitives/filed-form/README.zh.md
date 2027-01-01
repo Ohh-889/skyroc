@@ -123,7 +123,7 @@ function ValidatedForm() {
 | ------------------ | ------------------------ | ------------ | ---------------------------- |
 | `form`             | `FormInstance`           | -            | 外部表单实例                 |
 | `initialValues`    | `object`                 | `{}`         | 初始表单值                   |
-| `onFinish`         | `(values) => void`       | -            | 提交成功回调                 |
+| `onFinish`         | `(values) => unknown`    | -            | 提交成功回调                 |
 | `onFinishFailed`   | `(error) => void`        | -            | 提交失败回调                 |
 | `onValuesChange`   | `(changed, all) => void` | -            | 值变化回调                   |
 | `onFieldsChange`   | `(changed, all) => void` | -            | 字段元数据变化回调           |

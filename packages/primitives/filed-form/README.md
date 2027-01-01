@@ -123,7 +123,7 @@ Form container component that provides form context and state management.
 | ------------------ | ------------------------ | ------------ | ------------------------------------------- |
 | `form`             | `FormInstance`           | -            | External form instance                      |
 | `initialValues`    | `object`                 | `{}`         | Initial form values                         |
-| `onFinish`         | `(values) => void`       | -            | Callback on successful submission           |
+| `onFinish`         | `(values) => unknown`    | -            | Callback on successful submission           |
 | `onFinishFailed`   | `(error) => void`        | -            | Callback on failed submission               |
 | `onValuesChange`   | `(changed, all) => void` | -            | Callback on value changes                   |
 | `onFieldsChange`   | `(changed, all) => void` | -            | Callback on field metadata changes          |

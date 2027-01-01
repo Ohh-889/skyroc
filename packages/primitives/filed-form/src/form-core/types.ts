@@ -27,8 +27,12 @@ export interface FieldEntity {
 export interface Callbacks<Values = any> {
   /** Called when field metadata changes (errors, validation state, etc.) */
   onFieldsChange?: (changedFields: Meta<NamePath, StoreValue>[], allFields: Meta<NamePath, StoreValue>[]) => void;
-  /** Called when form submission succeeds */
-  onFinish?: (values: Values) => void;
+  /**
+   * Called when form submission succeeds; a returned Promise keeps the form submitting until it settles
+   *
+   * 提交成功时调用；返回 Promise 时，表单在其结束前保持提交中
+   */
+  onFinish?: (values: Values) => unknown;
   /** Called when form submission fails validation */
   onFinishFailed?: (err: any) => void;
   /** Called when form values change */

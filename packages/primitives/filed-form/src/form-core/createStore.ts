@@ -180,6 +180,13 @@ class FormStore {
   private _isSubmitted = false;
   private _isSubmitSuccessful = false;
 
+  /**
+   * Listeners for form-level state that is not tied to a field (e.g. `isSubmitting`)
+   *
+   * 不属于任何字段的表单级状态（如 `isSubmitting`）的监听
+   */
+  private _formStateListeners = new Set<() => void>();
+
   constructor() {
     this.rebindMiddlewares();
   }
@@ -1350,35 +1357,70 @@ class FormStore {
     };
   };
 
-  /** Submits the form after validation Calls onFinish if validation passes, onFinishFailed if it fails */
+  /** Subscribes to form-level state changes; returns an unsubscribe function */
+  private subscribeFormState = (cb: () => void) => {
+    this._formStateListeners.add(cb);
+
+    return () => {
+      this._formStateListeners.delete(cb);
+    };
+  };
+
+  private setSubmitting = (submitting: boolean) => {
+    this._isSubmitting = submitting;
+    this._formStateListeners.forEach(cb => cb());
+  };
+
+  /**
+   * Submits the form after validation Calls onFinish if validation passes, onFinishFailed if it fails. `isSubmitting`
+   * stays true until an async onFinish settles, and submits during that time are ignored.
+   *
+   * 校验通过后调用 onFinish，失败则调用 onFinishFailed。异步 onFinish 结束前 `isSubmitting` 保持为 true，期间的重复提交会被忽略。
+   */
   private submit = async (prune: boolean = true) => {
+    if (this._isSubmitting) return;
+
+    // Update everything before notifying, so that listeners never read a stale count
+    // 先更新全部状态再通知，避免订阅者读到旧的提交次数
     this._isSubmitted = true;
-    this._isSubmitting = true;
+    this._isSubmitSuccessful = false;
     this._submitCount++;
+    this.setSubmitting(true);
 
-    // Run internal rules validation
-    const rulesOk = await this.validateFields();
+    let ok = false;
 
-    // Run schema validation if a schema validator is registered
-    let schemaOk = true;
-    if (this._schemaValidator) {
-      const issues = await this._schemaValidator(this._store);
-      if (issues.length > 0) {
-        schemaOk = false;
-        const entries = toEntries(issues);
-        this.baseDispatch({ entries, type: 'setExternalErrors' });
+    // isSubmitting must be released even if validation or onFinish throws, otherwise the form can never submit again
+    // 校验或 onFinish 抛错时也必须释放 isSubmitting，否则表单再也无法提交
+    try {
+      // Run internal rules validation
+      const rulesOk = await this.validateFields();
+
+      // Run schema validation if a schema validator is registered
+      let schemaOk = true;
+      if (this._schemaValidator) {
+        const issues = await this._schemaValidator(this._store);
+        if (issues.length > 0) {
+          schemaOk = false;
+          const entries = toEntries(issues);
+          this.baseDispatch({ entries, type: 'setExternalErrors' });
+        }
       }
+
+      ok = rulesOk && schemaOk;
+
+      if (ok) {
+        const values = prune ? this._pruneForSubmit(this._store) : this._store;
+        await this._callbacks.onFinish?.(values);
+
+        // Only successful once onFinish has settled without an error
+        // onFinish 正常结束后才算提交成功
+        this._isSubmitSuccessful = true;
+      }
+    } finally {
+      this.setSubmitting(false);
     }
 
-    const ok = rulesOk && schemaOk;
-    this._isSubmitting = false;
-
-    if (ok) {
-      this._isSubmitSuccessful = true;
-      const values = prune ? this._pruneForSubmit(this._store) : this._store;
-      this._callbacks.onFinish?.(values);
-    } else {
-      this._isSubmitSuccessful = false;
+    if (!ok) {
       this._callbacks.onFinishFailed?.(this.buildFailedPayload());
     }
   };
@@ -1612,6 +1654,7 @@ class FormStore {
       setSchemaValidator: this.setSchemaValidator,
       setValidateMessages: this.setValidateMessages,
       subscribeField: this.subscribeField,
+      subscribeFormState: this.subscribeFormState,
       transaction: this.transaction,
       transactionAsync: this.transactionAsync
     };

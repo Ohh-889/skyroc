@@ -733,6 +733,91 @@ describe('FormStore validation and submit', () => {
 
     expect(onFinish).toHaveBeenCalledWith({});
   });
+
+  it('should keep submitting until an async onFinish settles and ignore repeated submits', async () => {
+    const pending = Promise.withResolvers<void>();
+    const onFinish = vi.fn(() => pending.promise);
+    const listener = vi.fn();
+    const { form, hooks } = createHarness({ email: 'ada@example.com' });
+
+    hooks.setCallbacks({ onFinish });
+    hooks.subscribeFormState(listener);
+    registerField(hooks, 'email');
+
+    const submitting = form.submit();
+    await vi.waitFor(() => expect(onFinish).toHaveBeenCalledTimes(1));
+
+    expect(form.getFormState().isSubmitting).toBe(true);
+    await form.submit();
+    expect(onFinish).toHaveBeenCalledTimes(1);
+    expect(form.getFormState().submitCount).toBe(1);
+
+    pending.resolve();
+    await submitting;
+
+    expect(form.getFormState().isSubmitting).toBe(false);
+    expect(form.getFormState().isSubmitSuccessful).toBe(true);
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('should update the submit count before notifying form state listeners', async () => {
+    const counts: number[] = [];
+    const { form, hooks } = createHarness({ email: 'ada@example.com' });
+
+    registerField(hooks, 'email');
+    hooks.subscribeFormState(() => counts.push(form.getFormState().submitCount));
+
+    await form.submit();
+
+    expect(counts).toEqual([1, 1]);
+  });
+
+  it('should release submitting when onFinish rejects', async () => {
+    const onFinish = vi.fn(async () => {
+      throw new Error('network');
+    });
+    const { form, hooks } = createHarness({ email: 'ada@example.com' });
+
+    hooks.setCallbacks({ onFinish });
+    registerField(hooks, 'email');
+
+    await expect(form.submit()).rejects.toThrow('network');
+    expect(form.getFormState().isSubmitting).toBe(false);
+    expect(form.getFormState().isSubmitSuccessful).toBe(false);
+
+    await expect(form.submit()).rejects.toThrow('network');
+    expect(onFinish).toHaveBeenCalledTimes(2);
+  });
+
+  it('should release submitting when schema validation throws', async () => {
+    const onFinish = vi.fn();
+    const onFinishFailed = vi.fn();
+    const { form, hooks } = createHarness({ email: 'ada@example.com' });
+
+    hooks.setCallbacks({ onFinish, onFinishFailed });
+    registerField(hooks, 'email');
+    hooks.setSchemaValidator(async () => {
+      throw new Error('schema crash');
+    });
+
+    await expect(form.submit()).rejects.toThrow('schema crash');
+    expect(form.getFormState().isSubmitting).toBe(false);
+    expect(onFinish).not.toHaveBeenCalled();
+    expect(onFinishFailed).not.toHaveBeenCalled();
+  });
+
+  it('should stop notifying form state listeners after unsubscribe', async () => {
+    const listener = vi.fn();
+    const { form, hooks } = createHarness({ email: 'ada@example.com' });
+
+    registerField(hooks, 'email');
+    const unsubscribe = hooks.subscribeFormState(listener);
+    unsubscribe();
+
+    await form.submit();
+
+    expect(listener).not.toHaveBeenCalled();
+  });
 });
 
 describe('FormStore array operations', () => {
