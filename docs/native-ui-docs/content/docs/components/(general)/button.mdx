@@ -20,6 +20,7 @@ import { Button } from '@skyroc/native-ui';
 - 需要一个即时操作的触发器时，使用按钮。
 - 同一屏内主操作（`solid` + `primary`）建议只出现一次，其余降级为 `tonal` / `outline` / `ghost`。
 - 表单提交、底部行动区推荐配合 `block` 通栏，符合移动端的拇指操作习惯。
+- 需要悬浮在页面之上的常驻入口时，改用 `FloatingButton`；需要从底部弹出一组操作时，改用 `ActionSheet`。
 
 ## 变体
 
@@ -198,6 +199,14 @@ import { Button } from '@skyroc/native-ui';
     }
   ]}
 />
+
+## 注意事项
+
+- `loading` 会用加载指示器替换 `leading`，与 `@skyroc/web-ui` 保留 `leading` 的行为不同。
+- `leading` / `trailing` 中的 `@expo/vector-icons` 图标不会继承按钮文字色，需要自行传入 `color`。
+- 纯图标按钮没有文字，必须设置 `accessibilityLabel`。
+- `classNames.indicator` 只接受 `accent-*` 颜色类，`text-*` 不生效。
+- 传入 `accessibilityState` 会整体覆盖内置的 `busy` / `disabled`，需要自行补上这两项。
 
 ## 类型
 
