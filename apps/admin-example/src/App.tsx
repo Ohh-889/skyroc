@@ -64,10 +64,28 @@ const Provider = (props: ProviderProps) => {
   );
 };
 
+/**
+ * 打开通知携带的链接：外链开新标签页，站内地址走前端路由，避免整页刷新清空内存里的通知。
+ *
+ * Open a notification link. External URLs use a new tab and internal paths use the router, since a full page load would
+ * clear the notifications held in memory.
+ */
+function openNotificationLink(link: string) {
+  if (/^https?:\/\//i.test(link)) {
+    window.open(link, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  router.navigate({ href: link });
+}
+
 const App = () => (
   <Provider>
     <AntdProvider>
-      <NotificationProvider soundUrl={wechatStyleNotification}>
+      <NotificationProvider
+        soundUrl={wechatStyleNotification}
+        onNavigate={openNotificationLink}
+      >
         <LazyAnimate>
           <RouterProvider />
           <GlobalEffect />
