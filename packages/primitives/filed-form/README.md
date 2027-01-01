@@ -1,974 +1,459 @@
-# Skyroc Form
+# @skyroc/form
 
 English | [简体中文](./README.zh.md)
 
-A powerful, type-safe React form management library with complete form state management, validation, and dynamic field support.
+Headless form state for React. It manages values, validation, dynamic lists and computed fields, and injects them into whatever input components you already use. It renders no UI of its own beyond an optional `<form>` element.
 
-## ✨ Features
+- **Typed paths**: field names such as `user.email` or `list.0.id` are derived from your values type.
+- **Field-level updates**: each field subscribes to its own path, so editing one does not re-render the others.
+- **Two kinds of validation**: built-in rules, or any [Standard Schema](https://standardschema.dev) library (Zod, Valibot, ArkType and others).
+- **Lists, computed fields, effects, middleware and undo/redo** are included.
 
-- 🎯 **Full TypeScript Support** - Built with TypeScript, providing complete type inference and type safety
-- 📦 **Lightweight Design** - Minimal core functionality without extra dependency burden
-- 🔄 **Reactive State Management** - Efficient form state subscription and update mechanism
-- ✅ **Powerful Validation System** - Supports sync/async validation, built-in rules, and custom validators
-- 🎨 **Flexible Component Design** - Supports polymorphic rendering and headless mode
-- 📝 **Dynamic Array Fields** - Complete array field management (CRUD, sorting, etc.)
-- 🔌 **Schema Validation Support** - Compatible with mainstream validation libraries like Zod, Yup, etc.
-- ⚡ **Performance Optimized** - Precise field subscription to avoid unnecessary re-renders
-- 🔧 **Middleware System** - Supports extension and custom form behavior
-- ↩️ **Undo/Redo** - Built-in undo/redo functionality
-
-## 📦 Installation
+## Installation
 
 ```bash
-npm install skyroc-form
-# or
-pnpm add skyroc-form
-# or
-yarn add skyroc-form
+pnpm add @skyroc/form
 ```
 
-## 🚀 Quick Start
+Requires React 19, with `react-dom`.
 
-### Basic Form
+## Quick start
 
 ```tsx
-import { Form, Field } from 'skyroc-form';
+import { Field, Form, useFieldError, useForm, useFormState } from '@skyroc/form';
 
-function BasicForm() {
-  return (
-    <Form
-      initialValues={{ username: '', email: '' }}
-      onFinish={values => {
-        console.log('Form submitted:', values);
-      }}
-    >
-      <Field name="username">
-        <input placeholder="Username" />
-      </Field>
-
-      <Field name="email">
-        <input
-          type="email"
-          placeholder="Email"
-        />
-      </Field>
-
-      <button type="submit">Submit</button>
-    </Form>
-  );
+interface LoginValues {
+  email: string;
+  password: string;
 }
-```
 
-### Form with Validation
-
-```tsx
-import { Form, Field, useForm } from 'skyroc-form';
-
-function ValidatedForm() {
-  const [form] = useForm();
+const Login = () => {
+  const [form] = useForm<LoginValues>();
+  const emailErrors = useFieldError('email', { form });
+  const submitting = useFormState(state => state.isSubmitting, { form });
 
   return (
     <Form
       form={form}
       initialValues={{ email: '', password: '' }}
-      onFinish={values => console.log('Submit success:', values)}
-      onFinishFailed={error => console.log('Validation failed:', error)}
+      onFinish={async values => {
+        await fetch('/api/login', { body: JSON.stringify(values), method: 'POST' });
+      }}
     >
-      <Field
+      <Field<LoginValues>
         name="email"
-        rules={[
-          { required: true, message: 'Please enter email' },
-          { type: 'email', message: 'Invalid email format' }
-        ]}
+        rules={[{ required: true }, { message: 'Invalid email', type: 'email' }]}
       >
         <input placeholder="Email" />
       </Field>
+      {emailErrors.length > 0 && <p>{emailErrors[0]}</p>}
 
-      <Field
+      <Field<LoginValues>
         name="password"
-        rules={[
-          { required: true, message: 'Please enter password' },
-          { minLength: 6, message: 'Password must be at least 6 characters' }
-        ]}
+        rules={[{ minLength: 6, required: true }]}
       >
-        <input
-          type="password"
-          placeholder="Password"
-        />
+        <input type="password" />
       </Field>
 
-      <button type="submit">Submit</button>
       <button
-        type="button"
-        onClick={() => form.resetFields()}
+        disabled={submitting}
+        type="submit"
       >
-        Reset
+        Sign in
       </button>
     </Form>
   );
-}
+};
 ```
 
-## 📚 Core API
+`Field` does not render errors. Read them with `useFieldError` and display them however you like.
 
-### Components
+## Components
 
-#### `<Form>`
+### Form
 
-Form container component that provides form context and state management.
+| Prop               | Default      | Description                                                                                |
+| ------------------ | ------------ | ------------------------------------------------------------------------------------------ |
+| `form`             | -            | Instance from `useForm`. Created internally when omitted                                   |
+| `initialValues`    | -            | Initial values, also the target of a reset                                                 |
+| `onFinish`         | -            | Called with the values once validation passes. May be async                                |
+| `onFinishFailed`   | -            | Called with `{ errorFields, errorMap, firstErrorName, values, ... }`                       |
+| `onValuesChange`   | -            | `(changedValues, allValues) => void`                                                       |
+| `onFieldsChange`   | -            | `(changedFields, allFields) => void`, for value and validation state changes               |
+| `schema`           | -            | Standard Schema object or validation function, see [Schema validation](#schema-validation) |
+| `validateTrigger`  | `'onChange'` | Default event(s) that validate a field                                                     |
+| `validateMessages` | -            | Overrides the default messages                                                             |
+| `clearOnDestroy`   | `false`      | Clears the values when the form unmounts                                                   |
+| `component`        | `'form'`     | Element or component to render. `false` renders no wrapper                                 |
 
-**Props:**
+Other props go to the rendered element. Native submit and reset events are handled only when `component` is `'form'`. Otherwise call `form.submit()` and `form.resetFields()` yourself.
 
-| Property           | Type                     | Default      | Description                                 |
-| ------------------ | ------------------------ | ------------ | ------------------------------------------- |
-| `form`             | `FormInstance`           | -            | External form instance                      |
-| `initialValues`    | `object`                 | `{}`         | Initial form values                         |
-| `onFinish`         | `(values) => unknown`    | -            | Callback on successful submission           |
-| `onFinishFailed`   | `(error) => void`        | -            | Callback on failed submission               |
-| `onValuesChange`   | `(changed, all) => void` | -            | Callback on value changes                   |
-| `onFieldsChange`   | `(changed, all) => void` | -            | Callback on field metadata changes          |
-| `schema`           | `FormSchema`             | -            | Schema validator (supports Zod, etc.)       |
-| `validateTrigger`  | `string \| string[]`     | `'onChange'` | Validation trigger event                    |
-| `validateMessages` | `ValidateMessages`       | -            | Custom validation messages                  |
-| `preserve`         | `boolean`                | `true`       | Whether to preserve field values on unmount |
-| `component`        | `ElementType \| false`   | `'form'`     | Component type to render as                 |
+`initialValues`, `schema` and `validateMessages` are read on the first render only. To load data later, call `form.setFieldsValue(data)`. The four callbacks always use the latest version.
 
-**Examples:**
+### Field
+
+`Field` takes a single child element and injects the value, the change handler and `disabled` into it.
+
+| Prop                | Default      | Description                                                                         |
+| ------------------- | ------------ | ----------------------------------------------------------------------------------- |
+| `name`              | Required     | Field path, such as `user.email`                                                    |
+| `rules`             | -            | Validation rules, see [Rules](#rules)                                               |
+| `initialValue`      | -            | Used when the form has no initial value for this field                              |
+| `valuePropName`     | `'value'`    | Prop that receives the value, such as `checked`                                     |
+| `trigger`           | `'onChange'` | Event prop that updates the value                                                   |
+| `validateTrigger`   | From `Form`  | Event prop(s) that validate this field                                              |
+| `getValueFromEvent` | -            | Reads the value from the event arguments                                            |
+| `getValueProps`     | -            | Converts the stored value to the **value** passed to the child (not a props object) |
+| `normalize`         | -            | `(value, prevValue, allValues) => value`, applied before storing                    |
+| `preserve`          | `true`       | Keeps the value after the field unmounts                                            |
+
+By default the value comes from `event.target[valuePropName]`, from `event.target.checked` for checkboxes, or is the first argument itself when it is not an event.
 
 ```tsx
-// Basic usage
-<Form initialValues={{ name: 'John' }}>
-  {/* Fields */}
-</Form>
+import { Field, Form } from '@skyroc/form';
 
-// Headless mode (no wrapper element)
-<Form component={false}>
-  <div className="custom-layout">
-    {/* Fields */}
-  </div>
-</Form>
+const Settings = () => (
+  <Form>
+    <Field
+      name="agree"
+      valuePropName="checked"
+    >
+      <input type="checkbox" />
+    </Field>
 
-// Using Schema validation
+    {/* DOM number inputs report strings, so convert them yourself */}
+    <Field
+      name="age"
+      normalize={value => (value === '' ? undefined : Number(value))}
+    >
+      <input type="number" />
+    </Field>
+  </Form>
+);
+```
+
+Things to know:
+
+- Put your own `onChange` on the **child**, where it runs alongside the field's handler. On `Field` itself it replaces that handler and the value stops updating.
+- `rules` are read when the field mounts or its `name` changes. For conditions that change, use a `validator`, which receives the current values.
+
+### List
+
+`List` renders an array field. Its render function receives items with stable keys, and the operations.
+
+```tsx
+import { Field, Form, List } from '@skyroc/form';
+
+interface TeamValues {
+  members: { name: string }[];
+}
+
+const Team = () => (
+  <Form<TeamValues> initialValues={{ members: [{ name: '' }] }}>
+    <List<TeamValues> name="members">
+      {(fields, { insert, move, remove }) => (
+        <>
+          {fields.map((field, index) => (
+            <div key={field.key}>
+              <Field name={`${field.name}.name`}>
+                <input />
+              </Field>
+              <button
+                disabled={index === 0}
+                type="button"
+                onClick={() => move(index, index - 1)}
+              >
+                Up
+              </button>
+              <button
+                type="button"
+                onClick={() => remove(index)}
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => insert(fields.length, { name: '' })}
+          >
+            Add
+          </button>
+        </>
+      )}
+    </List>
+  </Form>
+);
+```
+
+| Operation              | Description                                    |
+| ---------------------- | ---------------------------------------------- |
+| `insert(index, item)`  | Inserts an item. Use `fields.length` to append |
+| `remove(index)`        | Removes an item                                |
+| `move(from, to)`       | Moves an item                                  |
+| `swap(i, j)`           | Swaps two items                                |
+| `replace(index, item)` | Replaces an item                               |
+
+- Operations take the numeric **index**, not `field.name`.
+- They do nothing unless the value is already an array, so give the list an initial value, even if it is `[]`.
+- Errors, touched state and other field state follow the items when they move.
+- `List` also accepts `initialValue` and `preserve`.
+
+### ComputedField
+
+A read-only field whose value is derived from other fields. The result is stored in the form and submitted with it.
+
+```tsx
+import { ComputedField, Field, Form } from '@skyroc/form';
+
+const Order = () => (
+  <Form initialValues={{ price: 10, quantity: 1 }}>
+    <Field name="price">
+      <input type="number" />
+    </Field>
+    <Field name="quantity">
+      <input type="number" />
+    </Field>
+    <ComputedField
+      compute={get => Number(get('price')) * Number(get('quantity'))}
+      deps={['price', 'quantity']}
+      name="total"
+    >
+      <input />
+    </ComputedField>
+  </Form>
+);
+```
+
+`deps` match exact paths. Depending on `items` reacts to list operations, but not to an edit of `items.0.price`. `ComputedField` also accepts `rules`, `valuePropName` and `preserve`.
+
+## Validation
+
+### Rules
+
+```tsx
+import type { Rule } from '@skyroc/form';
+
+const usernameRules: Rule[] = [
+  { required: true, whitespace: true },
+  { maxLength: 20, minLength: 3, pattern: /^\w+$/ },
+  { message: 'Longer names are easier to find', minLength: 6, warningOnly: true }
+];
+
+const ageRules: Rule[] = [{ max: 120, min: 18, type: 'integer' }];
+
+const confirmRules: Rule[] = [
+  { validator: (_rule, value, values) => (value === values.password ? undefined : 'Passwords do not match') }
+];
+```
+
+A rule's `type` defaults to `'string'` and decides which constraints apply:
+
+| `type`                                              | Constraints                                |
+| --------------------------------------------------- | ------------------------------------------ |
+| `string`                                            | `minLength`, `maxLength`, `len`, `pattern` |
+| `number`                                            | `min`, `max`, `len` (exact value)          |
+| `integer`                                           | `min`, `max`                               |
+| `date`                                              | `min`, `max`                               |
+| `enum`                                              | `enum` (list of allowed values)            |
+| `email`, `url`, `hex`, `float`, `boolean`, `regexp` | Format or type only                        |
+
+Constraints of another type are ignored: `{ min: 18 }` does nothing without `type: 'number'`, and `{ type: 'email', minLength: 6 }` does not check the length. Use separate rules to combine them.
+
+These options work with every type:
+
+| Option            | Description                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `required`        | Rejects `null`, `undefined`, `''` and `[]`                                                    |
+| `whitespace`      | Together with `required`, also rejects strings that are only whitespace                       |
+| `validator`       | `(rule, value, values) => string \| undefined`, sync or async. A returned string is the error |
+| `message`         | Replaces the message, including one returned by `validator`                                   |
+| `warningOnly`     | Reports a warning, which does not block submitting                                            |
+| `transform`       | Converts the value for this check only                                                        |
+| `skipIfEmpty`     | Empty optional values skip the rule, `validator` included. Set `false` to check them          |
+| `validateTrigger` | Runs the rule only for these events, such as `'onBlur'`. It always runs on submit             |
+| `debounceMs`      | Delay before validating, 160 ms by default. The smallest value among the rules is used        |
+
+For an `onBlur` rule to run on blur, the event must also be in the `validateTrigger` of `Field` or `Form`.
+
+### Messages
+
+```tsx
+import { Form } from '@skyroc/form';
+
+const Localized = () => (
+  <Form
+    validateMessages={{
+      required: 'Please fill in this field',
+      string: { minLength: 'Enter at least ${minLength} characters' }
+    }}
+  />
+);
+```
+
+Templates accept `${min}`, `${max}`, `${minLength}`, `${maxLength}`, `${len}` and `${value}`. Text in a rule's own `message` is used as is.
+
+### Schema validation
+
+```tsx
+import { Field, Form } from '@skyroc/form';
+import { z } from 'zod';
+
 const schema = z.object({
-  username: z.string().min(3),
-  age: z.number().min(18)
+  username: z.string().min(3, 'At least 3 characters')
 });
 
-<Form schema={schema} onFinish={handleSubmit}>
-  {/* Fields */}
-</Form>
-```
-
-#### `<Field>`
-
-Field component for wrapping input controls with state management and validation.
-
-**Props:**
-
-| Property            | Type                                   | Default      | Description                                          |
-| ------------------- | -------------------------------------- | ------------ | ---------------------------------------------------- |
-| `name`              | `string`                               | **Required** | Field name (supports nested paths like `user.email`) |
-| `rules`             | `Rule[]`                               | -            | Array of validation rules                            |
-| `initialValue`      | `any`                                  | -            | Initial field value                                  |
-| `trigger`           | `string`                               | `'onChange'` | Event that triggers value update                     |
-| `validateTrigger`   | `string \| string[]`                   | -            | Event(s) that trigger validation                     |
-| `valuePropName`     | `string`                               | `'value'`    | Name of the value prop                               |
-| `getValueFromEvent` | `(...args) => any`                     | -            | Custom value extraction function                     |
-| `normalize`         | `(value, prevValue, allValues) => any` | -            | Value normalization/transformation function          |
-| `preserve`          | `boolean`                              | `true`       | Whether to preserve value on unmount                 |
-
-**Examples:**
-
-```tsx
-// Basic field
-<Field name="username">
-  <input />
-</Field>
-
-// With validation rules
-<Field
-  name="phone"
-  rules={[
-    { required: true, message: 'Please enter phone number' },
-    { pattern: /^1\d{10}$/, message: 'Invalid phone format' }
-  ]}
->
-  <input />
-</Field>
-
-// Custom value extraction and normalization
-<Field
-  name="phone"
-  getValueFromEvent={(e) => e.target.value.replace(/\D/g, '')}
-  normalize={(value) => {
-    const cleaned = value.replace(/\D/g, '');
-    const match = cleaned.match(/^(\d{3})(\d{4})(\d{4})$/);
-    return match ? `${match[1]}-${match[2]}-${match[3]}` : value;
-  }}
->
-  <input placeholder="138-0013-8000" />
-</Field>
-
-// Nested field
-<Field name="user.profile.email">
-  <input type="email" />
-</Field>
-```
-
-#### `<List>`
-
-Dynamic array field management component with complete array operations.
-
-**Props:**
-
-| Property       | Type                                | Default      | Description         |
-| -------------- | ----------------------------------- | ------------ | ------------------- |
-| `name`         | `string`                            | **Required** | Array field name    |
-| `initialValue` | `any[]`                             | -            | Initial array value |
-| `children`     | `(fields, operations) => ReactNode` | **Required** | Render function     |
-
-**Operations:**
-
-- `add(value?)` - Add new item
-- `remove(index)` - Remove item at index
-- `move(from, to)` - Move item position
-- `swap(i, j)` - Swap two items
-- `insert(index, value)` - Insert at specific position
-- `replace(index, value)` - Replace item at index
-
-**Examples:**
-
-```tsx
-// Basic list
-<List name="users" initialValue={[{ name: '', email: '' }]}>
-  {(fields, { add, remove }) => (
-    <>
-      {fields.map((field) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.name`}>
-            <input placeholder="Name" />
-          </Field>
-          <Field name={`${field.name}.email`}>
-            <input placeholder="Email" />
-          </Field>
-          <button onClick={() => remove(field.name)}>Remove</button>
-        </div>
-      ))}
-      <button onClick={() => add()}>Add User</button>
-    </>
-  )}
-</List>
-
-// Advanced list operations
-<List name="tasks">
-  {(fields, { add, remove, move, swap }) => (
-    <>
-      {fields.map((field, index) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.title`}>
-            <input />
-          </Field>
-          <button onClick={() => remove(index)}>Delete</button>
-          <button onClick={() => move(index, index - 1)} disabled={index === 0}>
-            Move Up
-          </button>
-          <button onClick={() => move(index, index + 1)} disabled={index === fields.length - 1}>
-            Move Down
-          </button>
-        </div>
-      ))}
-      <button onClick={() => add({ title: '' })}>Add Task</button>
-    </>
-  )}
-</List>
-```
-
-#### `<ComputedField>`
-
-Computed field component that automatically calculates and updates based on other field values.
-
-**Props:**
-
-| Property        | Type                | Default      | Description                          |
-| --------------- | ------------------- | ------------ | ------------------------------------ |
-| `name`          | `string`            | **Required** | Computed field name                  |
-| `deps`          | `string[]`          | **Required** | Array of dependent field names       |
-| `compute`       | `(get, all) => any` | **Required** | Compute function                     |
-| `rules`         | `Rule[]`            | -            | Validation rules array               |
-| `valuePropName` | `string`            | `'value'`    | Name of the value prop               |
-| `preserve`      | `boolean`           | `true`       | Whether to preserve value on unmount |
-
-**Examples:**
-
-```tsx
-// Calculate total price
-<Form initialValues={{ quantity: 1, unitPrice: 100 }}>
-  <Field name="quantity">
-    <input type="number" placeholder="Quantity" />
-  </Field>
-
-  <Field name="unitPrice">
-    <input type="number" placeholder="Unit Price" />
-  </Field>
-
-  <ComputedField
-    name="totalPrice"
-    deps={['quantity', 'unitPrice']}
-    compute={(get) => {
-      const quantity = get('quantity') || 0;
-      const unitPrice = get('unitPrice') || 0;
-      return quantity * unitPrice;
-    }}
+const Profile = () => (
+  <Form
+    initialValues={{ username: '' }}
+    schema={schema}
+    onFinish={values => console.log(values)}
   >
-    <input placeholder="Total Price (auto-calculated)" />
-  </ComputedField>
-</Form>
-
-// Format full name
-<Form>
-  <Field name="firstName">
-    <input placeholder="First Name" />
-  </Field>
-  <Field name="lastName">
-    <input placeholder="Last Name" />
-  </Field>
-
-  <ComputedField
-    name="fullName"
-    deps={['firstName', 'lastName']}
-    compute={(get) => {
-      const first = get('firstName') || '';
-      const last = get('lastName') || '';
-      return `${first} ${last}`.trim();
-    }}
-  >
-    <input placeholder="Full Name (auto-generated)" />
-  </ComputedField>
-</Form>
+    <Field name="username">
+      <input />
+    </Field>
+  </Form>
+);
 ```
 
-### Hooks
+`schema` also accepts an async function that receives the values and resolves to `{ message, path }[]`, where `path` is an array of strings.
 
-#### `useForm()`
+- With a schema, field events run the **schema only**. Submitting runs both `rules` and the schema.
+- `onFinish` receives the form values, not the schema output, so Zod transforms and defaults are not applied.
+- `validateField` and `validateFields` resolve to `undefined` instead of a boolean. Read the result with `getFieldError` or `getFieldsError`.
 
-Create a form instance for programmatic form control.
-
-```tsx
-const [form] = useForm<FormValues>();
-
-// Form instance methods
-form.getFieldValue('username'); // Get field value
-form.getFieldsValue(); // Get all field values
-form.setFieldValue('username', 'John'); // Set field value
-form.setFieldsValue({ username: 'John', email: 'john@example.com' });
-form.resetFields(); // Reset all fields
-form.resetFields(['username']); // Reset specific fields
-form.setFieldError('username', ['Taken']); // Set a field error, e.g. from the server
-form.setFieldsError({ username: ['Taken'] }); // Set errors for several fields
-form.submit(); // Trigger submission
-form.validateFields(); // Validate all fields
-form.validateFields(['email']); // Validate specific fields
-form.getFieldError('email'); // Get field error
-form.getFieldsError(); // Get all field errors
-```
-
-#### `useFormState()`
-
-Subscribe to form-level state. `isSubmitting` stays `true` until an async `onFinish` settles, and repeated submits are ignored meanwhile. Only `isSubmitting` changes trigger an update.
+### Server errors
 
 ```tsx
-const submitting = useFormState(state => state.isSubmitting, { form });
-```
+import { Field, Form, useForm } from '@skyroc/form';
 
-#### `useWatch()`
-
-Watch form field value changes.
-
-```tsx
-// Watch single field
-const username = useWatch('username', { form });
-
-// Watch multiple fields
-const { email, phone } = useWatch(['email', 'phone'], { form });
-
-// Watch all fields
-const allValues = useWatch(form);
-
-// Use inside form (automatically gets form instance)
-function FormContent() {
-  const values = useWatch(); // No need to pass form
-  return <div>{JSON.stringify(values)}</div>;
-}
-```
-
-#### `useFieldState()`
-
-Get complete field state (value, errors, validation state, etc.).
-
-```tsx
-const fieldState = useFieldState('email', { form });
-// {
-//   value: 'test@example.com',
-//   errors: [],
-//   warnings: [],
-//   validating: false,
-//   validated: true,
-//   touched: true
-// }
-```
-
-#### `useFieldError()`
-
-Get field error information.
-
-```tsx
-const error = useFieldError('email', { form });
-```
-
-#### `useArrayField()`
-
-Hook for array field operations, providing complete array operation capabilities.
-
-```tsx
-const { fields, add, remove, move, swap, insert, replace } = useArrayField('users', form);
-
-// Return values
-// fields: ListRenderItem[] - Array field items list (with stable keys)
-// add: (value?) => void - Add new item
-// remove: (index) => void - Remove item at index
-// move: (from, to) => void - Move item position
-// swap: (i, j) => void - Swap two items
-// insert: (index, value) => void - Insert at specific position
-// replace: (index, value) => void - Replace item at index
-```
-
-**Examples:**
-
-```tsx
-function TodoList() {
-  const [form] = useForm();
-  const { fields, add, remove, move } = useArrayField('todos', form);
+const SignUp = () => {
+  const [form] = useForm<{ email: string }>();
 
   return (
     <Form
       form={form}
-      initialValues={{ todos: [] }}
-    >
-      {fields.map((field, index) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.title`}>
-            <input placeholder="Task Title" />
-          </Field>
-          <button onClick={() => remove(index)}>Delete</button>
-          <button onClick={() => move(index, index - 1)}>Move Up</button>
-        </div>
-      ))}
-      <button onClick={() => add({ title: '' })}>Add Task</button>
-    </Form>
-  );
-}
-```
+      onFinish={async values => {
+        const response = await fetch('/api/signup', { body: JSON.stringify(values), method: 'POST' });
 
-#### `useFieldEffect()`
-
-Create reactive side effects that execute custom logic when specified fields change.
-
-```tsx
-useFieldEffect(
-  deps: string[],           // Array of dependent field names
-  effect: (get, all) => void, // Effect function
-  form?: FormInstance       // Optional form instance
-);
-```
-
-**Examples:**
-
-```tsx
-function UserForm() {
-  const [form] = useForm();
-
-  // Log when username changes
-  useFieldEffect(
-    ['firstName', 'lastName'],
-    get => {
-      const firstName = get('firstName');
-      const lastName = get('lastName');
-      console.log(`Name changed to: ${firstName} ${lastName}`);
-    },
-    form
-  );
-
-  // Clear city when country changes
-  useFieldEffect(
-    ['country'],
-    (get, all) => {
-      const country = get('country');
-      if (country !== all.previousCountry) {
-        form.setFieldValue('city', undefined);
-      }
-    },
-    form
-  );
-
-  return (
-    <Form form={form}>
-      <Field name="firstName">
-        <input placeholder="First Name" />
-      </Field>
-      <Field name="lastName">
-        <input placeholder="Last Name" />
-      </Field>
-      <Field name="country">
-        <select>{/* Country options */}</select>
-      </Field>
-      <Field name="city">
-        <select>{/* City options */}</select>
-      </Field>
-    </Form>
-  );
-}
-```
-
-#### `useSelector()`
-
-Select and subscribe to derived form state, only triggering re-renders when the selected value changes.
-
-```tsx
-const value = useSelector<Values, Result>(
-  selector: (get, all) => Result, // Selector function
-  options?: {
-    deps?: string[];              // Dependent fields (empty array = all fields)
-    form?: FormInstance;          // Form instance
-    eq?: (a, b) => boolean;       // Custom equality comparison function
-    mask?: ChangeMask;            // Change type bitmask to subscribe to
-    includeChildren?: boolean;    // Whether to include child field changes
-  }
-);
-```
-
-**Examples:**
-
-```tsx
-// Calculate shopping cart total
-function ShoppingCart() {
-  const total = useSelector(
-    get => {
-      const items = get('items') || [];
-      return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    },
-    { deps: ['items'] }
-  );
-
-  return (
-    <Form>
-      <List name="items">
-        {(fields, { add, remove }) => (
-          <>
-            {fields.map(field => (
-              <div key={field.key}>
-                <Field name={`${field.name}.name`}>
-                  <input placeholder="Product Name" />
-                </Field>
-                <Field name={`${field.name}.price`}>
-                  <input
-                    type="number"
-                    placeholder="Price"
-                  />
-                </Field>
-                <Field name={`${field.name}.quantity`}>
-                  <input
-                    type="number"
-                    placeholder="Quantity"
-                  />
-                </Field>
-                <button onClick={() => remove(field.name)}>Delete</button>
-              </div>
-            ))}
-            <button onClick={() => add({ name: '', price: 0, quantity: 1 })}>Add Product</button>
-          </>
-        )}
-      </List>
-      <div>Total: ${total.toFixed(2)}</div>
-    </Form>
-  );
-}
-
-// Use custom equality comparison (avoid re-renders from object reference changes)
-function UserProfile() {
-  const userInfo = useSelector(
-    get => ({
-      name: get('name'),
-      age: get('age'),
-      email: get('email')
-    }),
-    {
-      deps: ['name', 'age', 'email'],
-      eq: (a, b) => {
-        // Deep equality comparison
-        return a.name === b.name && a.age === b.age && a.email === b.email;
-      }
-    }
-  );
-
-  return <div>{JSON.stringify(userInfo)}</div>;
-}
-```
-
-#### `useUndoRedo()`
-
-Undo/redo functionality.
-
-```tsx
-const { undo, redo, canUndo, canRedo } = useUndoRedo({ form });
-```
-
-## 🎯 Validation Rules
-
-### Built-in Validation Types
-
-```tsx
-<Field
-  name="field"
-  rules={[
-    // Required
-    { required: true, message: 'This field is required' },
-
-    // Type validation
-    { type: 'email', message: 'Invalid email format' },
-    { type: 'url', message: 'Invalid URL format' },
-    { type: 'number', message: 'Must be a number' },
-    { type: 'integer', message: 'Must be an integer' },
-    { type: 'float', message: 'Must be a float' },
-    { type: 'boolean', message: 'Must be a boolean' },
-    { type: 'date', message: 'Must be a date' },
-    { type: 'hex', message: 'Must be a hex color' },
-    { type: 'regexp', message: 'Must be a regular expression' },
-
-    // String length
-    { minLength: 3, message: 'At least 3 characters' },
-    { maxLength: 20, message: 'At most 20 characters' },
-    { len: 11, message: 'Must be 11 digits' },
-
-    // Number range
-    { min: 0, max: 100, message: 'Must be between 0-100' },
-
-    // Pattern matching
-    { pattern: /^[a-zA-Z]+$/, message: 'Letters only' },
-
-    // Enum values
-    { type: 'enum', enum: ['admin', 'user', 'guest'], message: 'Invalid role' },
-
-    // Warning only (doesn't block submission)
-    { minLength: 8, message: 'Weak password, at least 8 characters recommended', warningOnly: true },
-
-    // Whitespace validation
-    { whitespace: true, message: 'Cannot contain only whitespace' },
-
-    // Custom validator
-    {
-      validator: async (rule, value, allValues) => {
-        if (value !== allValues.password) {
-          return 'Passwords do not match';
-        }
-      }
-    },
-
-    // Value transformation
-    {
-      type: 'string',
-      transform: value => value?.trim(),
-      message: 'Invalid string'
-    }
-  ]}
->
-  <input />
-</Field>
-```
-
-### Validation Modes
-
-```tsx
-// Serial validation (stops at first error)
-form.validateFields({ mode: 'serial' });
-
-// Parallel validation (collect all errors)
-form.validateFields({ mode: 'parallelAll' });
-
-// Parallel validation (return first error)
-form.validateFields({ mode: 'parallelFirst' });
-```
-
-### Schema Validation
-
-```tsx
-import { z } from 'zod';
-
-const schema = z
-  .object({
-    username: z.string().min(3, 'Username must be at least 3 characters'),
-    email: z.string().email('Invalid email format'),
-    age: z.number().min(18, 'Must be at least 18 years old'),
-    password: z.string().min(8, 'Password must be at least 8 characters'),
-    confirmPassword: z.string()
-  })
-  .refine(data => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword']
-  });
-
-<Form
-  schema={schema}
-  onFinish={handleSubmit}
->
-  {/* Fields */}
-</Form>;
-```
-
-## 🔧 Advanced Usage
-
-### Conditional Fields
-
-```tsx
-function ConditionalFields() {
-  const [form] = useForm();
-  const userType = useWatch('userType', { form });
-
-  return (
-    <Form form={form}>
-      <Field name="userType">
-        <select>
-          <option value="individual">Individual</option>
-          <option value="company">Company</option>
-        </select>
-      </Field>
-
-      {userType === 'company' && (
-        <Field name="companyName">
-          <input placeholder="Company Name" />
-        </Field>
-      )}
-    </Form>
-  );
-}
-```
-
-### Field Dependencies
-
-```tsx
-function LinkedFields() {
-  const [form] = useForm();
-
-  return (
-    <Form form={form}>
-      <Field
-        name="country"
-        onChange={value => {
-          // Clear city when country changes
-          form.setFieldValue('city', undefined);
-        }}
-      >
-        <select>{/* Country options */}</select>
-      </Field>
-
-      <Field name="city">
-        <select>{/* Dynamically load cities based on country */}</select>
-      </Field>
-    </Form>
-  );
-}
-```
-
-### Middleware System
-
-```tsx
-// Create logger middleware
-const loggerMiddleware = (action, next) => {
-  console.log('Action:', action);
-  const result = next(action);
-  console.log('Result:', result);
-  return result;
-};
-
-const [form] = useForm();
-form.use(loggerMiddleware);
-```
-
-### Nested Forms
-
-```tsx
-<Form>
-  <Field name="user.profile.firstName">
-    <input />
-  </Field>
-  <Field name="user.profile.lastName">
-    <input />
-  </Field>
-  <Field name="user.contact.email">
-    <input />
-  </Field>
-</Form>
-```
-
-## 🎨 TypeScript Support
-
-Complete type inference and type safety:
-
-```tsx
-interface FormValues {
-  username: string;
-  email: string;
-  profile: {
-    age: number;
-    bio: string;
-  };
-  hobbies: string[];
-}
-
-function TypedForm() {
-  const [form] = useForm<FormValues>();
-
-  // ✅ Type safe
-  const username = form.getFieldValue('username'); // string
-  const age = form.getFieldValue('profile.age'); // number
-
-  // ✅ Auto-completion
-  form.setFieldsValue({
-    username: 'John',
-    profile: { age: 25, bio: 'Developer' }
-  });
-
-  return (
-    <Form<FormValues>
-      form={form}
-      onFinish={values => {
-        // values are fully typed
-        console.log(values.username); // ✅
-        console.log(values.profile.age); // ✅
+        if (response.status === 409) form.setFieldError('email', ['Already registered']);
       }}
     >
-      <Field<FormValues> name="username">
+      <Field name="email">
         <input />
-      </Field>
-      <Field<FormValues> name="profile.age">
-        <input type="number" />
       </Field>
     </Form>
   );
-}
+};
 ```
 
-## 📖 Best Practices
+The error stays until the field is next validated. Pass `[]` to clear it, or use `setFieldsError` to set several fields at once.
 
-### 1. Use External Form Instance for Programmatic Control
+## Submitting
+
+- `isSubmitting` stays `true` until the promise returned by `onFinish` settles. Further submits are ignored meanwhile.
+- Disabled and hidden fields (`form.setDisabled`, `form.setHidden`) are left out of the values passed to `onFinish`. They are **still validated**, so a hidden required field blocks submitting.
+- Errors thrown by `onFinish` are not caught. Handle request failures inside it.
+
+## Hooks
+
+All hooks except `useForm` use the surrounding `Form`, or the instance you pass in. Pass the instance when calling them in the component that renders the `Form`.
+
+| Hook                                    | Returns                                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| `useForm<Values>()`                     | `[form]`, a stable instance                                                 |
+| `useWatch(name, { form })`              | Live value of a field, or an object of values for an array of names         |
+| `useWatch(form)` / `useWatch()`         | All values                                                                  |
+| `useFieldError(name, { form })`         | `string[]`, or an object of errors for an array of names                    |
+| `useFieldState(name, { form })`         | `{ value, errors, warnings, touched, validating, validated, name }`         |
+| `useFormState(selector, { form })`      | A value selected from the form state                                        |
+| `useSelector(selector, { deps, form })` | A value derived from fields                                                 |
+| `useEffectField(deps, effect, form)`    | Nothing. Runs `effect(get, values)` when a dependency changes, not on mount |
+| `useArrayField(name, form)`             | The `List` operations, for use outside the list                             |
+| `useUndoRedo(form)`                     | `{ undo, redo, canUndo, canRedo }`                                          |
 
 ```tsx
-function MyForm() {
-  const [form] = useForm();
+import { Field, Form, useEffectField, useForm, useSelector, useWatch } from '@skyroc/form';
 
-  const handleReset = () => {
-    form.resetFields();
-  };
+interface AddressValues {
+  city: string;
+  country: string;
+}
 
-  const handleFill = () => {
-    form.setFieldsValue({
-      username: 'admin',
-      email: 'admin@example.com'
-    });
-  };
+const Address = () => {
+  const [form] = useForm<AddressValues>();
+  const country = useWatch('country', { form });
+  const complete = useSelector(get => Boolean(get('country') && get('city')), { deps: ['country', 'city'], form });
+
+  useEffectField(['country'], () => form.setFieldValue('city', ''), form);
 
   return (
     <Form form={form}>
-      {/* Fields */}
-      <button
-        type="button"
-        onClick={handleReset}
-      >
-        Reset
-      </button>
-      <button
-        type="button"
-        onClick={handleFill}
-      >
-        Fill
-      </button>
+      <Field name="country">
+        <input />
+      </Field>
+      {country && (
+        <Field name="city">
+          <input />
+        </Field>
+      )}
+      {complete && <p>Address complete</p>}
     </Form>
   );
-}
+};
 ```
 
-### 2. Use useWatch Wisely to Avoid Unnecessary Renders
+- **`useSelector`**: always pass `deps`. Without them it does not react to single-field changes. Add `includeChildren: true` to react to nested paths, and `eq` when the selector returns a new object each time.
+- **`useFieldState`**: re-renders on state changes, not on value changes. Pass `mask: { value: true, errors: true }` to choose what to follow.
+- **`useFormState`**: notified only when `isSubmitting` changes, so do not rely on it for live `isDirty` or `isValid`.
+- **Arrays of names** in `useWatch` and `useFieldError`: use two or more top-level names. Nested paths and single-item arrays do not return usable values, so call the hook once per path instead.
+
+## Form instance
+
+| Group   | Methods                                                                                                            |
+| ------- | ------------------------------------------------------------------------------------------------------------------ |
+| Values  | `getFieldValue`, `getFieldsValue`, `setFieldValue`, `setFieldsValue`, `arrayOp(name)`                              |
+| Errors  | `getFieldError`, `getFieldsError`, `getFieldWarning`, `getFieldsWarning`, `setFieldError`, `setFieldsError`        |
+| State   | `getField`, `getFields`, `getFormState`, and `getField(s)Touched`, `getField(s)Validated`, `getField(s)Validating` |
+| Display | `setDisabled`, `isDisabled`, `setHidden`, `isHidden`                                                               |
+| Actions | `validateField`, `validateFields`, `resetFields`, `submit`, `use`                                                  |
+
+`validateFields(names?, { dirty: true })` checks only modified fields. `resetFields(names?)` resets the given fields, or the whole form.
+
+`getFormState()` returns a snapshot with `isDirty`, `isValid`, `isValidating`, `isSubmitting`, `isSubmitted`, `isSubmitSuccessful`, `submitCount`, `values`, `errors` and the per-field maps.
+
+### Middleware
+
+Middleware sees value changes, resets, list operations and validation requested through the instance. `submit()` itself does not pass through it.
 
 ```tsx
-// ❌ Bad: Entire component re-renders on any field change
-function BadExample() {
-  const values = useWatch();
-  return <div>{values.someField}</div>;
-}
+import { Form, useForm } from '@skyroc/form';
+import { useEffect } from 'react';
 
-// ✅ Good: Only re-renders when someField changes
-function GoodExample() {
-  const someField = useWatch('someField');
-  return <div>{someField}</div>;
-}
+const Logged = () => {
+  const [form] = useForm();
+
+  useEffect(() => {
+    form.use(({ getState }) => next => action => {
+      const result = next(action);
+      console.log(action.type, getState());
+      return result;
+    });
+  }, [form]);
+
+  return <Form form={form} />;
+};
 ```
 
-### 3. Use Custom Validators for Complex Validation
+Always return the result of `next`, which carries the validation promise. Middleware cannot be removed, so register it once per instance.
 
-```tsx
-<Field
-  name="password"
-  rules={[
-    {
-      validator: async (rule, value) => {
-        // Async validation: check password strength
-        const strength = await checkPasswordStrength(value);
-        if (strength < 3) {
-          return 'Password strength is insufficient';
-        }
-      }
-    }
-  ]}
->
-  <input type="password" />
-</Field>
-```
+## Known limitations
 
-## 🤝 Integration with UI Libraries
+- `useUndoRedo` records each change twice under React `StrictMode` in development, so undo and redo give wrong results there.
+- `preserve` on `Form` has no effect. Set it on each `Field`.
+- `validateTrigger={false}` on `Field` falls back to the form's trigger instead of turning validation off.
+- The `mode` validation option is ignored. All rules of a field always run.
 
-Skyroc Form seamlessly integrates with any UI library:
+## License
 
-```tsx
-// Integration with Ant Design
-import { Input, Button } from 'antd';
-
-<Form>
-  <Field name="username">
-    <Input placeholder="Username" />
-  </Field>
-  <Button
-    type="primary"
-    htmlType="submit"
-  >
-    Submit
-  </Button>
-</Form>;
-
-// Integration with Material-UI
-import { TextField, Button } from '@mui/material';
-
-<Form>
-  <Field name="email">
-    <TextField label="Email" />
-  </Field>
-  <Button type="submit">Submit</Button>
-</Form>;
-```
-
-## 📄 License
-
-MIT License
-
-## 🔗 Links
-
-- [GitHub Repository](https://github.com/Ohh-889/skyroc-ui)
-- [Issue Tracker](https://github.com/Ohh-889/skyroc-ui/issues)
+MIT

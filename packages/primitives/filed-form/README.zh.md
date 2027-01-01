@@ -1,974 +1,459 @@
-# Skyroc Form
+# @skyroc/form
 
 [English](./README.md) | 简体中文
 
-一个功能强大、类型安全的 React 表单管理库，提供完整的表单状态管理、验证和动态字段支持。
+React 的无样式表单状态库。它负责管理值、校验、动态列表和计算字段，并把它们注入你正在使用的输入组件。除了一个可选的 `<form>` 元素，它不渲染任何 UI。
 
-## ✨ 特性
+- **路径有类型**：`user.email`、`list.0.id` 这类字段名由表单值的类型推导而来。
+- **字段级更新**：每个字段只订阅自己的路径，编辑一个字段不会让其他字段重新渲染。
+- **两种校验方式**：内置规则，或任意支持 [Standard Schema](https://standardschema.dev) 的库（Zod、Valibot、ArkType 等）。
+- **内置**列表、计算字段、副作用、中间件和撤销/重做。
 
-- 🎯 **完整的类型支持** - 基于 TypeScript，提供完整的类型推导和类型安全
-- 📦 **轻量级设计** - 核心功能精简，无额外依赖负担
-- 🔄 **响应式状态管理** - 高效的表单状态订阅和更新机制
-- ✅ **强大的验证系统** - 支持同步/异步验证、内置规则和自定义验证器
-- 🎨 **灵活的组件设计** - 支持多态渲染和无头（Headless）模式
-- 📝 **动态数组字段** - 完整的数组字段管理（增删改查、排序等）
-- 🔌 **Schema 验证支持** - 兼容 Zod、Yup 等主流验证库
-- ⚡ **性能优化** - 精确的字段订阅，避免不必要的重渲染
-- 🔧 **中间件系统** - 支持扩展和自定义表单行为
-- ↩️ **Undo/Redo** - 内置撤销/重做功能
-
-## 📦 安装
+## 安装
 
 ```bash
-npm install skyroc-form
-# 或
-pnpm add skyroc-form
-# 或
-yarn add skyroc-form
+pnpm add @skyroc/form
 ```
 
-## 🚀 快速开始
+需要 React 19 和 `react-dom`。
 
-### 基础表单
+## 快速开始
 
 ```tsx
-import { Form, Field } from 'skyroc-form';
+import { Field, Form, useFieldError, useForm, useFormState } from '@skyroc/form';
 
-function BasicForm() {
-  return (
-    <Form
-      initialValues={{ username: '', email: '' }}
-      onFinish={values => {
-        console.log('表单提交:', values);
-      }}
-    >
-      <Field name="username">
-        <input placeholder="用户名" />
-      </Field>
-
-      <Field name="email">
-        <input
-          type="email"
-          placeholder="邮箱"
-        />
-      </Field>
-
-      <button type="submit">提交</button>
-    </Form>
-  );
+interface LoginValues {
+  email: string;
+  password: string;
 }
-```
 
-### 带验证的表单
-
-```tsx
-import { Form, Field, useForm } from 'skyroc-form';
-
-function ValidatedForm() {
-  const [form] = useForm();
+const Login = () => {
+  const [form] = useForm<LoginValues>();
+  const emailErrors = useFieldError('email', { form });
+  const submitting = useFormState(state => state.isSubmitting, { form });
 
   return (
     <Form
       form={form}
       initialValues={{ email: '', password: '' }}
-      onFinish={values => console.log('提交成功:', values)}
-      onFinishFailed={error => console.log('验证失败:', error)}
+      onFinish={async values => {
+        await fetch('/api/login', { body: JSON.stringify(values), method: 'POST' });
+      }}
     >
-      <Field
+      <Field<LoginValues>
         name="email"
-        rules={[
-          { required: true, message: '请输入邮箱' },
-          { type: 'email', message: '邮箱格式不正确' }
-        ]}
+        rules={[{ required: true }, { message: '邮箱格式不正确', type: 'email' }]}
       >
         <input placeholder="邮箱" />
       </Field>
+      {emailErrors.length > 0 && <p>{emailErrors[0]}</p>}
 
-      <Field
+      <Field<LoginValues>
         name="password"
-        rules={[
-          { required: true, message: '请输入密码' },
-          { minLength: 6, message: '密码至少6位' }
-        ]}
+        rules={[{ minLength: 6, required: true }]}
       >
-        <input
-          type="password"
-          placeholder="密码"
-        />
+        <input type="password" />
       </Field>
 
-      <button type="submit">提交</button>
       <button
-        type="button"
-        onClick={() => form.resetFields()}
+        disabled={submitting}
+        type="submit"
       >
-        重置
+        登录
       </button>
     </Form>
   );
-}
+};
 ```
 
-## 📚 核心 API
+`Field` 不渲染错误信息。用 `useFieldError` 读取，再按自己的方式展示。
 
-### 组件
+## 组件
 
-#### `<Form>`
+### Form
 
-表单容器组件，提供表单上下文和状态管理。
+| 属性               | 默认值       | 说明                                                                            |
+| ------------------ | ------------ | ------------------------------------------------------------------------------- |
+| `form`             | -            | `useForm` 创建的实例，不传则内部自动创建                                        |
+| `initialValues`    | -            | 初始值，也是重置后恢复的值                                                      |
+| `onFinish`         | -            | 校验通过后调用，参数为表单值，可以是异步函数                                    |
+| `onFinishFailed`   | -            | 校验失败后调用，参数为 `{ errorFields, errorMap, firstErrorName, values, ... }` |
+| `onValuesChange`   | -            | `(changedValues, allValues) => void`                                            |
+| `onFieldsChange`   | -            | `(changedFields, allFields) => void`，值或校验状态变化时调用                    |
+| `schema`           | -            | Standard Schema 对象或校验函数，见 [Schema 校验](#schema-校验)                  |
+| `validateTrigger`  | `'onChange'` | 触发字段校验的默认事件，可传数组                                                |
+| `validateMessages` | -            | 覆盖默认的校验文案                                                              |
+| `clearOnDestroy`   | `false`      | 表单卸载时清空值                                                                |
+| `component`        | `'form'`     | 渲染的元素或组件，`false` 表示不渲染外层元素                                    |
 
-**Props:**
+其余属性会传给渲染的元素。只有 `component` 为 `'form'` 时才会处理原生的 submit 和 reset 事件，其他情况需要自己调用 `form.submit()` 和 `form.resetFields()`。
 
-| 属性               | 类型                     | 默认值       | 说明                         |
-| ------------------ | ------------------------ | ------------ | ---------------------------- |
-| `form`             | `FormInstance`           | -            | 外部表单实例                 |
-| `initialValues`    | `object`                 | `{}`         | 初始表单值                   |
-| `onFinish`         | `(values) => unknown`    | -            | 提交成功回调                 |
-| `onFinishFailed`   | `(error) => void`        | -            | 提交失败回调                 |
-| `onValuesChange`   | `(changed, all) => void` | -            | 值变化回调                   |
-| `onFieldsChange`   | `(changed, all) => void` | -            | 字段元数据变化回调           |
-| `schema`           | `FormSchema`             | -            | Schema 验证器（支持 Zod 等） |
-| `validateTrigger`  | `string \| string[]`     | `'onChange'` | 验证触发事件                 |
-| `validateMessages` | `ValidateMessages`       | -            | 自定义验证消息               |
-| `preserve`         | `boolean`                | `true`       | 卸载时是否保留字段值         |
-| `component`        | `ElementType \| false`   | `'form'`     | 渲染的组件类型               |
+`initialValues`、`schema` 和 `validateMessages` 只在首次渲染时读取。数据需要异步加载时，拿到后调用 `form.setFieldsValue(data)`。四个回调始终使用最新的版本。
 
-**示例:**
+### Field
+
+`Field` 接收单个子元素，向它注入值、变更处理函数和 `disabled`。
+
+| 属性                | 默认值       | 说明                                                  |
+| ------------------- | ------------ | ----------------------------------------------------- |
+| `name`              | 必填         | 字段路径，如 `user.email`                             |
+| `rules`             | -            | 校验规则，见[规则](#规则)                             |
+| `initialValue`      | -            | 表单没有为该字段提供初始值时使用                      |
+| `valuePropName`     | `'value'`    | 接收值的属性名，如 `checked`                          |
+| `trigger`           | `'onChange'` | 更新值的事件属性                                      |
+| `validateTrigger`   | 继承 `Form`  | 触发该字段校验的事件属性，可传数组                    |
+| `getValueFromEvent` | -            | 从事件参数中取值                                      |
+| `getValueProps`     | -            | 把存储的值转换成传给子元素的**值**（不是 props 对象） |
+| `normalize`         | -            | `(value, prevValue, allValues) => value`，写入前转换  |
+| `preserve`          | `true`       | 字段卸载后保留值                                      |
+
+默认从 `event.target[valuePropName]` 取值，复选框取 `event.target.checked`；第一个参数不是事件对象时，直接把它当作值。
 
 ```tsx
-// 基础用法
-<Form initialValues={{ name: 'John' }}>
-  {/* 字段 */}
-</Form>
+import { Field, Form } from '@skyroc/form';
 
-// 无头模式（不渲染包裹元素）
-<Form component={false}>
-  <div className="custom-layout">
-    {/* 字段 */}
-  </div>
-</Form>
+const Settings = () => (
+  <Form>
+    <Field
+      name="agree"
+      valuePropName="checked"
+    >
+      <input type="checkbox" />
+    </Field>
 
-// 使用 Schema 验证
+    {/* 原生 number 输入框给出的是字符串，需要自己转换 */}
+    <Field
+      name="age"
+      normalize={value => (value === '' ? undefined : Number(value))}
+    >
+      <input type="number" />
+    </Field>
+  </Form>
+);
+```
+
+注意：
+
+- 自己的 `onChange` 要写在**子元素**上，它会和字段的处理函数一起执行。写在 `Field` 上会替换掉字段的处理函数，值将不再更新。
+- `rules` 只在字段挂载或 `name` 改变时读取。校验条件会变化时，用 `validator`，它能拿到当前的表单值。
+
+### List
+
+`List` 渲染数组字段。渲染函数会收到带稳定 key 的列表项和一组操作方法。
+
+```tsx
+import { Field, Form, List } from '@skyroc/form';
+
+interface TeamValues {
+  members: { name: string }[];
+}
+
+const Team = () => (
+  <Form<TeamValues> initialValues={{ members: [{ name: '' }] }}>
+    <List<TeamValues> name="members">
+      {(fields, { insert, move, remove }) => (
+        <>
+          {fields.map((field, index) => (
+            <div key={field.key}>
+              <Field name={`${field.name}.name`}>
+                <input />
+              </Field>
+              <button
+                disabled={index === 0}
+                type="button"
+                onClick={() => move(index, index - 1)}
+              >
+                上移
+              </button>
+              <button
+                type="button"
+                onClick={() => remove(index)}
+              >
+                删除
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            onClick={() => insert(fields.length, { name: '' })}
+          >
+            添加
+          </button>
+        </>
+      )}
+    </List>
+  </Form>
+);
+```
+
+| 操作                   | 说明                               |
+| ---------------------- | ---------------------------------- |
+| `insert(index, item)`  | 插入一项，追加时传 `fields.length` |
+| `remove(index)`        | 删除一项                           |
+| `move(from, to)`       | 移动一项                           |
+| `swap(i, j)`           | 交换两项                           |
+| `replace(index, item)` | 替换一项                           |
+
+- 操作方法接收的是数字**下标**，不是 `field.name`。
+- 当前值不是数组时，这些操作不会生效，所以要给列表一个初始值，哪怕是 `[]`。
+- 列表项移动时，错误、touched 等字段状态会跟着移动。
+- `List` 也支持 `initialValue` 和 `preserve`。
+
+### ComputedField
+
+只读字段，值由其他字段计算得出。结果会写入表单，并随表单一起提交。
+
+```tsx
+import { ComputedField, Field, Form } from '@skyroc/form';
+
+const Order = () => (
+  <Form initialValues={{ price: 10, quantity: 1 }}>
+    <Field name="price">
+      <input type="number" />
+    </Field>
+    <Field name="quantity">
+      <input type="number" />
+    </Field>
+    <ComputedField
+      compute={get => Number(get('price')) * Number(get('quantity'))}
+      deps={['price', 'quantity']}
+      name="total"
+    >
+      <input />
+    </ComputedField>
+  </Form>
+);
+```
+
+`deps` 按路径精确匹配。依赖 `items` 时，列表操作会触发重新计算，但编辑 `items.0.price` 不会。`ComputedField` 也支持 `rules`、`valuePropName` 和 `preserve`。
+
+## 校验
+
+### 规则
+
+```tsx
+import type { Rule } from '@skyroc/form';
+
+const usernameRules: Rule[] = [
+  { required: true, whitespace: true },
+  { maxLength: 20, minLength: 3, pattern: /^\w+$/ },
+  { message: '名字长一些更容易被找到', minLength: 6, warningOnly: true }
+];
+
+const ageRules: Rule[] = [{ max: 120, min: 18, type: 'integer' }];
+
+const confirmRules: Rule[] = [
+  { validator: (_rule, value, values) => (value === values.password ? undefined : '两次密码不一致') }
+];
+```
+
+规则的 `type` 默认为 `'string'`，它决定哪些约束生效：
+
+| `type`                                              | 可用约束                                   |
+| --------------------------------------------------- | ------------------------------------------ |
+| `string`                                            | `minLength`、`maxLength`、`len`、`pattern` |
+| `number`                                            | `min`、`max`、`len`（等于该值）            |
+| `integer`                                           | `min`、`max`                               |
+| `date`                                              | `min`、`max`                               |
+| `enum`                                              | `enum`（允许的值列表）                     |
+| `email`、`url`、`hex`、`float`、`boolean`、`regexp` | 只检查格式或类型                           |
+
+不属于该类型的约束会被忽略：没有 `type: 'number'` 时 `{ min: 18 }` 不起作用，`{ type: 'email', minLength: 6 }` 也不会检查长度。需要同时检查时，拆成多条规则。
+
+以下选项适用于所有类型：
+
+| 选项              | 说明                                                                       |
+| ----------------- | -------------------------------------------------------------------------- |
+| `required`        | 不允许 `null`、`undefined`、`''` 和 `[]`                                   |
+| `whitespace`      | 与 `required` 一起使用，同时不允许只含空白字符的字符串                     |
+| `validator`       | `(rule, value, values) => string \| undefined`，可异步，返回的字符串即错误 |
+| `message`         | 替换错误文案，包括 `validator` 返回的文案                                  |
+| `warningOnly`     | 只产生警告，不阻止提交                                                     |
+| `transform`       | 转换值，仅用于本次检查                                                     |
+| `skipIfEmpty`     | 非必填的空值默认跳过该规则，包括 `validator`。设为 `false` 则照常检查      |
+| `validateTrigger` | 只在指定事件时执行该规则，如 `'onBlur'`。提交时始终执行                    |
+| `debounceMs`      | 校验前的延迟，默认 160 毫秒。多条规则取最小值                              |
+
+要让 `onBlur` 规则在失焦时执行，`Field` 或 `Form` 的 `validateTrigger` 也必须包含该事件。
+
+### 文案
+
+```tsx
+import { Form } from '@skyroc/form';
+
+const Localized = () => (
+  <Form
+    validateMessages={{
+      required: '请填写此项',
+      string: { minLength: '至少输入 ${minLength} 个字符' }
+    }}
+  />
+);
+```
+
+模板支持 `${min}`、`${max}`、`${minLength}`、`${maxLength}`、`${len}` 和 `${value}`。规则自身的 `message` 会原样显示，不替换占位符。
+
+### Schema 校验
+
+```tsx
+import { Field, Form } from '@skyroc/form';
+import { z } from 'zod';
+
 const schema = z.object({
-  username: z.string().min(3),
-  age: z.number().min(18)
+  username: z.string().min(3, '至少 3 个字符')
 });
 
-<Form schema={schema} onFinish={handleSubmit}>
-  {/* 字段 */}
-</Form>
-```
-
-#### `<Field>`
-
-字段组件，用于包裹输入控件并提供状态管理和验证。
-
-**Props:**
-
-| 属性                | 类型                                   | 默认值       | 说明                                  |
-| ------------------- | -------------------------------------- | ------------ | ------------------------------------- |
-| `name`              | `string`                               | **必填**     | 字段名（支持嵌套路径如 `user.email`） |
-| `rules`             | `Rule[]`                               | -            | 验证规则数组                          |
-| `initialValue`      | `any`                                  | -            | 字段初始值                            |
-| `trigger`           | `string`                               | `'onChange'` | 触发值更新的事件                      |
-| `validateTrigger`   | `string \| string[]`                   | -            | 触发验证的事件                        |
-| `valuePropName`     | `string`                               | `'value'`    | 值属性名                              |
-| `getValueFromEvent` | `(...args) => any`                     | -            | 自定义值提取函数                      |
-| `normalize`         | `(value, prevValue, allValues) => any` | -            | 值规范化/转换函数                     |
-| `preserve`          | `boolean`                              | `true`       | 卸载时是否保留值                      |
-
-**示例:**
-
-```tsx
-// 基础字段
-<Field name="username">
-  <input />
-</Field>
-
-// 带验证规则
-<Field
-  name="phone"
-  rules={[
-    { required: true, message: '请输入手机号' },
-    { pattern: /^1\d{10}$/, message: '手机号格式不正确' }
-  ]}
->
-  <input />
-</Field>
-
-// 自定义值提取和规范化
-<Field
-  name="phone"
-  getValueFromEvent={(e) => e.target.value.replace(/\D/g, '')}
-  normalize={(value) => {
-    const cleaned = value.replace(/\D/g, '');
-    const match = cleaned.match(/^(\d{3})(\d{4})(\d{4})$/);
-    return match ? `${match[1]}-${match[2]}-${match[3]}` : value;
-  }}
->
-  <input placeholder="138-0013-8000" />
-</Field>
-
-// 嵌套字段
-<Field name="user.profile.email">
-  <input type="email" />
-</Field>
-```
-
-#### `<List>`
-
-动态数组字段管理组件，提供完整的数组操作能力。
-
-**Props:**
-
-| 属性           | 类型                                | 默认值   | 说明       |
-| -------------- | ----------------------------------- | -------- | ---------- |
-| `name`         | `string`                            | **必填** | 数组字段名 |
-| `initialValue` | `any[]`                             | -        | 数组初始值 |
-| `children`     | `(fields, operations) => ReactNode` | **必填** | 渲染函数   |
-
-**Operations:**
-
-- `add(value?)` - 添加新项
-- `remove(index)` - 移除指定项
-- `move(from, to)` - 移动项位置
-- `swap(i, j)` - 交换两项位置
-- `insert(index, value)` - 在指定位置插入
-- `replace(index, value)` - 替换指定项
-
-**示例:**
-
-```tsx
-// 基础列表
-<List name="users" initialValue={[{ name: '', email: '' }]}>
-  {(fields, { add, remove }) => (
-    <>
-      {fields.map((field) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.name`}>
-            <input placeholder="姓名" />
-          </Field>
-          <Field name={`${field.name}.email`}>
-            <input placeholder="邮箱" />
-          </Field>
-          <button onClick={() => remove(field.name)}>删除</button>
-        </div>
-      ))}
-      <button onClick={() => add()}>添加用户</button>
-    </>
-  )}
-</List>
-
-// 高级列表操作
-<List name="tasks">
-  {(fields, { add, remove, move, swap }) => (
-    <>
-      {fields.map((field, index) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.title`}>
-            <input />
-          </Field>
-          <button onClick={() => remove(index)}>删除</button>
-          <button onClick={() => move(index, index - 1)} disabled={index === 0}>
-            上移
-          </button>
-          <button onClick={() => move(index, index + 1)} disabled={index === fields.length - 1}>
-            下移
-          </button>
-        </div>
-      ))}
-      <button onClick={() => add({ title: '' })}>添加任务</button>
-    </>
-  )}
-</List>
-```
-
-#### `<ComputedField>`
-
-计算字段组件，根据其他字段值自动计算和更新。
-
-**Props:**
-
-| 属性            | 类型                | 默认值    | 说明             |
-| --------------- | ------------------- | --------- | ---------------- |
-| `name`          | `string`            | **必填**  | 计算字段名       |
-| `deps`          | `string[]`          | **必填**  | 依赖的字段名数组 |
-| `compute`       | `(get, all) => any` | **必填**  | 计算函数         |
-| `rules`         | `Rule[]`            | -         | 验证规则数组     |
-| `valuePropName` | `string`            | `'value'` | 值属性名         |
-| `preserve`      | `boolean`           | `true`    | 卸载时是否保留值 |
-
-**示例:**
-
-```tsx
-// 计算总价
-<Form initialValues={{ quantity: 1, unitPrice: 100 }}>
-  <Field name="quantity">
-    <input type="number" placeholder="数量" />
-  </Field>
-
-  <Field name="unitPrice">
-    <input type="number" placeholder="单价" />
-  </Field>
-
-  <ComputedField
-    name="totalPrice"
-    deps={['quantity', 'unitPrice']}
-    compute={(get) => {
-      const quantity = get('quantity') || 0;
-      const unitPrice = get('unitPrice') || 0;
-      return quantity * unitPrice;
-    }}
+const Profile = () => (
+  <Form
+    initialValues={{ username: '' }}
+    schema={schema}
+    onFinish={values => console.log(values)}
   >
-    <input placeholder="总价（自动计算）" />
-  </ComputedField>
-</Form>
-
-// 格式化全名
-<Form>
-  <Field name="firstName">
-    <input placeholder="名" />
-  </Field>
-  <Field name="lastName">
-    <input placeholder="姓" />
-  </Field>
-
-  <ComputedField
-    name="fullName"
-    deps={['firstName', 'lastName']}
-    compute={(get) => {
-      const first = get('firstName') || '';
-      const last = get('lastName') || '';
-      return `${last}${first}`.trim();
-    }}
-  >
-    <input placeholder="全名（自动生成）" />
-  </ComputedField>
-</Form>
+    <Field name="username">
+      <input />
+    </Field>
+  </Form>
+);
 ```
 
-### Hooks
+`schema` 也可以是异步函数：接收表单值，返回 `{ message, path }[]`，其中 `path` 是字符串数组。
 
-#### `useForm()`
+- 使用 schema 后，字段事件**只执行 schema**，提交时才会同时执行 `rules` 和 schema。
+- `onFinish` 收到的是表单值，不是 schema 的输出，因此 Zod 的 transform 和默认值不会生效。
+- `validateField` 和 `validateFields` 的结果是 `undefined`，不是布尔值。请用 `getFieldError` 或 `getFieldsError` 读取结果。
 
-创建表单实例，用于程序化控制表单。
-
-```tsx
-const [form] = useForm<FormValues>();
-
-// 表单实例方法
-form.getFieldValue('username'); // 获取字段值
-form.getFieldsValue(); // 获取所有字段值
-form.setFieldValue('username', 'John'); // 设置字段值
-form.setFieldsValue({ username: 'John', email: 'john@example.com' });
-form.resetFields(); // 重置所有字段
-form.resetFields(['username']); // 重置指定字段
-form.setFieldError('username', ['Taken']); // 设置字段错误，如服务端返回的错误
-form.setFieldsError({ username: ['Taken'] }); // 批量设置字段错误
-form.submit(); // 触发提交
-form.validateFields(); // 验证所有字段
-form.validateFields(['email']); // 验证指定字段
-form.getFieldError('email'); // 获取字段错误
-form.getFieldsError(); // 获取所有字段错误
-```
-
-#### `useFormState()`
-
-订阅表单级状态。异步 `onFinish` 结束前 `isSubmitting` 保持为 `true`，期间的重复提交会被忽略。只有 `isSubmitting` 变化时才会触发更新。
+### 服务端错误
 
 ```tsx
-const submitting = useFormState(state => state.isSubmitting, { form });
-```
+import { Field, Form, useForm } from '@skyroc/form';
 
-#### `useWatch()`
-
-监听表单字段值变化。
-
-```tsx
-// 监听单个字段
-const username = useWatch('username', { form });
-
-// 监听多个字段
-const { email, phone } = useWatch(['email', 'phone'], { form });
-
-// 监听所有字段
-const allValues = useWatch(form);
-
-// 在表单内部使用（自动获取表单实例）
-function FormContent() {
-  const values = useWatch(); // 无需传入 form
-  return <div>{JSON.stringify(values)}</div>;
-}
-```
-
-#### `useFieldState()`
-
-获取字段的完整状态（值、错误、验证状态等）。
-
-```tsx
-const fieldState = useFieldState('email', { form });
-// {
-//   value: 'test@example.com',
-//   errors: [],
-//   warnings: [],
-//   validating: false,
-//   validated: true,
-//   touched: true
-// }
-```
-
-#### `useFieldError()`
-
-获取字段错误信息。
-
-```tsx
-const error = useFieldError('email', { form });
-```
-
-#### `useArrayField()`
-
-用于数组字段的操作 Hook，提供完整的数组操作能力。
-
-```tsx
-const { fields, add, remove, move, swap, insert, replace } = useArrayField('users', form);
-
-// 返回值说明
-// fields: ListRenderItem[] - 数组字段项列表（带稳定 key）
-// add: (value?) => void - 添加新项
-// remove: (index) => void - 移除指定项
-// move: (from, to) => void - 移动项位置
-// swap: (i, j) => void - 交换两项
-// insert: (index, value) => void - 在指定位置插入
-// replace: (index, value) => void - 替换指定项
-```
-
-**示例:**
-
-```tsx
-function TodoList() {
-  const [form] = useForm();
-  const { fields, add, remove, move } = useArrayField('todos', form);
+const SignUp = () => {
+  const [form] = useForm<{ email: string }>();
 
   return (
     <Form
       form={form}
-      initialValues={{ todos: [] }}
-    >
-      {fields.map((field, index) => (
-        <div key={field.key}>
-          <Field name={`${field.name}.title`}>
-            <input placeholder="任务标题" />
-          </Field>
-          <button onClick={() => remove(index)}>删除</button>
-          <button onClick={() => move(index, index - 1)}>上移</button>
-        </div>
-      ))}
-      <button onClick={() => add({ title: '' })}>添加任务</button>
-    </Form>
-  );
-}
-```
+      onFinish={async values => {
+        const response = await fetch('/api/signup', { body: JSON.stringify(values), method: 'POST' });
 
-#### `useFieldEffect()`
-
-创建响应式副作用，当指定字段变化时执行自定义逻辑。
-
-```tsx
-useFieldEffect(
-  deps: string[],           // 依赖的字段名数组
-  effect: (get, all) => void, // 副作用函数
-  form?: FormInstance       // 可选的表单实例
-);
-```
-
-**示例:**
-
-```tsx
-function UserForm() {
-  const [form] = useForm();
-
-  // 监听用户名变化并记录日志
-  useFieldEffect(
-    ['firstName', 'lastName'],
-    get => {
-      const firstName = get('firstName');
-      const lastName = get('lastName');
-      console.log(`姓名变更为: ${firstName} ${lastName}`);
-    },
-    form
-  );
-
-  // 监听国家变化并清空城市
-  useFieldEffect(
-    ['country'],
-    (get, all) => {
-      const country = get('country');
-      if (country !== all.previousCountry) {
-        form.setFieldValue('city', undefined);
-      }
-    },
-    form
-  );
-
-  return (
-    <Form form={form}>
-      <Field name="firstName">
-        <input placeholder="名" />
-      </Field>
-      <Field name="lastName">
-        <input placeholder="姓" />
-      </Field>
-      <Field name="country">
-        <select>{/* 国家选项 */}</select>
-      </Field>
-      <Field name="city">
-        <select>{/* 城市选项 */}</select>
-      </Field>
-    </Form>
-  );
-}
-```
-
-#### `useSelector()`
-
-选择和订阅派生的表单状态，只在选中的值变化时触发重渲染。
-
-```tsx
-const value = useSelector<Values, Result>(
-  selector: (get, all) => Result, // 选择器函数
-  options?: {
-    deps?: string[];              // 依赖字段（空数组表示所有字段）
-    form?: FormInstance;          // 表单实例
-    eq?: (a, b) => boolean;       // 自定义相等比较函数
-    mask?: ChangeMask;            // 订阅的变化类型掩码
-    includeChildren?: boolean;    // 是否包含子字段变化
-  }
-);
-```
-
-**示例:**
-
-```tsx
-// 计算购物车总价
-function ShoppingCart() {
-  const total = useSelector(
-    get => {
-      const items = get('items') || [];
-      return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    },
-    { deps: ['items'] }
-  );
-
-  return (
-    <Form>
-      <List name="items">
-        {(fields, { add, remove }) => (
-          <>
-            {fields.map(field => (
-              <div key={field.key}>
-                <Field name={`${field.name}.name`}>
-                  <input placeholder="商品名称" />
-                </Field>
-                <Field name={`${field.name}.price`}>
-                  <input
-                    type="number"
-                    placeholder="单价"
-                  />
-                </Field>
-                <Field name={`${field.name}.quantity`}>
-                  <input
-                    type="number"
-                    placeholder="数量"
-                  />
-                </Field>
-                <button onClick={() => remove(field.name)}>删除</button>
-              </div>
-            ))}
-            <button onClick={() => add({ name: '', price: 0, quantity: 1 })}>添加商品</button>
-          </>
-        )}
-      </List>
-      <div>总价: ¥{total.toFixed(2)}</div>
-    </Form>
-  );
-}
-
-// 使用自定义相等比较（避免对象引用变化导致的重渲染）
-function UserProfile() {
-  const userInfo = useSelector(
-    get => ({
-      name: get('name'),
-      age: get('age'),
-      email: get('email')
-    }),
-    {
-      deps: ['name', 'age', 'email'],
-      eq: (a, b) => {
-        // 深度相等比较
-        return a.name === b.name && a.age === b.age && a.email === b.email;
-      }
-    }
-  );
-
-  return <div>{JSON.stringify(userInfo)}</div>;
-}
-```
-
-#### `useUndoRedo()`
-
-撤销/重做功能。
-
-```tsx
-const { undo, redo, canUndo, canRedo } = useUndoRedo({ form });
-```
-
-## 🎯 验证规则
-
-### 内置验证类型
-
-```tsx
-<Field
-  name="field"
-  rules={[
-    // 必填
-    { required: true, message: '此字段必填' },
-
-    // 类型验证
-    { type: 'email', message: '邮箱格式不正确' },
-    { type: 'url', message: 'URL 格式不正确' },
-    { type: 'number', message: '必须是数字' },
-    { type: 'integer', message: '必须是整数' },
-    { type: 'float', message: '必须是浮点数' },
-    { type: 'boolean', message: '必须是布尔值' },
-    { type: 'date', message: '必须是日期' },
-    { type: 'hex', message: '必须是十六进制颜色' },
-    { type: 'regexp', message: '必须是正则表达式' },
-
-    // 字符串长度
-    { minLength: 3, message: '至少 3 个字符' },
-    { maxLength: 20, message: '最多 20 个字符' },
-    { len: 11, message: '必须是 11 位' },
-
-    // 数值范围
-    { min: 0, max: 100, message: '必须在 0-100 之间' },
-
-    // 正则匹配
-    { pattern: /^[a-zA-Z]+$/, message: '只能包含字母' },
-
-    // 枚举值
-    { type: 'enum', enum: ['admin', 'user', 'guest'], message: '角色不正确' },
-
-    // 仅警告（不阻止提交）
-    { minLength: 8, message: '密码较弱，建议至少 8 位', warningOnly: true },
-
-    // 空格验证
-    { whitespace: true, message: '不能只包含空格' },
-
-    // 自定义验证器
-    {
-      validator: async (rule, value, allValues) => {
-        if (value !== allValues.password) {
-          return '两次密码不一致';
-        }
-      }
-    },
-
-    // 值转换
-    {
-      type: 'string',
-      transform: value => value?.trim(),
-      message: '无效的字符串'
-    }
-  ]}
->
-  <input />
-</Field>
-```
-
-### 验证模式
-
-```tsx
-// 串行验证（遇到第一个错误即停止）
-form.validateFields({ mode: 'serial' });
-
-// 并行验证（收集所有错误）
-form.validateFields({ mode: 'parallelAll' });
-
-// 并行验证（返回第一个错误）
-form.validateFields({ mode: 'parallelFirst' });
-```
-
-### Schema 验证
-
-```tsx
-import { z } from 'zod';
-
-const schema = z
-  .object({
-    username: z.string().min(3, '用户名至少 3 个字符'),
-    email: z.string().email('邮箱格式不正确'),
-    age: z.number().min(18, '必须年满 18 岁'),
-    password: z.string().min(8, '密码至少 8 位'),
-    confirmPassword: z.string()
-  })
-  .refine(data => data.password === data.confirmPassword, {
-    message: '两次密码不一致',
-    path: ['confirmPassword']
-  });
-
-<Form
-  schema={schema}
-  onFinish={handleSubmit}
->
-  {/* 字段 */}
-</Form>;
-```
-
-## 🔧 高级用法
-
-### 条件字段显示/禁用
-
-```tsx
-function ConditionalFields() {
-  const [form] = useForm();
-  const userType = useWatch('userType', { form });
-
-  return (
-    <Form form={form}>
-      <Field name="userType">
-        <select>
-          <option value="individual">个人</option>
-          <option value="company">企业</option>
-        </select>
-      </Field>
-
-      {userType === 'company' && (
-        <Field name="companyName">
-          <input placeholder="公司名称" />
-        </Field>
-      )}
-    </Form>
-  );
-}
-```
-
-### 表单联动
-
-```tsx
-function LinkedFields() {
-  const [form] = useForm();
-
-  return (
-    <Form form={form}>
-      <Field
-        name="country"
-        onChange={value => {
-          // 国家变化时清空城市
-          form.setFieldValue('city', undefined);
-        }}
-      >
-        <select>{/* 国家选项 */}</select>
-      </Field>
-
-      <Field name="city">
-        <select>{/* 根据国家动态加载城市 */}</select>
-      </Field>
-    </Form>
-  );
-}
-```
-
-### 中间件系统
-
-```tsx
-// 创建日志中间件
-const loggerMiddleware = (action, next) => {
-  console.log('Action:', action);
-  const result = next(action);
-  console.log('Result:', result);
-  return result;
-};
-
-const [form] = useForm();
-form.use(loggerMiddleware);
-```
-
-### 嵌套表单
-
-```tsx
-<Form>
-  <Field name="user.profile.firstName">
-    <input />
-  </Field>
-  <Field name="user.profile.lastName">
-    <input />
-  </Field>
-  <Field name="user.contact.email">
-    <input />
-  </Field>
-</Form>
-```
-
-## 🎨 TypeScript 支持
-
-完整的类型推导和类型安全：
-
-```tsx
-interface FormValues {
-  username: string;
-  email: string;
-  profile: {
-    age: number;
-    bio: string;
-  };
-  hobbies: string[];
-}
-
-function TypedForm() {
-  const [form] = useForm<FormValues>();
-
-  // ✅ 类型安全
-  const username = form.getFieldValue('username'); // string
-  const age = form.getFieldValue('profile.age'); // number
-
-  // ✅ 自动补全
-  form.setFieldsValue({
-    username: 'John',
-    profile: { age: 25, bio: 'Developer' }
-  });
-
-  return (
-    <Form<FormValues>
-      form={form}
-      onFinish={values => {
-        // values 已完全类型化
-        console.log(values.username); // ✅
-        console.log(values.profile.age); // ✅
+        if (response.status === 409) form.setFieldError('email', ['该邮箱已注册']);
       }}
     >
-      <Field<FormValues> name="username">
+      <Field name="email">
         <input />
-      </Field>
-      <Field<FormValues> name="profile.age">
-        <input type="number" />
       </Field>
     </Form>
   );
-}
+};
 ```
 
-## 📖 最佳实践
+错误会保留到该字段下一次校验。传 `[]` 可以清除，需要一次设置多个字段时用 `setFieldsError`。
 
-### 1. 使用外部表单实例进行程序化控制
+## 提交
+
+- `onFinish` 返回的 Promise 结束前，`isSubmitting` 一直为 `true`，期间的重复提交会被忽略。
+- 禁用和隐藏的字段（`form.setDisabled`、`form.setHidden`）不会出现在 `onFinish` 的值里，但**仍会校验**，因此隐藏的必填字段会阻止提交。
+- `onFinish` 抛出的错误不会被捕获，请在函数内部处理请求失败。
+
+## Hooks
+
+除 `useForm` 外，所有 Hook 都使用外层的 `Form`，或你传入的实例。在渲染 `Form` 的那个组件里调用时，必须传入实例。
+
+| Hook                                    | 返回值                                                              |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| `useForm<Values>()`                     | `[form]`，引用稳定的实例                                            |
+| `useWatch(name, { form })`              | 字段的实时值，传字段名数组则返回值对象                              |
+| `useWatch(form)` / `useWatch()`         | 全部值                                                              |
+| `useFieldError(name, { form })`         | `string[]`，传字段名数组则返回错误对象                              |
+| `useFieldState(name, { form })`         | `{ value, errors, warnings, touched, validating, validated, name }` |
+| `useFormState(selector, { form })`      | 从表单状态中选取的值                                                |
+| `useSelector(selector, { deps, form })` | 由字段派生的值                                                      |
+| `useEffectField(deps, effect, form)`    | 无。依赖变化时执行 `effect(get, values)`，挂载时不执行              |
+| `useArrayField(name, form)`             | `List` 的操作方法，用于在列表外部操作                               |
+| `useUndoRedo(form)`                     | `{ undo, redo, canUndo, canRedo }`                                  |
 
 ```tsx
-function MyForm() {
-  const [form] = useForm();
+import { Field, Form, useEffectField, useForm, useSelector, useWatch } from '@skyroc/form';
 
-  const handleReset = () => {
-    form.resetFields();
-  };
+interface AddressValues {
+  city: string;
+  country: string;
+}
 
-  const handleFill = () => {
-    form.setFieldsValue({
-      username: 'admin',
-      email: 'admin@example.com'
-    });
-  };
+const Address = () => {
+  const [form] = useForm<AddressValues>();
+  const country = useWatch('country', { form });
+  const complete = useSelector(get => Boolean(get('country') && get('city')), { deps: ['country', 'city'], form });
+
+  useEffectField(['country'], () => form.setFieldValue('city', ''), form);
 
   return (
     <Form form={form}>
-      {/* 字段 */}
-      <button
-        type="button"
-        onClick={handleReset}
-      >
-        重置
-      </button>
-      <button
-        type="button"
-        onClick={handleFill}
-      >
-        填充
-      </button>
+      <Field name="country">
+        <input />
+      </Field>
+      {country && (
+        <Field name="city">
+          <input />
+        </Field>
+      )}
+      {complete && <p>地址已填写完整</p>}
     </Form>
   );
-}
+};
 ```
 
-### 2. 合理使用 useWatch 避免不必要的渲染
+- **`useSelector`**：始终传 `deps`，否则单个字段变化时不会更新。需要响应嵌套路径时加 `includeChildren: true`；selector 每次返回新对象时传 `eq`。
+- **`useFieldState`**：状态变化时重新渲染，值变化时不会。用 `mask: { value: true, errors: true }` 指定要关注的内容。
+- **`useFormState`**：只在 `isSubmitting` 变化时收到通知，不要用它实时获取 `isDirty` 或 `isValid`。
+- **字段名数组**（`useWatch` 和 `useFieldError`）：只适用于两个及以上的顶层字段。嵌套路径和单元素数组得不到可用的结果，请改为每个路径调用一次。
+
+## 表单实例
+
+| 分组 | 方法                                                                                                                |
+| ---- | ------------------------------------------------------------------------------------------------------------------- |
+| 值   | `getFieldValue`、`getFieldsValue`、`setFieldValue`、`setFieldsValue`、`arrayOp(name)`                               |
+| 错误 | `getFieldError`、`getFieldsError`、`getFieldWarning`、`getFieldsWarning`、`setFieldError`、`setFieldsError`         |
+| 状态 | `getField`、`getFields`、`getFormState`，以及 `getField(s)Touched`、`getField(s)Validated`、`getField(s)Validating` |
+| 显示 | `setDisabled`、`isDisabled`、`setHidden`、`isHidden`                                                                |
+| 操作 | `validateField`、`validateFields`、`resetFields`、`submit`、`use`                                                   |
+
+`validateFields(names?, { dirty: true })` 只校验修改过的字段。`resetFields(names?)` 重置指定字段，不传则重置整个表单。
+
+`getFormState()` 返回一份快照，包含 `isDirty`、`isValid`、`isValidating`、`isSubmitting`、`isSubmitted`、`isSubmitSuccessful`、`submitCount`、`values`、`errors` 以及各字段的状态映射。
+
+### 中间件
+
+中间件可以拦截通过实例发起的赋值、重置、列表操作和校验。`submit()` 本身不经过中间件。
 
 ```tsx
-// ❌ 不好：整个组件都会在任何字段变化时重渲染
-function BadExample() {
-  const values = useWatch();
-  return <div>{values.someField}</div>;
-}
+import { Form, useForm } from '@skyroc/form';
+import { useEffect } from 'react';
 
-// ✅ 好：只在 someField 变化时重渲染
-function GoodExample() {
-  const someField = useWatch('someField');
-  return <div>{someField}</div>;
-}
+const Logged = () => {
+  const [form] = useForm();
+
+  useEffect(() => {
+    form.use(({ getState }) => next => action => {
+      const result = next(action);
+      console.log(action.type, getState());
+      return result;
+    });
+  }, [form]);
+
+  return <Form form={form} />;
+};
 ```
 
-### 3. 复杂验证使用自定义验证器
+务必返回 `next` 的结果，校验的 Promise 由它带回。中间件无法移除，每个实例只注册一次。
 
-```tsx
-<Field
-  name="password"
-  rules={[
-    {
-      validator: async (rule, value) => {
-        // 异步验证：检查密码强度
-        const strength = await checkPasswordStrength(value);
-        if (strength < 3) {
-          return '密码强度不够';
-        }
-      }
-    }
-  ]}
->
-  <input type="password" />
-</Field>
-```
+## 已知限制
 
-## 🤝 与 UI 库集成
+- 开发环境的 React `StrictMode` 下，`useUndoRedo` 会把每次变更记录两遍，撤销和重做的结果不正确。
+- `Form` 上的 `preserve` 不起作用，请在每个 `Field` 上设置。
+- `Field` 的 `validateTrigger={false}` 不会关闭校验，而是回退到表单的触发事件。
+- 校验选项 `mode` 会被忽略，字段的所有规则始终都会执行。
 
-Skyroc Form 可以与任何 UI 库无缝集成：
+## 许可证
 
-```tsx
-// 与 Ant Design 集成
-import { Input, Button } from 'antd';
-
-<Form>
-  <Field name="username">
-    <Input placeholder="用户名" />
-  </Field>
-  <Button
-    type="primary"
-    htmlType="submit"
-  >
-    提交
-  </Button>
-</Form>;
-
-// 与 Material-UI 集成
-import { TextField, Button } from '@mui/material';
-
-<Form>
-  <Field name="email">
-    <TextField label="邮箱" />
-  </Field>
-  <Button type="submit">提交</Button>
-</Form>;
-```
-
-## 📄 License
-
-MIT License
-
-## 🔗 相关链接
-
-- [GitHub Repository](https://github.com/Ohh-889/skyroc-ui)
-- [Issue Tracker](https://github.com/Ohh-889/skyroc-ui/issues)
+MIT
