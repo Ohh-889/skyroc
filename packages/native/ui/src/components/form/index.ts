@@ -1,8 +1,10 @@
 // 表单实例、校验类型与订阅 hooks 由本模块统一出口，调用方不必再直接依赖 @skyroc/form
 export {
+  ChangeTag,
   List as FormList,
   useArrayField,
   useEffectField,
+  useFieldContext,
   useFieldError,
   useFieldState,
   useForm,
