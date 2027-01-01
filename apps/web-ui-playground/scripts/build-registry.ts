@@ -15,6 +15,8 @@ interface RegistryFile {
 interface RegistryItem {
   css?: Record<string, object>;
   dependencies?: string[];
+  description?: string;
+  docs?: string;
   extends?: 'none';
   files: RegistryFile[];
   name: string;
@@ -35,10 +37,14 @@ const REGISTRY_URL = (process.env.SKYROC_REGISTRY_URL ?? 'https://ui-play.skyroc
 
 const HOMEPAGE = 'https://web-ui-docs.skyroc.me';
 
+const REPOSITORY = 'https://github.com/Ohh-889/skyroc/tree/master/packages/web/shadcn-ui/src/components';
+
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '../..');
 const uiRoot = path.join(repoRoot, 'packages/web/shadcn-ui');
 const srcRoot = path.join(uiRoot, 'src');
+const componentsRoot = path.join(srcRoot, 'components');
+const docsRoot = path.join(repoRoot, 'docs/web-ui-docs/content/docs/components');
 const outputDir = path.join(appRoot, 'public/r');
 
 // Provided by the user's React project, so they are never installed.
@@ -221,8 +227,111 @@ function listSourceFiles(dir: string) {
     .map(file => path.join(dir, file));
 }
 
+const documentedComponents = new Set(
+  fs.readdirSync(docsRoot, { recursive: true, encoding: 'utf-8' }).map(file => path.basename(file, '.mdx'))
+);
+
+/** 组件文档地址，没有文档页时指向仓库中的 README */
+function getComponentUrl(name: string) {
+  return documentedComponents.has(name) ? `${HOMEPAGE}/components/${name}` : `${REPOSITORY}/${name}`;
+}
+
+/** 收集一个入口文件导出的全部名称，包含 `export *` 转出的 */
+function getExportNames(file: string): string[] {
+  const { module } = parseSync(file, fs.readFileSync(file, 'utf-8'));
+
+  return module.staticExports
+    .flatMap(item => item.entries)
+    .flatMap(entry => {
+      if (entry.exportName.name) return [entry.exportName.name];
+      if (!entry.moduleRequest?.value.startsWith('.')) return [];
+
+      return getExportNames(resolveRelativeImport(file, entry.moduleRequest.value));
+    });
+}
+
+/** 导出名 → 所在组件，用于把包引入改写成本地引入 */
+function createExportOwners() {
+  const owners = new Map<string, string>();
+
+  for (const { name } of fs.readdirSync(componentsRoot, { withFileTypes: true }).filter(entry => entry.isDirectory())) {
+    for (const exportName of getExportNames(path.join(componentsRoot, name, 'index.ts'))) owners.set(exportName, name);
+  }
+
+  return owners;
+}
+
+const exportOwners = createExportOwners();
+
+/** 把 README 示例中的包引入改写成本地引入，一条引入可能拆成多条 */
+function toLocalImports(readme: string) {
+  return readme.replaceAll(
+    /import (type )?\{([^}]+)\} from '@skyroc\/web-ui(?:\/primitives)?';/g,
+    (_statement, typeOnly: string | undefined, specifiers: string) => {
+      const groups = new Map<string, string[]>();
+
+      for (const specifier of specifiers.split(',').flatMap(item => item.trim() || [])) {
+        const owner = exportOwners.get(specifier.replace(/^type /, '').split(' as ')[0]);
+
+        if (!owner) throw new Error(`README imports "${specifier}", which no component exports`);
+
+        groups.set(owner, [...(groups.get(owner) ?? []), specifier]);
+      }
+
+      return [...groups]
+        .map(([owner, names]) => `import ${typeOnly ?? ''}{ ${names.join(', ')} } from '@/components/${owner}';`)
+        .join('\n');
+    }
+  );
+}
+
+/**
+ * Adapt a README to copied source: local imports, absolute links, and no reliance on files that are not copied.
+ *
+ * 让 README 适用于拷贝的源码：本地引入、绝对链接，不依赖没有一起拷贝的文件。
+ */
+function toLocalReadme(readme: string) {
+  const content = toLocalImports(readme)
+    .replace(
+      /^English \| .*$/m,
+      '> This component was copied into your project. Import it from its local path; the examples assume the `@/components` alias. `ConfigProvider` is not included, so its defaults do not apply.'
+    )
+    .replaceAll(
+      /\]\(\.\.\/([\w-]+)(?:\/README\.md)?(?:#[\w-]+)?\)/g,
+      (_link, name: string) => `](${getComponentUrl(name)})`
+    );
+
+  const leftover = /from '@skyroc\/web-ui|\]\(\.{1,2}\//.exec(content);
+
+  if (leftover) throw new Error(`README still contains "${leftover[0]}"`);
+
+  return content;
+}
+
+/** README 首段的第一句，去掉链接与行内代码标记 */
+function getDescription(name: string, readme: string) {
+  const intro = readme.split(/\n{2,}/).find(block => !/^(?:#|English \|)/.test(block));
+  const description = intro
+    ?.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replaceAll('`', '')
+    .split(/(?<=\.) (?=[A-Z])/)[0];
+
+  if (!description) throw new Error(`${name}: README has no introduction`);
+
+  return description;
+}
+
+function getReadmeFile(name: string) {
+  const file = path.join(componentsRoot, name, 'README.md');
+
+  if (!fs.existsSync(file)) throw new Error(`${name}: README.md is missing`);
+
+  return file;
+}
+
 function createComponentItem(name: string): RegistryItem {
-  const { files, items, packages } = collect(name, listSourceFiles(path.join(srcRoot, 'components', name)));
+  const { files, items, packages } = collect(name, listSourceFiles(path.join(componentsRoot, name)));
+  const readme = getReadmeFile(name);
   const dependencies = packages
     .filter(item => !STYLE_PACKAGES.includes(item))
     .map(item => resolveDependency(item, name));
@@ -231,11 +340,17 @@ function createComponentItem(name: string): RegistryItem {
     name,
     type: 'registry:block',
     title: toTitle(name),
+    description: getDescription(name, fs.readFileSync(readme, 'utf-8')),
     ...(dependencies.length > 0 && { dependencies }),
     // `style` already pulls in `types`.
     // style 已经带上 types，不重复声明
     registryDependencies: ['style', ...items.filter(item => item !== 'types')].map(itemUrl),
-    files: files.map(file => toRegistryFile(file, 'registry:ui'))
+    files: [...files.map(file => toRegistryFile(file, 'registry:ui')), toRegistryFile(readme, 'registry:file')],
+    docs: [
+      `Import from the local path, such as \`@/components/${name}\`, not from \`@skyroc/web-ui\`.`,
+      '`ConfigProvider` is not included, so set props on each component.',
+      `Docs: ${getComponentUrl(name)}`
+    ].join('\n')
   };
 }
 
@@ -269,7 +384,7 @@ function createStyleItem(): RegistryItem {
 
 function createItems() {
   const components = fs
-    .readdirSync(path.join(srcRoot, 'components'), { withFileTypes: true })
+    .readdirSync(componentsRoot, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .map(entry => entry.name)
     .toSorted();
@@ -305,10 +420,18 @@ function build() {
     runShadcn(['build', registryFile, '--cwd', uiRoot, '--output', tempOutput]);
 
     for (const { files, name } of items) {
-      const output = readJson<{ files?: Array<{ content?: string }> }>(path.join(tempOutput, `${name}.json`));
+      const outputFile = path.join(tempOutput, `${name}.json`);
+      const output = readJson<{ files?: Array<{ content?: string; path: string }> }>(outputFile);
       const embedded = output.files?.filter(file => typeof file.content === 'string').length ?? 0;
 
       if (embedded !== files.length) throw new Error(`${name}: ${embedded}/${files.length} files were embedded`);
+
+      const readme = output.files?.find(file => file.path.endsWith('/README.md'));
+
+      if (readme?.content) {
+        readme.content = toLocalReadme(readme.content);
+        fs.writeFileSync(outputFile, JSON.stringify(output, null, 2));
+      }
     }
 
     // Replace the output only after a complete build, so a failure keeps the old files.
