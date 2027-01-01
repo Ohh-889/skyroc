@@ -1114,6 +1114,29 @@ describe('FormStore lifecycle and transactions', () => {
     expect(form.getFieldValue('name')).toBe('Ada');
   });
 
+  it('should expose filtered field subscriptions on the public form instance', async () => {
+    const { form } = createHarness({ name: 'Ada', profile: { city: 'Paris' } });
+    const touched = vi.fn();
+    const whole = vi.fn();
+
+    form.subscribeField('name', touched, { mask: ChangeTag.Touched });
+    const unsubscribe = form.subscribeField(undefined, whole, { includeChildren: true, mask: ChangeTag.Value });
+
+    form.setFieldValue('profile.city', 'Rome');
+    await flushNotify();
+
+    expect(touched).not.toHaveBeenCalled();
+    expect(whole).toHaveBeenCalledTimes(1);
+    expect(whole.mock.calls[0][2]).toEqual({ name: 'Ada', profile: { city: 'Rome' } });
+
+    unsubscribe();
+    form.setFieldValue('name', 'Grace');
+    await flushNotify();
+
+    expect(touched).toHaveBeenCalledTimes(1);
+    expect(whole).toHaveBeenCalledTimes(1);
+  });
+
   it('should support exact and prefix subscriber cleanup', async () => {
     const { form, hooks } = createHarness({ name: 'Ada', profile: { name: 'Ada' } });
     const exact = vi.fn();

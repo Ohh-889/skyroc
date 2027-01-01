@@ -186,6 +186,19 @@ export interface OperationOptions<Values = any> {
   resetFields: (names?: AllPathsKeys<Values>[]) => void;
   /** Submit the form after validation */
   submit: () => void;
+  /**
+   * Subscribe to field changes without re-rendering; the building block for custom hooks. Returns an unsubscribe
+   * function. Combine `ChangeTag` values in `mask` to filter changes. To follow the whole form, pass `undefined` with
+   * `includeChildren: true` and read the third callback argument.
+   *
+   * 订阅字段变化，本身不触发重新渲染，是封装自定义 Hook 的基础。返回取消订阅函数。 用 `mask` 组合 `ChangeTag` 过滤变化类型。监听整个表单时，传 `undefined` 和 `includeChildren:
+   * true`， 并从回调的第三个参数读取表单值。
+   */
+  subscribeField: <T extends AllPathsKeys<Values>>(
+    name: T | T[] | undefined,
+    cb: (value: PathToDeepType<Values, T>, name: T, values: Values, mask: ChangeMask) => void,
+    opt?: { includeChildren?: boolean; mask?: ChangeMask; notifyCurrent?: boolean }
+  ) => () => void;
   /** Add middleware to the form processing pipeline; returns a function that removes it / 添加中间件，返回移除它的函数 */
   use: (mw: Middleware<Values, AllPathsKeys<Values>>) => () => void;
   /** Validate a specific field */
@@ -288,12 +301,8 @@ export interface InternalFieldHooks<Values = any> {
   setFieldValue: (name: AllPathsKeys<Values>, value: PathToDeepType<Values, AllPathsKeys<Values>>) => void;
   /** Set validation rules for a field (alias for setFieldRules) */
   setRules: (name: AllPathsKeys<Values>, rules?: Rule[]) => void;
-  /** Subscribe to field changes with optional filtering */
-  subscribeField: <T extends AllPathsKeys<Values>>(
-    name: T | T[] | undefined,
-    cb: (value: PathToDeepType<Values, T>, name: T, values: Values, mask: ChangeMask) => void,
-    opt?: { includeChildren?: boolean; mask?: ChangeMask; notifyCurrent?: boolean }
-  ) => () => void;
+  /** Same method as on the public form instance / 与公开表单实例上的是同一个方法 */
+  subscribeField: FormInstance<Values>['subscribeField'];
   /**
    * Subscribe to form-level state changes (currently `isSubmitting`); returns an unsubscribe function
    *

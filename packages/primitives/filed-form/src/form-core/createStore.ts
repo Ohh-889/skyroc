@@ -1883,6 +1883,7 @@ class FormStore {
         this.dispatch({ name, type: 'setFieldValue', validate, value }),
       setHidden: this.setHidden,
       submit: this.submit,
+      subscribeField: this.subscribeField,
       use: this.use,
       validateField: (name: string, opts?: ValidateOptions) => this.dispatch({ name, opts, type: 'validateField' }),
       validateFields: (names?: string[], opts?: ValidateFieldsOptions) =>

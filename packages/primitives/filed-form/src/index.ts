@@ -1,5 +1,7 @@
 export type { AllPathsKeys } from '@skyroc/utils/type';
 
+export { ChangeTag } from './form-core/event';
+
 export type { SubscribeMaskOptions } from './form-core/event';
 
 export type { Action } from './form-core/middleware';

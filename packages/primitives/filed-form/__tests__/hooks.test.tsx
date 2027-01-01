@@ -437,8 +437,8 @@ const ForceUndoRedoExample = () => {
 
 describe('form hooks', () => {
   it('should reuse an externally provided form instance', () => {
-    const external = new FormStore().getForm() as FormInstance<HookValues>;
-    const replacement = new FormStore().getForm() as FormInstance<HookValues>;
+    const external = new FormStore().getForm() as unknown as FormInstance<HookValues>;
+    const replacement = new FormStore().getForm() as unknown as FormInstance<HookValues>;
     const { rerender, result } = renderHook(
       (props: { form: FormInstance<HookValues> }) => useForm<HookValues>(props.form),
       { initialProps: { form: external } }
