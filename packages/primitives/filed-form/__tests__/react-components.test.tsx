@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { StrictMode, createRef } from 'react';
+import { StrictMode, createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ComputedField, Field, Form, List, useFieldError, useForm } from '../src/react';
 
@@ -687,5 +687,45 @@ describe('ComputedField integration', () => {
     await waitFor(() => {
       expect(total).toHaveValue('15');
     });
+  });
+});
+
+describe('Form callbacks', () => {
+  it('should call the callbacks of the latest render', async () => {
+    const onFinish = vi.fn();
+    const onValuesChange = vi.fn();
+
+    const Example = () => {
+      const [count, setCount] = useState(0);
+
+      return (
+        <Form
+          initialValues={{ name: 'Ada' }}
+          onFinish={() => onFinish(count)}
+          onValuesChange={() => onValuesChange(count)}
+        >
+          <Field name="name">
+            <input aria-label="Latest name" />
+          </Field>
+          <button
+            type="button"
+            onClick={() => setCount(5)}
+          >
+            Update count
+          </button>
+          <button type="submit">Submit latest</button>
+        </Form>
+      );
+    };
+
+    render(<Example />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Update count' }));
+    fireEvent.change(screen.getByLabelText('Latest name'), { target: { value: 'Grace' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Submit latest' }));
+
+    await waitFor(() => expect(onFinish).toHaveBeenCalledTimes(1));
+    expect(onFinish).toHaveBeenCalledWith(5);
+    expect(onValuesChange).toHaveBeenCalledWith(5);
   });
 });

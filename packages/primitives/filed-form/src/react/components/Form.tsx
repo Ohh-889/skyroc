@@ -7,7 +7,7 @@
 
 import type { DeepPartial } from '@skyroc/utils/type';
 import type { ComponentPropsWithoutRef, ComponentRef, ElementType, HTMLProps, Ref } from 'react';
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef } from 'react';
 import type { FormSchema } from '../../form-core/resolver/resolver';
 import { extractSchemaValidator, resolveSchema } from '../../form-core/resolver/resolver';
 import type { ValidateMessages } from '../../form-core/validate';
@@ -218,6 +218,17 @@ const Form = <Values = any, As extends ElementType = 'form'>(props: FormProps<Va
 
     mountRef.current = true;
   }
+
+  // Keep the callbacks current, so they never read state from the first render
+  // 每次提交后同步回调，避免一直读到首次渲染时的 state
+  useLayoutEffect(() => {
+    setCallbacks({
+      onFieldsChange,
+      onFinish,
+      onFinishFailed,
+      onValuesChange
+    });
+  }, [onFieldsChange, onFinish, onFinishFailed, onValuesChange, setCallbacks]);
 
   // Cleanup form when component unmounts
   useEffect(() => {
