@@ -158,6 +158,22 @@ describe('createLibraryData', () => {
 
     await expect(createLibraryData(root, config)).rejects.toThrow('related component "gone" does not exist');
   });
+
+  it('warns about props missing from the types or from one language', async () => {
+    const root = copyFixture();
+    const readme = path.join(root, 'src/components/button/README.md');
+
+    editFile(readme, '| `loading` | `boolean`', '| `onlyEnglish` | `string` | - | Extra |\n| `loading` | `boolean`');
+    // Without inherited props, every documented prop must be in the types.
+    // 没有继承属性时，文档中的属性都必须出现在类型里
+    editFile(path.join(root, 'src/components/button/types.ts'), "extends Styled<ComponentProps<'button'>> ", '');
+
+    const { warnings } = await createLibraryData(root, config);
+    const text = warnings.join('\n');
+
+    expect(text).toContain('README.md Button `onlyEnglish`: documented, but not found in the types');
+    expect(text).toMatch(/Button: props documented in one language only: .*onlyEnglish/);
+  });
 });
 
 describe('buildLibrary', () => {
