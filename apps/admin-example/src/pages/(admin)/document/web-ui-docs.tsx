@@ -17,7 +17,7 @@ const DocumentWebUiDocs = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/web-ui-docs')({
   component: DocumentWebUiDocs,
   staticData: {
     i18nKey: 'route.document_web-ui-docs',

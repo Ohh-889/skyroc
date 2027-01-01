@@ -17,7 +17,7 @@ const DocumentTanStackRouter = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/tanstack-router')({
   component: DocumentTanStackRouter,
   staticData: {
     i18nKey: 'route.document_tanstack-router',

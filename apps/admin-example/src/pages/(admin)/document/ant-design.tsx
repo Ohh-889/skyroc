@@ -17,7 +17,7 @@ const DocumentAntDesign = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/ant-design')({
   component: DocumentAntDesign,
   staticData: {
     i18nKey: 'route.document_ant-design',

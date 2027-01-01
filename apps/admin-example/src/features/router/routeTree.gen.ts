@@ -9,179 +9,119 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './../../pages/__root'
-import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as IndexRouteImport } from './../../pages/index'
-import { Route as errors500RouteImport } from './../../pages/(errors)/500'
-import { Route as errors404RouteImport } from './../../pages/(errors)/404'
-import { Route as errors403RouteImport } from './../../pages/(errors)/403'
-import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
-import { Route as adminUserCenterRouteImport } from './../../pages/(admin)/user-center'
-import { Route as adminKeepAliveFormRouteImport } from './../../pages/(admin)/keep-alive-form'
-import { Route as authLoginLayoutRouteImport } from './../../pages/(auth)/login/layout'
-import { Route as adminProjectsLayoutRouteImport } from './../../pages/(admin)/projects/layout'
-import { Route as adminPluginLayoutRouteImport } from './../../pages/(admin)/plugin/layout'
-import { Route as adminMultiMenuLayoutRouteImport } from './../../pages/(admin)/multi-menu/layout'
-import { Route as adminManageLayoutRouteImport } from './../../pages/(admin)/manage/layout'
-import { Route as adminInteractionLayoutRouteImport } from './../../pages/(admin)/interaction/layout'
-import { Route as adminFunctionLayoutRouteImport } from './../../pages/(admin)/function/layout'
-import { Route as adminExceptionLayoutRouteImport } from './../../pages/(admin)/exception/layout'
+import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as adminDocumentLayoutRouteImport } from './../../pages/(admin)/document/layout'
-import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
-import { Route as adminProjectsIndexRouteImport } from './../../pages/(admin)/projects/index'
-import { Route as adminPluginIndexRouteImport } from './../../pages/(admin)/plugin/index'
-import { Route as adminMultiMenuIndexRouteImport } from './../../pages/(admin)/multi-menu/index'
-import { Route as adminManageIndexRouteImport } from './../../pages/(admin)/manage/index'
-import { Route as adminInteractionIndexRouteImport } from './../../pages/(admin)/interaction/index'
-import { Route as adminHomeIndexRouteImport } from './../../pages/(admin)/home/index'
-import { Route as adminFunctionIndexRouteImport } from './../../pages/(admin)/function/index'
-import { Route as adminExceptionIndexRouteImport } from './../../pages/(admin)/exception/index'
-import { Route as adminDocumentIndexRouteImport } from './../../pages/(admin)/document/index'
+import { Route as adminExceptionLayoutRouteImport } from './../../pages/(admin)/exception/layout'
+import { Route as adminFunctionLayoutRouteImport } from './../../pages/(admin)/function/layout'
+import { Route as adminInteractionLayoutRouteImport } from './../../pages/(admin)/interaction/layout'
+import { Route as adminKeepAliveFormRouteImport } from './../../pages/(admin)/keep-alive-form'
+import { Route as adminManageLayoutRouteImport } from './../../pages/(admin)/manage/layout'
+import { Route as adminMultiMenuLayoutRouteImport } from './../../pages/(admin)/multi-menu/layout'
+import { Route as adminPluginLayoutRouteImport } from './../../pages/(admin)/plugin/layout'
+import { Route as adminProjectsLayoutRouteImport } from './../../pages/(admin)/projects/layout'
+import { Route as adminUserCenterRouteImport } from './../../pages/(admin)/user-center'
+import { Route as authLoginLayoutRouteImport } from './../../pages/(auth)/login/layout'
+import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
+import { Route as errors403RouteImport } from './../../pages/(errors)/403'
+import { Route as errors404RouteImport } from './../../pages/(errors)/404'
+import { Route as errors500RouteImport } from './../../pages/(errors)/500'
 import { Route as adminAboutIndexRouteImport } from './../../pages/(admin)/about/index'
-import { Route as authLoginResetPwdRouteImport } from './../../pages/(auth)/login/reset-pwd'
-import { Route as authLoginRegisterRouteImport } from './../../pages/(auth)/login/register'
-import { Route as authLoginCodeLoginRouteImport } from './../../pages/(auth)/login/code-login'
-import { Route as adminPluginVideoRouteImport } from './../../pages/(admin)/plugin/video'
-import { Route as adminPluginTypeitRouteImport } from './../../pages/(admin)/plugin/typeit'
-import { Route as adminPluginSwiperRouteImport } from './../../pages/(admin)/plugin/swiper'
-import { Route as adminPluginPrintRouteImport } from './../../pages/(admin)/plugin/print'
-import { Route as adminPluginPinyinRouteImport } from './../../pages/(admin)/plugin/pinyin'
-import { Route as adminPluginPdfRouteImport } from './../../pages/(admin)/plugin/pdf'
-import { Route as adminPluginMapRouteImport } from './../../pages/(admin)/plugin/map'
-import { Route as adminPluginIconRouteImport } from './../../pages/(admin)/plugin/icon'
-import { Route as adminPluginExcelRouteImport } from './../../pages/(admin)/plugin/excel'
-import { Route as adminPluginCopyRouteImport } from './../../pages/(admin)/plugin/copy'
-import { Route as adminPluginBarcodeRouteImport } from './../../pages/(admin)/plugin/barcode'
-import { Route as adminFunctionToggleAuthRouteImport } from './../../pages/(admin)/function/toggle-auth'
-import { Route as adminFunctionTabRouteImport } from './../../pages/(admin)/function/tab'
-import { Route as adminFunctionSuperPageRouteImport } from './../../pages/(admin)/function/super-page'
-import { Route as adminFunctionRequestRouteImport } from './../../pages/(admin)/function/request'
-import { Route as adminFunctionMultiTabRouteImport } from './../../pages/(admin)/function/multi-tab'
-import { Route as adminFunctionEventBusRouteImport } from './../../pages/(admin)/function/event-bus'
-import { Route as adminException500RouteImport } from './../../pages/(admin)/exception/500'
-import { Route as adminException404RouteImport } from './../../pages/(admin)/exception/404'
-import { Route as adminException403RouteImport } from './../../pages/(admin)/exception/403'
-import { Route as adminDocumentWebUiDocsRouteImport } from './../../pages/(admin)/document/web-ui-docs'
-import { Route as adminDocumentViteRouteImport } from './../../pages/(admin)/document/vite'
-import { Route as adminDocumentUnocssRouteImport } from './../../pages/(admin)/document/unocss'
-import { Route as adminDocumentTanstackRouterRouteImport } from './../../pages/(admin)/document/tanstack-router'
-import { Route as adminDocumentTanstackQueryRouteImport } from './../../pages/(admin)/document/tanstack-query'
-import { Route as adminDocumentRepositoryRouteImport } from './../../pages/(admin)/document/repository'
-import { Route as adminDocumentReactRouteImport } from './../../pages/(admin)/document/react'
-import { Route as adminDocumentNativeUiDocsRouteImport } from './../../pages/(admin)/document/native-ui-docs'
-import { Route as adminDocumentJotaiRouteImport } from './../../pages/(admin)/document/jotai'
-import { Route as adminDocumentAntDesignRouteImport } from './../../pages/(admin)/document/ant-design'
+import { Route as adminDocumentIndexRouteImport } from './../../pages/(admin)/document/index'
 import { Route as adminDocumentAdminDocsRouteImport } from './../../pages/(admin)/document/admin-docs'
-import { Route as adminPluginTablesLayoutRouteImport } from './../../pages/(admin)/plugin/tables/layout'
-import { Route as adminPluginGanttLayoutRouteImport } from './../../pages/(admin)/plugin/gantt/layout'
-import { Route as adminPluginEditorLayoutRouteImport } from './../../pages/(admin)/plugin/editor/layout'
-import { Route as adminPluginChartsLayoutRouteImport } from './../../pages/(admin)/plugin/charts/layout'
-import { Route as adminMultiMenuSecondLayoutRouteImport } from './../../pages/(admin)/multi-menu/second/layout'
-import { Route as adminMultiMenuFirstLayoutRouteImport } from './../../pages/(admin)/multi-menu/first/layout'
+import { Route as adminDocumentAntDesignRouteImport } from './../../pages/(admin)/document/ant-design'
+import { Route as adminDocumentJotaiRouteImport } from './../../pages/(admin)/document/jotai'
+import { Route as adminDocumentNativeUiDocsRouteImport } from './../../pages/(admin)/document/native-ui-docs'
+import { Route as adminDocumentReactRouteImport } from './../../pages/(admin)/document/react'
+import { Route as adminDocumentRepositoryRouteImport } from './../../pages/(admin)/document/repository'
+import { Route as adminDocumentTanstackQueryRouteImport } from './../../pages/(admin)/document/tanstack-query'
+import { Route as adminDocumentTanstackRouterRouteImport } from './../../pages/(admin)/document/tanstack-router'
+import { Route as adminDocumentUnocssRouteImport } from './../../pages/(admin)/document/unocss'
+import { Route as adminDocumentViteRouteImport } from './../../pages/(admin)/document/vite'
+import { Route as adminDocumentWebUiDocsRouteImport } from './../../pages/(admin)/document/web-ui-docs'
+import { Route as adminExceptionIndexRouteImport } from './../../pages/(admin)/exception/index'
+import { Route as adminException403RouteImport } from './../../pages/(admin)/exception/403'
+import { Route as adminException404RouteImport } from './../../pages/(admin)/exception/404'
+import { Route as adminException500RouteImport } from './../../pages/(admin)/exception/500'
+import { Route as adminFunctionIndexRouteImport } from './../../pages/(admin)/function/index'
+import { Route as adminFunctionEventBusRouteImport } from './../../pages/(admin)/function/event-bus'
 import { Route as adminFunctionHideChildLayoutRouteImport } from './../../pages/(admin)/function/hide-child/layout'
-import { Route as adminProjectsPidIndexRouteImport } from './../../pages/(admin)/projects/$pid/index'
-import { Route as adminPluginTablesIndexRouteImport } from './../../pages/(admin)/plugin/tables/index'
-import { Route as adminPluginGanttIndexRouteImport } from './../../pages/(admin)/plugin/gantt/index'
-import { Route as adminPluginEditorIndexRouteImport } from './../../pages/(admin)/plugin/editor/index'
-import { Route as adminPluginChartsIndexRouteImport } from './../../pages/(admin)/plugin/charts/index'
-import { Route as adminMultiMenuSecondIndexRouteImport } from './../../pages/(admin)/multi-menu/second/index'
-import { Route as adminMultiMenuFirstIndexRouteImport } from './../../pages/(admin)/multi-menu/first/index'
-import { Route as adminManageUserIndexRouteImport } from './../../pages/(admin)/manage/user/index'
-import { Route as adminManageRoleIndexRouteImport } from './../../pages/(admin)/manage/role/index'
-import { Route as adminManageMenuIndexRouteImport } from './../../pages/(admin)/manage/menu/index'
-import { Route as adminInteractionThemeIndexRouteImport } from './../../pages/(admin)/interaction/theme/index'
-import { Route as adminInteractionNotificationIndexRouteImport } from './../../pages/(admin)/interaction/notification/index'
-import { Route as adminInteractionFeedbackIndexRouteImport } from './../../pages/(admin)/interaction/feedback/index'
-import { Route as adminFunctionHideChildIndexRouteImport } from './../../pages/(admin)/function/hide-child/index'
-import { Route as adminPluginTablesVtableRouteImport } from './../../pages/(admin)/plugin/tables/vtable'
-import { Route as adminPluginGanttDhtmlxRouteImport } from './../../pages/(admin)/plugin/gantt/dhtmlx'
-import { Route as adminPluginEditorQuillRouteImport } from './../../pages/(admin)/plugin/editor/quill'
-import { Route as adminPluginEditorMarkdownRouteImport } from './../../pages/(admin)/plugin/editor/markdown'
-import { Route as adminPluginChartsEchartsRouteImport } from './../../pages/(admin)/plugin/charts/echarts'
-import { Route as adminMultiMenuFirstChildRouteImport } from './../../pages/(admin)/multi-menu/first/child'
-import { Route as adminManageUserIdRouteImport } from './../../pages/(admin)/manage/user/$id'
-import { Route as adminManageRoleIdRouteImport } from './../../pages/(admin)/manage/role/$id'
-import { Route as adminFunctionHideChildTwoRouteImport } from './../../pages/(admin)/function/hide-child/two'
-import { Route as adminFunctionHideChildThreeRouteImport } from './../../pages/(admin)/function/hide-child/three'
-import { Route as adminFunctionHideChildOneRouteImport } from './../../pages/(admin)/function/hide-child/one'
+import { Route as adminFunctionMultiTabRouteImport } from './../../pages/(admin)/function/multi-tab'
+import { Route as adminFunctionRequestRouteImport } from './../../pages/(admin)/function/request'
+import { Route as adminFunctionSuperPageRouteImport } from './../../pages/(admin)/function/super-page'
+import { Route as adminFunctionTabRouteImport } from './../../pages/(admin)/function/tab'
+import { Route as adminFunctionToggleAuthRouteImport } from './../../pages/(admin)/function/toggle-auth'
+import { Route as adminHomeIndexRouteImport } from './../../pages/(admin)/home/index'
+import { Route as adminInteractionIndexRouteImport } from './../../pages/(admin)/interaction/index'
+import { Route as adminManageIndexRouteImport } from './../../pages/(admin)/manage/index'
+import { Route as adminMultiMenuIndexRouteImport } from './../../pages/(admin)/multi-menu/index'
+import { Route as adminMultiMenuFirstLayoutRouteImport } from './../../pages/(admin)/multi-menu/first/layout'
+import { Route as adminMultiMenuSecondLayoutRouteImport } from './../../pages/(admin)/multi-menu/second/layout'
+import { Route as adminPluginIndexRouteImport } from './../../pages/(admin)/plugin/index'
+import { Route as adminPluginBarcodeRouteImport } from './../../pages/(admin)/plugin/barcode'
+import { Route as adminPluginChartsLayoutRouteImport } from './../../pages/(admin)/plugin/charts/layout'
+import { Route as adminPluginCopyRouteImport } from './../../pages/(admin)/plugin/copy'
+import { Route as adminPluginEditorLayoutRouteImport } from './../../pages/(admin)/plugin/editor/layout'
+import { Route as adminPluginExcelRouteImport } from './../../pages/(admin)/plugin/excel'
+import { Route as adminPluginGanttLayoutRouteImport } from './../../pages/(admin)/plugin/gantt/layout'
+import { Route as adminPluginIconRouteImport } from './../../pages/(admin)/plugin/icon'
+import { Route as adminPluginMapRouteImport } from './../../pages/(admin)/plugin/map'
+import { Route as adminPluginPdfRouteImport } from './../../pages/(admin)/plugin/pdf'
+import { Route as adminPluginPinyinRouteImport } from './../../pages/(admin)/plugin/pinyin'
+import { Route as adminPluginPrintRouteImport } from './../../pages/(admin)/plugin/print'
+import { Route as adminPluginSwiperRouteImport } from './../../pages/(admin)/plugin/swiper'
+import { Route as adminPluginTablesLayoutRouteImport } from './../../pages/(admin)/plugin/tables/layout'
+import { Route as adminPluginTypeitRouteImport } from './../../pages/(admin)/plugin/typeit'
+import { Route as adminPluginVideoRouteImport } from './../../pages/(admin)/plugin/video'
+import { Route as adminProjectsIndexRouteImport } from './../../pages/(admin)/projects/index'
+import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
+import { Route as authLoginCodeLoginRouteImport } from './../../pages/(auth)/login/code-login'
+import { Route as authLoginRegisterRouteImport } from './../../pages/(auth)/login/register'
+import { Route as authLoginResetPwdRouteImport } from './../../pages/(auth)/login/reset-pwd'
 import { Route as adminBuiltinIframePageUrlRouteImport } from './../../pages/(admin)/_builtin/iframe-page/$url'
+import { Route as adminFunctionHideChildIndexRouteImport } from './../../pages/(admin)/function/hide-child/index'
+import { Route as adminFunctionHideChildOneRouteImport } from './../../pages/(admin)/function/hide-child/one'
+import { Route as adminFunctionHideChildThreeRouteImport } from './../../pages/(admin)/function/hide-child/three'
+import { Route as adminFunctionHideChildTwoRouteImport } from './../../pages/(admin)/function/hide-child/two'
+import { Route as adminInteractionFeedbackIndexRouteImport } from './../../pages/(admin)/interaction/feedback/index'
+import { Route as adminInteractionNotificationIndexRouteImport } from './../../pages/(admin)/interaction/notification/index'
+import { Route as adminInteractionThemeIndexRouteImport } from './../../pages/(admin)/interaction/theme/index'
+import { Route as adminManageMenuIndexRouteImport } from './../../pages/(admin)/manage/menu/index'
+import { Route as adminManageRoleIndexRouteImport } from './../../pages/(admin)/manage/role/index'
+import { Route as adminManageRoleIdRouteImport } from './../../pages/(admin)/manage/role/$id'
+import { Route as adminManageUserIndexRouteImport } from './../../pages/(admin)/manage/user/index'
+import { Route as adminManageUserIdRouteImport } from './../../pages/(admin)/manage/user/$id'
+import { Route as adminMultiMenuFirstIndexRouteImport } from './../../pages/(admin)/multi-menu/first/index'
+import { Route as adminMultiMenuFirstChildRouteImport } from './../../pages/(admin)/multi-menu/first/child'
+import { Route as adminMultiMenuSecondIndexRouteImport } from './../../pages/(admin)/multi-menu/second/index'
 import { Route as adminMultiMenuSecondChildLayoutRouteImport } from './../../pages/(admin)/multi-menu/second/child/layout'
-import { Route as adminProjectsPidEditIndexRouteImport } from './../../pages/(admin)/projects/$pid/edit/index'
+import { Route as adminPluginChartsIndexRouteImport } from './../../pages/(admin)/plugin/charts/index'
+import { Route as adminPluginChartsEchartsRouteImport } from './../../pages/(admin)/plugin/charts/echarts'
+import { Route as adminPluginEditorIndexRouteImport } from './../../pages/(admin)/plugin/editor/index'
+import { Route as adminPluginEditorMarkdownRouteImport } from './../../pages/(admin)/plugin/editor/markdown'
+import { Route as adminPluginEditorQuillRouteImport } from './../../pages/(admin)/plugin/editor/quill'
+import { Route as adminPluginGanttIndexRouteImport } from './../../pages/(admin)/plugin/gantt/index'
+import { Route as adminPluginGanttDhtmlxRouteImport } from './../../pages/(admin)/plugin/gantt/dhtmlx'
+import { Route as adminPluginTablesIndexRouteImport } from './../../pages/(admin)/plugin/tables/index'
+import { Route as adminPluginTablesVtableRouteImport } from './../../pages/(admin)/plugin/tables/vtable'
+import { Route as adminProjectsPidIndexRouteImport } from './../../pages/(admin)/projects/$pid/index'
 import { Route as adminMultiMenuSecondChildIndexRouteImport } from './../../pages/(admin)/multi-menu/second/child/index'
-import { Route as adminProjectsPidEditIdRouteImport } from './../../pages/(admin)/projects/$pid/edit/$id'
 import { Route as adminMultiMenuSecondChildHomeRouteImport } from './../../pages/(admin)/multi-menu/second/child/home'
+import { Route as adminProjectsPidEditIndexRouteImport } from './../../pages/(admin)/projects/$pid/edit/index'
+import { Route as adminProjectsPidEditIdRouteImport } from './../../pages/(admin)/projects/$pid/edit/$id'
 
-const adminLayoutRoute = adminLayoutRouteImport.update({
-  id: '/(admin)',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const errors500Route = errors500RouteImport.update({
-  id: '/(errors)/500',
-  path: '/500',
+const adminLayoutRoute = adminLayoutRouteImport.update({
+  id: '/(admin)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const errors404Route = errors404RouteImport.update({
-  id: '/(errors)/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors403Route = errors403RouteImport.update({
-  id: '/(errors)/403',
-  path: '/403',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginOutRoute = authLoginOutRouteImport.update({
-  id: '/(auth)/login-out',
-  path: '/login-out',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const adminUserCenterRoute = adminUserCenterRouteImport.update({
-  id: '/user-center',
-  path: '/user-center',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminKeepAliveFormRoute = adminKeepAliveFormRouteImport.update({
-  id: '/keep-alive-form',
-  path: '/keep-alive-form',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
-  id: '/(auth)/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const adminProjectsLayoutRoute = adminProjectsLayoutRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminPluginLayoutRoute = adminPluginLayoutRouteImport.update({
-  id: '/plugin',
-  path: '/plugin',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminMultiMenuLayoutRoute = adminMultiMenuLayoutRouteImport.update({
-  id: '/multi-menu',
-  path: '/multi-menu',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminManageLayoutRoute = adminManageLayoutRouteImport.update({
-  id: '/manage',
-  path: '/manage',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminInteractionLayoutRoute = adminInteractionLayoutRouteImport.update({
-  id: '/interaction',
-  path: '/interaction',
-  getParentRoute: () => adminLayoutRoute,
-} as any)
-const adminFunctionLayoutRoute = adminFunctionLayoutRouteImport.update({
-  id: '/function',
-  path: '/function',
+const adminDocumentLayoutRoute = adminDocumentLayoutRouteImport.update({
+  id: '/document',
+  path: '/document',
   getParentRoute: () => adminLayoutRoute,
 } as any)
 const adminExceptionLayoutRoute = adminExceptionLayoutRouteImport.update({
@@ -189,216 +129,94 @@ const adminExceptionLayoutRoute = adminExceptionLayoutRouteImport.update({
   path: '/exception',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminDocumentLayoutRoute = adminDocumentLayoutRouteImport.update({
-  id: '/document',
-  path: '/document',
+const adminFunctionLayoutRoute = adminFunctionLayoutRouteImport.update({
+  id: '/function',
+  path: '/function',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const authLoginIndexRoute = authLoginIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => authLoginLayoutRoute,
-} as any)
-const adminProjectsIndexRoute = adminProjectsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminProjectsLayoutRoute,
-} as any)
-const adminPluginIndexRoute = adminPluginIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminMultiMenuIndexRoute = adminMultiMenuIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminMultiMenuLayoutRoute,
-} as any)
-const adminManageIndexRoute = adminManageIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminInteractionIndexRoute = adminInteractionIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminInteractionLayoutRoute,
-} as any)
-const adminHomeIndexRoute = adminHomeIndexRouteImport.update({
-  id: '/home/',
-  path: '/home/',
+const adminInteractionLayoutRoute = adminInteractionLayoutRouteImport.update({
+  id: '/interaction',
+  path: '/interaction',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminFunctionIndexRoute = adminFunctionIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminFunctionLayoutRoute,
+const adminKeepAliveFormRoute = adminKeepAliveFormRouteImport.update({
+  id: '/keep-alive-form',
+  path: '/keep-alive-form',
+  getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminExceptionIndexRoute = adminExceptionIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminExceptionLayoutRoute,
+const adminManageLayoutRoute = adminManageLayoutRouteImport.update({
+  id: '/manage',
+  path: '/manage',
+  getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminDocumentIndexRoute = adminDocumentIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminDocumentLayoutRoute,
+const adminMultiMenuLayoutRoute = adminMultiMenuLayoutRouteImport.update({
+  id: '/multi-menu',
+  path: '/multi-menu',
+  getParentRoute: () => adminLayoutRoute,
+} as any)
+const adminPluginLayoutRoute = adminPluginLayoutRouteImport.update({
+  id: '/plugin',
+  path: '/plugin',
+  getParentRoute: () => adminLayoutRoute,
+} as any)
+const adminProjectsLayoutRoute = adminProjectsLayoutRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => adminLayoutRoute,
+} as any)
+const adminUserCenterRoute = adminUserCenterRouteImport.update({
+  id: '/user-center',
+  path: '/user-center',
+  getParentRoute: () => adminLayoutRoute,
+} as any)
+const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
+  id: '/(auth)/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const authLoginOutRoute = authLoginOutRouteImport.update({
+  id: '/(auth)/login-out',
+  path: '/login-out',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors403Route = errors403RouteImport.update({
+  id: '/(errors)/403',
+  path: '/403',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors404Route = errors404RouteImport.update({
+  id: '/(errors)/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors500Route = errors500RouteImport.update({
+  id: '/(errors)/500',
+  path: '/500',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const adminAboutIndexRoute = adminAboutIndexRouteImport.update({
   id: '/about/',
   path: '/about/',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const authLoginResetPwdRoute = authLoginResetPwdRouteImport.update({
-  id: '/reset-pwd',
-  path: '/reset-pwd',
-  getParentRoute: () => authLoginLayoutRoute,
-} as any)
-const authLoginRegisterRoute = authLoginRegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => authLoginLayoutRoute,
-} as any)
-const authLoginCodeLoginRoute = authLoginCodeLoginRouteImport.update({
-  id: '/code-login',
-  path: '/code-login',
-  getParentRoute: () => authLoginLayoutRoute,
-} as any)
-const adminPluginVideoRoute = adminPluginVideoRouteImport.update({
-  id: '/video',
-  path: '/video',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginTypeitRoute = adminPluginTypeitRouteImport.update({
-  id: '/typeit',
-  path: '/typeit',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginSwiperRoute = adminPluginSwiperRouteImport.update({
-  id: '/swiper',
-  path: '/swiper',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginPrintRoute = adminPluginPrintRouteImport.update({
-  id: '/print',
-  path: '/print',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginPinyinRoute = adminPluginPinyinRouteImport.update({
-  id: '/pinyin',
-  path: '/pinyin',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginPdfRoute = adminPluginPdfRouteImport.update({
-  id: '/pdf',
-  path: '/pdf',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginMapRoute = adminPluginMapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginIconRoute = adminPluginIconRouteImport.update({
-  id: '/icon',
-  path: '/icon',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginExcelRoute = adminPluginExcelRouteImport.update({
-  id: '/excel',
-  path: '/excel',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginCopyRoute = adminPluginCopyRouteImport.update({
-  id: '/copy',
-  path: '/copy',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginBarcodeRoute = adminPluginBarcodeRouteImport.update({
-  id: '/barcode',
-  path: '/barcode',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminFunctionToggleAuthRoute = adminFunctionToggleAuthRouteImport.update({
-  id: '/toggle-auth',
-  path: '/toggle-auth',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminFunctionTabRoute = adminFunctionTabRouteImport.update({
-  id: '/tab',
-  path: '/tab',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminFunctionSuperPageRoute = adminFunctionSuperPageRouteImport.update({
-  id: '/super-page',
-  path: '/super-page',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminFunctionRequestRoute = adminFunctionRequestRouteImport.update({
-  id: '/request',
-  path: '/request',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminFunctionMultiTabRoute = adminFunctionMultiTabRouteImport.update({
-  id: '/multi-tab',
-  path: '/multi-tab',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminFunctionEventBusRoute = adminFunctionEventBusRouteImport.update({
-  id: '/event-bus',
-  path: '/event-bus',
-  getParentRoute: () => adminFunctionLayoutRoute,
-} as any)
-const adminException500Route = adminException500RouteImport.update({
-  id: '/500',
-  path: '/500',
-  getParentRoute: () => adminExceptionLayoutRoute,
-} as any)
-const adminException404Route = adminException404RouteImport.update({
-  id: '/404',
-  path: '/404',
-  getParentRoute: () => adminExceptionLayoutRoute,
-} as any)
-const adminException403Route = adminException403RouteImport.update({
-  id: '/403',
-  path: '/403',
-  getParentRoute: () => adminExceptionLayoutRoute,
-} as any)
-const adminDocumentWebUiDocsRoute = adminDocumentWebUiDocsRouteImport.update({
-  id: '/web-ui-docs',
-  path: '/web-ui-docs',
+const adminDocumentIndexRoute = adminDocumentIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminDocumentViteRoute = adminDocumentViteRouteImport.update({
-  id: '/vite',
-  path: '/vite',
+const adminDocumentAdminDocsRoute = adminDocumentAdminDocsRouteImport.update({
+  id: '/admin-docs',
+  path: '/admin-docs',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminDocumentUnocssRoute = adminDocumentUnocssRouteImport.update({
-  id: '/unocss',
-  path: '/unocss',
+const adminDocumentAntDesignRoute = adminDocumentAntDesignRouteImport.update({
+  id: '/ant-design',
+  path: '/ant-design',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminDocumentTanstackRouterRoute =
-  adminDocumentTanstackRouterRouteImport.update({
-    id: '/tanstack-router',
-    path: '/tanstack-router',
-    getParentRoute: () => adminDocumentLayoutRoute,
-  } as any)
-const adminDocumentTanstackQueryRoute =
-  adminDocumentTanstackQueryRouteImport.update({
-    id: '/tanstack-query',
-    path: '/tanstack-query',
-    getParentRoute: () => adminDocumentLayoutRoute,
-  } as any)
-const adminDocumentRepositoryRoute = adminDocumentRepositoryRouteImport.update({
-  id: '/repository',
-  path: '/repository',
-  getParentRoute: () => adminDocumentLayoutRoute,
-} as any)
-const adminDocumentReactRoute = adminDocumentReactRouteImport.update({
-  id: '/react',
-  path: '/react',
+const adminDocumentJotaiRoute = adminDocumentJotaiRouteImport.update({
+  id: '/jotai',
+  path: '/jotai',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
 const adminDocumentNativeUiDocsRoute =
@@ -407,34 +225,144 @@ const adminDocumentNativeUiDocsRoute =
     path: '/native-ui-docs',
     getParentRoute: () => adminDocumentLayoutRoute,
   } as any)
-const adminDocumentJotaiRoute = adminDocumentJotaiRouteImport.update({
-  id: '/jotai',
-  path: '/jotai',
+const adminDocumentReactRoute = adminDocumentReactRouteImport.update({
+  id: '/react',
+  path: '/react',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminDocumentAntDesignRoute = adminDocumentAntDesignRouteImport.update({
-  id: '/ant-design',
-  path: '/ant-design',
+const adminDocumentRepositoryRoute = adminDocumentRepositoryRouteImport.update({
+  id: '/repository',
+  path: '/repository',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminDocumentAdminDocsRoute = adminDocumentAdminDocsRouteImport.update({
-  id: '/admin-docs',
-  path: '/admin-docs',
+const adminDocumentTanstackQueryRoute =
+  adminDocumentTanstackQueryRouteImport.update({
+    id: '/tanstack-query',
+    path: '/tanstack-query',
+    getParentRoute: () => adminDocumentLayoutRoute,
+  } as any)
+const adminDocumentTanstackRouterRoute =
+  adminDocumentTanstackRouterRouteImport.update({
+    id: '/tanstack-router',
+    path: '/tanstack-router',
+    getParentRoute: () => adminDocumentLayoutRoute,
+  } as any)
+const adminDocumentUnocssRoute = adminDocumentUnocssRouteImport.update({
+  id: '/unocss',
+  path: '/unocss',
   getParentRoute: () => adminDocumentLayoutRoute,
 } as any)
-const adminPluginTablesLayoutRoute = adminPluginTablesLayoutRouteImport.update({
-  id: '/tables',
-  path: '/tables',
+const adminDocumentViteRoute = adminDocumentViteRouteImport.update({
+  id: '/vite',
+  path: '/vite',
+  getParentRoute: () => adminDocumentLayoutRoute,
+} as any)
+const adminDocumentWebUiDocsRoute = adminDocumentWebUiDocsRouteImport.update({
+  id: '/web-ui-docs',
+  path: '/web-ui-docs',
+  getParentRoute: () => adminDocumentLayoutRoute,
+} as any)
+const adminExceptionIndexRoute = adminExceptionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminExceptionLayoutRoute,
+} as any)
+const adminException403Route = adminException403RouteImport.update({
+  id: '/403',
+  path: '/403',
+  getParentRoute: () => adminExceptionLayoutRoute,
+} as any)
+const adminException404Route = adminException404RouteImport.update({
+  id: '/404',
+  path: '/404',
+  getParentRoute: () => adminExceptionLayoutRoute,
+} as any)
+const adminException500Route = adminException500RouteImport.update({
+  id: '/500',
+  path: '/500',
+  getParentRoute: () => adminExceptionLayoutRoute,
+} as any)
+const adminFunctionIndexRoute = adminFunctionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionEventBusRoute = adminFunctionEventBusRouteImport.update({
+  id: '/event-bus',
+  path: '/event-bus',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionHideChildLayoutRoute =
+  adminFunctionHideChildLayoutRouteImport.update({
+    id: '/hide-child',
+    path: '/hide-child',
+    getParentRoute: () => adminFunctionLayoutRoute,
+  } as any)
+const adminFunctionMultiTabRoute = adminFunctionMultiTabRouteImport.update({
+  id: '/multi-tab',
+  path: '/multi-tab',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionRequestRoute = adminFunctionRequestRouteImport.update({
+  id: '/request',
+  path: '/request',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionSuperPageRoute = adminFunctionSuperPageRouteImport.update({
+  id: '/super-page',
+  path: '/super-page',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionTabRoute = adminFunctionTabRouteImport.update({
+  id: '/tab',
+  path: '/tab',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminFunctionToggleAuthRoute = adminFunctionToggleAuthRouteImport.update({
+  id: '/toggle-auth',
+  path: '/toggle-auth',
+  getParentRoute: () => adminFunctionLayoutRoute,
+} as any)
+const adminHomeIndexRoute = adminHomeIndexRouteImport.update({
+  id: '/home/',
+  path: '/home/',
+  getParentRoute: () => adminLayoutRoute,
+} as any)
+const adminInteractionIndexRoute = adminInteractionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminInteractionLayoutRoute,
+} as any)
+const adminManageIndexRoute = adminManageIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminMultiMenuIndexRoute = adminMultiMenuIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminMultiMenuLayoutRoute,
+} as any)
+const adminMultiMenuFirstLayoutRoute =
+  adminMultiMenuFirstLayoutRouteImport.update({
+    id: '/first',
+    path: '/first',
+    getParentRoute: () => adminMultiMenuLayoutRoute,
+  } as any)
+const adminMultiMenuSecondLayoutRoute =
+  adminMultiMenuSecondLayoutRouteImport.update({
+    id: '/second',
+    path: '/second',
+    getParentRoute: () => adminMultiMenuLayoutRoute,
+  } as any)
+const adminPluginIndexRoute = adminPluginIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => adminPluginLayoutRoute,
 } as any)
-const adminPluginGanttLayoutRoute = adminPluginGanttLayoutRouteImport.update({
-  id: '/gantt',
-  path: '/gantt',
-  getParentRoute: () => adminPluginLayoutRoute,
-} as any)
-const adminPluginEditorLayoutRoute = adminPluginEditorLayoutRouteImport.update({
-  id: '/editor',
-  path: '/editor',
+const adminPluginBarcodeRoute = adminPluginBarcodeRouteImport.update({
+  id: '/barcode',
+  path: '/barcode',
   getParentRoute: () => adminPluginLayoutRoute,
 } as any)
 const adminPluginChartsLayoutRoute = adminPluginChartsLayoutRouteImport.update({
@@ -442,153 +370,106 @@ const adminPluginChartsLayoutRoute = adminPluginChartsLayoutRouteImport.update({
   path: '/charts',
   getParentRoute: () => adminPluginLayoutRoute,
 } as any)
-const adminMultiMenuSecondLayoutRoute =
-  adminMultiMenuSecondLayoutRouteImport.update({
-    id: '/second',
-    path: '/second',
-    getParentRoute: () => adminMultiMenuLayoutRoute,
-  } as any)
-const adminMultiMenuFirstLayoutRoute =
-  adminMultiMenuFirstLayoutRouteImport.update({
-    id: '/first',
-    path: '/first',
-    getParentRoute: () => adminMultiMenuLayoutRoute,
-  } as any)
-const adminFunctionHideChildLayoutRoute =
-  adminFunctionHideChildLayoutRouteImport.update({
-    id: '/hide-child',
-    path: '/hide-child',
-    getParentRoute: () => adminFunctionLayoutRoute,
-  } as any)
-const adminProjectsPidIndexRoute = adminProjectsPidIndexRouteImport.update({
-  id: '/$pid/',
-  path: '/$pid/',
+const adminPluginCopyRoute = adminPluginCopyRouteImport.update({
+  id: '/copy',
+  path: '/copy',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginEditorLayoutRoute = adminPluginEditorLayoutRouteImport.update({
+  id: '/editor',
+  path: '/editor',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginExcelRoute = adminPluginExcelRouteImport.update({
+  id: '/excel',
+  path: '/excel',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginGanttLayoutRoute = adminPluginGanttLayoutRouteImport.update({
+  id: '/gantt',
+  path: '/gantt',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginIconRoute = adminPluginIconRouteImport.update({
+  id: '/icon',
+  path: '/icon',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginMapRoute = adminPluginMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginPdfRoute = adminPluginPdfRouteImport.update({
+  id: '/pdf',
+  path: '/pdf',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginPinyinRoute = adminPluginPinyinRouteImport.update({
+  id: '/pinyin',
+  path: '/pinyin',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginPrintRoute = adminPluginPrintRouteImport.update({
+  id: '/print',
+  path: '/print',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginSwiperRoute = adminPluginSwiperRouteImport.update({
+  id: '/swiper',
+  path: '/swiper',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginTablesLayoutRoute = adminPluginTablesLayoutRouteImport.update({
+  id: '/tables',
+  path: '/tables',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginTypeitRoute = adminPluginTypeitRouteImport.update({
+  id: '/typeit',
+  path: '/typeit',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminPluginVideoRoute = adminPluginVideoRouteImport.update({
+  id: '/video',
+  path: '/video',
+  getParentRoute: () => adminPluginLayoutRoute,
+} as any)
+const adminProjectsIndexRoute = adminProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => adminProjectsLayoutRoute,
 } as any)
-const adminPluginTablesIndexRoute = adminPluginTablesIndexRouteImport.update({
+const authLoginIndexRoute = authLoginIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => adminPluginTablesLayoutRoute,
+  getParentRoute: () => authLoginLayoutRoute,
 } as any)
-const adminPluginGanttIndexRoute = adminPluginGanttIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminPluginGanttLayoutRoute,
+const authLoginCodeLoginRoute = authLoginCodeLoginRouteImport.update({
+  id: '/code-login',
+  path: '/code-login',
+  getParentRoute: () => authLoginLayoutRoute,
 } as any)
-const adminPluginEditorIndexRoute = adminPluginEditorIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminPluginEditorLayoutRoute,
+const authLoginRegisterRoute = authLoginRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => authLoginLayoutRoute,
 } as any)
-const adminPluginChartsIndexRoute = adminPluginChartsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => adminPluginChartsLayoutRoute,
+const authLoginResetPwdRoute = authLoginResetPwdRouteImport.update({
+  id: '/reset-pwd',
+  path: '/reset-pwd',
+  getParentRoute: () => authLoginLayoutRoute,
 } as any)
-const adminMultiMenuSecondIndexRoute =
-  adminMultiMenuSecondIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => adminMultiMenuSecondLayoutRoute,
-  } as any)
-const adminMultiMenuFirstIndexRoute =
-  adminMultiMenuFirstIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => adminMultiMenuFirstLayoutRoute,
-  } as any)
-const adminManageUserIndexRoute = adminManageUserIndexRouteImport.update({
-  id: '/user/',
-  path: '/user/',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminManageRoleIndexRoute = adminManageRoleIndexRouteImport.update({
-  id: '/role/',
-  path: '/role/',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminManageMenuIndexRoute = adminManageMenuIndexRouteImport.update({
-  id: '/menu/',
-  path: '/menu/',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminInteractionThemeIndexRoute =
-  adminInteractionThemeIndexRouteImport.update({
-    id: '/theme/',
-    path: '/theme/',
-    getParentRoute: () => adminInteractionLayoutRoute,
-  } as any)
-const adminInteractionNotificationIndexRoute =
-  adminInteractionNotificationIndexRouteImport.update({
-    id: '/notification/',
-    path: '/notification/',
-    getParentRoute: () => adminInteractionLayoutRoute,
-  } as any)
-const adminInteractionFeedbackIndexRoute =
-  adminInteractionFeedbackIndexRouteImport.update({
-    id: '/feedback/',
-    path: '/feedback/',
-    getParentRoute: () => adminInteractionLayoutRoute,
+const adminBuiltinIframePageUrlRoute =
+  adminBuiltinIframePageUrlRouteImport.update({
+    id: '/_builtin/iframe-page/$url',
+    path: '/iframe-page/$url',
+    getParentRoute: () => adminLayoutRoute,
   } as any)
 const adminFunctionHideChildIndexRoute =
   adminFunctionHideChildIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => adminFunctionHideChildLayoutRoute,
-  } as any)
-const adminPluginTablesVtableRoute = adminPluginTablesVtableRouteImport.update({
-  id: '/vtable',
-  path: '/vtable',
-  getParentRoute: () => adminPluginTablesLayoutRoute,
-} as any)
-const adminPluginGanttDhtmlxRoute = adminPluginGanttDhtmlxRouteImport.update({
-  id: '/dhtmlx',
-  path: '/dhtmlx',
-  getParentRoute: () => adminPluginGanttLayoutRoute,
-} as any)
-const adminPluginEditorQuillRoute = adminPluginEditorQuillRouteImport.update({
-  id: '/quill',
-  path: '/quill',
-  getParentRoute: () => adminPluginEditorLayoutRoute,
-} as any)
-const adminPluginEditorMarkdownRoute =
-  adminPluginEditorMarkdownRouteImport.update({
-    id: '/markdown',
-    path: '/markdown',
-    getParentRoute: () => adminPluginEditorLayoutRoute,
-  } as any)
-const adminPluginChartsEchartsRoute =
-  adminPluginChartsEchartsRouteImport.update({
-    id: '/echarts',
-    path: '/echarts',
-    getParentRoute: () => adminPluginChartsLayoutRoute,
-  } as any)
-const adminMultiMenuFirstChildRoute =
-  adminMultiMenuFirstChildRouteImport.update({
-    id: '/child',
-    path: '/child',
-    getParentRoute: () => adminMultiMenuFirstLayoutRoute,
-  } as any)
-const adminManageUserIdRoute = adminManageUserIdRouteImport.update({
-  id: '/user/$id',
-  path: '/user/$id',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminManageRoleIdRoute = adminManageRoleIdRouteImport.update({
-  id: '/role/$id',
-  path: '/role/$id',
-  getParentRoute: () => adminManageLayoutRoute,
-} as any)
-const adminFunctionHideChildTwoRoute =
-  adminFunctionHideChildTwoRouteImport.update({
-    id: '/two',
-    path: '/two',
-    getParentRoute: () => adminFunctionHideChildLayoutRoute,
-  } as any)
-const adminFunctionHideChildThreeRoute =
-  adminFunctionHideChildThreeRouteImport.update({
-    id: '/three',
-    path: '/three',
     getParentRoute: () => adminFunctionHideChildLayoutRoute,
   } as any)
 const adminFunctionHideChildOneRoute =
@@ -597,11 +478,78 @@ const adminFunctionHideChildOneRoute =
     path: '/one',
     getParentRoute: () => adminFunctionHideChildLayoutRoute,
   } as any)
-const adminBuiltinIframePageUrlRoute =
-  adminBuiltinIframePageUrlRouteImport.update({
-    id: '/_builtin/iframe-page/$url',
-    path: '/iframe-page/$url',
-    getParentRoute: () => adminLayoutRoute,
+const adminFunctionHideChildThreeRoute =
+  adminFunctionHideChildThreeRouteImport.update({
+    id: '/three',
+    path: '/three',
+    getParentRoute: () => adminFunctionHideChildLayoutRoute,
+  } as any)
+const adminFunctionHideChildTwoRoute =
+  adminFunctionHideChildTwoRouteImport.update({
+    id: '/two',
+    path: '/two',
+    getParentRoute: () => adminFunctionHideChildLayoutRoute,
+  } as any)
+const adminInteractionFeedbackIndexRoute =
+  adminInteractionFeedbackIndexRouteImport.update({
+    id: '/feedback/',
+    path: '/feedback/',
+    getParentRoute: () => adminInteractionLayoutRoute,
+  } as any)
+const adminInteractionNotificationIndexRoute =
+  adminInteractionNotificationIndexRouteImport.update({
+    id: '/notification/',
+    path: '/notification/',
+    getParentRoute: () => adminInteractionLayoutRoute,
+  } as any)
+const adminInteractionThemeIndexRoute =
+  adminInteractionThemeIndexRouteImport.update({
+    id: '/theme/',
+    path: '/theme/',
+    getParentRoute: () => adminInteractionLayoutRoute,
+  } as any)
+const adminManageMenuIndexRoute = adminManageMenuIndexRouteImport.update({
+  id: '/menu/',
+  path: '/menu/',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminManageRoleIndexRoute = adminManageRoleIndexRouteImport.update({
+  id: '/role/',
+  path: '/role/',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminManageRoleIdRoute = adminManageRoleIdRouteImport.update({
+  id: '/role/$id',
+  path: '/role/$id',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminManageUserIndexRoute = adminManageUserIndexRouteImport.update({
+  id: '/user/',
+  path: '/user/',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminManageUserIdRoute = adminManageUserIdRouteImport.update({
+  id: '/user/$id',
+  path: '/user/$id',
+  getParentRoute: () => adminManageLayoutRoute,
+} as any)
+const adminMultiMenuFirstIndexRoute =
+  adminMultiMenuFirstIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => adminMultiMenuFirstLayoutRoute,
+  } as any)
+const adminMultiMenuFirstChildRoute =
+  adminMultiMenuFirstChildRouteImport.update({
+    id: '/child',
+    path: '/child',
+    getParentRoute: () => adminMultiMenuFirstLayoutRoute,
+  } as any)
+const adminMultiMenuSecondIndexRoute =
+  adminMultiMenuSecondIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => adminMultiMenuSecondLayoutRoute,
   } as any)
 const adminMultiMenuSecondChildLayoutRoute =
   adminMultiMenuSecondChildLayoutRouteImport.update({
@@ -609,29 +557,81 @@ const adminMultiMenuSecondChildLayoutRoute =
     path: '/child',
     getParentRoute: () => adminMultiMenuSecondLayoutRoute,
   } as any)
-const adminProjectsPidEditIndexRoute =
-  adminProjectsPidEditIndexRouteImport.update({
-    id: '/$pid/edit/',
-    path: '/$pid/edit/',
-    getParentRoute: () => adminProjectsLayoutRoute,
+const adminPluginChartsIndexRoute = adminPluginChartsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminPluginChartsLayoutRoute,
+} as any)
+const adminPluginChartsEchartsRoute =
+  adminPluginChartsEchartsRouteImport.update({
+    id: '/echarts',
+    path: '/echarts',
+    getParentRoute: () => adminPluginChartsLayoutRoute,
   } as any)
+const adminPluginEditorIndexRoute = adminPluginEditorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminPluginEditorLayoutRoute,
+} as any)
+const adminPluginEditorMarkdownRoute =
+  adminPluginEditorMarkdownRouteImport.update({
+    id: '/markdown',
+    path: '/markdown',
+    getParentRoute: () => adminPluginEditorLayoutRoute,
+  } as any)
+const adminPluginEditorQuillRoute = adminPluginEditorQuillRouteImport.update({
+  id: '/quill',
+  path: '/quill',
+  getParentRoute: () => adminPluginEditorLayoutRoute,
+} as any)
+const adminPluginGanttIndexRoute = adminPluginGanttIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminPluginGanttLayoutRoute,
+} as any)
+const adminPluginGanttDhtmlxRoute = adminPluginGanttDhtmlxRouteImport.update({
+  id: '/dhtmlx',
+  path: '/dhtmlx',
+  getParentRoute: () => adminPluginGanttLayoutRoute,
+} as any)
+const adminPluginTablesIndexRoute = adminPluginTablesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => adminPluginTablesLayoutRoute,
+} as any)
+const adminPluginTablesVtableRoute = adminPluginTablesVtableRouteImport.update({
+  id: '/vtable',
+  path: '/vtable',
+  getParentRoute: () => adminPluginTablesLayoutRoute,
+} as any)
+const adminProjectsPidIndexRoute = adminProjectsPidIndexRouteImport.update({
+  id: '/$pid/',
+  path: '/$pid/',
+  getParentRoute: () => adminProjectsLayoutRoute,
+} as any)
 const adminMultiMenuSecondChildIndexRoute =
   adminMultiMenuSecondChildIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => adminMultiMenuSecondChildLayoutRoute,
   } as any)
-const adminProjectsPidEditIdRoute = adminProjectsPidEditIdRouteImport.update({
-  id: '/$pid/edit/$id',
-  path: '/$pid/edit/$id',
-  getParentRoute: () => adminProjectsLayoutRoute,
-} as any)
 const adminMultiMenuSecondChildHomeRoute =
   adminMultiMenuSecondChildHomeRouteImport.update({
     id: '/home',
     path: '/home',
     getParentRoute: () => adminMultiMenuSecondChildLayoutRoute,
   } as any)
+const adminProjectsPidEditIndexRoute =
+  adminProjectsPidEditIndexRouteImport.update({
+    id: '/$pid/edit/',
+    path: '/$pid/edit/',
+    getParentRoute: () => adminProjectsLayoutRoute,
+  } as any)
+const adminProjectsPidEditIdRoute = adminProjectsPidEditIdRouteImport.update({
+  id: '/$pid/edit/$id',
+  path: '/$pid/edit/$id',
+  getParentRoute: () => adminProjectsLayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1223,13 +1223,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(admin)': {
-      id: '/(admin)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof adminLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -1237,95 +1230,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(errors)/500': {
-      id: '/(errors)/500'
-      path: '/500'
-      fullPath: '/500'
-      preLoaderRoute: typeof errors500RouteImport
+    '/(admin)': {
+      id: '/(admin)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof adminLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(errors)/404': {
-      id: '/(errors)/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof errors404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/403': {
-      id: '/(errors)/403'
-      path: '/403'
-      fullPath: '/403'
-      preLoaderRoute: typeof errors403RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login-out': {
-      id: '/(auth)/login-out'
-      path: '/login-out'
-      fullPath: '/login-out'
-      preLoaderRoute: typeof authLoginOutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(admin)/user-center': {
-      id: '/(admin)/user-center'
-      path: '/user-center'
-      fullPath: '/user-center'
-      preLoaderRoute: typeof adminUserCenterRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/keep-alive-form': {
-      id: '/(admin)/keep-alive-form'
-      path: '/keep-alive-form'
-      fullPath: '/keep-alive-form'
-      preLoaderRoute: typeof adminKeepAliveFormRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(admin)/projects': {
-      id: '/(admin)/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof adminProjectsLayoutRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/plugin': {
-      id: '/(admin)/plugin'
-      path: '/plugin'
-      fullPath: '/plugin'
-      preLoaderRoute: typeof adminPluginLayoutRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/multi-menu': {
-      id: '/(admin)/multi-menu'
-      path: '/multi-menu'
-      fullPath: '/multi-menu'
-      preLoaderRoute: typeof adminMultiMenuLayoutRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/manage': {
-      id: '/(admin)/manage'
-      path: '/manage'
-      fullPath: '/manage'
-      preLoaderRoute: typeof adminManageLayoutRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/interaction': {
-      id: '/(admin)/interaction'
-      path: '/interaction'
-      fullPath: '/interaction'
-      preLoaderRoute: typeof adminInteractionLayoutRouteImport
-      parentRoute: typeof adminLayoutRoute
-    }
-    '/(admin)/function': {
-      id: '/(admin)/function'
-      path: '/function'
-      fullPath: '/function'
-      preLoaderRoute: typeof adminFunctionLayoutRouteImport
+    '/(admin)/document': {
+      id: '/(admin)/document'
+      path: '/document'
+      fullPath: '/document'
+      preLoaderRoute: typeof adminDocumentLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
     '/(admin)/exception': {
@@ -1335,82 +1251,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminExceptionLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/document': {
-      id: '/(admin)/document'
-      path: '/document'
-      fullPath: '/document'
-      preLoaderRoute: typeof adminDocumentLayoutRouteImport
+    '/(admin)/function': {
+      id: '/(admin)/function'
+      path: '/function'
+      fullPath: '/function'
+      preLoaderRoute: typeof adminFunctionLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(auth)/login/': {
-      id: '/(auth)/login/'
-      path: '/'
-      fullPath: '/login/'
-      preLoaderRoute: typeof authLoginIndexRouteImport
-      parentRoute: typeof authLoginLayoutRoute
-    }
-    '/(admin)/projects/': {
-      id: '/(admin)/projects/'
-      path: '/'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof adminProjectsIndexRouteImport
-      parentRoute: typeof adminProjectsLayoutRoute
-    }
-    '/(admin)/plugin/': {
-      id: '/(admin)/plugin/'
-      path: '/'
-      fullPath: '/plugin/'
-      preLoaderRoute: typeof adminPluginIndexRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/multi-menu/': {
-      id: '/(admin)/multi-menu/'
-      path: '/'
-      fullPath: '/multi-menu/'
-      preLoaderRoute: typeof adminMultiMenuIndexRouteImport
-      parentRoute: typeof adminMultiMenuLayoutRoute
-    }
-    '/(admin)/manage/': {
-      id: '/(admin)/manage/'
-      path: '/'
-      fullPath: '/manage/'
-      preLoaderRoute: typeof adminManageIndexRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/interaction/': {
-      id: '/(admin)/interaction/'
-      path: '/'
-      fullPath: '/interaction/'
-      preLoaderRoute: typeof adminInteractionIndexRouteImport
-      parentRoute: typeof adminInteractionLayoutRoute
-    }
-    '/(admin)/home/': {
-      id: '/(admin)/home/'
-      path: '/home'
-      fullPath: '/home/'
-      preLoaderRoute: typeof adminHomeIndexRouteImport
+    '/(admin)/interaction': {
+      id: '/(admin)/interaction'
+      path: '/interaction'
+      fullPath: '/interaction'
+      preLoaderRoute: typeof adminInteractionLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/function/': {
-      id: '/(admin)/function/'
-      path: '/'
-      fullPath: '/function/'
-      preLoaderRoute: typeof adminFunctionIndexRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
+    '/(admin)/keep-alive-form': {
+      id: '/(admin)/keep-alive-form'
+      path: '/keep-alive-form'
+      fullPath: '/keep-alive-form'
+      preLoaderRoute: typeof adminKeepAliveFormRouteImport
+      parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/exception/': {
-      id: '/(admin)/exception/'
-      path: '/'
-      fullPath: '/exception/'
-      preLoaderRoute: typeof adminExceptionIndexRouteImport
-      parentRoute: typeof adminExceptionLayoutRoute
+    '/(admin)/manage': {
+      id: '/(admin)/manage'
+      path: '/manage'
+      fullPath: '/manage'
+      preLoaderRoute: typeof adminManageLayoutRouteImport
+      parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/document/': {
-      id: '/(admin)/document/'
-      path: '/'
-      fullPath: '/document/'
-      preLoaderRoute: typeof adminDocumentIndexRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
+    '/(admin)/multi-menu': {
+      id: '/(admin)/multi-menu'
+      path: '/multi-menu'
+      fullPath: '/multi-menu'
+      preLoaderRoute: typeof adminMultiMenuLayoutRouteImport
+      parentRoute: typeof adminLayoutRoute
+    }
+    '/(admin)/plugin': {
+      id: '/(admin)/plugin'
+      path: '/plugin'
+      fullPath: '/plugin'
+      preLoaderRoute: typeof adminPluginLayoutRouteImport
+      parentRoute: typeof adminLayoutRoute
+    }
+    '/(admin)/projects': {
+      id: '/(admin)/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof adminProjectsLayoutRouteImport
+      parentRoute: typeof adminLayoutRoute
+    }
+    '/(admin)/user-center': {
+      id: '/(admin)/user-center'
+      path: '/user-center'
+      fullPath: '/user-center'
+      preLoaderRoute: typeof adminUserCenterRouteImport
+      parentRoute: typeof adminLayoutRoute
+    }
+    '/(auth)/login': {
+      id: '/(auth)/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof authLoginLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(auth)/login-out': {
+      id: '/(auth)/login-out'
+      path: '/login-out'
+      fullPath: '/login-out'
+      preLoaderRoute: typeof authLoginOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/403': {
+      id: '/(errors)/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof errors403RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/404': {
+      id: '/(errors)/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof errors404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/500': {
+      id: '/(errors)/500'
+      path: '/500'
+      fullPath: '/500'
+      preLoaderRoute: typeof errors500RouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(admin)/about/': {
       id: '/(admin)/about/'
@@ -1419,235 +1349,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminAboutIndexRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(auth)/login/reset-pwd': {
-      id: '/(auth)/login/reset-pwd'
-      path: '/reset-pwd'
-      fullPath: '/login/reset-pwd'
-      preLoaderRoute: typeof authLoginResetPwdRouteImport
-      parentRoute: typeof authLoginLayoutRoute
-    }
-    '/(auth)/login/register': {
-      id: '/(auth)/login/register'
-      path: '/register'
-      fullPath: '/login/register'
-      preLoaderRoute: typeof authLoginRegisterRouteImport
-      parentRoute: typeof authLoginLayoutRoute
-    }
-    '/(auth)/login/code-login': {
-      id: '/(auth)/login/code-login'
-      path: '/code-login'
-      fullPath: '/login/code-login'
-      preLoaderRoute: typeof authLoginCodeLoginRouteImport
-      parentRoute: typeof authLoginLayoutRoute
-    }
-    '/(admin)/plugin/video': {
-      id: '/(admin)/plugin/video'
-      path: '/video'
-      fullPath: '/plugin/video'
-      preLoaderRoute: typeof adminPluginVideoRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/typeit': {
-      id: '/(admin)/plugin/typeit'
-      path: '/typeit'
-      fullPath: '/plugin/typeit'
-      preLoaderRoute: typeof adminPluginTypeitRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/swiper': {
-      id: '/(admin)/plugin/swiper'
-      path: '/swiper'
-      fullPath: '/plugin/swiper'
-      preLoaderRoute: typeof adminPluginSwiperRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/print': {
-      id: '/(admin)/plugin/print'
-      path: '/print'
-      fullPath: '/plugin/print'
-      preLoaderRoute: typeof adminPluginPrintRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/pinyin': {
-      id: '/(admin)/plugin/pinyin'
-      path: '/pinyin'
-      fullPath: '/plugin/pinyin'
-      preLoaderRoute: typeof adminPluginPinyinRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/pdf': {
-      id: '/(admin)/plugin/pdf'
-      path: '/pdf'
-      fullPath: '/plugin/pdf'
-      preLoaderRoute: typeof adminPluginPdfRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/map': {
-      id: '/(admin)/plugin/map'
-      path: '/map'
-      fullPath: '/plugin/map'
-      preLoaderRoute: typeof adminPluginMapRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/icon': {
-      id: '/(admin)/plugin/icon'
-      path: '/icon'
-      fullPath: '/plugin/icon'
-      preLoaderRoute: typeof adminPluginIconRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/excel': {
-      id: '/(admin)/plugin/excel'
-      path: '/excel'
-      fullPath: '/plugin/excel'
-      preLoaderRoute: typeof adminPluginExcelRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/copy': {
-      id: '/(admin)/plugin/copy'
-      path: '/copy'
-      fullPath: '/plugin/copy'
-      preLoaderRoute: typeof adminPluginCopyRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/plugin/barcode': {
-      id: '/(admin)/plugin/barcode'
-      path: '/barcode'
-      fullPath: '/plugin/barcode'
-      preLoaderRoute: typeof adminPluginBarcodeRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
-    }
-    '/(admin)/function/toggle-auth': {
-      id: '/(admin)/function/toggle-auth'
-      path: '/toggle-auth'
-      fullPath: '/function/toggle-auth'
-      preLoaderRoute: typeof adminFunctionToggleAuthRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/function/tab': {
-      id: '/(admin)/function/tab'
-      path: '/tab'
-      fullPath: '/function/tab'
-      preLoaderRoute: typeof adminFunctionTabRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/function/super-page': {
-      id: '/(admin)/function/super-page'
-      path: '/super-page'
-      fullPath: '/function/super-page'
-      preLoaderRoute: typeof adminFunctionSuperPageRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/function/request': {
-      id: '/(admin)/function/request'
-      path: '/request'
-      fullPath: '/function/request'
-      preLoaderRoute: typeof adminFunctionRequestRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/function/multi-tab': {
-      id: '/(admin)/function/multi-tab'
-      path: '/multi-tab'
-      fullPath: '/function/multi-tab'
-      preLoaderRoute: typeof adminFunctionMultiTabRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/function/event-bus': {
-      id: '/(admin)/function/event-bus'
-      path: '/event-bus'
-      fullPath: '/function/event-bus'
-      preLoaderRoute: typeof adminFunctionEventBusRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
-    }
-    '/(admin)/exception/500': {
-      id: '/(admin)/exception/500'
-      path: '/500'
-      fullPath: '/exception/500'
-      preLoaderRoute: typeof adminException500RouteImport
-      parentRoute: typeof adminExceptionLayoutRoute
-    }
-    '/(admin)/exception/404': {
-      id: '/(admin)/exception/404'
-      path: '/404'
-      fullPath: '/exception/404'
-      preLoaderRoute: typeof adminException404RouteImport
-      parentRoute: typeof adminExceptionLayoutRoute
-    }
-    '/(admin)/exception/403': {
-      id: '/(admin)/exception/403'
-      path: '/403'
-      fullPath: '/exception/403'
-      preLoaderRoute: typeof adminException403RouteImport
-      parentRoute: typeof adminExceptionLayoutRoute
-    }
-    '/(admin)/document/web-ui-docs': {
-      id: '/(admin)/document/web-ui-docs'
-      path: '/web-ui-docs'
-      fullPath: '/document/web-ui-docs'
-      preLoaderRoute: typeof adminDocumentWebUiDocsRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/vite': {
-      id: '/(admin)/document/vite'
-      path: '/vite'
-      fullPath: '/document/vite'
-      preLoaderRoute: typeof adminDocumentViteRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/unocss': {
-      id: '/(admin)/document/unocss'
-      path: '/unocss'
-      fullPath: '/document/unocss'
-      preLoaderRoute: typeof adminDocumentUnocssRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/tanstack-router': {
-      id: '/(admin)/document/tanstack-router'
-      path: '/tanstack-router'
-      fullPath: '/document/tanstack-router'
-      preLoaderRoute: typeof adminDocumentTanstackRouterRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/tanstack-query': {
-      id: '/(admin)/document/tanstack-query'
-      path: '/tanstack-query'
-      fullPath: '/document/tanstack-query'
-      preLoaderRoute: typeof adminDocumentTanstackQueryRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/repository': {
-      id: '/(admin)/document/repository'
-      path: '/repository'
-      fullPath: '/document/repository'
-      preLoaderRoute: typeof adminDocumentRepositoryRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/react': {
-      id: '/(admin)/document/react'
-      path: '/react'
-      fullPath: '/document/react'
-      preLoaderRoute: typeof adminDocumentReactRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/native-ui-docs': {
-      id: '/(admin)/document/native-ui-docs'
-      path: '/native-ui-docs'
-      fullPath: '/document/native-ui-docs'
-      preLoaderRoute: typeof adminDocumentNativeUiDocsRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/jotai': {
-      id: '/(admin)/document/jotai'
-      path: '/jotai'
-      fullPath: '/document/jotai'
-      preLoaderRoute: typeof adminDocumentJotaiRouteImport
-      parentRoute: typeof adminDocumentLayoutRoute
-    }
-    '/(admin)/document/ant-design': {
-      id: '/(admin)/document/ant-design'
-      path: '/ant-design'
-      fullPath: '/document/ant-design'
-      preLoaderRoute: typeof adminDocumentAntDesignRouteImport
+    '/(admin)/document/': {
+      id: '/(admin)/document/'
+      path: '/'
+      fullPath: '/document/'
+      preLoaderRoute: typeof adminDocumentIndexRouteImport
       parentRoute: typeof adminDocumentLayoutRoute
     }
     '/(admin)/document/admin-docs': {
@@ -1657,39 +1363,186 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminDocumentAdminDocsRouteImport
       parentRoute: typeof adminDocumentLayoutRoute
     }
-    '/(admin)/plugin/tables': {
-      id: '/(admin)/plugin/tables'
-      path: '/tables'
-      fullPath: '/plugin/tables'
-      preLoaderRoute: typeof adminPluginTablesLayoutRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
+    '/(admin)/document/ant-design': {
+      id: '/(admin)/document/ant-design'
+      path: '/ant-design'
+      fullPath: '/document/ant-design'
+      preLoaderRoute: typeof adminDocumentAntDesignRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
     }
-    '/(admin)/plugin/gantt': {
-      id: '/(admin)/plugin/gantt'
-      path: '/gantt'
-      fullPath: '/plugin/gantt'
-      preLoaderRoute: typeof adminPluginGanttLayoutRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
+    '/(admin)/document/jotai': {
+      id: '/(admin)/document/jotai'
+      path: '/jotai'
+      fullPath: '/document/jotai'
+      preLoaderRoute: typeof adminDocumentJotaiRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
     }
-    '/(admin)/plugin/editor': {
-      id: '/(admin)/plugin/editor'
-      path: '/editor'
-      fullPath: '/plugin/editor'
-      preLoaderRoute: typeof adminPluginEditorLayoutRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
+    '/(admin)/document/native-ui-docs': {
+      id: '/(admin)/document/native-ui-docs'
+      path: '/native-ui-docs'
+      fullPath: '/document/native-ui-docs'
+      preLoaderRoute: typeof adminDocumentNativeUiDocsRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
     }
-    '/(admin)/plugin/charts': {
-      id: '/(admin)/plugin/charts'
-      path: '/charts'
-      fullPath: '/plugin/charts'
-      preLoaderRoute: typeof adminPluginChartsLayoutRouteImport
-      parentRoute: typeof adminPluginLayoutRoute
+    '/(admin)/document/react': {
+      id: '/(admin)/document/react'
+      path: '/react'
+      fullPath: '/document/react'
+      preLoaderRoute: typeof adminDocumentReactRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
     }
-    '/(admin)/multi-menu/second': {
-      id: '/(admin)/multi-menu/second'
-      path: '/second'
-      fullPath: '/multi-menu/second'
-      preLoaderRoute: typeof adminMultiMenuSecondLayoutRouteImport
+    '/(admin)/document/repository': {
+      id: '/(admin)/document/repository'
+      path: '/repository'
+      fullPath: '/document/repository'
+      preLoaderRoute: typeof adminDocumentRepositoryRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/document/tanstack-query': {
+      id: '/(admin)/document/tanstack-query'
+      path: '/tanstack-query'
+      fullPath: '/document/tanstack-query'
+      preLoaderRoute: typeof adminDocumentTanstackQueryRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/document/tanstack-router': {
+      id: '/(admin)/document/tanstack-router'
+      path: '/tanstack-router'
+      fullPath: '/document/tanstack-router'
+      preLoaderRoute: typeof adminDocumentTanstackRouterRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/document/unocss': {
+      id: '/(admin)/document/unocss'
+      path: '/unocss'
+      fullPath: '/document/unocss'
+      preLoaderRoute: typeof adminDocumentUnocssRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/document/vite': {
+      id: '/(admin)/document/vite'
+      path: '/vite'
+      fullPath: '/document/vite'
+      preLoaderRoute: typeof adminDocumentViteRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/document/web-ui-docs': {
+      id: '/(admin)/document/web-ui-docs'
+      path: '/web-ui-docs'
+      fullPath: '/document/web-ui-docs'
+      preLoaderRoute: typeof adminDocumentWebUiDocsRouteImport
+      parentRoute: typeof adminDocumentLayoutRoute
+    }
+    '/(admin)/exception/': {
+      id: '/(admin)/exception/'
+      path: '/'
+      fullPath: '/exception/'
+      preLoaderRoute: typeof adminExceptionIndexRouteImport
+      parentRoute: typeof adminExceptionLayoutRoute
+    }
+    '/(admin)/exception/403': {
+      id: '/(admin)/exception/403'
+      path: '/403'
+      fullPath: '/exception/403'
+      preLoaderRoute: typeof adminException403RouteImport
+      parentRoute: typeof adminExceptionLayoutRoute
+    }
+    '/(admin)/exception/404': {
+      id: '/(admin)/exception/404'
+      path: '/404'
+      fullPath: '/exception/404'
+      preLoaderRoute: typeof adminException404RouteImport
+      parentRoute: typeof adminExceptionLayoutRoute
+    }
+    '/(admin)/exception/500': {
+      id: '/(admin)/exception/500'
+      path: '/500'
+      fullPath: '/exception/500'
+      preLoaderRoute: typeof adminException500RouteImport
+      parentRoute: typeof adminExceptionLayoutRoute
+    }
+    '/(admin)/function/': {
+      id: '/(admin)/function/'
+      path: '/'
+      fullPath: '/function/'
+      preLoaderRoute: typeof adminFunctionIndexRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/event-bus': {
+      id: '/(admin)/function/event-bus'
+      path: '/event-bus'
+      fullPath: '/function/event-bus'
+      preLoaderRoute: typeof adminFunctionEventBusRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/hide-child': {
+      id: '/(admin)/function/hide-child'
+      path: '/hide-child'
+      fullPath: '/function/hide-child'
+      preLoaderRoute: typeof adminFunctionHideChildLayoutRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/multi-tab': {
+      id: '/(admin)/function/multi-tab'
+      path: '/multi-tab'
+      fullPath: '/function/multi-tab'
+      preLoaderRoute: typeof adminFunctionMultiTabRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/request': {
+      id: '/(admin)/function/request'
+      path: '/request'
+      fullPath: '/function/request'
+      preLoaderRoute: typeof adminFunctionRequestRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/super-page': {
+      id: '/(admin)/function/super-page'
+      path: '/super-page'
+      fullPath: '/function/super-page'
+      preLoaderRoute: typeof adminFunctionSuperPageRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/tab': {
+      id: '/(admin)/function/tab'
+      path: '/tab'
+      fullPath: '/function/tab'
+      preLoaderRoute: typeof adminFunctionTabRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/function/toggle-auth': {
+      id: '/(admin)/function/toggle-auth'
+      path: '/toggle-auth'
+      fullPath: '/function/toggle-auth'
+      preLoaderRoute: typeof adminFunctionToggleAuthRouteImport
+      parentRoute: typeof adminFunctionLayoutRoute
+    }
+    '/(admin)/home/': {
+      id: '/(admin)/home/'
+      path: '/home'
+      fullPath: '/home/'
+      preLoaderRoute: typeof adminHomeIndexRouteImport
+      parentRoute: typeof adminLayoutRoute
+    }
+    '/(admin)/interaction/': {
+      id: '/(admin)/interaction/'
+      path: '/'
+      fullPath: '/interaction/'
+      preLoaderRoute: typeof adminInteractionIndexRouteImport
+      parentRoute: typeof adminInteractionLayoutRoute
+    }
+    '/(admin)/manage/': {
+      id: '/(admin)/manage/'
+      path: '/'
+      fullPath: '/manage/'
+      preLoaderRoute: typeof adminManageIndexRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/multi-menu/': {
+      id: '/(admin)/multi-menu/'
+      path: '/'
+      fullPath: '/multi-menu/'
+      preLoaderRoute: typeof adminMultiMenuIndexRouteImport
       parentRoute: typeof adminMultiMenuLayoutRoute
     }
     '/(admin)/multi-menu/first': {
@@ -1699,179 +1552,172 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminMultiMenuFirstLayoutRouteImport
       parentRoute: typeof adminMultiMenuLayoutRoute
     }
-    '/(admin)/function/hide-child': {
-      id: '/(admin)/function/hide-child'
-      path: '/hide-child'
-      fullPath: '/function/hide-child'
-      preLoaderRoute: typeof adminFunctionHideChildLayoutRouteImport
-      parentRoute: typeof adminFunctionLayoutRoute
+    '/(admin)/multi-menu/second': {
+      id: '/(admin)/multi-menu/second'
+      path: '/second'
+      fullPath: '/multi-menu/second'
+      preLoaderRoute: typeof adminMultiMenuSecondLayoutRouteImport
+      parentRoute: typeof adminMultiMenuLayoutRoute
     }
-    '/(admin)/projects/$pid/': {
-      id: '/(admin)/projects/$pid/'
-      path: '/$pid'
-      fullPath: '/projects/$pid/'
-      preLoaderRoute: typeof adminProjectsPidIndexRouteImport
+    '/(admin)/plugin/': {
+      id: '/(admin)/plugin/'
+      path: '/'
+      fullPath: '/plugin/'
+      preLoaderRoute: typeof adminPluginIndexRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/barcode': {
+      id: '/(admin)/plugin/barcode'
+      path: '/barcode'
+      fullPath: '/plugin/barcode'
+      preLoaderRoute: typeof adminPluginBarcodeRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/charts': {
+      id: '/(admin)/plugin/charts'
+      path: '/charts'
+      fullPath: '/plugin/charts'
+      preLoaderRoute: typeof adminPluginChartsLayoutRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/copy': {
+      id: '/(admin)/plugin/copy'
+      path: '/copy'
+      fullPath: '/plugin/copy'
+      preLoaderRoute: typeof adminPluginCopyRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/editor': {
+      id: '/(admin)/plugin/editor'
+      path: '/editor'
+      fullPath: '/plugin/editor'
+      preLoaderRoute: typeof adminPluginEditorLayoutRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/excel': {
+      id: '/(admin)/plugin/excel'
+      path: '/excel'
+      fullPath: '/plugin/excel'
+      preLoaderRoute: typeof adminPluginExcelRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/gantt': {
+      id: '/(admin)/plugin/gantt'
+      path: '/gantt'
+      fullPath: '/plugin/gantt'
+      preLoaderRoute: typeof adminPluginGanttLayoutRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/icon': {
+      id: '/(admin)/plugin/icon'
+      path: '/icon'
+      fullPath: '/plugin/icon'
+      preLoaderRoute: typeof adminPluginIconRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/map': {
+      id: '/(admin)/plugin/map'
+      path: '/map'
+      fullPath: '/plugin/map'
+      preLoaderRoute: typeof adminPluginMapRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/pdf': {
+      id: '/(admin)/plugin/pdf'
+      path: '/pdf'
+      fullPath: '/plugin/pdf'
+      preLoaderRoute: typeof adminPluginPdfRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/pinyin': {
+      id: '/(admin)/plugin/pinyin'
+      path: '/pinyin'
+      fullPath: '/plugin/pinyin'
+      preLoaderRoute: typeof adminPluginPinyinRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/print': {
+      id: '/(admin)/plugin/print'
+      path: '/print'
+      fullPath: '/plugin/print'
+      preLoaderRoute: typeof adminPluginPrintRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/swiper': {
+      id: '/(admin)/plugin/swiper'
+      path: '/swiper'
+      fullPath: '/plugin/swiper'
+      preLoaderRoute: typeof adminPluginSwiperRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/tables': {
+      id: '/(admin)/plugin/tables'
+      path: '/tables'
+      fullPath: '/plugin/tables'
+      preLoaderRoute: typeof adminPluginTablesLayoutRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/typeit': {
+      id: '/(admin)/plugin/typeit'
+      path: '/typeit'
+      fullPath: '/plugin/typeit'
+      preLoaderRoute: typeof adminPluginTypeitRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/plugin/video': {
+      id: '/(admin)/plugin/video'
+      path: '/video'
+      fullPath: '/plugin/video'
+      preLoaderRoute: typeof adminPluginVideoRouteImport
+      parentRoute: typeof adminPluginLayoutRoute
+    }
+    '/(admin)/projects/': {
+      id: '/(admin)/projects/'
+      path: '/'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof adminProjectsIndexRouteImport
       parentRoute: typeof adminProjectsLayoutRoute
     }
-    '/(admin)/plugin/tables/': {
-      id: '/(admin)/plugin/tables/'
+    '/(auth)/login/': {
+      id: '/(auth)/login/'
       path: '/'
-      fullPath: '/plugin/tables/'
-      preLoaderRoute: typeof adminPluginTablesIndexRouteImport
-      parentRoute: typeof adminPluginTablesLayoutRoute
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLoginIndexRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/plugin/gantt/': {
-      id: '/(admin)/plugin/gantt/'
-      path: '/'
-      fullPath: '/plugin/gantt/'
-      preLoaderRoute: typeof adminPluginGanttIndexRouteImport
-      parentRoute: typeof adminPluginGanttLayoutRoute
+    '/(auth)/login/code-login': {
+      id: '/(auth)/login/code-login'
+      path: '/code-login'
+      fullPath: '/login/code-login'
+      preLoaderRoute: typeof authLoginCodeLoginRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/plugin/editor/': {
-      id: '/(admin)/plugin/editor/'
-      path: '/'
-      fullPath: '/plugin/editor/'
-      preLoaderRoute: typeof adminPluginEditorIndexRouteImport
-      parentRoute: typeof adminPluginEditorLayoutRoute
+    '/(auth)/login/register': {
+      id: '/(auth)/login/register'
+      path: '/register'
+      fullPath: '/login/register'
+      preLoaderRoute: typeof authLoginRegisterRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/plugin/charts/': {
-      id: '/(admin)/plugin/charts/'
-      path: '/'
-      fullPath: '/plugin/charts/'
-      preLoaderRoute: typeof adminPluginChartsIndexRouteImport
-      parentRoute: typeof adminPluginChartsLayoutRoute
+    '/(auth)/login/reset-pwd': {
+      id: '/(auth)/login/reset-pwd'
+      path: '/reset-pwd'
+      fullPath: '/login/reset-pwd'
+      preLoaderRoute: typeof authLoginResetPwdRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/multi-menu/second/': {
-      id: '/(admin)/multi-menu/second/'
-      path: '/'
-      fullPath: '/multi-menu/second/'
-      preLoaderRoute: typeof adminMultiMenuSecondIndexRouteImport
-      parentRoute: typeof adminMultiMenuSecondLayoutRoute
-    }
-    '/(admin)/multi-menu/first/': {
-      id: '/(admin)/multi-menu/first/'
-      path: '/'
-      fullPath: '/multi-menu/first/'
-      preLoaderRoute: typeof adminMultiMenuFirstIndexRouteImport
-      parentRoute: typeof adminMultiMenuFirstLayoutRoute
-    }
-    '/(admin)/manage/user/': {
-      id: '/(admin)/manage/user/'
-      path: '/user'
-      fullPath: '/manage/user/'
-      preLoaderRoute: typeof adminManageUserIndexRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/manage/role/': {
-      id: '/(admin)/manage/role/'
-      path: '/role'
-      fullPath: '/manage/role/'
-      preLoaderRoute: typeof adminManageRoleIndexRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/manage/menu/': {
-      id: '/(admin)/manage/menu/'
-      path: '/menu'
-      fullPath: '/manage/menu/'
-      preLoaderRoute: typeof adminManageMenuIndexRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/interaction/theme/': {
-      id: '/(admin)/interaction/theme/'
-      path: '/theme'
-      fullPath: '/interaction/theme/'
-      preLoaderRoute: typeof adminInteractionThemeIndexRouteImport
-      parentRoute: typeof adminInteractionLayoutRoute
-    }
-    '/(admin)/interaction/notification/': {
-      id: '/(admin)/interaction/notification/'
-      path: '/notification'
-      fullPath: '/interaction/notification/'
-      preLoaderRoute: typeof adminInteractionNotificationIndexRouteImport
-      parentRoute: typeof adminInteractionLayoutRoute
-    }
-    '/(admin)/interaction/feedback/': {
-      id: '/(admin)/interaction/feedback/'
-      path: '/feedback'
-      fullPath: '/interaction/feedback/'
-      preLoaderRoute: typeof adminInteractionFeedbackIndexRouteImport
-      parentRoute: typeof adminInteractionLayoutRoute
+    '/(admin)/_builtin/iframe-page/$url': {
+      id: '/(admin)/_builtin/iframe-page/$url'
+      path: '/iframe-page/$url'
+      fullPath: '/iframe-page/$url'
+      preLoaderRoute: typeof adminBuiltinIframePageUrlRouteImport
+      parentRoute: typeof adminLayoutRoute
     }
     '/(admin)/function/hide-child/': {
       id: '/(admin)/function/hide-child/'
       path: '/'
       fullPath: '/function/hide-child/'
       preLoaderRoute: typeof adminFunctionHideChildIndexRouteImport
-      parentRoute: typeof adminFunctionHideChildLayoutRoute
-    }
-    '/(admin)/plugin/tables/vtable': {
-      id: '/(admin)/plugin/tables/vtable'
-      path: '/vtable'
-      fullPath: '/plugin/tables/vtable'
-      preLoaderRoute: typeof adminPluginTablesVtableRouteImport
-      parentRoute: typeof adminPluginTablesLayoutRoute
-    }
-    '/(admin)/plugin/gantt/dhtmlx': {
-      id: '/(admin)/plugin/gantt/dhtmlx'
-      path: '/dhtmlx'
-      fullPath: '/plugin/gantt/dhtmlx'
-      preLoaderRoute: typeof adminPluginGanttDhtmlxRouteImport
-      parentRoute: typeof adminPluginGanttLayoutRoute
-    }
-    '/(admin)/plugin/editor/quill': {
-      id: '/(admin)/plugin/editor/quill'
-      path: '/quill'
-      fullPath: '/plugin/editor/quill'
-      preLoaderRoute: typeof adminPluginEditorQuillRouteImport
-      parentRoute: typeof adminPluginEditorLayoutRoute
-    }
-    '/(admin)/plugin/editor/markdown': {
-      id: '/(admin)/plugin/editor/markdown'
-      path: '/markdown'
-      fullPath: '/plugin/editor/markdown'
-      preLoaderRoute: typeof adminPluginEditorMarkdownRouteImport
-      parentRoute: typeof adminPluginEditorLayoutRoute
-    }
-    '/(admin)/plugin/charts/echarts': {
-      id: '/(admin)/plugin/charts/echarts'
-      path: '/echarts'
-      fullPath: '/plugin/charts/echarts'
-      preLoaderRoute: typeof adminPluginChartsEchartsRouteImport
-      parentRoute: typeof adminPluginChartsLayoutRoute
-    }
-    '/(admin)/multi-menu/first/child': {
-      id: '/(admin)/multi-menu/first/child'
-      path: '/child'
-      fullPath: '/multi-menu/first/child'
-      preLoaderRoute: typeof adminMultiMenuFirstChildRouteImport
-      parentRoute: typeof adminMultiMenuFirstLayoutRoute
-    }
-    '/(admin)/manage/user/$id': {
-      id: '/(admin)/manage/user/$id'
-      path: '/user/$id'
-      fullPath: '/manage/user/$id'
-      preLoaderRoute: typeof adminManageUserIdRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/manage/role/$id': {
-      id: '/(admin)/manage/role/$id'
-      path: '/role/$id'
-      fullPath: '/manage/role/$id'
-      preLoaderRoute: typeof adminManageRoleIdRouteImport
-      parentRoute: typeof adminManageLayoutRoute
-    }
-    '/(admin)/function/hide-child/two': {
-      id: '/(admin)/function/hide-child/two'
-      path: '/two'
-      fullPath: '/function/hide-child/two'
-      preLoaderRoute: typeof adminFunctionHideChildTwoRouteImport
-      parentRoute: typeof adminFunctionHideChildLayoutRoute
-    }
-    '/(admin)/function/hide-child/three': {
-      id: '/(admin)/function/hide-child/three'
-      path: '/three'
-      fullPath: '/function/hide-child/three'
-      preLoaderRoute: typeof adminFunctionHideChildThreeRouteImport
       parentRoute: typeof adminFunctionHideChildLayoutRoute
     }
     '/(admin)/function/hide-child/one': {
@@ -1881,12 +1727,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminFunctionHideChildOneRouteImport
       parentRoute: typeof adminFunctionHideChildLayoutRoute
     }
-    '/(admin)/_builtin/iframe-page/$url': {
-      id: '/(admin)/_builtin/iframe-page/$url'
-      path: '/iframe-page/$url'
-      fullPath: '/iframe-page/$url'
-      preLoaderRoute: typeof adminBuiltinIframePageUrlRouteImport
-      parentRoute: typeof adminLayoutRoute
+    '/(admin)/function/hide-child/three': {
+      id: '/(admin)/function/hide-child/three'
+      path: '/three'
+      fullPath: '/function/hide-child/three'
+      preLoaderRoute: typeof adminFunctionHideChildThreeRouteImport
+      parentRoute: typeof adminFunctionHideChildLayoutRoute
+    }
+    '/(admin)/function/hide-child/two': {
+      id: '/(admin)/function/hide-child/two'
+      path: '/two'
+      fullPath: '/function/hide-child/two'
+      preLoaderRoute: typeof adminFunctionHideChildTwoRouteImport
+      parentRoute: typeof adminFunctionHideChildLayoutRoute
+    }
+    '/(admin)/interaction/feedback/': {
+      id: '/(admin)/interaction/feedback/'
+      path: '/feedback'
+      fullPath: '/interaction/feedback/'
+      preLoaderRoute: typeof adminInteractionFeedbackIndexRouteImport
+      parentRoute: typeof adminInteractionLayoutRoute
+    }
+    '/(admin)/interaction/notification/': {
+      id: '/(admin)/interaction/notification/'
+      path: '/notification'
+      fullPath: '/interaction/notification/'
+      preLoaderRoute: typeof adminInteractionNotificationIndexRouteImport
+      parentRoute: typeof adminInteractionLayoutRoute
+    }
+    '/(admin)/interaction/theme/': {
+      id: '/(admin)/interaction/theme/'
+      path: '/theme'
+      fullPath: '/interaction/theme/'
+      preLoaderRoute: typeof adminInteractionThemeIndexRouteImport
+      parentRoute: typeof adminInteractionLayoutRoute
+    }
+    '/(admin)/manage/menu/': {
+      id: '/(admin)/manage/menu/'
+      path: '/menu'
+      fullPath: '/manage/menu/'
+      preLoaderRoute: typeof adminManageMenuIndexRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/manage/role/': {
+      id: '/(admin)/manage/role/'
+      path: '/role'
+      fullPath: '/manage/role/'
+      preLoaderRoute: typeof adminManageRoleIndexRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/manage/role/$id': {
+      id: '/(admin)/manage/role/$id'
+      path: '/role/$id'
+      fullPath: '/manage/role/$id'
+      preLoaderRoute: typeof adminManageRoleIdRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/manage/user/': {
+      id: '/(admin)/manage/user/'
+      path: '/user'
+      fullPath: '/manage/user/'
+      preLoaderRoute: typeof adminManageUserIndexRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/manage/user/$id': {
+      id: '/(admin)/manage/user/$id'
+      path: '/user/$id'
+      fullPath: '/manage/user/$id'
+      preLoaderRoute: typeof adminManageUserIdRouteImport
+      parentRoute: typeof adminManageLayoutRoute
+    }
+    '/(admin)/multi-menu/first/': {
+      id: '/(admin)/multi-menu/first/'
+      path: '/'
+      fullPath: '/multi-menu/first/'
+      preLoaderRoute: typeof adminMultiMenuFirstIndexRouteImport
+      parentRoute: typeof adminMultiMenuFirstLayoutRoute
+    }
+    '/(admin)/multi-menu/first/child': {
+      id: '/(admin)/multi-menu/first/child'
+      path: '/child'
+      fullPath: '/multi-menu/first/child'
+      preLoaderRoute: typeof adminMultiMenuFirstChildRouteImport
+      parentRoute: typeof adminMultiMenuFirstLayoutRoute
+    }
+    '/(admin)/multi-menu/second/': {
+      id: '/(admin)/multi-menu/second/'
+      path: '/'
+      fullPath: '/multi-menu/second/'
+      preLoaderRoute: typeof adminMultiMenuSecondIndexRouteImport
+      parentRoute: typeof adminMultiMenuSecondLayoutRoute
     }
     '/(admin)/multi-menu/second/child': {
       id: '/(admin)/multi-menu/second/child'
@@ -1895,11 +1825,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminMultiMenuSecondChildLayoutRouteImport
       parentRoute: typeof adminMultiMenuSecondLayoutRoute
     }
-    '/(admin)/projects/$pid/edit/': {
-      id: '/(admin)/projects/$pid/edit/'
-      path: '/$pid/edit'
-      fullPath: '/projects/$pid/edit/'
-      preLoaderRoute: typeof adminProjectsPidEditIndexRouteImport
+    '/(admin)/plugin/charts/': {
+      id: '/(admin)/plugin/charts/'
+      path: '/'
+      fullPath: '/plugin/charts/'
+      preLoaderRoute: typeof adminPluginChartsIndexRouteImport
+      parentRoute: typeof adminPluginChartsLayoutRoute
+    }
+    '/(admin)/plugin/charts/echarts': {
+      id: '/(admin)/plugin/charts/echarts'
+      path: '/echarts'
+      fullPath: '/plugin/charts/echarts'
+      preLoaderRoute: typeof adminPluginChartsEchartsRouteImport
+      parentRoute: typeof adminPluginChartsLayoutRoute
+    }
+    '/(admin)/plugin/editor/': {
+      id: '/(admin)/plugin/editor/'
+      path: '/'
+      fullPath: '/plugin/editor/'
+      preLoaderRoute: typeof adminPluginEditorIndexRouteImport
+      parentRoute: typeof adminPluginEditorLayoutRoute
+    }
+    '/(admin)/plugin/editor/markdown': {
+      id: '/(admin)/plugin/editor/markdown'
+      path: '/markdown'
+      fullPath: '/plugin/editor/markdown'
+      preLoaderRoute: typeof adminPluginEditorMarkdownRouteImport
+      parentRoute: typeof adminPluginEditorLayoutRoute
+    }
+    '/(admin)/plugin/editor/quill': {
+      id: '/(admin)/plugin/editor/quill'
+      path: '/quill'
+      fullPath: '/plugin/editor/quill'
+      preLoaderRoute: typeof adminPluginEditorQuillRouteImport
+      parentRoute: typeof adminPluginEditorLayoutRoute
+    }
+    '/(admin)/plugin/gantt/': {
+      id: '/(admin)/plugin/gantt/'
+      path: '/'
+      fullPath: '/plugin/gantt/'
+      preLoaderRoute: typeof adminPluginGanttIndexRouteImport
+      parentRoute: typeof adminPluginGanttLayoutRoute
+    }
+    '/(admin)/plugin/gantt/dhtmlx': {
+      id: '/(admin)/plugin/gantt/dhtmlx'
+      path: '/dhtmlx'
+      fullPath: '/plugin/gantt/dhtmlx'
+      preLoaderRoute: typeof adminPluginGanttDhtmlxRouteImport
+      parentRoute: typeof adminPluginGanttLayoutRoute
+    }
+    '/(admin)/plugin/tables/': {
+      id: '/(admin)/plugin/tables/'
+      path: '/'
+      fullPath: '/plugin/tables/'
+      preLoaderRoute: typeof adminPluginTablesIndexRouteImport
+      parentRoute: typeof adminPluginTablesLayoutRoute
+    }
+    '/(admin)/plugin/tables/vtable': {
+      id: '/(admin)/plugin/tables/vtable'
+      path: '/vtable'
+      fullPath: '/plugin/tables/vtable'
+      preLoaderRoute: typeof adminPluginTablesVtableRouteImport
+      parentRoute: typeof adminPluginTablesLayoutRoute
+    }
+    '/(admin)/projects/$pid/': {
+      id: '/(admin)/projects/$pid/'
+      path: '/$pid'
+      fullPath: '/projects/$pid/'
+      preLoaderRoute: typeof adminProjectsPidIndexRouteImport
       parentRoute: typeof adminProjectsLayoutRoute
     }
     '/(admin)/multi-menu/second/child/': {
@@ -1909,19 +1902,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminMultiMenuSecondChildIndexRouteImport
       parentRoute: typeof adminMultiMenuSecondChildLayoutRoute
     }
-    '/(admin)/projects/$pid/edit/$id': {
-      id: '/(admin)/projects/$pid/edit/$id'
-      path: '/$pid/edit/$id'
-      fullPath: '/projects/$pid/edit/$id'
-      preLoaderRoute: typeof adminProjectsPidEditIdRouteImport
-      parentRoute: typeof adminProjectsLayoutRoute
-    }
     '/(admin)/multi-menu/second/child/home': {
       id: '/(admin)/multi-menu/second/child/home'
       path: '/home'
       fullPath: '/multi-menu/second/child/home'
       preLoaderRoute: typeof adminMultiMenuSecondChildHomeRouteImport
       parentRoute: typeof adminMultiMenuSecondChildLayoutRoute
+    }
+    '/(admin)/projects/$pid/edit/': {
+      id: '/(admin)/projects/$pid/edit/'
+      path: '/$pid/edit'
+      fullPath: '/projects/$pid/edit/'
+      preLoaderRoute: typeof adminProjectsPidEditIndexRouteImport
+      parentRoute: typeof adminProjectsLayoutRoute
+    }
+    '/(admin)/projects/$pid/edit/$id': {
+      id: '/(admin)/projects/$pid/edit/$id'
+      path: '/$pid/edit/$id'
+      fullPath: '/projects/$pid/edit/$id'
+      preLoaderRoute: typeof adminProjectsPidEditIdRouteImport
+      parentRoute: typeof adminProjectsLayoutRoute
     }
   }
 }

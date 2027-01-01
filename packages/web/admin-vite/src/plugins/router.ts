@@ -1,8 +1,7 @@
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
+import type { Config } from '@tanstack/router-plugin/vite';
 
-type TanStackRouterOptions = NonNullable<Parameters<typeof tanstackRouter>[0]>;
-
-export interface SetupAdminRouterPluginOptions extends Partial<TanStackRouterOptions> {}
+export interface SetupAdminRouterPluginOptions extends Partial<Config> {}
 
 export function setupAdminRouterPlugins(options: SetupAdminRouterPluginOptions = {}) {
   return [

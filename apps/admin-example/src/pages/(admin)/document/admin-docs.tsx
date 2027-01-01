@@ -17,7 +17,7 @@ const DocumentAdminDocs = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/admin-docs')({
   component: DocumentAdminDocs,
   staticData: {
     i18nKey: 'route.document_admin-docs',

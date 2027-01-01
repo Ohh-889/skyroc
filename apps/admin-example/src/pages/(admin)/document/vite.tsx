@@ -17,7 +17,7 @@ const DocumentVite = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/vite')({
   component: DocumentVite,
   staticData: {
     i18nKey: 'route.document_vite',

@@ -9,79 +9,54 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './../../pages/__root'
-import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as IndexRouteImport } from './../../pages/index'
-import { Route as errors500RouteImport } from './../../pages/(errors)/500'
-import { Route as errors404RouteImport } from './../../pages/(errors)/404'
-import { Route as errors403RouteImport } from './../../pages/(errors)/403'
-import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
-import { Route as authLoginLayoutRouteImport } from './../../pages/(auth)/login/layout'
-import { Route as adminTenantLayoutRouteImport } from './../../pages/(admin)/tenant/layout'
-import { Route as adminSystemLayoutRouteImport } from './../../pages/(admin)/system/layout'
+import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as adminMonitorLayoutRouteImport } from './../../pages/(admin)/monitor/layout'
-import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
-import { Route as adminWebsocketTestIndexRouteImport } from './../../pages/(admin)/websocket-test/index'
-import { Route as adminTestIndexRouteImport } from './../../pages/(admin)/test/index'
-import { Route as adminStreamTestIndexRouteImport } from './../../pages/(admin)/stream-test/index'
-import { Route as adminSseTestIndexRouteImport } from './../../pages/(admin)/sse-test/index'
+import { Route as adminSystemLayoutRouteImport } from './../../pages/(admin)/system/layout'
+import { Route as adminTenantLayoutRouteImport } from './../../pages/(admin)/tenant/layout'
+import { Route as authLoginLayoutRouteImport } from './../../pages/(auth)/login/layout'
+import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
+import { Route as errors403RouteImport } from './../../pages/(errors)/403'
+import { Route as errors404RouteImport } from './../../pages/(errors)/404'
+import { Route as errors500RouteImport } from './../../pages/(errors)/500'
 import { Route as adminHomeIndexRouteImport } from './../../pages/(admin)/home/index'
-import { Route as authLoginCodeRouteImport } from './../../pages/(auth)/login/code'
+import { Route as adminSseTestIndexRouteImport } from './../../pages/(admin)/sse-test/index'
+import { Route as adminStreamTestIndexRouteImport } from './../../pages/(admin)/stream-test/index'
 import { Route as adminSystemLogLayoutRouteImport } from './../../pages/(admin)/system/log/layout'
-import { Route as adminTenantPackageIndexRouteImport } from './../../pages/(admin)/tenant/package/index'
-import { Route as adminTenantListIndexRouteImport } from './../../pages/(admin)/tenant/list/index'
-import { Route as adminSystemUserIndexRouteImport } from './../../pages/(admin)/system/user/index'
-import { Route as adminSystemRoleIndexRouteImport } from './../../pages/(admin)/system/role/index'
-import { Route as adminSystemPostIndexRouteImport } from './../../pages/(admin)/system/post/index'
-import { Route as adminSystemOssIndexRouteImport } from './../../pages/(admin)/system/oss/index'
-import { Route as adminSystemOssConfigIndexRouteImport } from './../../pages/(admin)/system/oss-config/index'
-import { Route as adminSystemNoticeIndexRouteImport } from './../../pages/(admin)/system/notice/index'
-import { Route as adminSystemMenuIndexRouteImport } from './../../pages/(admin)/system/menu/index'
-import { Route as adminSystemDictIndexRouteImport } from './../../pages/(admin)/system/dict/index'
-import { Route as adminSystemDeptIndexRouteImport } from './../../pages/(admin)/system/dept/index'
-import { Route as adminSystemConfigIndexRouteImport } from './../../pages/(admin)/system/config/index'
-import { Route as adminSystemClientIndexRouteImport } from './../../pages/(admin)/system/client/index'
-import { Route as adminMonitorOnlineIndexRouteImport } from './../../pages/(admin)/monitor/online/index'
+import { Route as adminTestIndexRouteImport } from './../../pages/(admin)/test/index'
+import { Route as adminWebsocketTestIndexRouteImport } from './../../pages/(admin)/websocket-test/index'
+import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
+import { Route as authLoginCodeRouteImport } from './../../pages/(auth)/login/code'
 import { Route as adminMonitorCacheIndexRouteImport } from './../../pages/(admin)/monitor/cache/index'
-import { Route as adminSystemLogOperlogIndexRouteImport } from './../../pages/(admin)/system/log/operlog/index'
+import { Route as adminMonitorOnlineIndexRouteImport } from './../../pages/(admin)/monitor/online/index'
+import { Route as adminSystemClientIndexRouteImport } from './../../pages/(admin)/system/client/index'
+import { Route as adminSystemConfigIndexRouteImport } from './../../pages/(admin)/system/config/index'
+import { Route as adminSystemDeptIndexRouteImport } from './../../pages/(admin)/system/dept/index'
+import { Route as adminSystemDictIndexRouteImport } from './../../pages/(admin)/system/dict/index'
+import { Route as adminSystemMenuIndexRouteImport } from './../../pages/(admin)/system/menu/index'
+import { Route as adminSystemNoticeIndexRouteImport } from './../../pages/(admin)/system/notice/index'
+import { Route as adminSystemOssConfigIndexRouteImport } from './../../pages/(admin)/system/oss-config/index'
+import { Route as adminSystemOssIndexRouteImport } from './../../pages/(admin)/system/oss/index'
+import { Route as adminSystemPostIndexRouteImport } from './../../pages/(admin)/system/post/index'
+import { Route as adminSystemRoleIndexRouteImport } from './../../pages/(admin)/system/role/index'
+import { Route as adminSystemUserIndexRouteImport } from './../../pages/(admin)/system/user/index'
+import { Route as adminTenantListIndexRouteImport } from './../../pages/(admin)/tenant/list/index'
+import { Route as adminTenantPackageIndexRouteImport } from './../../pages/(admin)/tenant/package/index'
 import { Route as adminSystemLogLogininfoIndexRouteImport } from './../../pages/(admin)/system/log/logininfo/index'
+import { Route as adminSystemLogOperlogIndexRouteImport } from './../../pages/(admin)/system/log/operlog/index'
 
-const adminLayoutRoute = adminLayoutRouteImport.update({
-  id: '/(admin)',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const errors500Route = errors500RouteImport.update({
-  id: '/(errors)/500',
-  path: '/500',
+const adminLayoutRoute = adminLayoutRouteImport.update({
+  id: '/(admin)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const errors404Route = errors404RouteImport.update({
-  id: '/(errors)/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors403Route = errors403RouteImport.update({
-  id: '/(errors)/403',
-  path: '/403',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginOutRoute = authLoginOutRouteImport.update({
-  id: '/(auth)/login-out',
-  path: '/login-out',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
-  id: '/(auth)/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const adminTenantLayoutRoute = adminTenantLayoutRouteImport.update({
-  id: '/tenant',
-  path: '/tenant',
+const adminMonitorLayoutRoute = adminMonitorLayoutRouteImport.update({
+  id: '/monitor',
+  path: '/monitor',
   getParentRoute: () => adminLayoutRoute,
 } as any)
 const adminSystemLayoutRoute = adminSystemLayoutRouteImport.update({
@@ -89,29 +64,39 @@ const adminSystemLayoutRoute = adminSystemLayoutRouteImport.update({
   path: '/system',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminMonitorLayoutRoute = adminMonitorLayoutRouteImport.update({
-  id: '/monitor',
-  path: '/monitor',
+const adminTenantLayoutRoute = adminTenantLayoutRouteImport.update({
+  id: '/tenant',
+  path: '/tenant',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const authLoginIndexRoute = authLoginIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => authLoginLayoutRoute,
+const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
+  id: '/(auth)/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const adminWebsocketTestIndexRoute = adminWebsocketTestIndexRouteImport.update({
-  id: '/websocket-test/',
-  path: '/websocket-test/',
-  getParentRoute: () => adminLayoutRoute,
+const authLoginOutRoute = authLoginOutRouteImport.update({
+  id: '/(auth)/login-out',
+  path: '/login-out',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const adminTestIndexRoute = adminTestIndexRouteImport.update({
-  id: '/test/',
-  path: '/test/',
-  getParentRoute: () => adminLayoutRoute,
+const errors403Route = errors403RouteImport.update({
+  id: '/(errors)/403',
+  path: '/403',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const adminStreamTestIndexRoute = adminStreamTestIndexRouteImport.update({
-  id: '/stream-test/',
-  path: '/stream-test/',
+const errors404Route = errors404RouteImport.update({
+  id: '/(errors)/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors500Route = errors500RouteImport.update({
+  id: '/(errors)/500',
+  path: '/500',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminHomeIndexRoute = adminHomeIndexRouteImport.update({
+  id: '/home/',
+  path: '/home/',
   getParentRoute: () => adminLayoutRoute,
 } as any)
 const adminSseTestIndexRoute = adminSseTestIndexRouteImport.update({
@@ -119,49 +104,74 @@ const adminSseTestIndexRoute = adminSseTestIndexRouteImport.update({
   path: '/sse-test/',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminHomeIndexRoute = adminHomeIndexRouteImport.update({
-  id: '/home/',
-  path: '/home/',
+const adminStreamTestIndexRoute = adminStreamTestIndexRouteImport.update({
+  id: '/stream-test/',
+  path: '/stream-test/',
   getParentRoute: () => adminLayoutRoute,
-} as any)
-const authLoginCodeRoute = authLoginCodeRouteImport.update({
-  id: '/code',
-  path: '/code',
-  getParentRoute: () => authLoginLayoutRoute,
 } as any)
 const adminSystemLogLayoutRoute = adminSystemLogLayoutRouteImport.update({
   id: '/log',
   path: '/log',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminTenantPackageIndexRoute = adminTenantPackageIndexRouteImport.update({
-  id: '/package/',
-  path: '/package/',
-  getParentRoute: () => adminTenantLayoutRoute,
+const adminTestIndexRoute = adminTestIndexRouteImport.update({
+  id: '/test/',
+  path: '/test/',
+  getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminTenantListIndexRoute = adminTenantListIndexRouteImport.update({
-  id: '/list/',
-  path: '/list/',
-  getParentRoute: () => adminTenantLayoutRoute,
+const adminWebsocketTestIndexRoute = adminWebsocketTestIndexRouteImport.update({
+  id: '/websocket-test/',
+  path: '/websocket-test/',
+  getParentRoute: () => adminLayoutRoute,
 } as any)
-const adminSystemUserIndexRoute = adminSystemUserIndexRouteImport.update({
-  id: '/user/',
-  path: '/user/',
+const authLoginIndexRoute = authLoginIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => authLoginLayoutRoute,
+} as any)
+const authLoginCodeRoute = authLoginCodeRouteImport.update({
+  id: '/code',
+  path: '/code',
+  getParentRoute: () => authLoginLayoutRoute,
+} as any)
+const adminMonitorCacheIndexRoute = adminMonitorCacheIndexRouteImport.update({
+  id: '/cache/',
+  path: '/cache/',
+  getParentRoute: () => adminMonitorLayoutRoute,
+} as any)
+const adminMonitorOnlineIndexRoute = adminMonitorOnlineIndexRouteImport.update({
+  id: '/online/',
+  path: '/online/',
+  getParentRoute: () => adminMonitorLayoutRoute,
+} as any)
+const adminSystemClientIndexRoute = adminSystemClientIndexRouteImport.update({
+  id: '/client/',
+  path: '/client/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemRoleIndexRoute = adminSystemRoleIndexRouteImport.update({
-  id: '/role/',
-  path: '/role/',
+const adminSystemConfigIndexRoute = adminSystemConfigIndexRouteImport.update({
+  id: '/config/',
+  path: '/config/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemPostIndexRoute = adminSystemPostIndexRouteImport.update({
-  id: '/post/',
-  path: '/post/',
+const adminSystemDeptIndexRoute = adminSystemDeptIndexRouteImport.update({
+  id: '/dept/',
+  path: '/dept/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemOssIndexRoute = adminSystemOssIndexRouteImport.update({
-  id: '/oss/',
-  path: '/oss/',
+const adminSystemDictIndexRoute = adminSystemDictIndexRouteImport.update({
+  id: '/dict/',
+  path: '/dict/',
+  getParentRoute: () => adminSystemLayoutRoute,
+} as any)
+const adminSystemMenuIndexRoute = adminSystemMenuIndexRouteImport.update({
+  id: '/menu/',
+  path: '/menu/',
+  getParentRoute: () => adminSystemLayoutRoute,
+} as any)
+const adminSystemNoticeIndexRoute = adminSystemNoticeIndexRouteImport.update({
+  id: '/notice/',
+  path: '/notice/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
 const adminSystemOssConfigIndexRoute =
@@ -170,56 +180,46 @@ const adminSystemOssConfigIndexRoute =
     path: '/oss-config/',
     getParentRoute: () => adminSystemLayoutRoute,
   } as any)
-const adminSystemNoticeIndexRoute = adminSystemNoticeIndexRouteImport.update({
-  id: '/notice/',
-  path: '/notice/',
+const adminSystemOssIndexRoute = adminSystemOssIndexRouteImport.update({
+  id: '/oss/',
+  path: '/oss/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemMenuIndexRoute = adminSystemMenuIndexRouteImport.update({
-  id: '/menu/',
-  path: '/menu/',
+const adminSystemPostIndexRoute = adminSystemPostIndexRouteImport.update({
+  id: '/post/',
+  path: '/post/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemDictIndexRoute = adminSystemDictIndexRouteImport.update({
-  id: '/dict/',
-  path: '/dict/',
+const adminSystemRoleIndexRoute = adminSystemRoleIndexRouteImport.update({
+  id: '/role/',
+  path: '/role/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemDeptIndexRoute = adminSystemDeptIndexRouteImport.update({
-  id: '/dept/',
-  path: '/dept/',
+const adminSystemUserIndexRoute = adminSystemUserIndexRouteImport.update({
+  id: '/user/',
+  path: '/user/',
   getParentRoute: () => adminSystemLayoutRoute,
 } as any)
-const adminSystemConfigIndexRoute = adminSystemConfigIndexRouteImport.update({
-  id: '/config/',
-  path: '/config/',
-  getParentRoute: () => adminSystemLayoutRoute,
+const adminTenantListIndexRoute = adminTenantListIndexRouteImport.update({
+  id: '/list/',
+  path: '/list/',
+  getParentRoute: () => adminTenantLayoutRoute,
 } as any)
-const adminSystemClientIndexRoute = adminSystemClientIndexRouteImport.update({
-  id: '/client/',
-  path: '/client/',
-  getParentRoute: () => adminSystemLayoutRoute,
+const adminTenantPackageIndexRoute = adminTenantPackageIndexRouteImport.update({
+  id: '/package/',
+  path: '/package/',
+  getParentRoute: () => adminTenantLayoutRoute,
 } as any)
-const adminMonitorOnlineIndexRoute = adminMonitorOnlineIndexRouteImport.update({
-  id: '/online/',
-  path: '/online/',
-  getParentRoute: () => adminMonitorLayoutRoute,
-} as any)
-const adminMonitorCacheIndexRoute = adminMonitorCacheIndexRouteImport.update({
-  id: '/cache/',
-  path: '/cache/',
-  getParentRoute: () => adminMonitorLayoutRoute,
-} as any)
-const adminSystemLogOperlogIndexRoute =
-  adminSystemLogOperlogIndexRouteImport.update({
-    id: '/operlog/',
-    path: '/operlog/',
-    getParentRoute: () => adminSystemLogLayoutRoute,
-  } as any)
 const adminSystemLogLogininfoIndexRoute =
   adminSystemLogLogininfoIndexRouteImport.update({
     id: '/logininfo/',
     path: '/logininfo/',
+    getParentRoute: () => adminSystemLogLayoutRoute,
+  } as any)
+const adminSystemLogOperlogIndexRoute =
+  adminSystemLogOperlogIndexRouteImport.update({
+    id: '/operlog/',
+    path: '/operlog/',
     getParentRoute: () => adminSystemLogLayoutRoute,
   } as any)
 
@@ -455,13 +455,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(admin)': {
-      id: '/(admin)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof adminLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -469,46 +462,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(errors)/500': {
-      id: '/(errors)/500'
-      path: '/500'
-      fullPath: '/500'
-      preLoaderRoute: typeof errors500RouteImport
+    '/(admin)': {
+      id: '/(admin)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof adminLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(errors)/404': {
-      id: '/(errors)/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof errors404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/403': {
-      id: '/(errors)/403'
-      path: '/403'
-      fullPath: '/403'
-      preLoaderRoute: typeof errors403RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login-out': {
-      id: '/(auth)/login-out'
-      path: '/login-out'
-      fullPath: '/login-out'
-      preLoaderRoute: typeof authLoginOutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(admin)/tenant': {
-      id: '/(admin)/tenant'
-      path: '/tenant'
-      fullPath: '/tenant'
-      preLoaderRoute: typeof adminTenantLayoutRouteImport
+    '/(admin)/monitor': {
+      id: '/(admin)/monitor'
+      path: '/monitor'
+      fullPath: '/monitor'
+      preLoaderRoute: typeof adminMonitorLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
     '/(admin)/system': {
@@ -518,39 +483,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminSystemLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/monitor': {
-      id: '/(admin)/monitor'
-      path: '/monitor'
-      fullPath: '/monitor'
-      preLoaderRoute: typeof adminMonitorLayoutRouteImport
+    '/(admin)/tenant': {
+      id: '/(admin)/tenant'
+      path: '/tenant'
+      fullPath: '/tenant'
+      preLoaderRoute: typeof adminTenantLayoutRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(auth)/login/': {
-      id: '/(auth)/login/'
-      path: '/'
-      fullPath: '/login/'
-      preLoaderRoute: typeof authLoginIndexRouteImport
-      parentRoute: typeof authLoginLayoutRoute
+    '/(auth)/login': {
+      id: '/(auth)/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof authLoginLayoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/(admin)/websocket-test/': {
-      id: '/(admin)/websocket-test/'
-      path: '/websocket-test'
-      fullPath: '/websocket-test/'
-      preLoaderRoute: typeof adminWebsocketTestIndexRouteImport
-      parentRoute: typeof adminLayoutRoute
+    '/(auth)/login-out': {
+      id: '/(auth)/login-out'
+      path: '/login-out'
+      fullPath: '/login-out'
+      preLoaderRoute: typeof authLoginOutRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/(admin)/test/': {
-      id: '/(admin)/test/'
-      path: '/test'
-      fullPath: '/test/'
-      preLoaderRoute: typeof adminTestIndexRouteImport
-      parentRoute: typeof adminLayoutRoute
+    '/(errors)/403': {
+      id: '/(errors)/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof errors403RouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/(admin)/stream-test/': {
-      id: '/(admin)/stream-test/'
-      path: '/stream-test'
-      fullPath: '/stream-test/'
-      preLoaderRoute: typeof adminStreamTestIndexRouteImport
+    '/(errors)/404': {
+      id: '/(errors)/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof errors404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/500': {
+      id: '/(errors)/500'
+      path: '/500'
+      fullPath: '/500'
+      preLoaderRoute: typeof errors500RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/home/': {
+      id: '/(admin)/home/'
+      path: '/home'
+      fullPath: '/home/'
+      preLoaderRoute: typeof adminHomeIndexRouteImport
       parentRoute: typeof adminLayoutRoute
     }
     '/(admin)/sse-test/': {
@@ -560,19 +539,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminSseTestIndexRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/home/': {
-      id: '/(admin)/home/'
-      path: '/home'
-      fullPath: '/home/'
-      preLoaderRoute: typeof adminHomeIndexRouteImport
+    '/(admin)/stream-test/': {
+      id: '/(admin)/stream-test/'
+      path: '/stream-test'
+      fullPath: '/stream-test/'
+      preLoaderRoute: typeof adminStreamTestIndexRouteImport
       parentRoute: typeof adminLayoutRoute
-    }
-    '/(auth)/login/code': {
-      id: '/(auth)/login/code'
-      path: '/code'
-      fullPath: '/login/code'
-      preLoaderRoute: typeof authLoginCodeRouteImport
-      parentRoute: typeof authLoginLayoutRoute
     }
     '/(admin)/system/log': {
       id: '/(admin)/system/log'
@@ -581,81 +553,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminSystemLogLayoutRouteImport
       parentRoute: typeof adminSystemLayoutRoute
     }
-    '/(admin)/tenant/package/': {
-      id: '/(admin)/tenant/package/'
-      path: '/package'
-      fullPath: '/tenant/package/'
-      preLoaderRoute: typeof adminTenantPackageIndexRouteImport
-      parentRoute: typeof adminTenantLayoutRoute
+    '/(admin)/test/': {
+      id: '/(admin)/test/'
+      path: '/test'
+      fullPath: '/test/'
+      preLoaderRoute: typeof adminTestIndexRouteImport
+      parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/tenant/list/': {
-      id: '/(admin)/tenant/list/'
-      path: '/list'
-      fullPath: '/tenant/list/'
-      preLoaderRoute: typeof adminTenantListIndexRouteImport
-      parentRoute: typeof adminTenantLayoutRoute
+    '/(admin)/websocket-test/': {
+      id: '/(admin)/websocket-test/'
+      path: '/websocket-test'
+      fullPath: '/websocket-test/'
+      preLoaderRoute: typeof adminWebsocketTestIndexRouteImport
+      parentRoute: typeof adminLayoutRoute
     }
-    '/(admin)/system/user/': {
-      id: '/(admin)/system/user/'
-      path: '/user'
-      fullPath: '/system/user/'
-      preLoaderRoute: typeof adminSystemUserIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
+    '/(auth)/login/': {
+      id: '/(auth)/login/'
+      path: '/'
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLoginIndexRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/system/role/': {
-      id: '/(admin)/system/role/'
-      path: '/role'
-      fullPath: '/system/role/'
-      preLoaderRoute: typeof adminSystemRoleIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
+    '/(auth)/login/code': {
+      id: '/(auth)/login/code'
+      path: '/code'
+      fullPath: '/login/code'
+      preLoaderRoute: typeof authLoginCodeRouteImport
+      parentRoute: typeof authLoginLayoutRoute
     }
-    '/(admin)/system/post/': {
-      id: '/(admin)/system/post/'
-      path: '/post'
-      fullPath: '/system/post/'
-      preLoaderRoute: typeof adminSystemPostIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
+    '/(admin)/monitor/cache/': {
+      id: '/(admin)/monitor/cache/'
+      path: '/cache'
+      fullPath: '/monitor/cache/'
+      preLoaderRoute: typeof adminMonitorCacheIndexRouteImport
+      parentRoute: typeof adminMonitorLayoutRoute
     }
-    '/(admin)/system/oss/': {
-      id: '/(admin)/system/oss/'
-      path: '/oss'
-      fullPath: '/system/oss/'
-      preLoaderRoute: typeof adminSystemOssIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
+    '/(admin)/monitor/online/': {
+      id: '/(admin)/monitor/online/'
+      path: '/online'
+      fullPath: '/monitor/online/'
+      preLoaderRoute: typeof adminMonitorOnlineIndexRouteImport
+      parentRoute: typeof adminMonitorLayoutRoute
     }
-    '/(admin)/system/oss-config/': {
-      id: '/(admin)/system/oss-config/'
-      path: '/oss-config'
-      fullPath: '/system/oss-config/'
-      preLoaderRoute: typeof adminSystemOssConfigIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
-    }
-    '/(admin)/system/notice/': {
-      id: '/(admin)/system/notice/'
-      path: '/notice'
-      fullPath: '/system/notice/'
-      preLoaderRoute: typeof adminSystemNoticeIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
-    }
-    '/(admin)/system/menu/': {
-      id: '/(admin)/system/menu/'
-      path: '/menu'
-      fullPath: '/system/menu/'
-      preLoaderRoute: typeof adminSystemMenuIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
-    }
-    '/(admin)/system/dict/': {
-      id: '/(admin)/system/dict/'
-      path: '/dict'
-      fullPath: '/system/dict/'
-      preLoaderRoute: typeof adminSystemDictIndexRouteImport
-      parentRoute: typeof adminSystemLayoutRoute
-    }
-    '/(admin)/system/dept/': {
-      id: '/(admin)/system/dept/'
-      path: '/dept'
-      fullPath: '/system/dept/'
-      preLoaderRoute: typeof adminSystemDeptIndexRouteImport
+    '/(admin)/system/client/': {
+      id: '/(admin)/system/client/'
+      path: '/client'
+      fullPath: '/system/client/'
+      preLoaderRoute: typeof adminSystemClientIndexRouteImport
       parentRoute: typeof adminSystemLayoutRoute
     }
     '/(admin)/system/config/': {
@@ -665,39 +609,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminSystemConfigIndexRouteImport
       parentRoute: typeof adminSystemLayoutRoute
     }
-    '/(admin)/system/client/': {
-      id: '/(admin)/system/client/'
-      path: '/client'
-      fullPath: '/system/client/'
-      preLoaderRoute: typeof adminSystemClientIndexRouteImport
+    '/(admin)/system/dept/': {
+      id: '/(admin)/system/dept/'
+      path: '/dept'
+      fullPath: '/system/dept/'
+      preLoaderRoute: typeof adminSystemDeptIndexRouteImport
       parentRoute: typeof adminSystemLayoutRoute
     }
-    '/(admin)/monitor/online/': {
-      id: '/(admin)/monitor/online/'
-      path: '/online'
-      fullPath: '/monitor/online/'
-      preLoaderRoute: typeof adminMonitorOnlineIndexRouteImport
-      parentRoute: typeof adminMonitorLayoutRoute
+    '/(admin)/system/dict/': {
+      id: '/(admin)/system/dict/'
+      path: '/dict'
+      fullPath: '/system/dict/'
+      preLoaderRoute: typeof adminSystemDictIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
     }
-    '/(admin)/monitor/cache/': {
-      id: '/(admin)/monitor/cache/'
-      path: '/cache'
-      fullPath: '/monitor/cache/'
-      preLoaderRoute: typeof adminMonitorCacheIndexRouteImport
-      parentRoute: typeof adminMonitorLayoutRoute
+    '/(admin)/system/menu/': {
+      id: '/(admin)/system/menu/'
+      path: '/menu'
+      fullPath: '/system/menu/'
+      preLoaderRoute: typeof adminSystemMenuIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
     }
-    '/(admin)/system/log/operlog/': {
-      id: '/(admin)/system/log/operlog/'
-      path: '/operlog'
-      fullPath: '/system/log/operlog/'
-      preLoaderRoute: typeof adminSystemLogOperlogIndexRouteImport
-      parentRoute: typeof adminSystemLogLayoutRoute
+    '/(admin)/system/notice/': {
+      id: '/(admin)/system/notice/'
+      path: '/notice'
+      fullPath: '/system/notice/'
+      preLoaderRoute: typeof adminSystemNoticeIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/system/oss-config/': {
+      id: '/(admin)/system/oss-config/'
+      path: '/oss-config'
+      fullPath: '/system/oss-config/'
+      preLoaderRoute: typeof adminSystemOssConfigIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/system/oss/': {
+      id: '/(admin)/system/oss/'
+      path: '/oss'
+      fullPath: '/system/oss/'
+      preLoaderRoute: typeof adminSystemOssIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/system/post/': {
+      id: '/(admin)/system/post/'
+      path: '/post'
+      fullPath: '/system/post/'
+      preLoaderRoute: typeof adminSystemPostIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/system/role/': {
+      id: '/(admin)/system/role/'
+      path: '/role'
+      fullPath: '/system/role/'
+      preLoaderRoute: typeof adminSystemRoleIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/system/user/': {
+      id: '/(admin)/system/user/'
+      path: '/user'
+      fullPath: '/system/user/'
+      preLoaderRoute: typeof adminSystemUserIndexRouteImport
+      parentRoute: typeof adminSystemLayoutRoute
+    }
+    '/(admin)/tenant/list/': {
+      id: '/(admin)/tenant/list/'
+      path: '/list'
+      fullPath: '/tenant/list/'
+      preLoaderRoute: typeof adminTenantListIndexRouteImport
+      parentRoute: typeof adminTenantLayoutRoute
+    }
+    '/(admin)/tenant/package/': {
+      id: '/(admin)/tenant/package/'
+      path: '/package'
+      fullPath: '/tenant/package/'
+      preLoaderRoute: typeof adminTenantPackageIndexRouteImport
+      parentRoute: typeof adminTenantLayoutRoute
     }
     '/(admin)/system/log/logininfo/': {
       id: '/(admin)/system/log/logininfo/'
       path: '/logininfo'
       fullPath: '/system/log/logininfo/'
       preLoaderRoute: typeof adminSystemLogLogininfoIndexRouteImport
+      parentRoute: typeof adminSystemLogLayoutRoute
+    }
+    '/(admin)/system/log/operlog/': {
+      id: '/(admin)/system/log/operlog/'
+      path: '/operlog'
+      fullPath: '/system/log/operlog/'
+      preLoaderRoute: typeof adminSystemLogOperlogIndexRouteImport
       parentRoute: typeof adminSystemLogLayoutRoute
     }
   }

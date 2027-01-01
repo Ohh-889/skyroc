@@ -17,7 +17,7 @@ const DocumentReact = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/react')({
   component: DocumentReact,
   staticData: {
     i18nKey: 'route.document_react',

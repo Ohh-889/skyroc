@@ -9,46 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './../../pages/__root'
-import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as IndexRouteImport } from './../../pages/index'
-import { Route as errors500RouteImport } from './../../pages/(errors)/500'
-import { Route as errors404RouteImport } from './../../pages/(errors)/404'
-import { Route as errors403RouteImport } from './../../pages/(errors)/403'
-import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
+import { Route as adminLayoutRouteImport } from './../../pages/(admin)/layout'
 import { Route as authLoginLayoutRouteImport } from './../../pages/(auth)/login/layout'
-import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
+import { Route as authLoginOutRouteImport } from './../../pages/(auth)/login-out'
+import { Route as errors403RouteImport } from './../../pages/(errors)/403'
+import { Route as errors404RouteImport } from './../../pages/(errors)/404'
+import { Route as errors500RouteImport } from './../../pages/(errors)/500'
 import { Route as adminHomeIndexRouteImport } from './../../pages/(admin)/home/index'
-import { Route as authLoginResetPwdRouteImport } from './../../pages/(auth)/login/reset-pwd'
-import { Route as authLoginRegisterRouteImport } from './../../pages/(auth)/login/register'
+import { Route as authLoginIndexRouteImport } from './../../pages/(auth)/login/index'
 import { Route as authLoginCodeLoginRouteImport } from './../../pages/(auth)/login/code-login'
+import { Route as authLoginRegisterRouteImport } from './../../pages/(auth)/login/register'
+import { Route as authLoginResetPwdRouteImport } from './../../pages/(auth)/login/reset-pwd'
 
-const adminLayoutRoute = adminLayoutRouteImport.update({
-  id: '/(admin)',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const errors500Route = errors500RouteImport.update({
-  id: '/(errors)/500',
-  path: '/500',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors404Route = errors404RouteImport.update({
-  id: '/(errors)/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors403Route = errors403RouteImport.update({
-  id: '/(errors)/403',
-  path: '/403',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginOutRoute = authLoginOutRouteImport.update({
-  id: '/(auth)/login-out',
-  path: '/login-out',
+const adminLayoutRoute = adminLayoutRouteImport.update({
+  id: '/(admin)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
@@ -56,19 +36,39 @@ const authLoginLayoutRoute = authLoginLayoutRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const authLoginIndexRoute = authLoginIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => authLoginLayoutRoute,
+const authLoginOutRoute = authLoginOutRouteImport.update({
+  id: '/(auth)/login-out',
+  path: '/login-out',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors403Route = errors403RouteImport.update({
+  id: '/(errors)/403',
+  path: '/403',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors404Route = errors404RouteImport.update({
+  id: '/(errors)/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors500Route = errors500RouteImport.update({
+  id: '/(errors)/500',
+  path: '/500',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const adminHomeIndexRoute = adminHomeIndexRouteImport.update({
   id: '/home/',
   path: '/home/',
   getParentRoute: () => adminLayoutRoute,
 } as any)
-const authLoginResetPwdRoute = authLoginResetPwdRouteImport.update({
-  id: '/reset-pwd',
-  path: '/reset-pwd',
+const authLoginIndexRoute = authLoginIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => authLoginLayoutRoute,
+} as any)
+const authLoginCodeLoginRoute = authLoginCodeLoginRouteImport.update({
+  id: '/code-login',
+  path: '/code-login',
   getParentRoute: () => authLoginLayoutRoute,
 } as any)
 const authLoginRegisterRoute = authLoginRegisterRouteImport.update({
@@ -76,9 +76,9 @@ const authLoginRegisterRoute = authLoginRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => authLoginLayoutRoute,
 } as any)
-const authLoginCodeLoginRoute = authLoginCodeLoginRouteImport.update({
-  id: '/code-login',
-  path: '/code-login',
+const authLoginResetPwdRoute = authLoginResetPwdRouteImport.update({
+  id: '/reset-pwd',
+  path: '/reset-pwd',
   getParentRoute: () => authLoginLayoutRoute,
 } as any)
 
@@ -176,13 +176,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(admin)': {
-      id: '/(admin)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof adminLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -190,32 +183,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(errors)/500': {
-      id: '/(errors)/500'
-      path: '/500'
-      fullPath: '/500'
-      preLoaderRoute: typeof errors500RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/404': {
-      id: '/(errors)/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof errors404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/403': {
-      id: '/(errors)/403'
-      path: '/403'
-      fullPath: '/403'
-      preLoaderRoute: typeof errors403RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login-out': {
-      id: '/(auth)/login-out'
-      path: '/login-out'
-      fullPath: '/login-out'
-      preLoaderRoute: typeof authLoginOutRouteImport
+    '/(admin)': {
+      id: '/(admin)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof adminLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/login': {
@@ -225,12 +197,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(auth)/login/': {
-      id: '/(auth)/login/'
-      path: '/'
-      fullPath: '/login/'
-      preLoaderRoute: typeof authLoginIndexRouteImport
-      parentRoute: typeof authLoginLayoutRoute
+    '/(auth)/login-out': {
+      id: '/(auth)/login-out'
+      path: '/login-out'
+      fullPath: '/login-out'
+      preLoaderRoute: typeof authLoginOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/403': {
+      id: '/(errors)/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof errors403RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/404': {
+      id: '/(errors)/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof errors404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/500': {
+      id: '/(errors)/500'
+      path: '/500'
+      fullPath: '/500'
+      preLoaderRoute: typeof errors500RouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(admin)/home/': {
       id: '/(admin)/home/'
@@ -239,11 +232,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminHomeIndexRouteImport
       parentRoute: typeof adminLayoutRoute
     }
-    '/(auth)/login/reset-pwd': {
-      id: '/(auth)/login/reset-pwd'
-      path: '/reset-pwd'
-      fullPath: '/login/reset-pwd'
-      preLoaderRoute: typeof authLoginResetPwdRouteImport
+    '/(auth)/login/': {
+      id: '/(auth)/login/'
+      path: '/'
+      fullPath: '/login/'
+      preLoaderRoute: typeof authLoginIndexRouteImport
+      parentRoute: typeof authLoginLayoutRoute
+    }
+    '/(auth)/login/code-login': {
+      id: '/(auth)/login/code-login'
+      path: '/code-login'
+      fullPath: '/login/code-login'
+      preLoaderRoute: typeof authLoginCodeLoginRouteImport
       parentRoute: typeof authLoginLayoutRoute
     }
     '/(auth)/login/register': {
@@ -253,11 +253,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginRegisterRouteImport
       parentRoute: typeof authLoginLayoutRoute
     }
-    '/(auth)/login/code-login': {
-      id: '/(auth)/login/code-login'
-      path: '/code-login'
-      fullPath: '/login/code-login'
-      preLoaderRoute: typeof authLoginCodeLoginRouteImport
+    '/(auth)/login/reset-pwd': {
+      id: '/(auth)/login/reset-pwd'
+      path: '/reset-pwd'
+      fullPath: '/login/reset-pwd'
+      preLoaderRoute: typeof authLoginResetPwdRouteImport
       parentRoute: typeof authLoginLayoutRoute
     }
   }

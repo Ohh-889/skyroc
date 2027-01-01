@@ -17,7 +17,7 @@ const DocumentJotai = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/jotai')({
   component: DocumentJotai,
   staticData: {
     i18nKey: 'route.document_jotai',

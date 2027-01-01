@@ -17,7 +17,7 @@ const DocumentNativeUiDocs = () => {
   );
 };
 
-export const Route = createFileRoute(ROUTE_PATH)({
+export const Route = createFileRoute('/(admin)/document/native-ui-docs')({
   component: DocumentNativeUiDocs,
   staticData: {
     i18nKey: 'route.document_native-ui-docs',
