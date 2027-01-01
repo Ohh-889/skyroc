@@ -67,7 +67,8 @@ function ComputedField<Values = any>({
   name,
   preserve = true,
   rules,
-  valuePropName = 'value'
+  valuePropName = 'value',
+  ...rest
 }: ComputedFieldProps<Values>) {
   // Get form context to access form methods
   const fieldContext = useFieldContext<Values>();
@@ -129,6 +130,9 @@ function ComputedField<Values = any>({
 
   // Prepare props to pass to child component
   const slotProps = {
+    // id, aria-* and other props for the control
+    // 传给控件的 id、aria-* 等属性
+    ...rest,
     // Computed fields are always read-only
     disabled: true,
     readOnly: true,

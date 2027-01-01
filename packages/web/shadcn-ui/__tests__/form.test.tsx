@@ -674,6 +674,28 @@ describe('FormComputedField', () => {
       expect(onFinish).toHaveBeenCalledWith({ quantity: 3, total: 15, unitPrice: 5 });
     });
   });
+
+  it('links the label and description to the control', () => {
+    render(
+      <Form<ComputedValues> initialValues={{ quantity: 2, total: 10, unitPrice: 5 }}>
+        <FormComputedField<ComputedValues>
+          compute={get => Number(get('quantity')) * Number(get('unitPrice'))}
+          deps={['quantity', 'unitPrice']}
+          description="Calculated"
+          label="Total"
+          name="total"
+        >
+          <Input />
+        </FormComputedField>
+      </Form>
+    );
+
+    const total = screen.getByLabelText('Total');
+
+    expect(total).toHaveValue('10');
+    expect(total).toBeDisabled();
+    expect(total).toHaveAccessibleDescription('Calculated');
+  });
 });
 
 describe('useForm integration', () => {
