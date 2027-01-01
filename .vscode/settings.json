@@ -159,7 +159,7 @@
     "package.json": "package-lock.json, pnpm*, .editorconfig,.gitattributes,.gitignore,.npmrc,tsconfig.json,.oxlintrc.json,.oxfmtrc.json,tsdown.config.ts,vitest.config.ts,vitest.setup.ts",
     ".env": ".env*",
     "vite.config.ts": "*.config.ts,*.config.js",
-    "README.md": "README*,EVOLUTION*.md,PUBLISHING*.md,CONTRIBUTING.md,LICENSE,CHANGELOG*,vercel.json"
+    "README.md": "README*,EVOLUTION*.md,PUBLISHING*.md,CONTRIBUTING*.md,LICENSE,CHANGELOG*,vercel.json"
   },
 
   // i18n-ally
