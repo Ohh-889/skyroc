@@ -12,7 +12,7 @@ const NewFeatureMenuExtra = (props: NewFeatureMenuExtraProps) => {
     <Tooltip title="新功能">
       <span
         aria-label={`${title} new feature`}
-        className="inline-flex h-18px min-w-36px items-center justify-center rounded-full bg-[linear-gradient(135deg,#0ea5e9,#10b981)] px-7px text-10px text-white font-700 leading-none shadow-[0_4px_12px_rgba(14,165,233,0.28)] ring-1 ring-white/50 dark:bg-[linear-gradient(135deg,#38bdf8,#34d399)] dark:shadow-[0_4px_14px_rgba(45,212,191,0.18)] dark:ring-white/18"
+        className="inline-flex h-18px items-center rounded-full bg-primary-50 px-6px text-10px text-primary-700 font-semibold leading-none dark:bg-primary-950 dark:text-primary-200"
       >
         NEW
       </span>
