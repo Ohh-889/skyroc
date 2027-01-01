@@ -2,8 +2,8 @@
 import type { TanStackDevtoolsReactInit, TanStackDevtoolsReactPlugin } from '@tanstack/react-devtools';
 import type { QueryClient } from '@tanstack/react-query';
 import type { AnyRouter } from '@tanstack/react-router';
+import type { createStore } from 'jotai';
 import type { DevToolsProps } from 'jotai-devtools';
-import type { Store } from 'jotai/vanilla/store';
 import type { CSSProperties } from 'react';
 
 import { useAtomsDevtools } from 'jotai-devtools/utils';
@@ -12,6 +12,7 @@ import { Suspense, lazy, useMemo } from 'react';
 import './AdminDevtools.css';
 
 type TanStackDevtoolsConfig = NonNullable<TanStackDevtoolsReactInit['config']>;
+type Store = ReturnType<typeof createStore>;
 type AdminDevtoolsTheme = DevToolsProps['theme'];
 type AdminDevtoolsTriggerOffsetValue = number | string;
 

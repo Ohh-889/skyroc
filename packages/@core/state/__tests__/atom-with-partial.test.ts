@@ -19,7 +19,7 @@ describe('atomWithPartial', () => {
         dependency = targetAtom as Atom<unknown>;
         return (targetAtom as Atom<Value> & { init: Value }).init;
       },
-      { setSelf: () => undefined, signal: new AbortController().signal }
+      { signal: new AbortController().signal }
     );
 
     expect(dependency?.debugPrivate).toBe(true);

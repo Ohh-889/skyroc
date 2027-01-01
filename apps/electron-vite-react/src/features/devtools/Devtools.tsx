@@ -1,12 +1,14 @@
 // oxlint-disable import/no-unassigned-import
 import type { TanStackDevtoolsReactPlugin } from '@tanstack/react-devtools';
 import type { AnyRouter } from '@tanstack/react-router';
+import type { createStore } from 'jotai';
 import type { DevToolsProps } from 'jotai-devtools';
 import { useAtomsDevtools } from 'jotai-devtools/utils';
-import type { Store } from 'jotai/vanilla/store';
 import { Suspense, lazy, useMemo } from 'react';
 
 import './Devtools.css';
+
+type Store = ReturnType<typeof createStore>;
 
 interface DevtoolsProps {
   /** TanStack Router 实例，用于展示桌面应用路由状态。 */
