@@ -1273,3 +1273,56 @@ describe('FormStore lifecycle and transactions', () => {
     expect(form.getFormState().isDirty).toBe(false);
   });
 });
+
+const slowRule = (error?: string) => ({
+  debounceMs: 0,
+  validator: () =>
+    new Promise<string | undefined>(resolve => {
+      setTimeout(() => resolve(error), 50);
+    })
+});
+
+describe('FormStore consistency between writes', () => {
+  it.each([undefined, ['running', 'waiting']])('should discard validations on reset of %s', async names => {
+    vi.useFakeTimers();
+
+    const { form, hooks } = createHarness({ running: 'a', waiting: '' });
+
+    registerField(hooks, 'running');
+    registerField(hooks, 'waiting');
+    hooks.setFieldRules('running', [slowRule('bad')]);
+    hooks.setFieldRules('waiting', [{ debounceMs: 20, required: true }]);
+
+    const validation = form.validateFields();
+    await vi.advanceTimersByTimeAsync(10);
+    form.resetFields(names);
+
+    await expect(validation).resolves.toBe(false);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(form.getFormState()).toMatchObject({ errors: {}, validatedFields: {}, validatingFields: {} });
+  });
+
+  it('should recompute computed fields but not run effects on reset', () => {
+    const { form, hooks } = createHarness({ price: 1 });
+    const effect = vi.fn();
+
+    hooks.registerComputed('total', ['price'], (get: any) => get('price') * 10);
+    hooks.registerEffect(['price'], effect);
+
+    form.setFieldValue('price', 5);
+    expect(effect).toHaveBeenCalledTimes(1);
+
+    form.resetFields(['price']);
+    expect(form.getFieldValue('total')).toBe(10);
+
+    form.setFieldValue('price', 5);
+    form.resetFields();
+    expect(form.getFieldsValue()).toEqual({ price: 1, total: 10 });
+    expect(form.getFormState().isDirty).toBe(false);
+    expect(effect).toHaveBeenCalledTimes(2);
+
+    // Resetting the computed field itself / 重置计算字段自身
+    form.resetFields(['total']);
+    expect(form.getFieldValue('total')).toBe(10);
+  });
+});

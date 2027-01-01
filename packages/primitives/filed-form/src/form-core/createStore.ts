@@ -65,6 +65,9 @@ export type ArrayField = {
   keys: number[];
 };
 
+/** Ids of effects, which share the registry of computed fields / effect 的 id 前缀，它与计算字段共用注册表 */
+const EFFECT_ID_PREFIX = '__effect_';
+
 /** Checks if a validation rule should be triggered based on the provided trigger */
 const matchTrigger = (rule: Rule, trig?: string | string[]) => {
   const list = toArray(rule.validateTrigger);
@@ -392,10 +395,30 @@ class FormStore {
     return deepGet(this._initial, keyOfName(name));
   };
 
+  /**
+   * Recomputes computed fields after a reset. Effects do not run: they react to edits, and could overwrite the values
+   * that were just restored.
+   *
+   * 重置后重新计算计算字段。不执行 effect：它响应的是编辑，可能覆盖刚恢复的值。
+   */
+  private recomputeAfterReset = (keys: string[]) => {
+    const targets = new Set([...keys.filter(key => this._computed.has(key)), ...this.collectDependents(keys)]);
+
+    this.recomputeTargets(Array.from(targets).filter(id => !id.startsWith(EFFECT_ID_PREFIX)));
+  };
+
   /** Resets specified fields to their initial values and clears their states */
   private resetFields = (names: NonNullable<NamePath>[]) => {
     const masks =
-      ChangeTag.Reset | ChangeTag.Value | ChangeTag.Touched | ChangeTag.Dirty | ChangeTag.Errors | ChangeTag.Warnings;
+      ChangeTag.Reset |
+      ChangeTag.Value |
+      ChangeTag.Touched |
+      ChangeTag.Dirty |
+      ChangeTag.Errors |
+      ChangeTag.Warnings |
+      ChangeTag.Validating |
+      ChangeTag.Validated;
+
     if (names.length === 0) {
       this.updateStore(this._initial);
 
@@ -405,6 +428,15 @@ class FormStore {
       this._errors.clear();
       this._warnings.clear();
       this._validating.clear();
+      this._validated.clear();
+      this.discardAllValidations();
+
+      this.recomputeAfterReset(Array.from(this._computed.keys()));
+
+      // The results computed from the initial values are not edits
+      // 由初始值计算出的结果不算修改
+      this._touched.clear();
+      this._dirty.clear();
 
       this.enqueueNotify([], masks);
       return;
@@ -433,6 +465,8 @@ class FormStore {
         this._errors.delete(subKey);
         this._warnings.delete(subKey);
         this._validating.delete(subKey);
+        this._validated.delete(subKey);
+        this.discardValidation(subKey, false);
 
         keys.push(subKey);
       }
@@ -444,6 +478,8 @@ class FormStore {
     this.updateStore(nextStore);
 
     this.enqueueNotify(keys, masks);
+
+    this.recomputeAfterReset(keys);
   };
 
   // ------------------------------------------------
@@ -663,7 +699,7 @@ class FormStore {
    * unregister function to remove this effect and its dependency links.
    */
   private registerEffect = (deps: NamePath[], effect: (get: (n: NamePath) => any, all: Store) => void) => {
-    const id = `__effect_${Math.random().toString(36).slice(2)}`;
+    const id = `${EFFECT_ID_PREFIX}${Math.random().toString(36).slice(2)}`;
     return this._registerReactive(id, deps, (getKey, all) => {
       effect(getKey, all); // effect does not write to the store
     });
