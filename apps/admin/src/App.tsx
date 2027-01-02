@@ -4,7 +4,7 @@ import { useSettingsTheme } from '@shell/theme';
 import { LazyAnimate } from '@shell/ui/compose';
 import { JotaiProvider, globalStore } from '@skyroc/core-state';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Suspense, lazy, useMemo } from 'react';
+import { Suspense, lazy } from 'react';
 import type { ReactNode } from 'react';
 
 import wechatStyleNotification from './assets/audio/wechat-style-notification.wav';
@@ -28,12 +28,10 @@ const AdminDevtools = import.meta.env.DEV
 const Devtools = () => {
   const { darkMode } = useSettingsTheme();
 
-  const config = useMemo<AdminDevtoolsProps['config']>(() => {
-    return {
-      ...globalConfig.devtools,
-      theme: darkMode ? 'dark' : 'light'
-    };
-  }, [darkMode]);
+  const config: AdminDevtoolsProps['config'] = {
+    ...globalConfig.devtools,
+    theme: darkMode ? 'dark' : 'light'
+  };
 
   return (
     <Suspense fallback={null}>

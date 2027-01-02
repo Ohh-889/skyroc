@@ -4,7 +4,7 @@ import { useAuth } from '../auth/use-auth';
 
 import { router } from '.';
 
-const RouterProvider = memo(() => {
+const RouterProvider = () => {
   const { getHomeRoute, homeRoute, initAuth, isAuthInitialized, isLoggedIn, logout, userInfo } = useAuth();
 
   return (
@@ -13,6 +13,6 @@ const RouterProvider = memo(() => {
       router={router}
     />
   );
-});
+};
 
 export default RouterProvider;
