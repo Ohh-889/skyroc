@@ -6,19 +6,22 @@ import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
 import type { AdminViteIconOptions } from '../types';
 import { resolveAdminIconOptions } from './icon-utils';
 
+/** Options for the SVG sprite and React icons. SVG 雪碧图和 React 图标组件的配置。 */
 export interface SetupAdminUnpluginIconOptions extends AdminViteIconOptions {
-  /** DOM id used by vite-plugin-svg-icons. */
+  /** DOM ID of the SVG sprite container. SVG 雪碧图容器的 DOM ID。 */
   customDomId?: string;
 
-  /** Default class for generated icon components. */
+  /** Default CSS class for generated components. 生成的图标组件使用的默认类名。 */
   defaultClass?: string;
 
-  /** Where the svg sprite is injected. */
+  /** Insert the sprite at the start or end of `<body>`. 将雪碧图插入 `<body>` 的开头或末尾。 */
   inject?: 'body-first' | 'body-last';
 }
 
+/** Options before `setupAdminUnpluginIcon` applies defaults. `setupAdminUnpluginIcon` 补齐默认值前接收的配置。 */
 export type ResolvedSetupAdminUnpluginIconOptions = SetupAdminUnpluginIconOptions;
 
+/** Use one SVG directory for sprite symbols and React components. 使用同一 SVG 目录生成雪碧图符号和 React 组件。 */
 export function setupAdminUnpluginIcon(options: ResolvedSetupAdminUnpluginIconOptions = {}): PluginOption[] {
   const { customDomId = '__SVG_ICON_LOCAL__', defaultClass = 'inline-block', inject = 'body-last' } = options;
   const iconOptions = resolveAdminIconOptions(options);

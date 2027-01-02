@@ -9,22 +9,24 @@ type ProjectInfoBorderStyle =
   | Exclude<BoxenBorderStyle, object>
   | Omit<Extract<BoxenBorderStyle, object>, 'horizontal' | 'vertical'>;
 
+/** Boxen settings for the project message. 项目信息框的 Boxen 配置。 */
 export type SetupAdminProjectInfoBoxenOptions = Omit<BoxenOptions, 'align' | 'borderStyle'> & {
-  /** Border style without boxen's deprecated custom border aliases. */
+  /** Border style without deprecated aliases. 边框样式，排除已弃用的自定义边框别名。 */
   borderStyle?: ProjectInfoBorderStyle;
 };
 
+/** Controls the content and appearance of the terminal message. 控制终端中项目信息的内容与样式。 */
 export interface SetupAdminProjectInfoOptions {
-  /** Boxen options used to render the terminal message. */
+  /** Overrides for the default message box style. 覆盖信息框的默认样式。 */
   boxenOptions?: SetupAdminProjectInfoBoxenOptions;
 
-  /** Gradient colors passed to gradient-string. */
+  /** At least two colors for the text gradient. 文字渐变色，至少指定两种颜色。 */
   colors?: [string, string, ...string[]];
 
-  /** Whether the message is printed. */
+  /** Print the message by default. 是否输出项目信息，默认开启。 */
   enabled?: boolean;
 
-  /** Text printed when Vite starts. */
+  /** Text to display in the box. 信息框内显示的文字。 */
   message?: string;
 }
 
@@ -36,6 +38,7 @@ const DEFAULT_BOXEN_OPTIONS: SetupAdminProjectInfoBoxenOptions = {
   padding: 0.5
 };
 
+/** Print the project message in Vite's `buildStart` hook. 在 Vite 的 `buildStart` 钩子中输出项目信息。 */
 export function setupAdminProjectInfo(options: SetupAdminProjectInfoOptions = {}): Plugin {
   const {
     boxenOptions = DEFAULT_BOXEN_OPTIONS,

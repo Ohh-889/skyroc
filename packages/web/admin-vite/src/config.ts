@@ -14,155 +14,197 @@ import { getBuildTime } from './time';
 import type { GetBuildTimeOptions } from './time';
 import type { MaybePluginConfig } from './types';
 
+/** A literal value or a function evaluated after loading the environment. 固定值或加载环境变量后求值的函数。 */
 type AdminViteConfigValue<T, E extends AdminViteEnv> = T | ((context: AdminViteConfigContext<E>) => T);
 type VitePreviewOptions = NonNullable<UserConfig['preview']>;
 type ViteServerOptions = NonNullable<UserConfig['server']>;
 
+/** Environment variables used by the admin preset. 管理端预设读取的环境变量。 */
 export interface AdminViteEnv extends AdminViteServiceEnv {
-  /** Application base url. */
+  /** Public base path when `application.base` is omitted. 未指定 `application.base` 时使用的公共基础路径。 */
   VITE_BASE_URL?: string;
 
-  /** Whether the local development proxy is enabled. */
+  /** Set to `Y` to enable the development proxy. 设为 `Y` 时启用开发代理。 */
   VITE_HTTP_PROXY?: string;
 
-  /** Whether proxy request logging is enabled. */
+  /** Set to `Y` to log proxy requests and errors. 设为 `Y` 时记录代理请求和错误。 */
   VITE_PROXY_LOG?: string;
 }
 
+/** Context shared by dynamic preset options for one config load. 本次加载配置时各动态选项共用的上下文。 */
 export interface AdminViteConfigContext<E extends AdminViteEnv = AdminViteEnv> {
-  /** Build time string created for the current config load. */
+  /** Timestamp shared by the global constant and the HTML plugin. 全局常量和 HTML 插件共用的构建时间。 */
   buildTime: string;
 
-  /** Vite config env from defineConfig. */
+  /** Original command and mode information from Vite. Vite 传入的原始命令和模式信息。 */
   configEnv: ConfigEnv;
 
-  /** Loaded Vite environment. */
+  /** Environment variables loaded for the current mode. 按当前模式加载的环境变量。 */
   env: E;
 
-  /** Whether Vite is running build. */
+  /** Whether the command is `build`. 当前是否为 `build` 命令。 */
   isBuild: boolean;
 
-  /** Whether Vite is running preview. */
+  /** Whether Vite is previewing a build. 是否正在预览构建产物。 */
   isPreview: boolean;
 
-  /** Whether Vite is running dev server. */
+  /** Whether the command is `serve`, including preview. 当前是否为 `serve` 命令，包含预览模式。 */
   isServe: boolean;
 
-  /** Application root directory. */
+  /** Base directory for aliases and default environment lookup. 解析别名和默认查找环境文件的基准目录。 */
   root: string;
 }
 
+/** Shared SCSS imports for the application. 应用的全局 SCSS 引入配置。 */
 export interface AdminViteCssOptions<E extends AdminViteEnv = AdminViteEnv> {
-  /** SCSS content injected before app styles. Defaults to the app's `@/styles/scss/global.scss`. */
+  /**
+   * SCSS prepended to each file. The default imports `@/styles/scss/global.scss`. An empty string skips injection.
+   *
+   * 在每个 SCSS 文件开头插入的代码，默认引入 `@/styles/scss/global.scss`，传空字符串可跳过注入。
+   */
   additionalData?: AdminViteConfigValue<string, E>;
 }
 
+/** Overrides for the environment-based proxy defaults. 覆盖从环境变量推导的代理配置。 */
 export interface AdminViteProxyOptions<E extends AdminViteEnv = AdminViteEnv> {
-  /** Whether proxy creation is enabled. */
+  /**
+   * By default, proxy requests only during development when `VITE_HTTP_PROXY=Y`. Preview is excluded.
+   *
+   * 默认仅在开发服务中且 `VITE_HTTP_PROXY=Y` 时启用代理，预览模式除外。
+   */
   enabled?: AdminViteConfigValue<boolean, E>;
 
-  /** Whether proxy request logging is enabled. */
+  /** Override the `VITE_PROXY_LOG` logging switch. 覆盖 `VITE_PROXY_LOG` 控制的代理日志开关。 */
   enableLog?: AdminViteConfigValue<boolean, E>;
 
-  /** Service config or service config factory used to create Vite proxy items. */
+  /** Provide service targets and path prefixes directly or via a factory. 直接指定或动态生成服务地址与代理前缀。 */
   serviceConfig?: AdminViteConfigValue<AdminViteServiceConfig, E>;
 }
 
+/**
+ * Alias paths resolve from the application root. Set an alias to `false` to omit it.
+ *
+ * 别名路径相对应用根目录解析，设为 `false` 可单独关闭。
+ */
 export interface AdminViteResolveOptions {
-  /** Whether to dedupe React runtime entries. */
+  /**
+   * Deduplicate React and its JSX runtimes by default. Other shared dependencies stay deduplicated when disabled.
+   *
+   * 默认对 React 和 JSX 运行时去重，关闭此项后仍对其他共享依赖去重。
+   */
   dedupeReact?: boolean;
 
-  /** Path used by the ~ alias. */
+  /** Target of `~`, defaulting to the application root. `~` 指向的目录，默认为应用根目录。 */
   rootAlias?: false | string;
 
   /**
-   * Path used by the `@shell` alias (admin shell source).
+   * The `@shell` alias points to the shared admin shell in this monorepo. `create-skyroc` rewrites the default to
+   * `src/framework` in standalone projects.
    *
-   * Defaults to the shared shell in this monorepo. `create-skyroc` rewrites the default to `src/framework` in generated
-   * standalone projects.
-   *
-   * 默认指向 monorepo 内共享的 shell；`create-skyroc` 生成独立项目时会把默认值改写成 `src/framework`。
+   * `@shell` 默认指向 monorepo 内共享的管理端框架源码。`create-skyroc` 生成独立项目时会将其改为 `src/framework`。
    */
   shellAlias?: false | string;
 
-  /** Path used by the @ alias. */
+  /** Target of `@`, defaulting to `src`. `@` 指向的目录，默认为 `src`。 */
   srcAlias?: false | string;
 }
 
+/** Development server startup and warmup settings. 开发服务器的启动和预热配置。 */
 export interface AdminViteServerOptions {
-  /** Dev server host. */
+  /** Listen address, defaulting to `0.0.0.0`. 监听地址，默认为 `0.0.0.0`。 */
   host?: ViteServerOptions['host'];
 
-  /** Whether Vite opens the browser on startup. */
+  /** Open a browser on startup, optionally at a specific path. 启动时是否打开浏览器，也可指定打开的路径。 */
   open?: ViteServerOptions['open'];
 
-  /** Dev server port. */
+  /** Development port, defaulting to `9527`. 开发服务端口，默认为 `9527`。 */
   port?: ViteServerOptions['port'];
 
-  /** Files warmed up by Vite dev server. */
+  /** File patterns for client modules Vite transforms in advance. Vite 启动时预先转换的客户端文件匹配规则。 */
   warmupClientFiles?: string[];
 }
 
+/** Local preview of the build output. 构建产物的本地预览配置。 */
 export interface AdminVitePreviewOptions {
-  /** Preview server port. */
+  /** Preview port, defaulting to `9725`. 预览服务端口，默认为 `9725`。 */
   port?: VitePreviewOptions['port'];
 }
 
+/** Options for the preset applied before merging the raw Vite config. 合并 Vite 原生配置前使用的管理端预设选项。 */
 export interface AdminViteApplicationOptions<E extends AdminViteEnv = AdminViteEnv> {
-  /** Application base url. */
+  /** Public base path. Falls back to `VITE_BASE_URL`, then `/`. 公共基础路径，依次回退到 `VITE_BASE_URL` 和 `/`。 */
   base?: AdminViteConfigValue<string | undefined, E>;
 
-  /** Build output options. */
+  /** Customize or disable asset naming and chunk grouping. 自定义或关闭资源命名和分块预设。 */
   build?: MaybePluginConfig<CreateAdminBuildOptionsOptions>;
 
-  /** Build time generation options. */
+  /**
+   * Format and time zone for the build timestamp. Passing `false` still generates a timestamp using the defaults.
+   *
+   * 构建时间的格式与时区。传入 `false` 时仍会使用默认设置生成时间。
+   */
   buildTime?: MaybePluginConfig<GetBuildTimeOptions>;
 
-  /** Global constant name used to inject build time. */
+  /**
+   * Name of the global constant, defaulting to `BUILD_TIME`. Setting it to `false` leaves the HTML meta tag intact.
+   *
+   * 构建时间的全局常量名，默认为 `BUILD_TIME`。设为 `false` 只关闭常量注入，不影响 HTML 元标签。
+   */
   buildTimeDefineName?: false | string;
 
-  /** CSS preprocessor preset. */
+  /** Customize or disable global SCSS injection. 自定义或关闭全局 SCSS 注入。 */
   css?: false | AdminViteCssOptions<E>;
 
-  /** Env files directory. */
+  /** Directory for `loadEnv`, defaulting to the application root. `loadEnv` 读取环境文件的目录，默认为应用根目录。 */
   envDir?: string;
 
-  /** Built-in plugin switches, options, and custom plugin insertion points. */
+  /** Configure built-in plugins and insert custom ones. 配置内置插件和自定义插件的插入位置。 */
   plugins?: false | SetupAdminVitePluginsConfig;
 
-  /** Preview server preset. */
+  /** Customize or disable the preview server preset. 自定义或关闭预览服务器预设。 */
   preview?: false | AdminVitePreviewOptions;
 
-  /** Dev server proxy preset. */
+  /** Proxy rules applied only when the server preset is enabled. 仅在开发服务器预设开启时生效的代理规则。 */
   proxy?: false | AdminViteProxyOptions<E>;
 
-  /** Resolve aliases and dedupe preset. */
+  /** Configure module aliases and dependency deduplication. 配置模块别名与依赖去重。 */
   resolve?: false | AdminViteResolveOptions;
 
-  /** Application root directory. */
+  /**
+   * Base directory for aliases and environment lookup. Defaults to `process.cwd()` and does not set Vite's `root`.
+   *
+   * 解析别名和查找环境文件的基准目录，默认为 `process.cwd()`。此选项不会设置 Vite 的 `root`。
+   */
   root?: string;
 
-  /** Dev server preset. */
+  /** Set to `false` to skip both server defaults and proxy rules. 设为 `false` 会同时跳过开发服务器预设和代理规则。 */
   server?: false | AdminViteServerOptions;
 }
 
+/** Admin preset options and native Vite overrides. 管理端预设与 Vite 原生配置。 */
 export interface AdminViteUserConfig<E extends AdminViteEnv = AdminViteEnv> {
-  /** Skyroc admin application preset options. */
+  /** Configure the Skyroc admin preset. 调整 Skyroc 管理端预设。 */
   application?: AdminViteApplicationOptions<E>;
 
-  /** Raw Vite config merged after the admin preset. */
+  /** Raw Vite options merged last via `mergeConfig`. 最后通过 `mergeConfig` 合并的 Vite 原生配置。 */
   vite?: UserConfig;
 }
 
+/**
+ * Create a config from Vite's command and mode, synchronously or asynchronously.
+ *
+ * 根据 Vite 命令和模式同步或异步生成配置。
+ */
 export type DefineAdminViteConfigFactory<E extends AdminViteEnv = AdminViteEnv> = (
   config?: ConfigEnv
 ) => AdminViteUserConfig<E> | Promise<AdminViteUserConfig<E>>;
 
+/** Configuration object or factory accepted by `defineConfig`. `defineConfig` 接收的配置对象或工厂函数。 */
 export type DefineAdminViteConfig<E extends AdminViteEnv = AdminViteEnv> =
   | AdminViteUserConfig<E>
   | DefineAdminViteConfigFactory<E>;
 
-// create-skyroc rewrites this line for standalone projects; keep its STANDALONE_REWRITES in sync.
+// create-skyroc rewrites this line for standalone projects. Keep its STANDALONE_REWRITES in sync.
 // create-skyroc 生成独立项目时会改写这一行，改动时需同步它的 STANDALONE_REWRITES。
 const DEFAULT_SHELL_ALIAS = '../../packages/web/admin';
 
@@ -170,17 +212,21 @@ const DEFAULT_SCSS_ADDITIONAL_DATA = '@use "@/styles/scss/global.scss" as *;';
 
 const DEFAULT_REACT_DEDUPE = ['react', 'react-dom', 'react/jsx-dev-runtime', 'react/jsx-runtime'];
 
-// 这几个库都把状态挂在模块作用域上（i18n 实例、React context、cssinjs 样式注册表、jotai store），
-// 装出第二份就等于多一套互相看不见的全局状态。pnpm 只要 peer 解析分叉——比如 workspace 包
-// 声明了 react 却漏了 react-dom，peer 就会落到另一个版本上——就会给 app 和包各装一份。
+// Different peer resolutions can make pnpm install separate copies for the app and a workspace package.
+// Each copy has its own module state, including i18n instances, React contexts, style registries and Jotai stores.
+// 如果应用和工作区包的 peer 依赖解析结果不同，pnpm 可能会为两者分别安装一份依赖。
+// 每份依赖都有独立的模块状态，包括 i18n 实例、React 上下文、样式注册表和 Jotai store。
 //
-// 实测踩到的两个后果：
-//   - react-i18next 双份：包里 initReactI18next 注册的实例，app 的 useTranslation() 读不到，
-//     控制台报 NO_I18NEXT_INSTANCE，页面把 key 原样渲染出来；
-//   - antd 双份：第二个实例拿不到 AntdProvider 的 DesignTokenContext，回退成 antd 默认主题，
-//     自己往页面注入一整块 `.css-var-root{--ant-*}`，用它渲染的组件全是默认配色。
+// With two copies of react-i18next, useTranslation() can miss the instance registered by initReactI18next,
+// warn with NO_I18NEXT_INSTANCE and render translation keys verbatim.
+// 存在两份 react-i18next 时，应用的 useTranslation() 可能读不到包内 initReactI18next 注册的实例，
+// 控制台报 NO_I18NEXT_INSTANCE，页面直接显示翻译键。
 //
-// 去重只是护栏，真正的根因要在各包的 package.json 里把 react/react-dom 声明齐。
+// A second copy of antd can miss AntdProvider's DesignTokenContext and inject default `.css-var-root{--ant-*}` styles.
+// 第二份 antd 可能读不到 AntdProvider 的 DesignTokenContext，转而注入默认的 `.css-var-root{--ant-*}` 样式。
+//
+// Dedupe guards against this. Declare both react and react-dom in each affected package to fix peer resolution.
+// 去重可防止上述问题。要解决依赖解析分歧，需在相关包的 package.json 中完整声明 react 和 react-dom。
 const DEFAULT_SINGLETON_DEDUPE = [
   'i18next',
   'react-i18next',
@@ -193,10 +239,17 @@ const DEFAULT_SINGLETON_DEDUPE = [
 ];
 const DEFAULT_WARMUP_CLIENT_FILES = ['./index.html', './src/{pages,components}/*'];
 
+/** Use the default admin preset. 直接使用管理端默认预设。 */
 export function defineConfig<_E extends AdminViteEnv = AdminViteEnv>(): UserConfigExport;
+/** Apply the admin preset, then merge `vite` options. 先应用管理端预设，再合并 `vite` 配置。 */
 export function defineConfig<E extends AdminViteEnv = AdminViteEnv>(
   userConfig: AdminViteUserConfig<E>
 ): UserConfigExport;
+/**
+ * Resolve the factory before loading environment files so it can choose `root` and `envDir` for the current mode.
+ *
+ * 先执行工厂函数，再加载环境文件，便于按当前模式选择 `root` 和 `envDir`。
+ */
 export function defineConfig<E extends AdminViteEnv = AdminViteEnv>(
   userConfig: DefineAdminViteConfigFactory<E>
 ): UserConfigExport;
@@ -235,6 +288,7 @@ async function resolveUserConfig<E extends AdminViteEnv>(
   return userConfig ?? {};
 }
 
+/** Assemble the enabled preset sections from one context. 用同一份上下文生成各项已启用的预设。 */
 function createAdminApplicationConfig<E extends AdminViteEnv>(
   application: AdminViteApplicationOptions<E>,
   context: AdminViteConfigContext<E>

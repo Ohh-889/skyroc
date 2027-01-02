@@ -1,16 +1,21 @@
 import type { BuildOptions } from 'vite';
 
+/** Output paths and dependency groups for admin builds. 管理端构建产物的目录与依赖分组。 */
 export interface CreateAdminBuildOptionsOptions {
-  /** Component source path marker used to place component chunks. */
+  /** Path segment that identifies component chunks. 用于识别组件分块的源码路径片段。 */
   componentsDirPattern?: string;
 
-  /** Image extensions grouped under images/. */
+  /** Extensions without a leading dot for files emitted to `images/`. 输出到 `images/` 的文件扩展名，不含前导点。 */
   imageExtensions?: string[];
 
-  /** Extra Rollup manual chunks merged with the admin defaults. */
+  /**
+   * Map chunk names to package names. A matching key replaces the entire default group.
+   *
+   * 按分块名指定依赖包列表，同名配置会替换整个默认分组。
+   */
   manualChunks?: Record<string, string[]>;
 
-  /** Page source path marker used to place page chunks. */
+  /** Path segment that identifies page chunks. 用于识别页面分块的源码路径片段。 */
   pagesDirPattern?: string;
 }
 
@@ -23,6 +28,11 @@ const DEFAULT_MANUAL_CHUNKS: Record<string, string[]> = {
   'react-router': ['@tanstack/react-router']
 };
 
+/**
+ * Group assets by extension, page and component chunks by source path, and dependencies by package name.
+ *
+ * 按扩展名归类静态资源，按源码路径区分页面和组件分块，按包名拆分依赖。
+ */
 export function createAdminBuildOptions(options: CreateAdminBuildOptionsOptions = {}): BuildOptions {
   const {
     componentsDirPattern = '/src/components/',
@@ -56,6 +66,8 @@ export function createAdminBuildOptions(options: CreateAdminBuildOptionsOptions 
 
           if (filePath?.includes(pagesDirPattern)) {
             const pageName = filePath.split(pagesDirPattern)[1];
+            // Keep the page hierarchy but strip brackets from directory names, e.g. users/[id] becomes users/id.
+            // 保留页面目录层级，去掉目录名中的方括号，例如将 users/[id] 输出为 users/id。
             const normalizedPageName = pageName?.replace(/\[([^\]]+)\]/g, '$1') || '';
             const path = normalizedPageName.slice(0, normalizedPageName.lastIndexOf('/'));
 
@@ -74,6 +86,11 @@ export function createAdminBuildOptions(options: CreateAdminBuildOptionsOptions 
   };
 }
 
+/**
+ * Use the first matching group and leave unmatched modules to the bundler.
+ *
+ * 使用首个匹配的分组，未匹配的模块交由打包器自动分配。
+ */
 function createManualChunks(manualChunks: Record<string, string[]> = {}) {
   const chunkGroups = {
     ...DEFAULT_MANUAL_CHUNKS,
@@ -94,9 +111,12 @@ function createManualChunks(manualChunks: Record<string, string[]> = {}) {
 }
 
 function isPackageModule(moduleId: string, packageName: string) {
+  // Match the full package directory so `react` never captures `react-dom`.
+  // 匹配完整包目录，避免 `react` 误匹配 `react-dom`。
   return moduleId.includes(`/node_modules/${packageName.replaceAll('\\', '/')}/`);
 }
 
+/** Configure Sass to prepend shared code to each SCSS file. 配置 Sass，在每个 SCSS 文件开头注入共享代码。 */
 export function createAdminScssPreprocessorOptions(additionalData: string) {
   return {
     scss: {

@@ -25,49 +25,52 @@ export * from './router';
 export * from './unocss';
 export * from './unplugin-icon';
 
+/** Set any built-in plugin to `false` to skip it. 将任一内置插件设为 `false` 即可跳过注册。 */
 export interface SetupAdminVitePluginsConfig extends AdminVitePluginAppendOptions {
-  /** Auto import plugin config. */
+  /** Automatic imports for hooks, components and icons. Hook、组件和图标的自动导入配置。 */
   autoImport?: MaybePluginConfig<SetupAdminAutoImportOptions>;
 
-  /** Babel transform config for React Compiler and atom development helpers. */
+  /** Babel transforms for React Compiler and Jotai. React Compiler 和 Jotai 的 Babel 转换配置。 */
   babel?: MaybePluginConfig<SetupAdminBabelPluginOptions>;
 
-  /** TanStack DevTools Vite plugin switch. */
+  /** Enable the TanStack DevTools plugin. 是否启用 TanStack DevTools 插件。 */
   devtools?: boolean;
 
-  /** Html build meta plugin config. */
+  /** Build timestamp and meta tag name for HTML. 写入 HTML 的构建时间及 meta 标签名称。 */
   html?: MaybePluginConfig<Partial<SetupAdminHtmlPluginOptions>>;
 
-  /** Vite inspect plugin config. */
+  /** Inspect module transformations by Vite plugins. 查看 Vite 插件对模块的转换过程。 */
   inspect?: MaybePluginConfig<InspectOptions>;
 
-  /** Project terminal info plugin config. */
+  /** Project message displayed in the terminal. 终端中显示的项目信息。 */
   projectInfo?: MaybePluginConfig<SetupAdminProjectInfoOptions>;
 
-  /** React plugin config. */
+  /** Options passed to `@vitejs/plugin-react`. 传给 `@vitejs/plugin-react` 的选项。 */
   react?: MaybePluginConfig<SetupAdminReactPluginOptions>;
 
-  /** Remove-console plugin config. */
+  /** Rules for removing console calls. 移除 console 调用的规则。 */
   removeConsole?: MaybePluginConfig<RemoveConsoleOptions>;
 
-  /** TanStack Router plugin config. */
+  /** TanStack Router route generation and code splitting. TanStack Router 的路由生成和代码拆分配置。 */
   router?: MaybePluginConfig<SetupAdminRouterPluginOptions>;
 
-  /** UnoCSS icon preset config. */
+  /** UnoCSS icon classes and local collection settings. UnoCSS 图标类名与本地图标集配置。 */
   unocss?: MaybePluginConfig<SetupAdminUnocssOptions>;
 
-  /** Local svg and icon component plugin config. */
+  /** Local SVG sprite and React icon components. 本地 SVG 雪碧图和 React 图标组件配置。 */
   unpluginIcon?: MaybePluginConfig<SetupAdminUnpluginIconOptions>;
 }
 
+/** Inputs for assembling the admin plugin list. 组装管理端插件列表所需的参数。 */
 export interface SetupAdminVitePluginsOptions {
-  /** Build time injected into html when html plugin is enabled. */
+  /** Default timestamp for the HTML plugin. HTML 插件使用的默认构建时间。 */
   buildTime: string;
 
-  /** Built-in plugin switches, options, and custom plugin insertion points. */
+  /** Built-in plugin settings and custom plugin insertion points. 内置插件配置及自定义插件的插入位置。 */
   plugins?: SetupAdminVitePluginsConfig;
 }
 
+/** Place built-ins between `prependPlugins` and `appendPlugins`. 将启用的内置插件按顺序放在两组自定义插件之间。 */
 export function setupAdminVitePlugins(options: SetupAdminVitePluginsOptions) {
   const { buildTime, plugins: pluginConfig = {} } = options;
   const plugins: PluginOption[] = [...(pluginConfig.prependPlugins ?? [])];
@@ -85,6 +88,8 @@ export function setupAdminVitePlugins(options: SetupAdminVitePluginsOptions) {
     plugins.push(setupAdminReactPlugin(resolvePluginOptions(pluginConfig.react)));
   }
 
+  // With React disabled, pass a Babel options object (even {}) to keep Babel enabled.
+  // 关闭 React 插件后，显式传入 Babel 配置对象（包括空对象）即可继续启用 Babel。
   if (pluginConfig.babel !== false && (enableReactPlugin || pluginConfig.babel)) {
     plugins.push(setupAdminBabelPlugin(resolvePluginOptions(pluginConfig.babel)));
   }

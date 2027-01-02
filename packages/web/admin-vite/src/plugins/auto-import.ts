@@ -6,15 +6,20 @@ import { resolveAdminIconOptions } from './icon-utils';
 
 type AutoImportOptions = NonNullable<Parameters<typeof AutoImport>[0]>;
 
+/** Admin-specific component resolvers. 管理端的组件解析器选项。 */
 export interface SetupAdminAutoImportAdminOptions extends AdminViteIconOptions {
-  /** Whether Ant Design A-prefixed component auto import is enabled. */
+  /** Auto-import `A`-prefixed Ant Design components by default. 默认自动导入 `AButton` 等带 A 前缀的 Ant Design 组件。 */
   antd?: boolean;
 }
 
+/** Native auto-import options plus the admin resolvers. 自动导入插件的原生选项及管理端解析器配置。 */
 export type SetupAdminAutoImportOptions = AutoImportOptions & SetupAdminAutoImportAdminOptions;
 
+/** Options before `setupAdminAutoImport` applies defaults. `setupAdminAutoImport` 补齐默认值前接收的配置。 */
 export type ResolvedSetupAdminAutoImportOptions = SetupAdminAutoImportOptions;
 
+// Keep preset-only keys out of the options passed to unplugin-auto-import.
+// 这些选项只供管理端预设使用，不传给 unplugin-auto-import。
 const ADMIN_AUTO_IMPORT_OPTION_KEYS = new Set([
   'antd',
   'collectionName',
@@ -25,8 +30,14 @@ const ADMIN_AUTO_IMPORT_OPTION_KEYS = new Set([
   'transformSvg'
 ]);
 
+// TanStack Router adds a query string to split modules. TanStack Router 拆分模块时会在路径后附加查询参数。
 const TSR_SPLIT_RE = /\.[tj]sx?(\?.*)?$/;
 
+/**
+ * Configure automatic imports for common hooks and local components. Custom resolvers follow the built-in ones.
+ *
+ * 为常用 Hook 和本地组件配置自动导入。自定义解析器排在内置解析器之后。
+ */
 export function setupAdminAutoImport(options: ResolvedSetupAdminAutoImportOptions = {}): ReturnType<typeof AutoImport> {
   const autoImportOptions = createAutoImportOptions(options);
   const {
@@ -59,6 +70,7 @@ export function setupAdminAutoImport(options: ResolvedSetupAdminAutoImportOption
   });
 }
 
+/** Strip `A` only before an uppercase letter, as in `AButton` → `Button`. 仅当 A 后接大写字母时才移除前缀。 */
 function autoImportAntd(componentName: string) {
   const pattern = /^A[A-Z]/;
 
