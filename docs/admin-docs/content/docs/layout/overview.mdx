@@ -128,17 +128,17 @@ WebAdminLayout
 
 `AdminLayout` 提供的主要 slot 是位置型 API：
 
-| Slot                  | 当前使用             | 说明                                                    |
-| --------------------- | -------------------- | ------------------------------------------------------- |
-| `logo`                | `SystemLogo`         | 交给默认 Logo 组件渲染的品牌图标。                      |
-| `logoTitle`           | `t('system.title')`  | 品牌标题，随 i18n 变化。                                |
-| `logoTo`              | 未显式传入           | 不传时跳转到 `setupAdminLayouts` 配置的 `defaultHome`。 |
-| `logoComponent`       | 当前未使用           | 自定义完整 Logo，可以直接接管图标、标题和布局样式。     |
-| `footer`              | `AdminFooter`        | 页脚区域；是否显示和高度由主题设置控制。                |
-| `content`             | 当前未使用           | 不传时内容区默认渲染 `<Outlet />`。                     |
-| `headerLeftActions`   | 当前未使用           | 位于搜索和全屏按钮之间。                                |
-| `headerMiddleActions` | `NotificationButton` | 位于语言切换和主题模式按钮之间。                        |
-| `headerRightActions`  | `UserAvatar`         | 位于所有内置操作之后。                                  |
+| Slot                  | 当前使用             | 说明                                                |
+| --------------------- | -------------------- | --------------------------------------------------- |
+| `logo`                | `SystemLogo`         | 交给默认 Logo 组件渲染的品牌图标。                  |
+| `logoTitle`           | `t('system.title')`  | 品牌标题，随 i18n 变化。                            |
+| `logoTo`              | 未显式传入           | 不传时跳转到当前分类的首页。                        |
+| `logoComponent`       | 当前未使用           | 自定义完整 Logo，可以直接接管图标、标题和布局样式。 |
+| `footer`              | `AdminFooter`        | 页脚区域；是否显示和高度由主题设置控制。            |
+| `content`             | 当前未使用           | 不传时内容区默认渲染 `<Outlet />`。                 |
+| `headerLeftActions`   | 当前未使用           | 位于搜索按钮之前。                                  |
+| `headerMiddleActions` | `NotificationButton` | 位于语言切换和主题模式按钮之间。                    |
+| `headerRightActions`  | `UserAvatar`         | 位于所有内置操作之后。                              |
 
 slot 命名不带业务含义。共享包只知道它们的位置，具体放通知、用户、帮助入口还是其他业务组件，由 `apps/admin` 决定。
 
@@ -251,7 +251,7 @@ export const Route = createFileRoute('/(admin)/report/center')({
 | 把通知、头像、业务按钮写进 `@shell/layouts`       | 这些是应用业务 slot，应该留在 `apps/admin`。                                             |
 | 在 `(admin)/layout.tsx` 中直接生成菜单或控制 tabs | 菜单和 tabs 由 `setupAdminLayouts`、`useMenus`、`useAdminMenus`、`useAdminTab` 管理。    |
 | 为每种布局模式在应用侧写 Header/Sider 分支        | 布局模式来自主题设置，分支应在共享布局包中收口。                                         |
-| 修改 Logo 点击行为时硬编码跳转                    | 优先传 `logoTo`，不传时使用 `defaultHome`。                                              |
+| 修改 Logo 点击行为时硬编码跳转                    | 优先传 `logoTo`，不传时使用当前分类的首页。                                              |
 | 复制旧 Vue 文档里的 layout、Pinia 或 NaiveUI 结构 | 当前实现以 React、TanStack Router、Jotai、Ant Design 和 Skyroc workspace packages 为准。 |
 
 ## 相关链接

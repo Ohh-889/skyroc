@@ -150,12 +150,15 @@ interface AdminLayoutsDynamicRoutes {
 
 ```ts
 interface AdminLayoutMenuCategory {
+  home?: Router.RoutePath;
   key: string;
   layout: Router.RouteId;
 }
 ```
 
 `layout` 指向 TanStack Router 的 layout route id。布局包会从这些 layout route 下查找可生成菜单的子路由。
+
+`home` 是该分类的首页，用于首页标签、面包屑和 Logo。省略或当前用户无权访问时使用全局首页。登录后的跳转和路由守卫不受影响。
 
 ### AdminLayoutsStorage
 

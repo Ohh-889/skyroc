@@ -168,7 +168,7 @@ import type { AdminLayoutMenuCategory } from '@shell/layouts';
 
 export const menuCategories = {
   admin: { key: 'admin', layout: '/(admin)' },
-  portal: { key: 'portal', layout: '/(portal)' }
+  portal: { home: '/dashboard', key: 'portal', layout: '/(portal)' }
 } as const satisfies Record<string, AdminLayoutMenuCategory>;
 ```
 
@@ -187,7 +187,9 @@ export const PortalLayout = () => {
 
 - 对象的键必须与 `key` 相同，否则静态模式生成菜单时会抛错。
 - `layout` 必须是根路由的直接子路由，匹配不到时菜单为空且没有提示。
-- 标签页依赖首页。**当前分类中找不到首页时，整条标签栏为空**，页面缓存也只在当前页有效。目前所有分类共用一个首页，不含首页的分类建议关闭标签栏。
+- `home` 是该分类的首页，用于首页标签、面包屑和 Logo。省略或当前用户无权访问时使用全局首页。示例中的 `/dashboard` 须是 `/(portal)` 下的页面。
+- `home` 不影响登录后的跳转和守卫，它们仍由宿主决定，通常使用 `useMenus().home`。
+- 各分类共用一份标签页数据。切换布局时只恢复 `globalTabs` 中属于新分类的标签，不会分别记住每套布局打开的标签。
 
 ### 从零接入
 
@@ -256,7 +258,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | `headerRightActions`  | `ReactNode`                | 显示在所有内置按钮之后                                                          |
 | `logo`                | `ReactNode`                | 默认 Logo 的图标                                                                |
 | `logoTitle`           | `ReactNode`                | 默认 Logo 的标题，侧栏折叠时隐藏                                                |
-| `logoTo`              | `Router.RoutePath`         | 默认 Logo 的跳转地址，默认 `defaultHome`                                        |
+| `logoTo`              | `Router.RoutePath`         | 默认 Logo 的跳转地址，默认当前分类的首页                                        |
 | `logoComponent`       | `AdminLayoutLogoComponent` | 替换整个 Logo，优先于以上三项。可传节点或 `(style: CSSProperties) => ReactNode` |
 
 `logoComponent` 为函数时，`style` 是当前位置要求的宽度或高度，需应用到根元素。三项 Logo 内容都未传时，不保留 Logo 区域。
@@ -271,7 +273,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | --------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
 | `defaultHome`         | 是       | `Router.RoutePath`。静态模式的首页，也是动态首页缺失时的后备                                          |
 | `defaultIcon`         | 是       | `string`，菜单没有图标时使用的 Iconify 图标                                                           |
-| `menuCategories`      | 是       | `Record<string, AdminLayoutMenuCategory>`，每项含 `key` 和布局路由 ID `layout`                        |
+| `menuCategories`      | 是       | `Record<string, AdminLayoutMenuCategory>`，每项含 `key`、布局路由 ID `layout` 和可选的首页 `home`     |
 | `routeMode`           | 是       | `'static' \| 'dynamic'`                                                                               |
 | `routeTree`           | 是       | `AnyRoute`，TanStack Router 生成的路由树                                                              |
 | `storage`             | 是       | `AdminLayoutsStorage`，同步的 `get(key)`、`set(key, value)` 和 `remove(key)`，`get` 无值时返回 `null` |
@@ -347,12 +349,12 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 
 无参数，须在 Router 内使用。
 
-| 状态          | 类型                     | 含义                                     |
-| ------------- | ------------------------ | ---------------------------------------- |
-| `tabs`        | `App.Global.Tab[]`       | 按首页、固定标签、普通标签排列的完整列表 |
-| `activeTabId` | `string`                 | 当前标签页 ID                            |
-| `homeTab`     | `App.Global.Tab \| null` | 首页标签，当前用户或分类没有首页时为空   |
-| `route`       | `useRoute()` 的返回值    | 当前路由                                 |
+| 状态          | 类型                     | 含义                                            |
+| ------------- | ------------------------ | ----------------------------------------------- |
+| `tabs`        | `App.Global.Tab[]`       | 按首页、固定标签、普通标签排列的完整列表        |
+| `activeTabId` | `string`                 | 当前标签页 ID                                   |
+| `homeTab`     | `App.Global.Tab \| null` | 首页标签，当前分类中没有可访问的首页时为 `null` |
+| `route`       | `useRoute()` 的返回值    | 当前路由                                        |
 
 `App.Global.Tab` 包含 `id`、`fullPath`、`routePath`、`label`、`oldLabel`、`i18nKey`、`icon`、`localIcon`、`fixedIndex`、`keepAlive` 和 `isCustomLabel`（是否被 `setTabLabel` 改过标题）。普通标签的 `id` 是路由模板，如 `/orders/$id`。`tab.multi` 为真时是带参数值和查询参数的完整路径，如 `/orders/1?from=list`。
 
@@ -368,7 +370,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | `switchRouteByTab(tab)`                         | `Promise<void>`       | 跳转到 `tab.fullPath`                                                |
 | `addTab(fullPath, routePath, active = true)`    | `void`                | 新增或更新标签，不跳转。`routePath` 是路由模板，不在菜单索引中时忽略 |
 | `setActiveTabId(tabId)`                         | `void`                | 只改变高亮，不跳转                                                   |
-| `isTabRetain(tabId)`                            | `boolean`             | 是否为首页或固定标签                                                 |
+| `isTabRetain(tabId)`                            | `boolean`             | 是否应保留：首页、固定标签，或没有首页时仅剩的一个标签               |
 | `getTabIdByRoute(pathname, multi, fullPath)`    | `string`              | `multi` 为真时返回 `fullPath`，否则返回 `pathname`                   |
 | `cacheTabs()`                                   | `void`                | 立即写入 `globalTabs`，与同名的具名导出相同，后者可在组件外使用      |
 | `initTabStore()`、`initHomeTab(homeRoute)`      | `void`、`Tab \| null` | 由内置标签栏调用，业务代码一般不需要                                 |
@@ -393,7 +395,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | 字段                                                                          | 含义                                                                                    |
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `menus`、`firstLevelMenus`、`secondLevelMenus`、`childLevelMenus`             | `Menu.CommonMenu[]`，依次为完整菜单、不含子级的一级、当前一级下的二级、当前二级下的三级 |
-| `home`、`route`                                                               | 首页和当前路由                                                                          |
+| `home`、`route`                                                               | 当前分类的首页和当前路由                                                                |
 | `quickReferenceMenus`                                                         | 当前分类的路径索引，分类不存在时为 `undefined`                                          |
 | `currentMenu`                                                                 | 当前路由的 `Menu.QuickReferenceMenu \| undefined`                                       |
 | `activeMenu`                                                                  | 当前路由声明的 `menu.activeMenu`                                                        |
@@ -403,6 +405,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | `drawerVisible`、`setDrawerVisible(visible)`                                  | 混合菜单的子菜单抽屉                                                                    |
 | `changeActiveFirstLevelMenuKey(key?)`、`changeActiveSecondLevelMenuKey(key?)` | 临时切换当前菜单，不跳转。省略 `key` 时重新跟随路由                                     |
 | `routerPushByKey(key)`                                                        | 按菜单路径跳转，处理 `href` 和 `query`。未知路径忽略，不填充 `$id` 等路径参数           |
+| `getFirstPageKey(firstLevelKey)`                                              | 返回一级菜单下第一个页面的 `key`，跳过分割线和外链，没有时为 `undefined`                |
 | `getMenuInfoByPath(path)`                                                     | 在当前分类中按路由模板查找，返回 `Menu.QuickReferenceMenu \| undefined`                 |
 
 `GeneratedMenu` 包含 `key`、`path`、`title`、`i18nKey`、`icon`、`localIcon`、`order`、`type`、`badge`、`extra`、`href`、`url` 和 `children`。`Menu.CommonMenu` 是已转换为 React 节点的版本，含 `key`、`label`、`icon`、`extra`、`title`、`i18nKey`、`order`、`type` 和 `children`。`Menu.QuickReferenceMenu` 含路由元数据，以及 `id`、`path`、`key`、`depth`（从 0 开始）和 `parentKeys`。
@@ -577,9 +580,11 @@ flowchart LR
 | `top-hybrid-sidebar-first`     | 二级及以下       | 一级菜单                         |
 | `top-hybrid-header-first`      | 一级菜单         | 二级及以下                       |
 
-- 在混合模式中点击有子级的一级菜单只切换子菜单，不跳转。路由变化后，临时选择会重置。
+- 在混合模式中点击有子级的一级菜单默认只切换子菜单，不跳转。路由变化后，临时选择会重置。
+- 开启 `sider.autoSelectFirstMenu` 后，在三种 `hybrid` 布局中点击一级菜单会进入其下第一个页面，跳过分割线和外链。没有可进入的页面时仍只切换子菜单。`vertical-mix` 不受影响。
 - 宽度小于 576px 时强制使用 `vertical` 并折叠侧栏，抽屉中的布局切换无效。恢复宽度后还原之前的设置。
-- 主题抽屉中的 `header.breadcrumb.*`、`tab.closeTabByMiddleClick` 和 `sider.autoSelectFirstMenu` **目前只保存，布局尚未使用**。
+- `header.breadcrumb.visible` 和 `showIcon` 控制面包屑及其图标。面包屑只在 `vertical` 和 `vertical-mix` 的桌面宽度下显示。
+- 开启 `tab.closeTabByMiddleClick` 后可用鼠标中键关闭标签，首页和固定标签除外。
 
 ### 菜单与权限
 
@@ -596,17 +601,17 @@ flowchart LR
 
 ### 标签页
 
-| 场景                                 | 结果                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 同一路由的参数改变                   | 更新已有标签的地址。需要分别打开时设置 `tab.multi`                                         |
-| 刷新浏览器                           | 页面关闭前写入缓存，主题 `tab.cache` 开启时恢复，并过滤没有权限的页面                      |
-| 手动固定后再次访问该标签             | 保留用户的固定状态，不受路由的 `tab.fixedIndex` 影响                                       |
-| 重命名后再次访问该标签               | 地址不变时保留标题，地址变化后恢复为路由标题                                               |
-| 调用 `resetTabLabel`                 | 显示 `title` 而不是 `i18nKey` 的翻译，再次访问后恢复翻译                                   |
-| 对首页调用关闭、固定或重命名         | 首页标签保持不变，但关闭操作可能跳到相邻标签。操作前用 `isTabRetain(tabId)` 判断           |
-| 同一事件中连续调用多个关闭或固定操作 | 各操作基于同一次渲染的列表，后一次会覆盖前一次。批量关闭使用 `clearTabs(excludes)`         |
-| 首页不在当前用户的菜单中             | 标签栏为空                                                                                 |
-| 切换账号                             | 宿主在渲染布局前从 `storage` 删除 `globalTabs`，旧标签便不会恢复。生成项目的登录流程已处理 |
+| 场景                                 | 结果                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| 同一路由的参数改变                   | 更新已有标签的地址。需要分别打开时设置 `tab.multi`                                                |
+| 刷新浏览器                           | 页面关闭前写入缓存，主题 `tab.cache` 开启时恢复，并过滤没有权限的页面                             |
+| 手动固定后再次访问该标签             | 保留用户的固定状态，不受路由的 `tab.fixedIndex` 影响                                              |
+| 重命名后再次访问该标签               | 地址不变时保留标题，地址变化后恢复为路由标题                                                      |
+| 调用 `resetTabLabel`                 | 显示 `title` 而不是 `i18nKey` 的翻译，再次访问后恢复翻译                                          |
+| 对首页调用关闭、固定或重命名         | 首页标签保持不变，但关闭操作可能跳到相邻标签。操作前用 `isTabRetain(tabId)` 判断                  |
+| 同一事件中连续调用多个关闭或固定操作 | 各操作基于同一次渲染的列表，后一次会覆盖前一次。批量关闭使用 `clearTabs(excludes)`                |
+| 当前分类中没有可访问的首页           | 不显示首页标签，其他标签照常使用。始终保留一个标签，`removeTab` 和 `clearTabs` 也不会关闭最后一个 |
+| 切换账号                             | 宿主在渲染布局前从 `storage` 删除 `globalTabs`，旧标签便不会恢复。生成项目的登录流程已处理        |
 
 ### 页面缓存
 

@@ -179,7 +179,7 @@ export function confirmPreset(key: PresetName): ReturnType<typeof showConfirmMod
 | `vertical-mix` / `vertical-hybrid-header-first`        | 左侧分栏 / 顶部一级菜单，左侧分栏展示后续层级 |
 | `top-hybrid-header-first` / `top-hybrid-sidebar-first` | 顶部一级、左侧子级 / 左侧一级、顶部子级       |
 
-当前抽屉可修改 `header.breadcrumb`、`tab.closeTabByMiddleClick` 和 `sider.autoSelectFirstMenu`，内置布局尚未按这些值控制面包屑渲染、中键关闭或首项选择。移动端布局会备份当前模式，切到 `vertical` 并折叠侧栏，退出移动端时恢复。
+`header.breadcrumb`、`tab.closeTabByMiddleClick` 和 `sider.autoSelectFirstMenu` 由内置布局使用，分别控制面包屑、中键关闭标签和自动进入一级菜单下的第一个页面。最后一项只在三种 `hybrid` 布局中生效。移动端布局会备份当前模式，切到 `vertical` 并折叠侧栏，退出移动端时恢复。
 
 #### 水印
 

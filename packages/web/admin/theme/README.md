@@ -179,7 +179,7 @@ These are the required fields of `Theme.ThemeSetting` and their initial values. 
 | `vertical-mix` / `vertical-hybrid-header-first`        | Split sidebar / first level on top with remaining levels in a split sidebar         |
 | `top-hybrid-header-first` / `top-hybrid-sidebar-first` | First level on top, children on the left / first level on the left, children on top |
 
-The drawer edits `header.breadcrumb`, `tab.closeTabByMiddleClick`, and `sider.autoSelectFirstMenu`. The built-in layout does not yet use these preferences for breadcrumb rendering, middle-click closing, or first-item selection. On mobile the layout saves the current mode, switches to `vertical`, and collapses the sidebar. It restores the previous state when leaving mobile view.
+The built-in layout uses `header.breadcrumb`, `tab.closeTabByMiddleClick`, and `sider.autoSelectFirstMenu` to control breadcrumbs, middle-click tab closing, and opening the first page under a first-level menu. The last one only applies to the three `hybrid` modes. On mobile the layout saves the current mode, switches to `vertical`, and collapses the sidebar. It restores the previous state when leaving mobile view.
 
 #### Watermark
 

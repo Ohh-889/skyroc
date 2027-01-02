@@ -31,12 +31,12 @@ const AdminShell = () => {
 | --------------------- | ------------------ | ---------------------------------------------------------------- | ------------------------ |
 | `content`             | `ReactNode`        | 主内容区域。默认渲染 TanStack Router 的 `Outlet`。               |
 | `footer`              | `ReactNode`        | 页脚区域。是否展示还受主题设置 `footer.visible` 控制。           |
-| `headerLeftActions`   | `ReactNode`        | Header 左侧操作区，位于搜索和全屏按钮之间。                      |
+| `headerLeftActions`   | `ReactNode`        | Header 左侧操作区，位于搜索按钮之前。                            |
 | `headerMiddleActions` | `ReactNode`        | Header 中间操作区，位于语言切换和主题按钮之间。                  |
 | `headerRightActions`  | `ReactNode`        | Header 右侧操作区，位于所有内置操作之后。                        |
 | `logo`                | `ReactNode`        | 默认 Logo 组件里的品牌图标。                                     |
 | `logoTitle`           | `ReactNode`        | 默认 Logo 组件里的品牌标题。                                     |
-| `logoTo`              | `Router.RoutePath` | 点击 Logo 时跳转的路径，默认使用 `defaultHome`。                 |
+| `logoTo`              | `Router.RoutePath` | 点击 Logo 时跳转的路径，默认使用当前分类的首页。                 |
 | `logoComponent`       | `ReactNode         | ((style) => ReactNode)`                                          | 完整替换默认 Logo 结构。 |
 | `categoryKey`         | `string`           | 当前布局读取哪个菜单分类，默认取 `menuCategories` 的第一个 key。 |
 
