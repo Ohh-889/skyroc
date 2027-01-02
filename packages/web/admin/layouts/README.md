@@ -366,7 +366,7 @@ Takes no arguments. Use it inside the router.
 | `clearLeftTabs(tabId)`, `clearRightTabs(tabId)` | `Promise<void>`       | Closes tabs on one side, keeping home and pinned tabs                                                         |
 | `fixTab(tabId)`, `unfixTab(tabId)`              | `void`                | Pins or unpins a tab                                                                                          |
 | `setTabLabel(label, tabId?)`                    | `void`                | Changes the title, of the active tab by default. Translation keys are translated                              |
-| `resetTabLabel(tabId?)`                         | `void`                | Restores the route's `title`, for the active tab by default                                                   |
+| `resetTabLabel(tabId?)`                         | `void`                | Restores the default route title for the specified tab or the active tab                                      |
 | `switchRouteByTab(tab)`                         | `Promise<void>`       | Navigates to `tab.fullPath`                                                                                   |
 | `addTab(fullPath, routePath, active = true)`    | `void`                | Adds or updates a tab without navigating. `routePath` is the route template. Ignored if not in the menu index |
 | `setActiveTabId(tabId)`                         | `void`                | Changes the highlight without navigating                                                                      |
@@ -607,7 +607,7 @@ The theme's `layout.mode` determines the mode. Change it in the theme drawer or 
 | The browser reloads                           | Tabs are written before the page closes and restored if the theme's `tab.cache` is on. Pages the user can no longer access are removed                          |
 | A manually pinned tab is visited again        | The user's pinned state is kept, regardless of `tab.fixedIndex` on the route                                                                                    |
 | A renamed tab is visited again                | The title is kept while the address is the same and returns to the route title when it changes                                                                  |
-| `resetTabLabel` is called                     | The tab shows `title` rather than the `i18nKey` translation, which returns on the next visit                                                                    |
+| `resetTabLabel` is called                     | The tab immediately shows the translation for the route's `i18nKey`. If the route has no key, it shows `title`                                                  |
 | Closing, pinning or renaming home             | The home tab stays unchanged, though closing may navigate to a neighbor. Check `isTabRetain(tabId)` first                                                       |
 | Several close or pin actions run in one event | Each uses the list from the same render, so the last one overwrites the others. Use `clearTabs(excludes)` to close in bulk                                      |
 | The current category has no accessible home   | The home tab is omitted and other tabs work as usual. One tab always stays open, and neither `removeTab` nor `clearTabs` closes the last one                    |

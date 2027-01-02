@@ -343,7 +343,7 @@ export const useAdminTab = () => {
     const tab = newTabs.find(item => item.id === id);
     if (!tab) return;
 
-    tab.i18nKey = tab.oldLabel as I18n.I18nKey;
+    tab.i18nKey = getMenuInfoByPath(tab.routePath)?.i18nKey;
     tab.isCustomLabel = false;
     setTabState({ tabs: newTabs });
   }

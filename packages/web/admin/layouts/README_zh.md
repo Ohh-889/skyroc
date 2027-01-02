@@ -366,7 +366,7 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 | `clearLeftTabs(tabId)`、`clearRightTabs(tabId)` | `Promise<void>`       | 关闭一侧的标签，保留首页和固定标签                                   |
 | `fixTab(tabId)`、`unfixTab(tabId)`              | `void`                | 固定或取消固定                                                       |
 | `setTabLabel(label, tabId?)`                    | `void`                | 修改标题，默认为当前标签。传入翻译 key 时会翻译                      |
-| `resetTabLabel(tabId?)`                         | `void`                | 恢复为路由的 `title`，默认为当前标签                                 |
+| `resetTabLabel(tabId?)`                         | `void`                | 恢复路由的默认标题，默认为当前标签                                   |
 | `switchRouteByTab(tab)`                         | `Promise<void>`       | 跳转到 `tab.fullPath`                                                |
 | `addTab(fullPath, routePath, active = true)`    | `void`                | 新增或更新标签，不跳转。`routePath` 是路由模板，不在菜单索引中时忽略 |
 | `setActiveTabId(tabId)`                         | `void`                | 只改变高亮，不跳转                                                   |
@@ -607,7 +607,7 @@ flowchart LR
 | 刷新浏览器                           | 页面关闭前写入缓存，主题 `tab.cache` 开启时恢复，并过滤没有权限的页面                             |
 | 手动固定后再次访问该标签             | 保留用户的固定状态，不受路由的 `tab.fixedIndex` 影响                                              |
 | 重命名后再次访问该标签               | 地址不变时保留标题，地址变化后恢复为路由标题                                                      |
-| 调用 `resetTabLabel`                 | 显示 `title` 而不是 `i18nKey` 的翻译，再次访问后恢复翻译                                          |
+| 调用 `resetTabLabel`                 | 立即显示路由 `i18nKey` 对应的译文，未配置翻译键时显示 `title`                                     |
 | 对首页调用关闭、固定或重命名         | 首页标签保持不变，但关闭操作可能跳到相邻标签。操作前用 `isTabRetain(tabId)` 判断                  |
 | 同一事件中连续调用多个关闭或固定操作 | 各操作基于同一次渲染的列表，后一次会覆盖前一次。批量关闭使用 `clearTabs(excludes)`                |
 | 当前分类中没有可访问的首页           | 不显示首页标签，其他标签照常使用。始终保留一个标签，`removeTab` 和 `clearTabs` 也不会关闭最后一个 |

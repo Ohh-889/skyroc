@@ -190,7 +190,7 @@ describe('useAdminTab', () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it('标签标题可按 ID 或当前激活项单独改名和恢复', async () => {
+  it('按 ID 或当前激活项重置标题时立即恢复路由翻译键或原始文本', async () => {
     const { result } = await renderTabs();
     act(() => result.current.addTab('/logs', '/logs'));
     act(() => {
@@ -203,7 +203,10 @@ describe('useAdminTab', () => {
       result.current.resetTabLabel('/users');
       result.current.resetTabLabel();
     });
-    expect(result.current.tabs.slice(1).map(item => item.i18nKey)).toEqual(['用户', '日志']);
+    expect(result.current.tabs.slice(1)).toMatchObject([
+      { i18nKey: undefined, isCustomLabel: false, label: '用户' },
+      { i18nKey: 'route.logs', isCustomLabel: false, label: '日志' }
+    ]);
   });
 
   it('再次访问标签时保留固定状态，自定义标题只在地址不变时保留', async () => {

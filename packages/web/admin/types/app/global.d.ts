@@ -45,11 +45,7 @@ declare global {
        */
       localIcon?: string | null;
 
-      /**
-       * The old tab label
-       *
-       * When reset the tab label, the tab label will be replaced by this value
-       */
+      /** Original route title before translation. 翻译前的路由标题。 */
       oldLabel?: string | null;
       /** The tab route path */
       routePath: Router.RoutePath;
