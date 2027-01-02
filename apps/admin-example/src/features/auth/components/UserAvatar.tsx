@@ -3,14 +3,13 @@ import { ButtonIcon } from '@shell/ui/antd';
 import { SvgIcon } from '@shell/ui/compose';
 import { useLocation, useNavigate } from '@tanstack/react-router';
 import { Button as AButton, Dropdown as ADropdown, type MenuProps } from 'antd';
-import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserInfoQuery } from '@/service/api';
 
 import { useAuth } from '../use-auth';
 
-const UserAvatar = memo(() => {
+const UserAvatar = () => {
   const { isLoggedIn } = useAuth();
 
   const { data: userInfo } = useUserInfoQuery();
@@ -98,6 +97,6 @@ const UserAvatar = memo(() => {
   }
 
   return <AButton onClick={loginOrRegister}>{t('page.login.common.loginOrRegister')}</AButton>;
-});
+};
 
 export default UserAvatar;
