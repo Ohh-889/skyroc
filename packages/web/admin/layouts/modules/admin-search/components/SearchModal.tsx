@@ -123,7 +123,6 @@ const SearchModal = (props: Props) => {
     routerPushByKey(activeRoute);
   }
 
-  useKeyPress('Escape', handleClose);
   useKeyPress('Enter', handleEnter);
   useKeyPress('uparrow', handleUp);
   useKeyPress('downarrow', handleDown);
