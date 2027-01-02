@@ -50,10 +50,13 @@ export function useTableOperate<T extends TableData = TableData>(
       setEditingData(idOrData);
     } else {
       const findItem = data.find(item => item.id === idOrData);
-      if (findItem) {
-        form.setFieldsValue(findItem);
-        setEditingData(findItem);
-      }
+
+      // Without a matching row there is nothing to edit, and saving would have no ID.
+      // 找不到对应的行时不打开抽屉，否则保存时拿不到 ID。
+      if (!findItem) return;
+
+      form.setFieldsValue(findItem);
+      setEditingData(findItem);
     }
 
     setOperateType('edit');
