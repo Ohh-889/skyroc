@@ -603,10 +603,11 @@ export class NotificationStore {
   /**
    * 弹一条浏览器原生通知（页面切到后台也能看到）。新通知进队列时由 add 调。
    *
-   * 开头四道闸门任意一道不过就安静跳过，面板里那条通知不受影响。 点击后聚焦回本页，带 link 的再跳转，见 navigate。
+   * 开头四道闸门任意一道不过就安静跳过，面板里那条通知不受影响。 点击后聚焦回本页并标记已读，带 link 的再跳转。 不走 open：通知可能已从面板删除，这时仍要能跳转。
    *
    * Show a native browser alert when add queues a notification, even in a background tab. If any of the four checks
-   * fails, skip the alert and keep the panel item. Clicking focuses this page and follows any link through navigate.
+   * fails, skip the alert and keep the panel item. Clicking focuses this page, marks the item as read, and follows any
+   * link. It does not call open, because the link must still work after the item is removed from the panel.
    */
   private showBrowserNotification(notification: NotificationItem): void {
     if (!this.config.browserNotificationEnabled || this.isDoNotDisturbTime()) {
@@ -633,6 +634,7 @@ export class NotificationStore {
 
       browserNotification.addEventListener('click', () => {
         window.focus();
+        this.markAsRead(notification.id);
         this.navigate(notification);
         browserNotification.close();
       });

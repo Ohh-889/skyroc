@@ -375,4 +375,50 @@ describe('NotificationStore: 打开通知', () => {
 
     expect(onNavigate).not.toHaveBeenCalled();
   });
+
+  describe('点击浏览器通知', () => {
+    let click: () => void;
+
+    beforeEach(() => {
+      vi.stubGlobal('focus', vi.fn());
+      vi.stubGlobal(
+        'Notification',
+        class {
+          static permission = 'granted';
+          addEventListener = vi.fn((_type: string, listener: () => void) => {
+            click = listener;
+          });
+          close = vi.fn();
+        }
+      );
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it('标记已读并跳转', () => {
+      const onNavigate = vi.fn();
+      const store = new NotificationStore({ onNavigate });
+
+      store.syncPermission();
+      store.add(input({ id: 'a', link: '/home' }));
+      click();
+
+      expect(store.getSnapshot().unreadCount).toBe(0);
+      expect(onNavigate).toHaveBeenCalledWith('/home', expect.objectContaining({ id: 'a' }));
+    });
+
+    it('通知已从面板删除时仍然会跳转', () => {
+      const onNavigate = vi.fn();
+      const store = new NotificationStore({ onNavigate });
+
+      store.syncPermission();
+      store.add(input({ id: 'a', link: '/home' }));
+      store.remove('a');
+      click();
+
+      expect(onNavigate).toHaveBeenCalledTimes(1);
+    });
+  });
 });

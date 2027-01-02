@@ -69,9 +69,9 @@ export interface NotificationItem {
    */
   showBrowserNotification?: boolean;
   /**
-   * 是否跳过通知音效。
+   * 是否静默：不响提示音，也不弹浏览器通知。
    *
-   * Whether to skip the notification sound.
+   * Whether to skip both the sound and the browser notification.
    */
   silent?: boolean;
   /**

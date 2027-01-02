@@ -6,6 +6,8 @@ admin shell 的站内通知中心：顶栏铃铛和未读角标、下拉面板�
 
 它不关心通知从哪来，WebSocket、SSE、轮询、手动调用最后都走同一个 `add()`。通知只存在内存里，刷新页面就没了。
 
+「保存成功」这类对当前操作的即时反馈不要用它，请使用 antd 的 `message` 或 `notification`。本模块也不负责连接服务端和保存历史记录，这两件事由宿主应用处理。
+
 ## 使用
 
 在 antd 的 Provider 里面挂上 `NotificationProvider`：
@@ -90,62 +92,31 @@ getAppNotificationStore().add({
 
 `apps/ruoyi-plus-fast` 就是这样接的。
 
-## 通知字段
+## API
 
-| 字段                      | 必填 | 说明                                                             |
-| ------------------------- | ---- | ---------------------------------------------------------------- |
-| `title`                   | 是   | 标题                                                             |
-| `content`                 | 是   | 正文，面板里只显示一行                                           |
-| `type`                    | 是   | `info`、`success`、`warning`、`error`、`message`，决定图标和颜色 |
-| `id`                      | 否   | 用来去重，不传则随机生成                                         |
-| `priority`                | 否   | `urgent`、`high`、`normal`（默认）、`low`，只影响排序            |
-| `link`                    | 否   | 点击通知时打开的地址，面板和浏览器通知都适用                     |
-| `icon`                    | 否   | 浏览器通知的图标地址                                             |
-| `silent`                  | 否   | 为 `true` 时不响提示音，也不弹浏览器通知                         |
-| `showBrowserNotification` | 否   | 为 `false` 时只是不弹浏览器通知                                  |
-| `timestamp`               | 否   | 毫秒时间戳，默认当前时间                                         |
-| `read`                    | 否   | 默认 `false`                                                     |
-| `meta`                    | 否   | 自定义数据，本模块不会读取                                       |
+字段、配置项和回调的完整定义见 `types.ts`，这里只写类型里看不出来的。
 
-## 配置
+**通知字段**
 
-初始值用 `defaultConfig` 传入，之后用 `updateConfig()` 修改。修改不会持久化。
+- 必填的只有 `title`、`content` 和 `type`。
+- `type` 决定图标和颜色；`priority` 只影响排序。
+- `silent: true` 时不响提示音，也不弹浏览器通知；`showBrowserNotification: false` 只是不弹浏览器通知。
+- `content` 在面板里只显示一行。
+- `meta` 是自定义数据，本模块不会读取。
 
-| 配置项                       | 默认值  | 说明                                                     |
-| ---------------------------- | ------- | -------------------------------------------------------- |
-| `soundEnabled`               | `true`  | 播放提示音，还需要传 `soundUrl`                          |
-| `browserNotificationEnabled` | `true`  | 弹浏览器通知，还需要用户授权                             |
-| `maxNotifications`           | `99`    | 最多保留的条数                                           |
-| `doNotDisturb`               | `false` | 在 `doNotDisturbTime` 时段内静音，没设时段则全天静音     |
-| `doNotDisturbTime`           | –       | `{ start: '22:00', end: '08:00' }`，本地时间，可以跨午夜 |
+**配置**
 
-## Provider 回调
+- 初始值用 `defaultConfig` 传入，之后用 `updateConfig()` 修改。修改不会持久化。
+- 默认值见 `DEFAULT_NOTIFICATION_CONFIG`：提示音和浏览器通知开启，免打扰关闭，最多保留 99 条。
+- 提示音还需要传 `soundUrl`，浏览器通知还需要用户授权。
+- `doNotDisturbTime` 是本地时间，可以跨午夜，如 `{ start: '22:00', end: '08:00' }`。不设时，`doNotDisturb` 全天生效。
 
-都是可选的。
+**Context**
 
-| 属性                               | 触发时机                                  |
-| ---------------------------------- | ----------------------------------------- |
-| `onNavigate`                       | 点击带 `link` 的通知；不传则整页跳转      |
-| `onPlaySoundError`                 | 提示音播放失败                            |
-| `onBrowserNotificationError`       | 浏览器通知弹出失败                        |
-| `onBrowserNotificationUnsupported` | 请求授权时，浏览器不支持 Notification API |
-| `onRequestPermissionError`         | 请求授权时抛错                            |
-
-## Context API
-
-`useNotificationContext()` 返回以下内容，在 Provider 之外调用会抛错。
-
-| 名称                                                                                                                        | 说明                                                       |
-| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `notifications`、`unreadCount`、`config`、`notificationPermission`                                                          | 当前状态                                                   |
-| `addNotification(input)`                                                                                                    | 添加一条，返回它的 id                                      |
-| `addInfoNotification`、`addSuccessNotification`、`addWarningNotification`、`addErrorNotification`、`addMessageNotification` | 快捷方法，参数为 `(title, content, options?)`              |
-| `openNotification(id)`                                                                                                      | 标记已读并打开 `link`，等同于在面板里点击                  |
-| `markAsRead(id)`、`markAllAsRead()`                                                                                         | 只标记已读                                                 |
-| `removeNotification(id)`、`clearReadNotifications()`、`clearAllNotifications()`                                             | 删除                                                       |
-| `updateConfig(partial)`                                                                                                     | 修改配置                                                   |
-| `requestNotificationPermission()`                                                                                           | 请求浏览器授权，返回的 Promise 结果表示是否已授权          |
-| `store`                                                                                                                     | 底层的 `NotificationStore`，方法名更短，如 `add`、`remove` |
+- `useNotificationContext()` 在 Provider 之外调用会抛错。
+- `addSuccessNotification` 等快捷方法的参数为 `(title, content, options?)`。所有添加方法都返回通知的 id。
+- `openNotification(id)` 标记已读并打开 `link`，等同于在面板里点击，或点击浏览器通知；`markAsRead(id)` 只标记已读。
+- `store` 是底层的 `NotificationStore`，方法名更短，如 `add`、`remove`、`open`。
 
 ## 注意事项
 
@@ -156,9 +127,23 @@ getAppNotificationStore().add({
 - **用到 `link` 就要传 `onNavigate`。** 不传的话，点击后整页跳转，所有通知都会清空。`link` 也可能是外链，需要在回调里自行处理。
 - **超出上限时，丢掉的是排序最靠后的，不是最旧的。** 列表被更高优先级占满时，新来的 `low` 通知会立刻被丢掉，不响提示音，也不弹浏览器通知。
 
-## 开发
+## 修改本模块
 
-`notification-store.ts` 负责全部状态和副作用，不依赖 React；`use-notification.ts` 负责订阅它。面板文案取自 `../i18n/langs` 里的 `notification.*`，相对时间跟随全局的 dayjs 语言。
+| 文件                                              | 职责                                    |
+| ------------------------------------------------- | --------------------------------------- |
+| `notification-store.ts`                           | 全部状态和副作用，不依赖 React          |
+| `use-notification.ts`                             | 订阅 store，并为 Context 重命名它的方法 |
+| `NotificationProvider.tsx`                        | 把宿主的选项传给 store，并提供 Context  |
+| `NotificationButton.tsx`、`NotificationPanel.tsx` | 铃铛和面板                              |
+| `types.ts`                                        | 对外的类型                              |
+
+请遵守以下约定：
+
+- 新的状态和副作用写进 store，不要写进 Hook 或组件。
+- 不要在 store 的构造函数里访问浏览器 API，服务端渲染时也要能安全创建。
+- store 的公开方法保持箭头属性的写法。它们会脱离实例传递，并且需要稳定的引用。
+- WebSocket 等连接留在宿主应用里。
+- 面板文案取自 `../i18n/langs` 里的 `notification.*`，新增文案时每种语言都要加。相对时间跟随全局的 dayjs 语言。
 
 在 `packages/web/admin` 下运行测试：
 
