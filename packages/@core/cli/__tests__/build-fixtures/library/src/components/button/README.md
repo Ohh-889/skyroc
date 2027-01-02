@@ -22,6 +22,7 @@ Also accepts native `button` attributes.
 | --------- | -------------------------------- | ---------- | ------------------ |
 | `shape`   | `'auto' \| 'circle' \| 'square'` | `'circle'` | Shape              |
 | `loading` | `boolean`                        | `false`    | Loading (required) |
+| `label`   | `string`                         | Required   | Label              |
 
 ### ButtonIcon
 

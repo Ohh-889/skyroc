@@ -12,6 +12,9 @@ const TYPE_HEADERS = new Set(['Type', '类型']);
 
 const REQUIRED = /\s*\((?:always )?required\)|^Required[.,;]\s*|^必填[，。；]?\s*|（必填）/;
 
+/** Default column of a required prop. 必填属性在默认值一列的写法 */
+const REQUIRED_DEFAULTS = new Set(['Required', '必填']);
+
 /** Generic props that need no documentation of their own. 无需单独说明的通用属性 */
 const COMMON_PROPS = new Set(['asChild', 'children', 'className', 'ref', 'size']);
 
@@ -48,15 +51,16 @@ function readPropRows(tables: Table[]) {
     for (const cells of table.rows) {
       const description = cells[descriptionIndex] ?? '';
       const value = cells[defaultIndex] ?? '-';
+      const isRequired = REQUIRED_DEFAULTS.has(value);
 
       // One row may cover several props, such as `leading` / `trailing`.
       // 一行可能包含多个属性，如 `leading` / `trailing`
       for (const [, name = ''] of (cells[0] ?? '').matchAll(/`([^`]+)`/g)) {
         rows.set(name, {
-          default: value === '-' ? undefined : stripCode(value),
+          default: value === '-' || isRequired ? undefined : stripCode(value),
           description: flattenLinks(description.replace(REQUIRED, '')) || undefined,
           hasLiteralDefault: /^`[^`]*`$/.test(value),
-          required: REQUIRED.test(description),
+          required: isRequired || REQUIRED.test(description),
           type: typeIndex === -1 ? undefined : stripCode(cells[typeIndex] ?? '')
         });
       }

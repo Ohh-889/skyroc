@@ -82,6 +82,13 @@ describe('createLibraryData', () => {
     expect(button.props.find(item => item.name === 'secret')).toMatchObject({ type: 'boolean' });
   });
 
+  it('reads a required prop from the default column', () => {
+    const label = getApi('button', 'Button').props.find(item => item.name === 'label');
+
+    expect(label).toMatchObject({ required: true });
+    expect(label).not.toHaveProperty('default');
+  });
+
   it('completes inherited props that only change the default', () => {
     const icon = getApi('button', 'ButtonIcon');
 
