@@ -53,9 +53,10 @@ export const Route = createFileRoute('/(admin)/manage/role/$id')({
       size: 1000,
       status: null
     };
-    const data: Api.SystemManage.RoleList = await context.queryClient.ensureQueryData({
+    const data: Api.SystemManage.RoleList = await context.queryClient.query({
       queryFn: () => fetchGetRoleList(queryParams),
-      queryKey: roleListQueryKey(queryParams)
+      queryKey: roleListQueryKey(queryParams),
+      staleTime: 'static'
     });
 
     return data.records.find(item => String(item.id) === params.id) ?? null;

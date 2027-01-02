@@ -47,9 +47,10 @@ export const Route = createFileRoute('/(admin)/manage/user/$id')({
   component: UserDetail,
   loader: async ({ context, params }) => {
     const queryParams = { current: 1, size: 1000 };
-    const data: Api.SystemManage.UserList = await context.queryClient.ensureQueryData({
+    const data: Api.SystemManage.UserList = await context.queryClient.query({
       queryFn: () => fetchGetUserList(queryParams),
-      queryKey: userListQueryKey(queryParams)
+      queryKey: userListQueryKey(queryParams),
+      staleTime: 'static'
     });
 
     return data.records.find(item => String(item.id) === params.id) ?? null;
