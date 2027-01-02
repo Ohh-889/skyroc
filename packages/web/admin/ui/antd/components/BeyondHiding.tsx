@@ -14,6 +14,7 @@ const BeyondHiding = ({ className, style, title, ...props }: BeyondHidingProps) 
   const contentRef = useRef<HTMLSpanElement>(null);
 
   const isShowTooltip = (): void => {
+    // Compare the span and container offsetWidth values to set isShow.
     // 计算span标签的offsetWidth与盒子元素的offsetWidth，给isShow赋值
     if (contentRef.current && contentRef.current.parentElement) {
       const spanWidth = contentRef.current.offsetWidth;

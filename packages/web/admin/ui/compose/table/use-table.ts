@@ -21,7 +21,11 @@ const DEFAULT_PAGE = 1;
 const DEFAULT_PAGE_SIZE = 10;
 const DEFAULT_PAGE_SIZE_OPTIONS = ['10', '15', '20', '25', '30'];
 
-/** Ant Design 表格 Hook，组合查询参数、React Query、Form、分页和列设置。 */
+/**
+ * Ant Design table hook combining query parameters, React Query, forms, pagination, and column settings.
+ *
+ * Ant Design 表格 Hook，组合查询参数、React Query、Form、分页和列设置。
+ */
 export function useTable<Params, Response, T = GetTableDataFromResponse<Response>>(
   config: TableConfig<Params, Response, T>
 ) {
@@ -83,13 +87,13 @@ export function useTable<Params, Response, T = GetTableDataFromResponse<Response
     total: result.total
   });
 
-  /** 重置搜索表单和已提交查询参数。 */
+  /** Reset the search form and submitted query parameters. 重置搜索表单和已提交查询参数。 */
   function reset() {
     form.setFieldsValue((apiParams ?? {}) as unknown as Parameters<typeof form.setFieldsValue>[0]);
     result.resetSearchParams();
   }
 
-  /** 提交搜索表单。 */
+  /** Submit the search form. 提交搜索表单。 */
   async function run(isResetCurrent: boolean = true) {
     const values = await form.validateFields();
     const nextParams = isResetCurrent
@@ -103,7 +107,7 @@ export function useTable<Params, Response, T = GetTableDataFromResponse<Response
     result.updateSearchParams(nextParams as unknown as Partial<Params>);
   }
 
-  /** 同步 Ant Design 表格分页、筛选和排序变化。 */
+  /** Sync pagination, filter, and sort changes from the Ant Design table. 同步 Ant Design 表格分页、筛选和排序变化。 */
   function handleChange(...args: TableOnChange<TableDataWithIndex<T>>) {
     const [paginationContext, ...otherParams] = args;
 
@@ -147,7 +151,11 @@ export function useTable<Params, Response, T = GetTableDataFromResponse<Response
   };
 }
 
-/** 默认分页响应转换，适配 current/size/total/records 结构。 */
+/**
+ * Normalize the default response containing current, size, total, and records.
+ *
+ * 默认分页响应转换，适配 current/size/total/records 结构。
+ */
 export function defaultTableTransformer<T>(response?: {
   current?: number;
   records?: T[];
@@ -162,7 +170,7 @@ export function defaultTableTransformer<T>(response?: {
   };
 }
 
-/** 从 Ant Design 列定义生成列设置项。 */
+/** Build column settings from Ant Design column definitions. 从 Ant Design 列定义生成列设置项。 */
 export function getAntdColumnChecks<T>(
   columns: TableColumn<T>[],
   getColumnVisible?: (column: TableColumn<T>) => boolean
@@ -186,7 +194,7 @@ export function getAntdColumnChecks<T>(
   return checks;
 }
 
-/** 根据列设置项生成 Ant Design 表格列。 */
+/** Build Ant Design columns from column settings. 根据列设置项生成 Ant Design 表格列。 */
 export function getAntdColumns<T>(columns: TableColumn<T>[], checks: TableColumnCheck[]) {
   const columnMap = new Map<string, TableColumn<T>>();
   const unmanagedColumns: TableColumn<T>[] = [];

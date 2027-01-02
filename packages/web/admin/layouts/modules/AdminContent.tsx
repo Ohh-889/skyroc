@@ -62,18 +62,18 @@ interface KeepAliveKeysOptions {
 type RouterStateSnapshot = RouterState<AnyRouter['routeTree']>;
 
 interface KeepAliveEntry {
-  /** 当前缓存项最近一次激活时的内容 key。 */
+  /** Content key from the last time this entry was active. 当前缓存项最近一次激活时的内容 key。 */
   contentKey: string;
-  /** 当前缓存项对应的路由缓存 key。 */
+  /** Route cache key for this entry. 当前缓存项对应的路由缓存 key。 */
   key: string;
-  /** 当前缓存项最近一次激活时的 TanStack Router 状态快照。 */
+  /** TanStack Router state captured when this entry was last active. 当前缓存项最近一次激活时的 TanStack Router 状态快照。 */
   routeState: RouterStateSnapshot;
 }
 
 interface StaticStore<Value> {
-  /** 兼容 @tanstack/react-store 的快照读取方法。 */
+  /** Snapshot reader compatible with @tanstack/react-store. 兼容 @tanstack/react-store 的快照读取方法。 */
   get: () => Value;
-  /** 静态快照不会主动发布更新，但需要提供订阅接口。 */
+  /** Static snapshots never emit updates but still need a subscription interface. 静态快照不会主动发布更新，但需要提供订阅接口。 */
   subscribe: () => { unsubscribe: () => void };
 }
 
@@ -87,21 +87,21 @@ interface KeepAliveEntriesOptions {
 }
 
 interface CachedRoutePaneProps {
-  /** 当前缓存项是否是正在展示的页面。 */
+  /** Whether this entry is the visible page. 当前缓存项是否是正在展示的页面。 */
   active: boolean;
-  /** 当前页面动画模式。 */
+  /** Animation mode for the current page. 当前页面动画模式。 */
   animationMode: Theme.ThemePageAnimateMode;
-  /** 当前缓存项的路由缓存 key。 */
+  /** Route cache key for this entry. 当前缓存项的路由缓存 key。 */
   cacheKey: string;
-  /** 自定义内容插槽，未提供时渲染 TanStack Router Outlet。 */
+  /** Custom content slot. Defaults to the TanStack Router Outlet. 自定义内容插槽，未提供时渲染 TanStack Router Outlet。 */
   content?: ReactNode;
-  /** 缓存项记录的内容 key，用于路由刷新时重新挂载内容。 */
+  /** Cached content key used to remount the page on route refresh. 缓存项记录的内容 key，用于路由刷新时重新挂载内容。 */
   contentKey: string;
-  /** 当前缓存项使用的路由状态快照。 */
+  /** Router state snapshot used by this entry. 当前缓存项使用的路由状态快照。 */
   routeState: RouterStateSnapshot;
-  /** 应用于页面动画的 transition 配置。 */
+  /** Transition settings for page animations. 应用于页面动画的 transition 配置。 */
   transition: Transition;
-  /** 应用于页面动画的 variants 配置。 */
+  /** Animation variants for the page. 应用于页面动画的 variants 配置。 */
   variants: Variants;
 }
 

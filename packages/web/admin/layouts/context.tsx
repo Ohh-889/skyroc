@@ -21,33 +21,33 @@ export interface AdminLayoutLogoProps {
 }
 
 export interface AdminLayoutSlots {
-  /** 主内容区域，默认使用 TanStack Router 的 Outlet。 */
+  /** Main content area. Defaults to the TanStack Router Outlet. 主内容区域，默认使用 TanStack Router 的 Outlet。 */
   content?: ReactNode;
-  /** 页脚区域。 */
+  /** Footer content. 页脚区域。 */
   footer?: ReactNode;
-  /** 头部操作区左侧插槽，位于搜索和全屏按钮之间。 */
+  /** Left header slot between search and fullscreen controls. 头部操作区左侧插槽，位于搜索和全屏按钮之间。 */
   headerLeftActions?: ReactNode;
-  /** 头部操作区中间插槽，位于语言切换和主题按钮之间。 */
+  /** Middle header slot between the language and theme controls. 头部操作区中间插槽，位于语言切换和主题按钮之间。 */
   headerMiddleActions?: ReactNode;
-  /** 头部操作区右侧插槽，位于所有内置操作之后。 */
+  /** Right header slot after all built-in actions. 头部操作区右侧插槽，位于所有内置操作之后。 */
   headerRightActions?: ReactNode;
-  /** 品牌图标，由默认 Logo 组件渲染。 */
+  /** Brand icon rendered by the default logo. 品牌图标，由默认 Logo 组件渲染。 */
   logo?: ReactNode;
-  /** 自定义完整 Logo 插槽，可直接传节点或通过布局样式渲染。 */
+  /** Custom logo node or render function that receives layout styles. 自定义完整 Logo 插槽，可直接传节点或通过布局样式渲染。 */
   logoComponent?: AdminLayoutLogoComponent;
-  /** 品牌标题，由默认 Logo 组件渲染。 */
+  /** Brand title rendered by the default logo. 品牌标题，由默认 Logo 组件渲染。 */
   logoTitle?: ReactNode;
-  /** 点击 Logo 时跳转的路径，默认使用布局配置的 defaultHome。 */
+  /** Logo link destination. Defaults to the layout's defaultHome. 点击 Logo 时跳转的路径，默认使用布局配置的 defaultHome。 */
   logoTo?: Router.RoutePath;
 }
 
 export interface AdminLayoutContextValue extends AdminLayoutSlots {
-  /** 当前布局使用的菜单分类。 */
+  /** Menu category for this layout. 当前布局使用的菜单分类。 */
   categoryKey: string;
 }
 
 export interface AdminLayoutProviderProps extends AdminLayoutContextValue {
-  /** 布局子节点。 */
+  /** Child elements of the layout. 布局子节点。 */
   children: ReactNode;
 }
 

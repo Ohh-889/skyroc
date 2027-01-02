@@ -28,7 +28,7 @@ const ThemeDrawer = lazy(() => import('./modules/theme-drawer/ThemeDrawer'));
 const AdminEffect = lazy(() => import('./state/AdminEffect'));
 
 export interface AdminLayoutProps extends AdminLayoutSlots {
-  /** 当前布局使用的菜单分类。 */
+  /** Menu category for this layout. 当前布局使用的菜单分类。 */
   categoryKey?: string;
 }
 

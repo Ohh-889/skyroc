@@ -557,6 +557,7 @@ describe('route authorization index', () => {
   it('checks dynamic route membership and backend route permissions', async () => {
     vi.resetModules();
 
+    // Import the provider after resetModules so it shares the same globalStore as the other imports.
     // 与 resetModules 后的模块实例保持同一个 globalStore，因此 Provider 也要在这批 import 里取
     const { JotaiProvider } = await import('@skyroc/core-state');
     const { setupAdminLayouts } = await import('@shell/layouts/setup');
@@ -791,6 +792,7 @@ describe('menu rendering', () => {
   it('updates rendered badge value from valueKey', async () => {
     vi.resetModules();
 
+    // Import the provider after resetModules so it shares the same globalStore as the other imports.
     // 与 resetModules 后的模块实例保持同一个 globalStore，因此 Provider 也要在这批 import 里取
     const { JotaiProvider } = await import('@skyroc/core-state');
     const { setupAdminLayouts } = await import('@shell/layouts/setup');

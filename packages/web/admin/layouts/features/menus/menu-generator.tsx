@@ -1,51 +1,75 @@
 import type { AnyRoute } from '@tanstack/react-router';
 
 import { getAdminLayoutsOptions, getConfiguredCategoryKeys, getMenuCategoryKey } from '../../setup';
+import type { MenuNodeConfig } from '../../setup';
 import { hasRoutePermission } from './permissions';
 
 export interface GeneratedMenu {
+  /** Status badge shown next to the title. 标题旁的状态角标。 */
   badge?: Router.MenuBadge | null;
+  /** Visible child menus, already sorted. 已排序的可见子菜单。 */
   children?: GeneratedMenu[];
+  /** Key of the app-provided component rendered beside the title. 标题旁自定义组件的注册 key。 */
   extra?: Router.Extra | null;
+  /** External link opened instead of navigating. 点击后打开的外链，不走站内跳转。 */
   href?: string | null;
+  /** Translation key, takes priority over `title`. 国际化 key，优先于 `title`。 */
   i18nKey?: I18n.I18nKey | null;
+  /** Iconify icon, falls back to the configured default. Iconify 图标，缺省时用默认图标。 */
   icon?: string | null;
+  /** Unique key: the normalized path, or a generated id for dividers. 唯一标识：规范化后的路径，分割线则为 id。 */
   key: string;
+  /** Local SVG icon, takes priority over `icon`. 本地 SVG 图标，优先于 `icon`。 */
   localIcon?: string | null;
+  /** Position among siblings, smaller comes first. 同级排序，越小越靠前。 */
   order?: number | null;
+  /** Route to navigate to, absent on dividers. 跳转的路由路径，分割线没有。 */
   path?: Router.RoutePath;
+  /** Plain title used when there is no translation. 没有翻译时显示的标题。 */
   title?: string | null;
+  /** How the entry is rendered: item, group or divider. 渲染形式：菜单项、分组或分割线。 */
   type?: string;
+  /** Page embedded by iframe routes. iframe 路由内嵌的页面地址。 */
   url?: string | null;
 }
 
+/** Visible menus grouped by category key. 按菜单分类 key 分组的可见菜单。 */
 export type GeneratedMenus = Map<string, GeneratedMenu[]>;
 
 export interface GenerateMenuOptions {
+  /** Normalized backend routes, only used in dynamic mode. 规范化后的后端路由，仅动态模式使用。 */
   backendRoutes?: Api.Route.BackendRoute[];
+  /** Home returned by the backend, only used in dynamic mode. 后端返回的首页，仅动态模式使用。 */
   home?: Router.RoutePath | null;
+  /** Current user, used to drop menus they may not access. 当前用户，用于过滤无权限的菜单。 */
   userInfo?: Api.Auth.UserInfo | null;
 }
 
 export interface GenerateMenuResult {
+  /** Menus to display, without hidden entries. 用于展示的菜单，不含隐藏项。 */
   allMenus: GeneratedMenus;
+  /** Resolved home route. 最终生效的首页路由。 */
   home: Router.RoutePath;
+  /** Path lookup of every accessible route, including hidden ones. 所有可访问路由的路径索引，含隐藏项。 */
   quickReferenceMenus: Menu.QuickReferenceMenus;
 }
 
-interface ExtraMenuOptions {
-  config: Partial<Api.Route.BackendRoute>;
-  depth?: number;
-  parentKeys?: string[];
-  quickReferenceMenuMap: Menu.QuickReferenceMenuMap;
+/**
+ * Common shape that static routes, backend routes and extra menu configs are converted to.
+ *
+ * 静态路由、后端路由和扩展菜单配置统一转换成的节点。
+ */
+interface MenuNode extends Partial<Omit<Api.Route.BackendRoute, 'children'>> {
+  /** Child nodes, including the ones added by `menuNodeCallback`. 子节点，含 `menuNodeCallback` 追加的节点。 */
+  children: MenuNode[];
 }
 
-interface StaticChildMenusOptions {
-  depth: number;
-  normalizedPath: Router.RoutePath;
+interface BuildMenuContext {
+  /** Ancestor keys from the root, its length is the current depth. 从根开始的祖先 key，长度即当前深度。 */
   parentKeys: string[];
+  /** Index that collects every accessible route. 收集所有可访问路由的索引。 */
   quickReferenceMenuMap: Menu.QuickReferenceMenuMap;
-  route: AnyRoute;
+  /** Current user, used for permission checks. 当前用户，用于权限校验。 */
   userInfo?: Api.Auth.UserInfo | null;
 }
 
@@ -94,13 +118,73 @@ function createEmptyCategoryMaps() {
   };
 }
 
-function getMenuNodeConfigs(routeId: Router.RouteId) {
-  const { menuNodeCallback } = getAdminLayoutsOptions();
-
-  return menuNodeCallback?.(routeId) ?? [];
+function toExtraNode(config: MenuNodeConfig): MenuNode {
+  return {
+    ...config,
+    children: config.children?.map(toExtraNode) ?? [],
+    // An extra divider is purely visual and must not be indexed as a route.
+    // 扩展分割线只用于展示，不能作为路由进入索引。
+    path: config.menu?.type === 'divider' ? undefined : config.path
+  };
 }
 
-/** 菜单生成器 */
+function getExtraNodes(routeId: Router.RouteId): MenuNode[] {
+  const { menuNodeCallback } = getAdminLayoutsOptions();
+
+  return menuNodeCallback?.(routeId).map(toExtraNode) ?? [];
+}
+
+function getStaticChildNodes(route: AnyRoute): MenuNode[] {
+  const children = Object.values(route.children ?? {}) as AnyRoute[];
+
+  return [...children.flatMap(toStaticNodes), ...getExtraNodes(route.id as Router.RouteId)];
+}
+
+/** Routes without static data are skipped with their children. 没有 staticData 的路由连同子级一起跳过。 */
+function toStaticNodes(route: AnyRoute): MenuNode[] {
+  const { staticData } = route.options;
+
+  if (!staticData) return [];
+
+  return [
+    {
+      id: route.id,
+      children: getStaticChildNodes(route),
+      href: staticData.href,
+      i18nKey: staticData.i18nKey,
+      keepAlive: staticData.keepAlive,
+      menu: staticData.menu,
+      path: route.fullPath as Router.RoutePath,
+      permissions: staticData.permissions,
+      query: staticData.query,
+      tab: staticData.tab,
+      title: staticData.title,
+      url: staticData.url
+    }
+  ];
+}
+
+function toBackendNode(route: Api.Route.BackendRoute): MenuNode {
+  return {
+    ...route,
+    children: [...(route.children?.map(toBackendNode) ?? []), ...getExtraNodes(route.id as Router.RouteId)]
+  };
+}
+
+/** Nodes without a path are only valid as dividers. 没有路径的节点只能是分割线。 */
+function buildDivider(node: MenuNode, parentKeys: string[]): GeneratedMenu | null {
+  const { hide, order = 0, type } = node.menu ?? {};
+
+  if (type !== 'divider' || hide) return null;
+
+  return {
+    key: node.id ?? `divider-${parentKeys.join('-')}-${order ?? 0}`,
+    order,
+    type: 'divider'
+  };
+}
+
+/** Menu generator. 菜单生成器 */
 class MenuGenerator {
   generate(options: GenerateMenuOptions = {}): GenerateMenuResult {
     const { routeMode } = getAdminLayoutsOptions();
@@ -124,7 +208,11 @@ class MenuGenerator {
       if (!menuCategoryKey) return;
 
       const quickReferenceMenuMap = quickReferenceMenus.get(menuCategoryKey) ?? new Map();
-      const menus = this.generateStaticLayoutMenus(layoutRoute, quickReferenceMenuMap, options.userInfo);
+      const menus = this.buildMenus(getStaticChildNodes(layoutRoute), {
+        parentKeys: [],
+        quickReferenceMenuMap,
+        userInfo: options.userInfo
+      });
 
       quickReferenceMenus.set(menuCategoryKey, quickReferenceMenuMap);
       allMenus.set(menuCategoryKey, menus);
@@ -148,7 +236,11 @@ class MenuGenerator {
       if (!categoryKey) return;
 
       const quickReferenceMenuMap = quickReferenceMenus.get(categoryKey) ?? new Map();
-      const menu = this.transformBackendRouteToMenu(route, quickReferenceMenuMap, options.userInfo);
+      const menu = this.buildMenu(toBackendNode(route), {
+        parentKeys: [],
+        quickReferenceMenuMap,
+        userInfo: options.userInfo
+      });
 
       if (menu) {
         allMenus.set(categoryKey, [...(allMenus.get(categoryKey) ?? []), menu]);
@@ -168,273 +260,54 @@ class MenuGenerator {
     };
   }
 
-  private generateStaticLayoutMenus(
-    layoutRoute: AnyRoute,
-    quickReferenceMenuMap: Menu.QuickReferenceMenuMap,
-    userInfo?: Api.Auth.UserInfo | null
-  ) {
-    const children = layoutRoute.children as AnyRoute[] | undefined;
-    const menuList = children
-      ? children
-          .map(route => this.transformStaticRouteToMenu(route, quickReferenceMenuMap, userInfo))
-          .filter(isGeneratedMenu)
-      : [];
-
-    const extraMenus = getMenuNodeConfigs(layoutRoute.id as Router.RouteId);
-
-    if (extraMenus.length) {
-      menuList.push(
-        ...extraMenus
-          .map(menuConfig => this.createExtraMenu({ config: menuConfig, quickReferenceMenuMap }))
-          .filter(isGeneratedMenu)
-      );
-    }
-
-    return sortMenus(menuList as GeneratedMenu[]);
+  private buildMenus(nodes: MenuNode[], context: BuildMenuContext): GeneratedMenu[] {
+    return sortMenus(nodes.map(node => this.buildMenu(node, context)).filter(isGeneratedMenu));
   }
 
-  // eslint-disable-next-line complexity, max-params
-  private transformStaticRouteToMenu(
-    route: AnyRoute,
-    quickReferenceMenuMap: Menu.QuickReferenceMenuMap,
-    userInfo?: Api.Auth.UserInfo | null,
-    parentKeys: string[] = [],
-    depth: number = 0
-  ): GeneratedMenu | null {
-    const { staticData } = route.options;
+  /** Index a node and its children, then return the menu if visible. 为节点及其子级建立索引，可见时返回菜单。 */
+  private buildMenu(node: MenuNode, context: BuildMenuContext): GeneratedMenu | null {
+    const { parentKeys, quickReferenceMenuMap, userInfo } = context;
 
-    if (!staticData || !hasRoutePermission(staticData, userInfo)) {
-      return null;
-    }
+    if (!hasRoutePermission(node, userInfo)) return null;
 
-    const normalizedPath = normalizePath(route.fullPath) as Router.RoutePath;
-    const data: Menu.QuickReferenceMenu = {
-      id: route.id,
-      i18nKey: staticData.i18nKey,
-      key: normalizedPath,
-      href: staticData.href,
-      keepAlive: staticData.keepAlive,
-      menu: staticData.menu,
+    if (!node.path) return buildDivider(node, parentKeys);
+
+    const path = normalizePath(node.path) as Router.RoutePath;
+
+    quickReferenceMenuMap.set(path, {
+      ...node,
+      id: node.id ?? path,
+      depth: parentKeys.length,
+      key: path,
       parentKeys,
-      path: normalizedPath,
-      query: staticData.query,
-      tab: staticData.tab,
-      title: staticData.title,
-      url: staticData.url,
-      depth
-    };
+      path
+    } as Menu.QuickReferenceMenu);
 
-    quickReferenceMenuMap.set(normalizedPath, data);
+    // Build children before checking `hide`, so pages under a hidden parent stay indexed.
+    // 先处理子级再判断 `hide`，保证隐藏父级下的页面仍能进入索引。
+    const children = this.buildMenus(node.children, { ...context, parentKeys: [...parentKeys, path] });
 
-    if (staticData.menu?.hide) {
-      return null;
-    }
+    if (node.menu?.hide) return null;
 
     const { defaultIcon } = getAdminLayoutsOptions();
-    const { badge, extra, icon = defaultIcon, localIcon, order = 0, type = 'item' } = staticData.menu ?? {};
-    const menuType = type ?? 'item';
+    const { badge, extra, icon = defaultIcon, localIcon, order = 0, type } = node.menu ?? {};
     const menu: GeneratedMenu = {
       badge,
       extra,
-      href: staticData.href,
-      i18nKey: staticData.i18nKey,
-      icon,
-      key: normalizedPath,
-      localIcon,
-      order,
-      path: normalizedPath,
-      title: staticData.title,
-      type: menuType,
-      url: staticData.url
-    };
-
-    const childMenus = this.generateStaticChildMenus({
-      depth,
-      normalizedPath,
-      parentKeys,
-      quickReferenceMenuMap,
-      route,
-      userInfo
-    });
-
-    if (childMenus.length) {
-      menu.children = childMenus;
-    }
-
-    return menu;
-  }
-
-  private generateStaticChildMenus(options: StaticChildMenusOptions) {
-    const { depth, normalizedPath, parentKeys, quickReferenceMenuMap, route, userInfo } = options;
-    const childMenus: GeneratedMenu[] = [];
-
-    if (route.children && Object.keys(route.children).length > 0) {
-      Object.values(route.children).forEach(childRoute => {
-        const childMenu = this.transformStaticRouteToMenu(
-          childRoute as AnyRoute,
-          quickReferenceMenuMap,
-          userInfo,
-          [...parentKeys, normalizedPath],
-          depth + 1
-        );
-
-        if (childMenu) {
-          childMenus.push(childMenu);
-        }
-      });
-    }
-
-    const extraMenus = getMenuNodeConfigs(route.id as Router.RouteId);
-
-    if (extraMenus.length) {
-      childMenus.push(
-        ...extraMenus
-          .map(menuConfig =>
-            this.createExtraMenu({
-              config: menuConfig,
-              depth: depth + 1,
-              parentKeys: [...parentKeys, normalizedPath],
-              quickReferenceMenuMap
-            })
-          )
-          .filter(isGeneratedMenu)
-      );
-    }
-
-    return sortMenus(childMenus);
-  }
-
-  // eslint-disable-next-line complexity, max-params
-  private transformBackendRouteToMenu(
-    route: Api.Route.BackendRoute,
-    quickReferenceMenuMap: Menu.QuickReferenceMenuMap,
-    userInfo?: Api.Auth.UserInfo | null,
-    parentKeys: string[] = [],
-    depth: number = 0
-  ): GeneratedMenu | null {
-    if (!hasRoutePermission(route, userInfo)) {
-      return null;
-    }
-
-    const { defaultIcon } = getAdminLayoutsOptions();
-    const path = normalizePath(route.path) as Router.RoutePath;
-    const data: Menu.QuickReferenceMenu = {
-      ...route,
-      key: path,
-      parentKeys,
-      path,
-      depth
-    };
-
-    quickReferenceMenuMap.set(path, data);
-
-    if (route.menu?.hide) {
-      return null;
-    }
-
-    const { badge, extra, icon = defaultIcon, localIcon, order = 0, type = 'item' } = route.menu ?? {};
-    const menuType = type ?? 'item';
-    const menu: GeneratedMenu = {
-      badge,
-      extra,
-      href: route.href,
-      i18nKey: route.i18nKey,
+      href: node.href,
+      i18nKey: node.i18nKey,
       icon,
       key: path,
       localIcon,
       order,
       path,
-      title: route.title,
-      type: menuType,
-      url: route.url
+      title: node.title,
+      type: type ?? 'item',
+      url: node.url
     };
 
-    const children = route.children
-      ?.map(child =>
-        this.transformBackendRouteToMenu(child, quickReferenceMenuMap, userInfo, [...parentKeys, path], depth + 1)
-      )
-      .filter(isGeneratedMenu);
-    const childMenus = children ?? [];
-
-    const extraMenus = getMenuNodeConfigs(route.id as Router.RouteId);
-
-    if (extraMenus.length) {
-      childMenus.push(
-        ...extraMenus
-          .map(menuConfig =>
-            this.createExtraMenu({
-              config: menuConfig,
-              depth: depth + 1,
-              parentKeys: [...parentKeys, path],
-              quickReferenceMenuMap
-            })
-          )
-          .filter(isGeneratedMenu)
-      );
-    }
-
-    if (childMenus.length) {
-      menu.children = sortMenus(childMenus);
-    }
-
-    return menu;
-  }
-
-  private createExtraMenu(options: ExtraMenuOptions): GeneratedMenu | null {
-    const { defaultIcon } = getAdminLayoutsOptions();
-    const { config, depth = 0, parentKeys = [], quickReferenceMenuMap } = options;
-    const { badge, icon = defaultIcon, localIcon, order = 0, type = 'item' } = config.menu ?? {};
-    const menuType = type ?? 'item';
-
-    if (menuType === 'divider') {
-      return {
-        key: config.id ?? `divider-${parentKeys.join('-')}-${order ?? 0}`,
-        order,
-        type: 'divider'
-      };
-    }
-
-    if (!config.path) return null;
-
-    const path = normalizePath(config.path) as Router.RoutePath;
-    const data: Menu.QuickReferenceMenu = {
-      ...(config as Api.Route.BackendRoute),
-      key: path,
-      parentKeys,
-      path,
-      depth
-    };
-
-    quickReferenceMenuMap.set(path, data);
-
-    const menu: GeneratedMenu = {
-      badge,
-      extra: config.menu?.extra,
-      href: config.href,
-      i18nKey: config.i18nKey,
-      icon,
-      key: path,
-      localIcon,
-      order,
-      path,
-      title: config.title,
-      type: menuType,
-      url: config.url
-    };
-
-    const children = config.children
-      ?.map(child =>
-        this.createExtraMenu({
-          config: child,
-          depth: depth + 1,
-          parentKeys: [...parentKeys, path],
-          quickReferenceMenuMap
-        })
-      )
-      .filter(isGeneratedMenu);
-
-    if (children?.length) {
-      menu.children = sortMenus(children);
+    if (children.length) {
+      menu.children = children;
     }
 
     return menu;

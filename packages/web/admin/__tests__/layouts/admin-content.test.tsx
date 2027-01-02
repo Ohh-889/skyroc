@@ -40,7 +40,7 @@ const ROUTES: Api.Route.BackendRoute[] = [
 ];
 
 interface WrapperProps {
-  /** 共享路由和布局状态的子树。 */
+  /** Subtree that shares router and layout state. 共享路由和布局状态的子树。 */
   children: ReactNode;
 }
 

@@ -1,90 +1,96 @@
 // oxlint-disable unicorn/require-module-specifiers
 /**
+ * Backend routing types in the Api.Route namespace.
+ *
  * 命名空间 Api.Route
  *
  * 后端 API 模块：路由模块
  */
 declare global {
   namespace Api.Route {
-    /** 后端返回的完整动态路由结构。 */
+    /** Complete dynamic route response from the server. 后端返回的完整动态路由结构。 */
     interface BackendRouteResponse {
-      /** 用户首页路由，后端原始响应是字符串，进入布局前再适配成 Router.RoutePath。 */
+      /**
+       * Home route returned as a string and converted to Router.RoutePath before the layout uses it.
+       *
+       * 用户首页路由，后端原始响应是字符串，进入布局前再适配成 Router.RoutePath。
+       */
       home?: string | null;
-      /** 用户可访问的后端路由树。 */
+      /** Server route tree accessible to the user. 用户可访问的后端路由树。 */
       routes: BackendRoutePayload[];
     }
 
-    /** 后端动态路由节点的原始响应。 */
+    /** Raw dynamic route node from the server. 后端动态路由节点的原始响应。 */
     interface BackendRoutePayload {
-      /** 子路由树。 */
+      /** Child route tree. 子路由树。 */
       children?: BackendRoutePayload[] | null;
-      /** Vue/React 后端菜单常见的 meta/handle 承载字段。 */
+      /** Container for route metadata used by Vue and React menu APIs. Vue/React 后端菜单常见的 meta/handle 承载字段。 */
       handle?: BackendRouteHandle | null;
-      /** 后端菜单 ID。没有时使用 name 或 path 作为运行时 id。 */
+      /** Server menu ID. The runtime falls back to name or path. 后端菜单 ID。没有时使用 name 或 path 作为运行时 id。 */
       id?: number | string | null;
-      /** 顶层菜单分类 key。 */
+      /** Top-level menu category key. 顶层菜单分类 key。 */
       layout?: Router.MenuCategoryKey | null;
-      /** 兼容常见后端菜单模型中的 meta 字段。 */
+      /** Metadata field for backends that use meta. 兼容常见后端菜单模型中的 meta 字段。 */
       meta?: BackendRouteHandle | null;
-      /** 后端路由名。 */
+      /** Route name from the server. 后端路由名。 */
       name?: string | null;
-      /** 父级菜单 ID。 */
+      /** Parent menu ID. 父级菜单 ID。 */
       parentId?: number | string | null;
-      /** 后端路由路径。 */
+      /** Route path from the server. 后端路由路径。 */
       path: string;
-      /** 后端重定向字段，布局菜单不会直接消费。 */
+      /** Server redirect ignored by the layout menu. 后端重定向字段，布局菜单不会直接消费。 */
       redirect?: string | null;
     }
 
-    /** 后端动态路由默认携带的 URL search 参数。 */
+    /** Default URL search parameter for a dynamic route. 后端动态路由默认携带的 URL search 参数。 */
     interface BackendRouteQuery {
-      /** 参数 Key。 */
+      /** Parameter key. 参数 Key。 */
       key: string;
-      /** 参数 Value。 */
+      /** Parameter value. 参数 Value。 */
       value: string;
     }
 
-    /** 后端动态路由节点的 meta/handle 字段。 */
+    /** Metadata stored in a dynamic route's meta or handle field. 后端动态路由节点的 meta/handle 字段。 */
     interface BackendRouteHandle {
-      /** 隐藏页需要激活的菜单路径。 */
+      /** Menu path to highlight for a hidden page. 隐藏页需要激活的菜单路径。 */
       activeMenu?: string | null;
-      /** 标准菜单 badge。 */
+      /** Standard menu badge. 标准菜单 badge。 */
       badge?: Router.MenuBadge | null;
-      /** 是否常量路由。 */
+      /** Whether this is a constant route. 是否常量路由。 */
       constant?: boolean | null;
-      /** 自定义菜单 extra key。 */
+      /** Key for custom menu content. 自定义菜单 extra key。 */
       extra?: Router.Extra | null;
-      /** 固定页签序号。 */
+      /** Position among pinned tabs. 固定页签序号。 */
       fixedIndexInTab?: number | null;
-      /** 是否在菜单中隐藏。 */
+      /** Whether to hide this item in the menu. 是否在菜单中隐藏。 */
       hideInMenu?: boolean | null;
-      /** 外链地址。 */
+      /** External link URL. 外链地址。 */
       href?: string | null;
-      /** 国际化 key。 */
+      /** Translation key. 国际化 key。 */
       i18nKey?: I18n.I18nKey | null;
-      /** Iconify 图标名。 */
+      /** Iconify icon name. Iconify 图标名。 */
       icon?: string | null;
-      /** 是否缓存页面。 */
+      /** Whether to cache the page. 是否缓存页面。 */
       keepAlive?: boolean | null;
-      /** 本地图标名。 */
+      /** Local icon name. 本地图标名。 */
       localIcon?: string | null;
-      /** 是否允许同一路由多页签。 */
+      /** Whether the route can open in multiple tabs. 是否允许同一路由多页签。 */
       multiTab?: boolean | null;
-      /** 菜单排序。 */
+      /** Menu sort order. 菜单排序。 */
       order?: number | null;
-      /** 点击菜单进入页面时默认携带的 search 参数。 */
+      /** Default search parameters when navigating from the menu. 点击菜单进入页面时默认携带的 search 参数。 */
       query?: BackendRouteQuery[] | null;
-      /** 允许访问该路由的角色。 */
+      /** Roles allowed to access this route. 允许访问该路由的角色。 */
       roles?: string[] | null;
-      /** 菜单标题。 */
+      /** Menu title. 菜单标题。 */
       title?: string | null;
-      /** 菜单类型。 */
+      /** Menu item type. 菜单类型。 */
       type?: Router.MenuType | null;
-      /** Iframe 或外部页面地址。 */
+      /** URL for an iframe or external page. Iframe 或外部页面地址。 */
       url?: string | null;
     }
 
-    /** 布局运行时消费的动态路由节点。 */
+    /** Dynamic route node used by the layout at runtime. 布局运行时消费的动态路由节点。 */
     interface BackendRoute extends Router.Meta {
       children?: BackendRoute[] | null;
 

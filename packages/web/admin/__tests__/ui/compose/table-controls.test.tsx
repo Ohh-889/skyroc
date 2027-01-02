@@ -8,6 +8,7 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key })
 }));
 
+// Keep icon identifiers to locate drag handles without loading remote Iconify assets.
 // 保留图标标识以定位拖拽手柄，避免 Iconify 在测试中加载远程资源。
 vi.mock('@iconify/react', () => ({ Icon: 'span' }));
 
@@ -115,6 +116,7 @@ describe('DragContent', () => {
       />
     );
 
+    // Supply bounds for two rows so dnd-kit can detect collisions without layout calculations in happy-dom.
     // happy-dom 不计算布局。为实际的 dnd-kit 碰撞检测提供两行的边界。
     const first = screen.getByRole('button', { name: '姓名' });
     const second = screen.getByRole('button', { name: '角色' });
@@ -140,6 +142,7 @@ describe('DragContent', () => {
     }
     fireEvent.pointerUp(document);
 
+    // Wait for dnd-kit to remove its document click listener after release so it cannot affect the next test.
     // dnd-kit 在松手后延迟移除 document 上的点击拦截器，避免影响下一条用例。
     act(() => {
       vi.runOnlyPendingTimers();

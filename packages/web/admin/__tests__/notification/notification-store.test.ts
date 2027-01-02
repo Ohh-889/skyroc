@@ -7,7 +7,7 @@ function input(overrides: Partial<AddNotificationInput> = {}): AddNotificationIn
   return { content: '正文', title: '标题', type: 'info', ...overrides };
 }
 
-// ==================== 去重 ====================
+// ==================== 去重 / Deduplication ====================
 
 describe('NotificationStore: 去重', () => {
   it('同一个 id 推两次只留一条', () => {
@@ -56,7 +56,7 @@ describe('NotificationStore: 去重', () => {
   });
 });
 
-// ==================== 排序 ====================
+// ==================== 排序 / Sorting ====================
 
 describe('NotificationStore: 排序', () => {
   it('优先级高的排在前面', () => {
@@ -107,7 +107,7 @@ describe('NotificationStore: 排序', () => {
   });
 });
 
-// ==================== 已读与移除 ====================
+// ==================== 已读与移除 / Read status and removal ====================
 
 describe('NotificationStore: 已读与移除', () => {
   it('新增的通知默认未读', () => {
@@ -176,7 +176,7 @@ describe('NotificationStore: 已读与移除', () => {
   });
 });
 
-// ==================== 快照 ====================
+// ==================== 快照 / Snapshots ====================
 
 describe('NotificationStore: 快照', () => {
   it('没有写操作时快照引用不变', () => {
@@ -208,7 +208,7 @@ describe('NotificationStore: 快照', () => {
   });
 });
 
-// ==================== 配置 ====================
+// ==================== 配置 / Settings ====================
 
 describe('NotificationStore: 配置', () => {
   it('构造时传入的配置会与默认配置合并', () => {

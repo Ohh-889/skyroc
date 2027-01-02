@@ -55,7 +55,7 @@ describe('useLang', () => {
     const localeOptions = [{ key: 'zh-CN' as const, label: '简体中文' }];
     await setupI18n({ fallbackLocale: 'zh-CN', localeOptions });
     globalStore.set(localeOptionsAtom, []);
-    // @ts-expect-error JavaScript 宿主可能写入空字符串，验证此时的运行时回退。
+    // @ts-expect-error Verify the runtime fallback when a JavaScript host supplies an empty string. JavaScript 宿主可能写入空字符串，验证此时的运行时回退。
     globalStore.set(fallbackLangAtom, '');
     const { result } = renderHook(useLang, { wrapper: JotaiProvider });
 
@@ -100,7 +100,7 @@ describe('LangEffect', () => {
 
 describe('LangSwitch', () => {
   beforeEach(() => {
-    // 预注册本地图标，避免测试向 Iconify 发起请求。
+    // Register local icons up front to prevent requests to Iconify. 预注册本地图标，避免测试向 Iconify 发起请求。
     addIcon('heroicons:language', { body: '<path d="M0 0h1" />' });
   });
 

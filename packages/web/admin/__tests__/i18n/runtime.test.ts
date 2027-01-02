@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LangType } from '@shell/i18n';
 
+// Use a fresh i18next instance per test to isolate initialization options, resources, and module settings.
 // 每个用例使用独立的真实 i18next 实例，隔离首次初始化选项、资源和模块级运行配置。
 beforeEach(() => {
   vi.resetModules();

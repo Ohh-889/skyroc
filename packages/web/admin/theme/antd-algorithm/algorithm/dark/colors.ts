@@ -11,6 +11,10 @@ export const DARK_TEXT_BASE = '#FFFFFF';
  * Uses a dark-mode OKLCH palette anchored at 500 so the user-provided theme color remains the semantic main color. The
  * palette mapping follows Ant Design's dark-mode interaction rules.
  *
+ * As in light mode, 50 is the lightest shade and 950 the darkest. For backgrounds and borders, Ant Design steps 1–4 use
+ * shades 950–700 without reversing the scale. Steps 5–7 use 400, 500, and 600 for interaction contrast. Steps 8–10
+ * reuse those shades for text.
+ *
  * 档位号语义与亮色一致——50 最亮、950 最暗。暗色主题需要深色背景，因此 antd 的 1-4 档取的是色板暗端（950-700），而不是靠翻转档位号来实现。
  *
  * Mapping strategy (reference antd dark theme): - 1-4: 取暗端 (950-700)，用于背景与边框 - 5-7: 交叉映射中间亮区 (5→400, 6→500,

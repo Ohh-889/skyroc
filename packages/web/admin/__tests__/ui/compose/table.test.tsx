@@ -33,25 +33,25 @@ vi.mock('react-i18next', () => ({
 }));
 
 interface HookWrapperProps {
-  /** 被测 Hook 子树。 */
+  /** Subtree containing the hook under test. 被测 Hook 子树。 */
   children: ReactNode;
 }
 
 interface UserRecord {
-  /** 用户 ID。 */
+  /** User ID. 用户 ID。 */
   id: number;
-  /** 用户名称。 */
+  /** User name. 用户名称。 */
   name: string;
-  /** 用户状态。 */
+  /** User status. 用户状态。 */
   status: string;
 }
 
 interface UserSearchParams {
-  /** 当前页码。 */
+  /** Current page number. 当前页码。 */
   current: number;
-  /** 关键字。 */
+  /** Search keyword. 关键字。 */
   keyword?: string;
-  /** 每页条数。 */
+  /** Number of records per page. 每页条数。 */
   size: number;
 }
 

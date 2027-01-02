@@ -17,7 +17,7 @@ function createStorageMock(initial: Record<string, unknown> = {}) {
 }
 
 beforeEach(() => {
-  // 重置 atom.init 避免测试间相互污染
+  // Reset atom.init to isolate tests. 重置 atom.init 避免测试间相互污染
   themeSettingsAtom.init = defaultThemeSettings;
   window.localStorage.clear();
   vi.stubEnv('DEV', true);
@@ -168,9 +168,9 @@ describe('setupTheme - 生产环境', () => {
     });
 
     const init = themeSettingsAtom.init as Theme.ThemeSetting;
-    // overrides 不生效，仍取缓存值
+    // Keep the cached value and ignore overrides. overrides 不生效，仍取缓存值
     expect(init.themeColor).toBe('#cached');
-    // 也不再写 overrideThemeFlag
+    // Skip writing overrideThemeFlag as well. 也不再写 overrideThemeFlag
     expect(storage.set).not.toHaveBeenCalled();
   });
 

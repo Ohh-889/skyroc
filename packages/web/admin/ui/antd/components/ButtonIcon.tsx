@@ -11,16 +11,16 @@ import './styles/button-icon-animations.css';
 
 /** Icon hover animation types */
 export type IconHoverAnimation =
-  | 'bounce' // 弹跳 - 活泼有趣
-  | 'flip' // 3D翻转 - 酷炫效果
-  | 'pulse' // 脉冲缩放 - 呼吸效果
-  | 'rotate' // 旋转 - 适合刷新、设置等图标
-  | 'scale' // 缩放放大 - 经典的交互反馈
-  | 'shake' // 左右抖动 - 吸引注意力
-  | 'spin' // 持续旋转 - 适合加载、刷新
-  | 'swing' // 摇摆 - 类似钟摆
-  | 'tada' // 惊喜效果 - 多维度组合动画
-  | 'wiggle'; // 扭动 - 俏皮可爱
+  | 'bounce' // Playful bounce. 弹跳 - 活泼有趣
+  | 'flip' // Three-dimensional flip. 3D翻转 - 酷炫效果
+  | 'pulse' // Breathing pulse. 脉冲缩放 - 呼吸效果
+  | 'rotate' // Rotation for refresh or settings icons. 旋转 - 适合刷新、设置等图标
+  | 'scale' // Scale up for interaction feedback. 缩放放大 - 经典的交互反馈
+  | 'shake' // Shake sideways to draw attention. 左右抖动 - 吸引注意力
+  | 'spin' // Continuous spin for loading or refreshing. 持续旋转 - 适合加载、刷新
+  | 'swing' // Pendulum swing. 摇摆 - 类似钟摆
+  | 'tada' // Combine several transforms for a surprise effect. 惊喜效果 - 多维度组合动画
+  | 'wiggle'; // Playful wiggle. 扭动 - 俏皮可爱
 
 type BaseProps = {
   children?: React.ReactNode;
@@ -60,7 +60,7 @@ type WithLinkProps = Partial<Omit<ButtonLinkComponentProps, 'icon' | 'iconPositi
 
 export type ButtonIconProps = WithButtonProps | WithLinkProps;
 
-/** - 动态计算class */
+/** - Compute class names dynamically. 动态计算class */
 const computeClass = (className: string) => {
   let clsStr = className;
 
@@ -99,7 +99,7 @@ const ButtonIcon = ({
 
   const typeProps = 'to' in rest ? { btnType: 'text' as const } : { type: 'text' as const };
 
-  // 根据动画类型添加对应的动画类名
+  // Add the class for the selected animation. 根据动画类型添加对应的动画类名
   const animationClass = hoverAnimation ? `btn-icon-hover-${hoverAnimation}` : '';
 
   return (

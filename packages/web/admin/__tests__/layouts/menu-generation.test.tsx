@@ -184,6 +184,41 @@ describe('动态路由和权限', () => {
     expect(quickReferenceMenus.get('admin')?.has('line')).toBe(false);
   });
 
+  it('隐藏父级下的子页面不进菜单，但仍可访问', async () => {
+    setupLayout([
+      { id: 'parent', menu: { hide: true }, path: '/parent', children: [{ id: 'child', path: '/parent/child' }] }
+    ]);
+    const { result } = renderHook(useMenus, { wrapper: JotaiProvider });
+    await act(() => result.current.initMenus(USER));
+
+    expect(result.current.menus.get('admin')).toEqual([]);
+    expect(hasAuthorizedRoutePath('/parent/child', USER)).toBe(true);
+    expect(getQuickReferenceMenuByPath('/parent/child')).toMatchObject({ depth: 1, parentKeys: ['/parent'] });
+  });
+
+  it('扩展入口遵守权限和隐藏配置，无权限的不入索引，隐藏的保留索引', () => {
+    setupAdminLayouts({
+      ...getAdminLayoutsOptions(),
+      menuNodeCallback: id =>
+        id === 'reports'
+          ? [
+              { path: '/secret', permissions: ['editor'] },
+              { menu: { hide: true }, path: '/hidden' },
+              { id: 'hidden-line', menu: { hide: true, type: 'divider' } },
+              { path: '/open', permissions: ['reader'] }
+            ]
+          : []
+    });
+
+    const { allMenus, quickReferenceMenus } = menuGenerator.generate({
+      backendRoutes: [{ id: 'reports', path: '/reports' }],
+      userInfo: USER
+    });
+
+    expect(allMenus.get('admin')?.[0].children?.map(menu => menu.key)).toEqual(['/open']);
+    expect([...(quickReferenceMenus.get('admin')?.keys() ?? [])]).toEqual(['/reports', '/hidden', '/open']);
+  });
+
   it('加载失败时保留上次的首页和索引，清空菜单后恢复默认首页并撤销访问', async () => {
     const loadDynamicRoutes = vi.fn(async () => ({
       home: '/work',

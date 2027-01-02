@@ -24,6 +24,7 @@ import { defaultThemeSettings, showErrorMessage, showSuccessMessage, themeSettin
 import * as presets from '@shell/theme/presets';
 
 vi.mock('@iconify/react', () => ({ Icon: 'span' }));
+// Canceling Web Animations in happy-dom causes unhandled rejections. Test only visibility and interaction.
 // happy-dom 取消 Web Animations 会触发未处理的拒绝。只测试显隐和交互。
 const Content = vi.hoisted(() => (props: PropsWithChildren) => props.children);
 vi.mock('motion/react', async importOriginal => {
@@ -78,6 +79,7 @@ function renderSettings(node: ReactNode, overrides: Partial<Theme.ThemeSetting> 
   return () => store.get(themeSettingsAtom);
 }
 
+// The SettingItem label and control are siblings in the same row. The label has no association with the input.
 // SettingItem 的标签和控件是同一行的两个子节点，标签没有关联到输入框。
 function settingRow(key: string) {
   return screen.getByText(`theme.${key}`).parentElement!.parentElement!;

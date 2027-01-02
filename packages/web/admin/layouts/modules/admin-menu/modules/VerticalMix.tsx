@@ -16,7 +16,7 @@ import VerticalMenu from '../components/VerticalMenu';
 import { FirstLevelMenuMode } from '../enum';
 
 interface VerticalMixProps {
-  /** 混合菜单层级模式。 */
+  /** Menu levels displayed in the mixed layout. 混合菜单层级模式。 */
   mode?: FirstLevelMenuMode;
 }
 

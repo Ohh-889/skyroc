@@ -11,7 +11,11 @@ import MenuBadge from './MenuBadge';
 type AntdMenuItems = NonNullable<MenuProps['items']>;
 
 interface RenderAntdMenuItemsOptions {
-  /** Ant Design 菜单模式，用于区分横向菜单和侧边菜单的 extra 布局。 */
+  /**
+   * Ant Design menu mode used to position extra content in horizontal and sidebar menus.
+   *
+   * Ant Design 菜单模式，用于区分横向菜单和侧边菜单的 extra 布局。
+   */
   mode?: MenuProps['mode'];
 }
 

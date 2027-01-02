@@ -5,7 +5,7 @@ import MenuPortal from '../components/MenuPortal';
 import { HorizontalMenuMode } from '../enum';
 
 interface Props {
-  /** 水平菜单显示模式 */
+  /** Horizontal menu display mode. 水平菜单显示模式 */
   readonly mode?: HorizontalMenuMode;
 }
 

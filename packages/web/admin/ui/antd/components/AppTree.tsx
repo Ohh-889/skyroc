@@ -23,7 +23,7 @@ const DEFAULT_CLASS_NAMES: TreeClassNames = {
 };
 
 export interface AppTreeProps<T extends TreeDataNode = TreeDataNode> extends Omit<TreeProps<T>, 'classNames'> {
-  /** 在默认视觉样式之上追加的 Tree 语义类名。 */
+  /** Semantic Tree class names added to the default styles. 在默认视觉样式之上追加的 Tree 语义类名。 */
   classNames?: TreeClassNames;
 }
 

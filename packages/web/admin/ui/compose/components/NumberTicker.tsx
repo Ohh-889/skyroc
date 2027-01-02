@@ -5,21 +5,21 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { useEffect, useRef } from 'react';
 
 interface NumberTickerProps extends ComponentPropsWithoutRef<'span'> {
-  /** - 小数位数 */
+  /** - Number of decimal places. 小数位数 */
   decimalPlaces?: number;
-  /** - 延时时间 单位：秒 */
+  /** - Delay in seconds. 延时时间 单位：秒 */
   delay?: number;
-  /** - 动画方向 */
+  /** - Animation direction. 动画方向 */
   direction?: 'down' | 'up';
-  /** - 动画时长 单位：秒 如果不指定 则使用spring动画 更为自然地过渡 */
+  /** - Duration in seconds. Omit for a natural spring transition. 动画时长 单位：秒 如果不指定 则使用spring动画 更为自然地过渡 */
   duration?: number;
-  /** - 前缀 */
+  /** - Prefix. 前缀 */
   prefix?: string;
-  /** - 起始值 */
+  /** - Starting value. 起始值 */
   startValue?: number;
-  /** - 后缀 */
+  /** - Suffix. 后缀 */
   suffix?: string;
-  /** - 目标值 */
+  /** - Target value. 目标值 */
   value: number;
 }
 

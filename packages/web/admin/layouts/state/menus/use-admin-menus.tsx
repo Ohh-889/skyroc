@@ -98,12 +98,12 @@ export const useAdminMenus = (categoryKey?: string) => {
     }
   }
 
-  /** 可以手动指定菜单或者是默认当前路由的一级菜单 */
+  /** Use the supplied menu or the current route's top-level menu. 可以手动指定菜单或者是默认当前路由的一级菜单 */
   function changeActiveFirstLevelMenuKey(key?: string) {
     setMenuState({ activeFirstLevelMenuKey: key || '' });
   }
 
-  /** 可以手动指定菜单或者是默认当前路由的二级菜单 */
+  /** Use the supplied menu or the current route's second-level menu. 可以手动指定菜单或者是默认当前路由的二级菜单 */
   function changeActiveSecondLevelMenuKey(key?: string) {
     setMenuState({ activeSecondLevelMenuKey: key || '' });
   }

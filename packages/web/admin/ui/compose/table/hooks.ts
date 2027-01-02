@@ -5,7 +5,11 @@ import type { HookTableConfig, HookTableResult, PaginationData, TableColumnCheck
 const DEFAULT_PAGE = 1;
 const DEFAULT_PAGE_SIZE = 10;
 
-/** 核心表格 Hook，负责查询参数、React Query 请求、分页结果和列设置状态。 */
+/**
+ * Core table hook managing query parameters, React Query requests, pagination results, and column settings.
+ *
+ * 核心表格 Hook，负责查询参数、React Query 请求、分页结果和列设置状态。
+ */
 export function useHookTable<Params, Response, T, Column>(
   config: HookTableConfig<Params, Response, T, Column>
 ): HookTableResult<Params, T, Column> {
@@ -61,23 +65,23 @@ export function useHookTable<Params, Response, T, Column>(
     Promise.resolve(onFetched(query.data)).catch(() => undefined);
   }, [query.data]);
 
-  /** 重新请求当前查询。 */
+  /** Refetch the current query. 重新请求当前查询。 */
   async function getData() {
     setQueryEnabled(true);
     await query.refetch();
   }
 
-  /** 合并更新查询参数。 */
+  /** Merge changes into the query parameters. 合并更新查询参数。 */
   function updateSearchParams(params: Partial<Params>) {
     commitSearchParams({ ...searchParams, ...params });
   }
 
-  /** 用默认参数重置查询。 */
+  /** Reset the query to its defaults. 用默认参数重置查询。 */
   function resetSearchParams() {
     commitSearchParams(resetSearchParamsRef.current);
   }
 
-  /** 重新生成列设置，并保留已有显隐、固定和排序偏好。 */
+  /** Rebuild column settings while preserving visibility, pinning, and order. 重新生成列设置，并保留已有显隐、固定和排序偏好。 */
   function reloadColumns() {
     const nextChecks = getColumnChecks(columnsFactory());
     setColumnChecks(mergeColumnChecks(columnChecks, nextChecks));
@@ -113,7 +117,11 @@ export function useHookTable<Params, Response, T, Column>(
   };
 }
 
-/** 移除查询参数中的空值，保留 false、0 和空字符串。 */
+/**
+ * Drop null and undefined parameters while retaining false, zero, and empty strings.
+ *
+ * 移除查询参数中的空值，保留 false、0 和空字符串。
+ */
 export function formatSearchParams<T>(params: Partial<T> = {}) {
   const entries = Object.entries(params as Record<string, unknown>).filter(([, value]) => {
     return value !== null && value !== undefined;

@@ -22,7 +22,7 @@
 import { ButtonIcon, ButtonLink } from '@shell/ui/antd';
 
 interface ToolbarProps {
-  /** 点击设置按钮时触发。 */
+  /** Called when the settings button is clicked. 点击设置按钮时触发。 */
   onOpenSettings: () => void;
 }
 
@@ -59,7 +59,7 @@ import type { ReactNode } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 interface SafeAreaProps {
-  /** 需要捕获渲染错误的内容。 */
+  /** Content whose render errors should be caught. 需要捕获渲染错误的内容。 */
   children: ReactNode;
 }
 

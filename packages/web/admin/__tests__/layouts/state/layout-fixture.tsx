@@ -14,7 +14,7 @@ import { useMenus } from '@shell/layouts/features/menus/use-menus';
 import { setupAdminLayouts } from '@shell/layouts/setup';
 
 interface WrapperProps {
-  /** 共享布局状态和内存路由的测试子树。 */
+  /** Test subtree that shares layout state and an in-memory router. 共享布局状态和内存路由的测试子树。 */
   children: ReactNode;
 }
 

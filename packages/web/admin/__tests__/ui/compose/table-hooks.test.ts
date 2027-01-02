@@ -6,11 +6,11 @@ import { formatSearchParams, useHookTable } from '@shell/ui/compose/table/hooks'
 import type { HookTableConfig, TableColumnCheck, TableQueryHook } from '@shell/ui/compose/table/types';
 
 interface Params {
-  /** 当前页码。 */
+  /** Current page number. 当前页码。 */
   current: number;
-  /** 可清除的搜索条件。 */
+  /** Search filter that can be cleared. 可清除的搜索条件。 */
   keyword?: string;
-  /** 每页条数。 */
+  /** Number of records per page. 每页条数。 */
   size: number;
 }
 

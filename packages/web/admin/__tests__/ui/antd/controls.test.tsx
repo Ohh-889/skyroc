@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { AppTree, BeyondHiding, ButtonIcon, FullScreen, PinToggler, ReloadButton } from '@shell/ui/antd';
 
+// Stub Iconify requests but keep icon names and styles to verify state changes.
 // 隔离 Iconify 的网络加载，保留图标名称和样式以验证状态切换。
 vi.mock('@iconify/react', () => ({
   Icon: (props: IconProps) => {

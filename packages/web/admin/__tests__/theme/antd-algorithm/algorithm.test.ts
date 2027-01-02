@@ -22,7 +22,7 @@ describe('derivative（light 模式）', () => {
   it('应继承 seed token 中的非颜色字段', () => {
     const result = derivative(token);
 
-    // 非颜色字段应直接透传
+    // Pass non-color fields through unchanged. 非颜色字段应直接透传
     expect(result.fontSize).toBe(token.fontSize);
     expect(result.borderRadius).toBe(token.borderRadius);
   });
@@ -121,6 +121,7 @@ describe('derivativeDark（dark 模式）', () => {
     const lightResult = derivative(token);
     const darkResult = derivativeDark(token);
 
+    // Only dark mode derives colorPrimaryBg from colorPrimaryBorder.
     // dark 模式的 colorPrimaryBg 来自 colorPrimaryBorder，与 light 不同
     expect(darkResult.colorPrimaryBg).not.toBe(lightResult.colorPrimaryBg);
   });

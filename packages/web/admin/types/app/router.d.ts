@@ -172,10 +172,10 @@ declare global {
     }
 
     interface RouterContext {
-      /** 获取系统首页路由路径 */
+      /** Get the application's home route path. 获取系统首页路由路径 */
       getHomeRoute: () => RoutePath;
 
-      /** 系统首页路由路径 */
+      /** Application home route path. 系统首页路由路径 */
       homeRoute: RoutePath;
       /**
        * Initialize authentication information

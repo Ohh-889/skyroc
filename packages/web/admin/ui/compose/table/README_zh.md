@@ -151,19 +151,19 @@ import type { User } from './query';
 type UserRow = TableDataWithIndex<User>;
 
 interface UserCrudTableProps {
-  /** 列设置项，来自 useTable。 */
+  /** Column settings from useTable. 列设置项，来自 useTable。 */
   columnChecks: TableColumnCheck[];
-  /** 当前页数据，用于按 ID 查找编辑行。 */
+  /** Current rows, used to find the edited row by ID. 当前页数据，用于按 ID 查找编辑行。 */
   data: UserRow[];
-  /** 刷新当前页。 */
+  /** Refreshes the current page. 刷新当前页。 */
   getData: () => Promise<void>;
-  /** 删除用户，失败时抛错。 */
+  /** Deletes users and throws on failure. 删除用户，失败时抛错。 */
   removeUsers: (ids: Key[]) => Promise<void>;
-  /** 保存用户，新增时 id 为 undefined，失败时抛错。 */
+  /** Saves a user and throws on failure. The ID is undefined when creating. 保存用户，新增时 id 为 undefined，失败时抛错。 */
   saveUser: (id: number | undefined, values: Pick<User, 'name'>) => Promise<void>;
-  /** 更新列设置。 */
+  /** Updates column settings. 更新列设置。 */
   setColumnChecks: (checks: TableColumnCheck[]) => void;
-  /** 来自 useTable 的表格属性。 */
+  /** Table props from useTable. 来自 useTable 的表格属性。 */
   tableProps: CustomTableProps<User>;
 }
 

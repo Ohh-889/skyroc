@@ -11,13 +11,13 @@ import { useAdminState } from '../../../state/use-admin-state';
 import { FirstLevelMenuMode } from '../enum';
 
 interface FirstLevelMenuProps {
-  /** 首级菜单顶部插槽。 */
+  /** Slot above the top-level menu. 首级菜单顶部插槽。 */
   children?: React.ReactNode;
-  /** 是否使用反色菜单样式。 */
+  /** Whether to use inverted menu colors. 是否使用反色菜单样式。 */
   inverted?: boolean;
-  /** 首级菜单展示模式。 */
+  /** Display mode for the top-level menu. 首级菜单展示模式。 */
   mode?: FirstLevelMenuMode;
-  /** 选择带子级菜单时的回调。 */
+  /** Called when the selected menu has children. 选择带子级菜单时的回调。 */
   onSelect?: () => void;
 }
 
@@ -27,10 +27,10 @@ interface MixMenuItemProps {
   inverted?: boolean;
   /** Menu item label */
   menu: Menu.CommonMenu;
-  /** 菜单模式 */
+  /** Menu mode. 菜单模式 */
   mode: FirstLevelMenuMode;
   onClick?: () => void;
-  /** 选择菜单回调 */
+  /** Menu selection handler. 选择菜单回调 */
   onSelectMenu: (key: string) => void;
 }
 
@@ -121,7 +121,7 @@ const FirstLevelMenu = memo((props: FirstLevelMenuProps) => {
 
   const activeKey = isFirst ? activeFirstLevelMenuKey : activeSecondLevelMenuKey;
 
-  // 根据模式选择对应的激活菜单函数
+  // Choose the active menu resolver for this mode. 根据模式选择对应的激活菜单函数
   const handleSelectMenu = isFirst ? changeActiveFirstLevelMenuKey : changeActiveSecondLevelMenuKey;
 
   const firstLevelMenuStyle = {

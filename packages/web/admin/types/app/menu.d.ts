@@ -36,13 +36,13 @@ declare global {
     }
 
     interface QuickReferenceMenu extends Api.Route.BackendRoute {
-      /** 菜单深度层级，从 0 开始 */
+      /** Zero-based menu depth. 菜单深度层级，从 0 开始 */
       depth?: number;
 
-      /** 菜单的 key */
+      /** Menu key. 菜单的 key */
       key: string;
 
-      /** 父级菜单的 key 列表 */
+      /** Ancestor menu keys. 父级菜单的 key 列表 */
       parentKeys?: string[];
     }
 

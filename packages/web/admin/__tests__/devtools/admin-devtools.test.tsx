@@ -10,6 +10,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminDevtools } from '@shell/devtools';
 import type { AdminDevtoolsProps } from '@shell/devtools';
 
+// Mock the render entry point to check plugin registration and instance wiring without rendering third-party
+// panels in tests.
 // 第三方面板在测试模式下不会渲染，替换渲染入口以验证插件注册和实例传递。
 const panels = vi.hoisted(() => ({
   jotai: vi.fn((_props: DevToolsProps) => <span>Jotai</span>),

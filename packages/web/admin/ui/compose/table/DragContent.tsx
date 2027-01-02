@@ -11,18 +11,18 @@ import { SvgIcon } from '../components';
 import type { TableColumnCheck, TableColumnFixed } from './types';
 
 interface DragContentProps {
-  /** 可配置显隐、排序和固定位置的表格列。 */
+  /** Table columns with configurable visibility, order, and pinning. 可配置显隐、排序和固定位置的表格列。 */
   columns: TableColumnCheck[];
-  /** 更新列设置后的回调。 */
+  /** Called after column settings change. 更新列设置后的回调。 */
   setColumnChecks: (checks: TableColumnCheck[]) => void;
 }
 
 interface SortableItemProps {
-  /** 当前列配置项。 */
+  /** Current column settings. 当前列配置项。 */
   item: TableColumnCheck;
-  /** 切换列固定位置时触发。 */
+  /** Called when the pinned position changes. 切换列固定位置时触发。 */
   onFixedChange: (item: TableColumnCheck) => void;
-  /** 切换列显示状态时触发。 */
+  /** Called when column visibility changes. 切换列显示状态时触发。 */
   onVisibleChange: (item: TableColumnCheck, checked: boolean) => void;
 }
 
@@ -34,7 +34,7 @@ const fixedTooltipRecord: Record<TableColumnFixed, string> = {
   unFixed: 'datatable.fixed.left'
 };
 
-/** 单个可拖拽列项组件。 */
+/** A single draggable column item. 单个可拖拽列项组件。 */
 const SortableItem = (props: SortableItemProps) => {
   const { item, onFixedChange, onVisibleChange } = props;
 
@@ -93,7 +93,7 @@ const SortableItem = (props: SortableItemProps) => {
   );
 };
 
-/** 列设置拖拽内容组件。 */
+/** Drag-and-drop area for column settings. 列设置拖拽内容组件。 */
 const DragContent = (props: DragContentProps) => {
   const { columns, setColumnChecks } = props;
 

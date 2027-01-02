@@ -6,7 +6,7 @@ import { getHtmlBuildTime, setupAppVersionNotification } from '@shell/runtime';
 const CURRENT_BUILD_TIME = '2026-01-01 00:00:00';
 const NEWER_BUILD_TIME = '2026-02-02 00:00:00';
 
-/** 覆写 document.visibilityState —— 原生属性是只读的 */
+/** Override the read-only document.visibilityState property. 覆写 document.visibilityState —— 原生属性是只读的 */
 function setVisibility(state: 'hidden' | 'visible') {
   Object.defineProperty(document, 'visibilityState', {
     configurable: true,
@@ -18,7 +18,7 @@ function htmlWith(buildTime: string) {
   return `<html><head><meta name="buildTime" content="${buildTime}"></head><body></body></html>`;
 }
 
-/** 每次 fetch 都返回指定构建时间的 index.html */
+/** Return index.html with the specified build time on every fetch. 每次 fetch 都返回指定构建时间的 index.html */
 function mockFetch(buildTime: string) {
   return vi.fn(async () => ({
     ok: true,
@@ -87,7 +87,7 @@ describe('setupAppVersionNotification - 轮询', () => {
   it('启动时不检查，第一次检查发生在一个完整间隔之后', async () => {
     const { cleanup } = setup();
 
-    // 刚加载的就是当前构建，此刻比对没有意义
+    // Skip the initial check because the current build just loaded. 刚加载的就是当前构建，此刻比对没有意义
     expect(fetch).not.toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(59_000);
@@ -108,12 +108,12 @@ describe('setupAppVersionNotification - 轮询', () => {
 
     const calls = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length;
 
-    // 提示还开着，后续周期不应再打请求
+    // Skip subsequent requests while the prompt is open. 提示还开着，后续周期不应再打请求
     await vi.advanceTimersByTimeAsync(300_000);
     expect((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length).toBe(calls);
     expect(onUpdateAvailable).toHaveBeenCalledTimes(1);
 
-    // 用户关掉提示后恢复检查
+    // Resume checks when the user dismisses the prompt. 用户关掉提示后恢复检查
     onUpdateAvailable.mock.calls[0][0].markPromptClosed();
     await vi.advanceTimersByTimeAsync(120_000);
     expect(onUpdateAvailable).toHaveBeenCalledTimes(2);
@@ -162,7 +162,7 @@ describe('setupAppVersionNotification - 可见性', () => {
     setVisibility('hidden');
     document.dispatchEvent(new Event('visibilitychange'));
 
-    // 后台期间不再打请求
+    // Suspend requests while the page is in the background. 后台期间不再打请求
     await vi.advanceTimersByTimeAsync(600_000);
     expect((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length).toBe(afterFirst);
 
@@ -170,7 +170,7 @@ describe('setupAppVersionNotification - 可见性', () => {
     document.dispatchEvent(new Event('visibilitychange'));
     await vi.advanceTimersByTimeAsync(0);
 
-    // 回到前台立刻查一次，且只查一次
+    // Check exactly once as soon as the page returns to the foreground. 回到前台立刻查一次，且只查一次
     expect((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length).toBe(afterFirst + 1);
 
     cleanup?.();
@@ -190,7 +190,7 @@ describe('setupAppVersionNotification - 可见性', () => {
     const afterFocus = (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length;
     expect(afterFocus).toBe(1);
 
-    // 距 trigger 不足一个 interval，不应再查
+    // Skip the check until a full interval has elapsed since the trigger. 距 trigger 不足一个 interval，不应再查
     await vi.advanceTimersByTimeAsync(50_000);
     expect((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length).toBe(afterFocus);
 
@@ -268,7 +268,7 @@ describe('setupAppVersionNotification - 清理', () => {
     await vi.advanceTimersByTimeAsync(600_000);
     expect((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length).toBe(beforeCleanup);
 
-    // cleanup 之后的可见性变化不应再触发任何请求
+    // Visibility changes must trigger no further requests after cleanup. cleanup 之后的可见性变化不应再触发任何请求
     setVisibility('hidden');
     document.dispatchEvent(new Event('visibilitychange'));
     setVisibility('visible');
@@ -301,6 +301,7 @@ describe('setupAppVersionNotification - 清理', () => {
 
     expect(capturedSignal?.aborted).toBe(true);
 
+    // Aborting during teardown is intentional. Do not report it to the host as a failed check.
     // 中断属于主动拆卸，不该当成检查失败上报给宿主
     await vi.advanceTimersByTimeAsync(1000);
     expect(onError).not.toHaveBeenCalled();

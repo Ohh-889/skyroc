@@ -9,17 +9,21 @@ import {
 import type { ColorMap } from '@shell/theme/antd-algorithm/types';
 import { describe, expect, it } from 'vitest';
 
-/** 构造测试用 ColorMap（antd 1-10 + tailwind 50-950） */
+/**
+ * Build a test ColorMap with antd shades 1–10 and Tailwind shades 50–950.
+ *
+ * 构造测试用 ColorMap（antd 1-10 + tailwind 50-950）
+ */
 function makeColorMap(): ColorMap {
   const map: ColorMap = {};
   ANTD_INDEXES.forEach((i, _idx) => {
     map[i] = `#color-${i}` as string;
-    // 对应的 tailwind 索引
+    // Corresponding Tailwind indices. 对应的 tailwind 索引
   });
   TAILWIND_INDEXES.forEach(i => {
     map[i] = `#tw-${i}` as string;
   });
-  // 确保 antd 索引和 tailwind 索引均有值
+  // Check that both antd and Tailwind indices have values. 确保 antd 索引和 tailwind 索引均有值
   map[1] = '#tw-50';
   map[2] = '#tw-100';
   map[3] = '#tw-200';
@@ -89,7 +93,7 @@ describe('genPaletteVars', () => {
     const emptyMap: ColorMap = {};
     const result = genPaletteVars('blue', emptyMap);
 
-    // 所有 antd 和 tailwind 索引均应存在，值为空字符串
+    // All antd and Tailwind indices should exist and contain empty strings. 所有 antd 和 tailwind 索引均应存在，值为空字符串
     for (const i of ANTD_INDEXES) {
       expect(result[`blue${i}`]).toBe('');
       expect(result[`blue-${i}`]).toBe('');
@@ -126,9 +130,9 @@ describe('genSemanticColors', () => {
     const map = makeColorMap();
     const result = genSemanticColors({ colors: map, config: FUNCTIONAL_SEMANTIC_CONFIG, name: 'ColorPrimary' });
 
-    // 额外的 lowercase 版本
+    // Additional lowercase variants. 额外的 lowercase 版本
     expect(result).toHaveProperty('primary');
-    // 标准版本
+    // Standard variants. 标准版本
     expect(result).toHaveProperty('colorPrimary');
   });
 
@@ -136,7 +140,7 @@ describe('genSemanticColors', () => {
     const map = makeColorMap();
     const result = genSemanticColors({ colors: map, config: PRIMARY_SEMANTIC_CONFIG, name: 'primary' });
 
-    // 不应有未带 color 前缀的独立键
+    // No standalone keys should lack the color prefix. 不应有未带 color 前缀的独立键
     expect(result).not.toHaveProperty('primary');
   });
 

@@ -76,9 +76,9 @@ describe('genExtendedRadiusToken', () => {
   it('应包含基础 5 级圆角 + 扩展 5 级圆角', () => {
     const result = genExtendedRadiusToken(6);
 
-    // 基础
+    // Base values. 基础
     expect(result.borderRadius).toBe(6);
-    // 扩展
+    // Extended values. 扩展
     expect(result.borderRadiusXL).toBe(12);
     expect(result.borderRadius2XL).toBe(16);
     expect(result.borderRadius3XL).toBe(24);

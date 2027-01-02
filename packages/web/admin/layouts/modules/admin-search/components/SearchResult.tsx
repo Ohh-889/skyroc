@@ -3,13 +3,13 @@ import { clsx } from 'clsx';
 import { memo } from 'react';
 
 interface Props {
-  /** 当前结果是否处于键盘或鼠标选中状态 */
+  /** Whether the keyboard or pointer has highlighted this result. 当前结果是否处于键盘或鼠标选中状态 */
   active: boolean;
-  /** 确认进入当前选中菜单 */
+  /** Navigate to the selected menu item. 确认进入当前选中菜单 */
   enter: () => void;
-  /** 当前搜索命中的菜单 */
+  /** Menu item matching the search. 当前搜索命中的菜单 */
   menu: Menu.CommonMenu;
-  /** 设置当前激活的菜单路径 */
+  /** Set the active menu path. 设置当前激活的菜单路径 */
   setActiveRouteName: (name: string) => void;
 }
 

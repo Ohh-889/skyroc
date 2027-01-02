@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { useAdminTab } from '../../../state/tabs/use-admin-tab';
 
 interface TabContextMenuProps {
-  /** 右键菜单触发区域。 */
+  /** Area that opens the context menu on right-click. 右键菜单触发区域。 */
   children: React.ReactNode;
-  /** 当前场景禁用的菜单项。 */
+  /** Actions disabled in the current context. 当前场景禁用的菜单项。 */
   disabledKeys?: App.Global.DropdownKey[];
-  /** 当前操作的标签页。 */
+  /** Tab targeted by the action. 当前操作的标签页。 */
   tab: App.Global.Tab;
 }
 

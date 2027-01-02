@@ -159,6 +159,7 @@ describe('useTheme - setSettings / 派生颜色', () => {
     act(() => result.current.setSettings({ recommendColor: true }));
     act(() => result.current.updateThemeColors('primary', '#ff0000'));
 
+    // The resulting color may differ from the original but must be a valid hex color.
     // 取出后的颜色不一定等于原色，但必须是合法 hex
     expect(result.current.themeColor).toMatch(/^#[0-9a-fA-F]{6,8}$/);
   });

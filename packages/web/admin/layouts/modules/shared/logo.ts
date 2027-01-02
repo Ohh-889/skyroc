@@ -5,17 +5,17 @@ import type { AdminLayoutLogoComponent } from '../../context';
 import AdminLogo from '../AdminLogo';
 
 interface LayoutLogoProps {
-  /** 品牌图标，由默认 Logo 组件渲染。 */
+  /** Brand icon rendered by the default logo. 品牌图标，由默认 Logo 组件渲染。 */
   logo?: ReactNode;
-  /** 自定义完整 Logo 插槽。 */
+  /** Custom slot for the entire logo. 自定义完整 Logo 插槽。 */
   logoComponent?: AdminLayoutLogoComponent;
-  /** 是否展示默认 Logo 标题。 */
+  /** Whether to show the default logo title. 是否展示默认 Logo 标题。 */
   showTitle?: boolean;
-  /** 当前布局位置传入的 Logo 样式。 */
+  /** Logo styles supplied by the current layout slot. 当前布局位置传入的 Logo 样式。 */
   style?: CSSProperties;
-  /** 默认 Logo 标题内容。 */
+  /** Default logo title. 默认 Logo 标题内容。 */
   title?: ReactNode;
-  /** 默认 Logo 点击跳转路径。 */
+  /** Default destination when the logo is clicked. 默认 Logo 点击跳转路径。 */
   to?: Router.RoutePath;
 }
 

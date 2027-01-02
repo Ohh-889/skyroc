@@ -1,6 +1,6 @@
 /* ==================== ButtonIcon Hover Animations ==================== */
 
-/* 基础过渡效果 */
+/* Base transitions. 基础过渡效果 */
 .btn-icon-hover-scale,
 .btn-icon-hover-rotate,
 .btn-icon-hover-shake,
@@ -15,7 +15,7 @@
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 1. Scale - 缩放放大效果 (经典的交互反馈) */
+/* 1. Scale - Scale up for interaction feedback. 缩放放大效果 (经典的交互反馈) */
 .btn-icon-hover-scale {
   transition: transform 0.3s ease;
 }
@@ -24,7 +24,7 @@
   transform: scale(1.2);
 }
 
-/* 2. Rotate - 旋转效果 (适合刷新、设置图标) */
+/* 2. Rotate - Rotate refresh or settings icons. 旋转效果 (适合刷新、设置图标) */
 .btn-icon-hover-rotate {
   transition: transform 0.4s ease;
 }
@@ -33,7 +33,7 @@
   transform: rotate(180deg);
 }
 
-/* 3. Shake - 左右抖动效果 (吸引注意力) */
+/* 3. Shake - Shake sideways to draw attention. 左右抖动效果 (吸引注意力) */
 .btn-icon-hover-shake:hover {
   animation: btn-icon-shake 0.5s ease-in-out;
 }
@@ -58,7 +58,7 @@
   }
 }
 
-/* 4. Bounce - 弹跳效果 (活泼有趣) */
+/* 4. Bounce - Create a playful bounce. 弹跳效果 (活泼有趣) */
 .btn-icon-hover-bounce:hover {
   animation: btn-icon-bounce 0.6s ease;
 }
@@ -91,7 +91,7 @@
   }
 }
 
-/* 5. Pulse - 脉冲缩放效果 (呼吸效果) */
+/* 5. Pulse - Pulse like a breath. 脉冲缩放效果 (呼吸效果) */
 .btn-icon-hover-pulse:hover {
   animation: btn-icon-pulse 1s ease-in-out infinite;
 }
@@ -108,7 +108,7 @@
   }
 }
 
-/* 6. Spin - 持续旋转效果 (适合加载、刷新) */
+/* 6. Spin - Spin continuously during loading or refresh. 持续旋转效果 (适合加载、刷新) */
 .btn-icon-hover-spin:hover {
   animation: btn-icon-spin 0.8s linear infinite;
 }
@@ -122,7 +122,7 @@
   }
 }
 
-/* 7. Swing - 摇摆效果 (类似钟摆) */
+/* 7. Swing - Swing like a pendulum. 摇摆效果 (类似钟摆) */
 .btn-icon-hover-swing:hover {
   animation: btn-icon-swing 0.6s ease-in-out;
   transform-origin: center top;
@@ -153,7 +153,7 @@
   }
 }
 
-/* 8. Flip - 3D翻转效果 (酷炫效果) */
+/* 8. Flip - Flip in three dimensions. 3D翻转效果 (酷炫效果) */
 .btn-icon-hover-flip {
   transition: transform 0.6s ease;
   transform-style: preserve-3d;
@@ -163,7 +163,7 @@
   transform: rotateY(180deg);
 }
 
-/* 9. Wiggle - 扭动效果 (俏皮可爱) */
+/* 9. Wiggle - Wiggle playfully. 扭动效果 (俏皮可爱) */
 .btn-icon-hover-wiggle:hover {
   animation: btn-icon-wiggle 0.5s ease-in-out;
 }
@@ -188,7 +188,7 @@
   }
 }
 
-/* 10. Tada - 惊喜效果 (多维度组合动画) */
+/* 10. Tada - Combine transforms for a surprise effect. 惊喜效果 (多维度组合动画) */
 .btn-icon-hover-tada:hover {
   animation: btn-icon-tada 0.8s ease;
 }
@@ -217,7 +217,7 @@
   }
 }
 
-/* 性能优化：使用 GPU 加速 */
+/* Use GPU acceleration for better performance. 性能优化：使用 GPU 加速 */
 .btn-icon-hover-scale,
 .btn-icon-hover-rotate,
 .btn-icon-hover-shake,
@@ -231,7 +231,7 @@
   will-change: transform;
 }
 
-/* 添加平滑的光标指针 */
+/* Smooth the pointer transition. 添加平滑的光标指针 */
 .btn-icon-hover-scale:hover,
 .btn-icon-hover-rotate:hover,
 .btn-icon-hover-shake:hover,

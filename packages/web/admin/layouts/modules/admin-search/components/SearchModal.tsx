@@ -19,9 +19,9 @@ import SearchFooter from './SearchFooter';
 import SearchResult from './SearchResult';
 
 interface Props {
-  /** 关闭搜索弹窗 */
+  /** Close the search dialog. 关闭搜索弹窗 */
   onClose: () => void;
-  /** 是否显示搜索弹窗 */
+  /** Whether the search dialog is visible. 是否显示搜索弹窗 */
   show: boolean;
 }
 
@@ -90,12 +90,12 @@ const SearchModal = (props: Props) => {
 
   /** Key up */
   function handleUp() {
-    handleKeyPress(-1); // 方向 -1 表示向上
+    handleKeyPress(-1); // Move up with direction -1. 方向 -1 表示向上
   }
 
   /** Key down */
   function handleDown() {
-    handleKeyPress(1); // 方向 1 表示向下
+    handleKeyPress(1); // Move down with direction 1. 方向 1 表示向下
   }
 
   function getActivePathIndex() {
@@ -109,7 +109,7 @@ const SearchModal = (props: Props) => {
     const index = getActivePathIndex();
     if (index === -1) return;
 
-    const activeIndex = (index + direction + length) % length; // 确保 index 在范围内循环
+    const activeIndex = (index + direction + length) % length; // Wrap the index at both ends of the range. 确保 index 在范围内循环
 
     const activeKey = resultOptions[activeIndex].key;
 

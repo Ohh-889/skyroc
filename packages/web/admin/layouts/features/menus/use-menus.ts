@@ -7,9 +7,9 @@ import { menuGenerator, normalizePath } from './menu-generator';
 import { hasRoutePermission } from './permissions';
 
 interface MenusAtom {
-  /** 当前用户首页路由 */
+  /** Current user's home route. 当前用户首页路由 */
   home: Router.RoutePath;
-  /** 原始菜单数据：RouteId(layoutId) -> 菜单列表 */
+  /** Raw menus grouped by layout route ID. 原始菜单数据：RouteId(layoutId) -> 菜单列表 */
   menus: GeneratedMenus;
   quickReferenceMenus: Menu.QuickReferenceMenus;
 }

@@ -65,6 +65,7 @@ afterEach(() => {
 });
 
 describe('initAntdUI 之前调用 getter 抛错', () => {
+  // Use an isolated module scope to avoid inheriting initialization from other tests.
   // 在隔离的 import scope 里执行，避免被其他测试初始化污染
   beforeEach(async () => {
     vi.resetModules();

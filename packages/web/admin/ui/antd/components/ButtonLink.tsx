@@ -6,7 +6,7 @@ import type { Ref } from 'react';
 
 interface ButtonLinkProps extends Omit<ButtonProps, 'type'> {
   /**
-   * - Button type
+   * - Button type. Pass the button type separately because Link consumes its own type prop.
    * - 因为link组件也有type属性,并且会吞掉button的type属性,所以需要单独传入
    */
   btnType?: ButtonProps['type'];

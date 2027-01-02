@@ -1,31 +1,35 @@
 // oxlint-disable unicorn/require-module-specifiers
 /**
+ * Shared types and utilities in the Api.Common namespace.
+ *
  * 命名空间 Api.Common
  *
  * 通用类型和工具类型
  */
 declare global {
   namespace Api.Common {
-    /** 分页通用参数 */
+    /** Common pagination parameters. 分页通用参数 */
     interface PaginatingCommonParams {
-      /** 当前页码 */
+      /** Current page number. 当前页码 */
       current: number;
-      /** 每页条数 */
+      /** Number of records per page. 每页条数 */
       size: number;
-      /** 总条数 */
+      /** Total record count. 总条数 */
       total: number;
     }
 
-    /** 分页查询列表数据的通用参数 */
+    /** Shared fields for paginated results. 分页查询列表数据的通用参数 */
     interface PaginatingQueryRecord<T = any> extends PaginatingCommonParams {
-      /** 数据列表 */
+      /** List of records. 数据列表 */
       records: T[];
     }
 
-    /** 通用搜索参数 */
+    /** Common search parameters. 通用搜索参数 */
     type CommonSearchParams = Pick<Api.Common.PaginatingCommonParams, 'current' | 'size'>;
 
     /**
+     * Status codes are "1" for enabled and "2" for disabled.
+     *
      * 启用状态
      *
      * - "1": 启用
@@ -33,19 +37,19 @@ declare global {
      */
     type EnableStatus = '1' | '2';
 
-    /** 通用记录类型 */
+    /** Common record fields. 通用记录类型 */
     type CommonRecord<T = any> = {
-      /** 创建人 */
+      /** Record creator. 创建人 */
       createBy: string;
-      /** 创建时间 */
+      /** Creation time. 创建时间 */
       createTime: string;
-      /** 记录 ID */
+      /** Record ID. 记录 ID */
       id: number;
-      /** 记录状态 */
+      /** Record status. 记录状态 */
       status: EnableStatus | null;
-      /** 更新人 */
+      /** Last editor. 更新人 */
       updateBy: string;
-      /** 更新时间 */
+      /** Last update time. 更新时间 */
       updateTime: string;
     } & T;
   }
