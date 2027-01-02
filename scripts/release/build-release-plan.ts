@@ -36,6 +36,7 @@ async function buildReleasePlan(): Promise<void> {
   const targets = resolveBuildTargets(releases, JSON.parse(stdout) as WorkspacePackage[]);
   const filters = targets.map(name => `--filter=${name}`);
 
+  // Turbo uses dependsOn: ^build to build the workspace dependencies required by the target packages.
   // Turbo 根据 dependsOn: ^build 补齐目标包真正需要的 workspace 依赖。
   console.log(`Building release packages: ${targets.join(', ')}`);
   await run('pnpm', ['exec', 'turbo', 'run', 'build', ...filters]);

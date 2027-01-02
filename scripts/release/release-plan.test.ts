@@ -9,8 +9,11 @@ test('release commit message includes package names and versions', () => {
     { name: 'create-skyroc', newVersion: '2.0.2', oldVersion: '2.0.1', type: 'patch' as const }
   ];
 
-  assert.equal(formatReleaseCommitMessage(releases), 'chore(release): 发布 @skyroc/web-ui@0.2.1、create-skyroc@2.0.2');
-  assert.equal(formatReleaseCommitMessage([]), 'chore(release): 更新包版本');
+  assert.equal(
+    formatReleaseCommitMessage(releases),
+    'chore(release): release @skyroc/web-ui@0.2.1, create-skyroc@2.0.2'
+  );
+  assert.equal(formatReleaseCommitMessage([]), 'chore(release): update package versions');
 });
 
 test('build targets must match public workspace package versions', () => {
