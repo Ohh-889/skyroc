@@ -21,6 +21,86 @@ describe('materials exports', () => {
 });
 
 describe('AdminLayout', () => {
+  const slots = {
+    Header: '页头',
+    Tab: '标签栏',
+    Sider: '侧栏',
+    Footer: '页脚',
+    updateSiderCollapse: vi.fn()
+  };
+
+  it.each([
+    { fixedFooter: true, rightFooter: false, gap: false },
+    { fixedFooter: true, rightFooter: true, gap: true },
+    { fixedFooter: false, rightFooter: false, gap: true }
+  ])('横向外层滚动固定顶部，并按页脚选项为侧栏留位（固定 $fixedFooter，靠右 $rightFooter）', props => {
+    const { fixedFooter, gap, rightFooter } = props;
+    render(
+      <AdminLayout
+        {...slots}
+        fixedFooter={fixedFooter}
+        fixedTop={false}
+        mode="horizontal"
+        rightFooter={rightFooter}
+        scrollMode="wrapper"
+      />
+    );
+
+    const footer = screen.getByText('页脚');
+    const sider = screen.getByText('侧栏');
+    expect(screen.getByText('页头')).toHaveClass('absolute');
+    expect(screen.getByText('标签栏')).toHaveClass('absolute');
+    expect(sider).toHaveClass(adminLayoutStyles['sider-padding-top']);
+    expect(sider.classList.contains(adminLayoutStyles['sider-padding-bottom'])).toBe(!gap);
+    expect(footer.classList.contains(adminLayoutStyles['left-gap'])).toBe(gap);
+    expect(footer.nextElementSibling).toHaveStyle({ display: fixedFooter ? 'block' : 'none' });
+  });
+
+  it('垂直布局按折叠宽度留位，全屏时隐藏页头、侧栏和页脚并让标签栏顶齐', () => {
+    const props = { ...slots, fixedTop: false, siderCollapse: true };
+    const { rerender } = render(<AdminLayout {...props} />);
+    const main = screen.getByRole('main');
+    const tab = screen.getByText('标签栏');
+
+    expect(screen.getByText('侧栏')).toHaveClass(adminLayoutStyles['layout-sider_collapsed']);
+    expect(main).toHaveClass(adminLayoutStyles['left-gap_collapsed']);
+    expect(tab.nextElementSibling).not.toBeVisible();
+
+    rerender(
+      <AdminLayout
+        {...props}
+        fullContent
+      />
+    );
+    expect(screen.getByText('页头')).not.toBeVisible();
+    expect(screen.getByText('侧栏')).not.toBeVisible();
+    expect(screen.getByText('页脚')).not.toBeVisible();
+    expect(main).not.toHaveClass(adminLayoutStyles['left-gap_collapsed']);
+    expect(tab).toHaveClass('top-0!');
+    expect(tab.nextElementSibling).toBeVisible();
+  });
+
+  it('移动端折叠后隐藏遮罩，侧栏悬浮在内容上方且不占用主内容宽度', () => {
+    const { container } = render(
+      <AdminLayout
+        {...slots}
+        isMobile
+        siderCollapse
+        maxZIndex={200}
+        mode="horizontal"
+      />
+    );
+
+    const sider = screen.getByText('侧栏');
+    expect(sider).toHaveClass('overflow-hidden', adminLayoutStyles['layout-mobile-sider']);
+    expect(sider.nextElementSibling).not.toBeVisible();
+    expect(screen.getByRole('main')).not.toHaveClass(adminLayoutStyles['left-gap_collapsed']);
+    expect(container.firstElementChild).toHaveStyle({
+      '--soy-sider-z-index': '199',
+      '--soy-mobile-sider-z-index': '198'
+    });
+  });
+
   it('should render configured slots and assign default content scroll target', () => {
     const updateSiderCollapse = vi.fn();
 
@@ -116,6 +196,44 @@ describe('AdminLayout', () => {
 });
 
 describe('PageTab', () => {
+  it('未传关闭回调时，点击或轻触关闭图标都不会激活标签', () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <PageTab
+        mode="button"
+        onClick={onClick}
+        prefix={null}
+      >
+        未选中标签
+      </PageTab>
+    );
+    const close = container.querySelector('svg')!;
+    fireEvent.click(close);
+    fireEvent.touchStart(close);
+    fireEvent.touchEnd(close);
+    expect(onClick).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('未选中标签'));
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('自定义后缀替换默认关闭图标，并保留标签的业务属性', () => {
+    render(
+      <PageTab
+        mode="slider"
+        onClick={vi.fn()}
+        prefix={null}
+        role="tab"
+        suffix={<span>未保存</span>}
+      >
+        编辑
+      </PageTab>
+    );
+    const tab = screen.getByRole('tab');
+    expect(tab).toHaveTextContent('编辑未保存');
+    expect(tab.querySelector('svg')).toBeNull();
+  });
+
   it('should render a clickable tab with active color variables and close handling', () => {
     const handleClick = vi.fn();
     const handleClose = vi.fn();

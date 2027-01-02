@@ -972,11 +972,10 @@ describe('AdminLayout', () => {
     await waitFor(() => {
       expect(nextTarget).toHaveTextContent('menu content');
     });
+    nextTarget.remove();
   });
 
   it('renders app-provided slots', async () => {
-    vi.resetModules();
-
     const { setupAdminLayouts } = await import('@shell/layouts/setup');
     const { default: AdminLayout } = await import('@shell/layouts/AdminLayout');
 
@@ -1006,8 +1005,6 @@ describe('AdminLayout', () => {
   });
 
   it('allows replacing the default logo with a render function', async () => {
-    vi.resetModules();
-
     const { setupAdminLayouts } = await import('@shell/layouts/setup');
     const { default: AdminLayout } = await import('@shell/layouts/AdminLayout');
 
@@ -1019,8 +1016,6 @@ describe('AdminLayout', () => {
   });
 
   it('allows replacing the default logo with a React node', async () => {
-    vi.resetModules();
-
     const { setupAdminLayouts } = await import('@shell/layouts/setup');
     const { default: AdminLayout } = await import('@shell/layouts/AdminLayout');
 
