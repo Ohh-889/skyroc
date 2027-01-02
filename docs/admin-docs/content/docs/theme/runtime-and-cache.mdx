@@ -7,7 +7,7 @@ description: 理解 setupTheme、BUILD_TIME、storage、overrides 与 ThemeEffec
 
 1. 主题为什么要在 `bootstrap.tsx` 里先初始化。
 2. 生产环境为什么会读取旧缓存，以及什么时候应用新版本覆盖。
-3. `ThemeEffect` 为什么负责写 DOM class、localStorage、滤镜和水印，而不是页面组件自己处理。
+3. `ThemeEffect` 为什么负责写 DOM class、localStorage 和滤镜，而不是页面组件自己处理。
 
 当前 React 版主题链路是：
 
@@ -31,7 +31,7 @@ bootstrap.tsx
 | `apps/admin-example/src/utils/storage.ts`                  | 创建应用级 storage，默认前缀为 `SR_`，可由 `VITE_STORAGE_PREFIX` 覆盖。 |
 | `packages/web/admin/theme/setup.ts`                        | 读取默认主题、生产缓存和版本覆盖，初始化 `themeSettingsAtom.init`。     |
 | `packages/web/admin/theme/hooks/use-theme.ts`              | 暴露 `useTheme()` / `useSettingsTheme()`，统一读写主题状态。            |
-| `packages/web/admin/theme/components/ThemeEffect.tsx`      | 把主题状态同步到 DOM、localStorage、全局滤镜和水印定时器。              |
+| `packages/web/admin/theme/components/ThemeEffect.tsx`      | 把主题状态同步到 DOM、localStorage 和全局滤镜。                         |
 | `apps/admin-example/src/features/effects/GlobalEffect.tsx` | 挂载 `ThemeEffect` 和 `LangEffect`。                                    |
 
 ## `setupTheme` 的职责
@@ -124,7 +124,6 @@ setupTheme({
 | `set('themeColor', themeColors.primary)` | 缓存当前主色，供首屏 loading 读取。                             |
 | `beforeunload` 缓存 `themeSettings`      | 生产环境刷新或关闭前保留完整用户主题设置。                      |
 | `toggleAuxiliaryColorModes()`            | 同步灰阶和色弱模式。                                            |
-| `updateWatermarkTimer()`                 | 仅在水印开启且显示时间时运行水印时间更新。                      |
 
 这些操作都属于 React 外部系统同步，所以集中在 `ThemeEffect`。页面组件不应该自己写 effect 去改 `document.documentElement`、localStorage 或全局滤镜。
 

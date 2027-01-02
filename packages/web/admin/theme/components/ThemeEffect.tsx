@@ -10,8 +10,7 @@ const STORAGE_KEYS = {
 } as const;
 
 const ThemeEffect = () => {
-  const { colourWeaknessMode, darkMode, grayscaleMode, settings, themeColors, updateWatermarkTimer, watermark } =
-    useTheme();
+  const { colourWeaknessMode, darkMode, grayscaleMode, settings, themeColors } = useTheme();
 
   function cacheThemeSettings() {
     if (import.meta.env.DEV) return;
@@ -43,11 +42,6 @@ const ThemeEffect = () => {
   useEffect(() => {
     getInternalStorage()?.set(STORAGE_KEYS.themeColor, themeColors.primary);
   }, [themeColors]);
-
-  // Watch watermark settings to control timer
-  useEffect(() => {
-    updateWatermarkTimer();
-  }, [watermark.visible, watermark.enableTime]);
 
   return null;
 };

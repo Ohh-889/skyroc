@@ -32,7 +32,7 @@ export { default as ThemeSchemaSwitch } from './components/ThemeSchemaSwitch';
 export { defaultThemeSettings, themeSchemeIcons } from './config';
 
 // Hooks
-export { themeSettingsAtom, themeUserNameAtom, useTheme, useTheme as useSettingsTheme } from './hooks';
+export { themeSettingsAtom, useTheme, useTheme as useSettingsTheme } from './hooks';
 export type { UseThemeReturn } from './hooks';
 
 // Presets

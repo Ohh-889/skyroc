@@ -1,9 +1,9 @@
+import { useNow } from '@skyroc/hooks/web';
+import { formatDateTime } from '@skyroc/utils';
 import { App, ConfigProvider, Watermark } from 'antd';
 import type { Locale } from 'antd/lib/locale';
-import { useSetAtom } from 'jotai';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
-import { themeUserNameAtom, useTheme } from '../hooks';
+import { useTheme } from '../hooks';
 import { getAntdTheme } from './shared';
 import { initAntdUI } from './ui';
 
@@ -23,9 +23,9 @@ interface AntdProviderProps {
   locale?: Locale;
 
   /**
-   * User name displayed in the watermark and saved to the global atom.
+   * User name displayed in the watermark.
    *
-   * 用户名（用于水印显示，自动写入全局 atom）
+   * 用于水印显示的用户名
    */
   userName?: string;
 }
@@ -42,31 +42,76 @@ function ContextHolder() {
   return null;
 }
 
+interface AppWatermarkProps {
+  /**
+   * Content covered by the watermark.
+   *
+   * 水印覆盖的内容
+   */
+  children: ReactNode;
+
+  /**
+   * User name appended to the watermark text when enabled in the theme settings.
+   *
+   * 主题设置中开启后，拼接到水印文案后的用户名
+   */
+  userName?: string;
+}
+
+/**
+ * Keeps the watermark clock in its own component so each tick re-renders only the watermark, not AntdProvider.
+ *
+ * 将水印计时隔离在独立组件中，每次更新时间只重新渲染水印，不影响 AntdProvider。
+ */
+const AppWatermark = (props: AppWatermarkProps) => {
+  const { children, userName } = props;
+
+  const { watermark } = useTheme();
+
+  const { now } = useNow({ immediate: watermark.visible && watermark.enableTime, interval: 1000 });
+
+  function getContent() {
+    if (!watermark.visible) return '';
+
+    const parts = [watermark.text];
+
+    if (watermark.enableUserName && userName) {
+      parts.push(userName);
+    }
+
+    if (watermark.enableTime) {
+      parts.push(formatDateTime(now, watermark.timeFormat));
+    }
+
+    return parts.join(' - ');
+  }
+
+  const watermarkContent = getContent();
+
+  return (
+    <Watermark
+      className="shadow-initial h-full bg-opacity-100 text-opacity-100"
+      content={watermarkContent}
+      {...watermark.settings}
+    >
+      {children}
+    </Watermark>
+  );
+};
+
 /**
  * Ant Design provider
  *
  * Antd 统一 Provider
  *
- * Combines ConfigProvider, App, Watermark, and ContextHolder and reads theme state from useTheme.
+ * Combines ConfigProvider, App, AppWatermark, and ContextHolder and reads theme state from useTheme.
  *
- * 整合 ConfigProvider、App、Watermark 和 ContextHolder，通过 useTheme 获取主题状态。
- *
- * Shares userName via themeUserNameAtom so every useTheme caller receives the full watermarkContent.
- *
- * 通过 themeUserNameAtom 共享 userName，所有 useTheme 调用者都能获取完整的 watermarkContent。
+ * 整合 ConfigProvider、App、AppWatermark 和 ContextHolder，通过 useTheme 获取主题状态。
  */
 const AntdProvider = (props: AntdProviderProps) => {
   const { children, locale, userName } = props;
 
-  // Store userName in the global atom for all useTheme callers.
-  // 将 userName 写入全局 atom，供所有 useTheme 调用者读取
-  const setUserName = useSetAtom(themeUserNameAtom);
-
-  useEffect(() => {
-    setUserName(userName);
-  }, [userName, setUserName]);
-
-  const { darkMode, settings, themeColors, watermark, watermarkContent } = useTheme();
+  const { darkMode, settings, themeColors } = useTheme();
 
   const antdTheme = getAntdTheme(themeColors, darkMode, settings);
 
@@ -115,13 +160,7 @@ const AntdProvider = (props: AntdProviderProps) => {
       <App style={{ height: '100%' }}>
         <ContextHolder />
 
-        <Watermark
-          className="shadow-initial h-full bg-opacity-100 text-opacity-100"
-          content={watermarkContent}
-          {...watermark.settings}
-        >
-          {children}
-        </Watermark>
+        <AppWatermark userName={userName}>{children}</AppWatermark>
       </App>
     </ConfigProvider>
   );

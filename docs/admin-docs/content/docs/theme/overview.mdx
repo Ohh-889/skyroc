@@ -17,7 +17,7 @@ apps/admin/src/bootstrap.tsx
   -> ThemeEffect
 ```
 
-主题不是页面局部状态。启动阶段先初始化主题 atom，Provider 再把主题转成 Ant Design 配置，全局 effect 最后把暗色模式、滤镜、水印和缓存同步到 DOM 与 localStorage。
+主题不是页面局部状态。启动阶段先初始化主题 atom，Provider 再把主题转成 Ant Design 配置，全局 effect 最后把暗色模式、滤镜和缓存同步到 DOM 与 localStorage。
 
 ## 适用场景
 
@@ -27,7 +27,7 @@ apps/admin/src/bootstrap.tsx
 | 改当前应用读取主题缓存的方式     | `apps/admin/src/bootstrap.tsx`、`@shell/theme` 的 `setupTheme()`                    |
 | 改 Ant Design token 生成         | `packages/web/admin/theme/antd/shared.ts`、`@shell/theme/antd-algorithm`            |
 | 在页面读取或更新主题             | `@shell/theme` 的 `useTheme()`                                                      |
-| 同步暗色 class、色弱、灰阶、水印 | `@shell/theme` 的 `ThemeEffect`、`apps/admin/src/features/effects/GlobalEffect.tsx` |
+| 同步暗色 class、色弱、灰阶       | `@shell/theme` 的 `ThemeEffect`、`apps/admin/src/features/effects/GlobalEffect.tsx` |
 
 ## 当前实现位置
 
@@ -36,7 +36,7 @@ apps/admin/src/bootstrap.tsx
 | `apps/admin/src/bootstrap.tsx`                     | 在组件渲染前调用 `setupTheme({ buildTime: BUILD_TIME })`。                              |
 | `apps/admin/src/config.ts`                         | 暴露 `defaultThemeColor`、`defaultDarkMode`，并 re-export antd message/modal helpers。  |
 | `apps/admin/src/features/antd/AntdProvider.tsx`    | 把当前语言和用户信息传给主题包的 `AntdProvider`。                                       |
-| `apps/admin/src/features/effects/GlobalEffect.tsx` | 挂载 `ThemeEffect`，同步 DOM class、缓存、滤镜和水印。                                  |
+| `apps/admin/src/features/effects/GlobalEffect.tsx` | 挂载 `ThemeEffect`，同步 DOM class、缓存和滤镜。                                        |
 | `packages/web/admin/theme/config/default.ts`       | 当前默认主题配置，包括颜色、圆角、字号、布局、header、tab、sider、footer 和 watermark。 |
 | `packages/web/admin/theme/setup.ts`                | 初始化主题 atom，处理生产缓存和版本覆盖。                                               |
 
@@ -111,7 +111,6 @@ return (
 | HTML dark class | 让全局 CSS、UnoCSS 和主题 token 感知暗色模式。 |
 | localStorage    | 持久化用户主题选择。                           |
 | 灰阶 / 色弱滤镜 | 应用全局视觉辅助模式。                         |
-| watermark       | 按主题状态和用户信息更新水印。                 |
 
 这些副作用集中在 `ThemeEffect`，由 `GlobalEffect` 挂载。页面里不需要再写 effect 去手动改 `document.documentElement`。
 
@@ -186,7 +185,7 @@ const ThemeAwarePanel = () => {
 | 在业务页面里新建 `ConfigProvider` 改全局主题 | 全局主题走 `AppAntdProvider` 和 `@shell/theme`。      |
 | 直接改 localStorage 当作主题状态源           | 运行时以主题 atom 为准，localStorage 只负责持久化。   |
 | 把应用专属默认值写进共享主题包               | 只影响 `apps/admin` 的默认值应放在应用侧 overrides。  |
-| 改暗色模式时手动操作 DOM class               | 暗色、灰阶、色弱和水印同步由 `ThemeEffect` 负责。     |
+| 改暗色模式时手动操作 DOM class               | 暗色、灰阶和色弱同步由 `ThemeEffect` 负责。           |
 | 认为 `.env` 控制主题默认值                   | 当前主题默认值来自代码配置和 storage，不来自 `.env`。 |
 
 ## 相关链接

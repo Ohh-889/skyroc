@@ -24,13 +24,13 @@ packages/web/admin/theme/
 │   ├── shared.ts             getAntdTheme()：theme 状态 → Ant Design theme 配置
 │   └── ui.ts                 message / modal / notification 单例管理
 ├── components/
-│   ├── ThemeEffect.tsx        副作用组件（DOM、storage、滤镜、水印定时器）
+│   ├── ThemeEffect.tsx        副作用组件（DOM、storage、滤镜）
 │   ├── ThemeSchemaSwitch.tsx  light/dark/auto 切换按钮
 │   └── ThemeSchemaSegmented.tsx 分段式主题选择控件
 ├── config/
 │   └── default.ts            defaultThemeSettings（默认配置对象）
 ├── hooks/
-│   └── use-theme.ts          themeSettingsAtom + themeUserNameAtom + useTheme()
+│   └── use-theme.ts          themeSettingsAtom + useTheme()
 ├── presets/                  5 套预设 JSON 文件
 │   ├── default.json
 │   ├── dark.json
@@ -95,7 +95,7 @@ const AppProvider = ({ children }: { children: ReactNode }) => {
 };
 ```
 
-`AntdProvider` 内部自动调用 `useTheme()`，将 theme 状态转换为 Ant Design `ConfigProvider` 配置，并将 `userName` 写入全局 atom 供水印使用。
+`AntdProvider` 内部自动调用 `useTheme()`，将 theme 状态转换为 Ant Design `ConfigProvider` 配置，并将 `userName` 传给内部的 `AppWatermark` 用于水印显示。
 
 ---
 
@@ -246,7 +246,6 @@ function useTheme(): UseThemeReturn;
 | `themeColors`        | `ThemeColor`         | `{ primary, info, success, warning, error }` |
 | `grayscaleMode`      | `boolean`            | 灰度模式                                     |
 | `colourWeaknessMode` | `boolean`            | 色弱模式                                     |
-| `watermarkContent`   | `string`             | 计算后的水印文字                             |
 | `settingsJson`       | `string`             | 配置序列化字符串（用于比较变化）             |
 
 **mutation 函数：**
@@ -262,7 +261,6 @@ function useTheme(): UseThemeReturn;
 | `setColourWeakness`          | `(v: boolean) => void`                          | 色弱模式开关                         |
 | `setWatermarkEnableUserName` | `(v: boolean) => void`                          | 水印显示用户名                       |
 | `setWatermarkEnableTime`     | `(v: boolean) => void`                          | 水印显示时间                         |
-| `updateWatermarkTimer`       | `() => void`                                    | 同步水印定时器状态                   |
 | `reset`                      | `() => void`                                    | 重置为默认配置                       |
 
 `updateThemeColors` 在 `settings.recommendColor = true` 时，会先通过推荐算法将输入色映射到最近 Tailwind 色系的 500 档，再写入配置。
@@ -287,23 +285,13 @@ setAtomValue(themeSettingsAtom, newSettings);
 
 ---
 
-### themeUserNameAtom
-
-```ts
-const themeUserNameAtom: PrimitiveAtom<string | undefined>;
-```
-
-存储水印用户名，由 `AntdProvider` 自动写入，`useTheme` 内部读取。消费者无需手动操作。
-
----
-
 ### AntdProvider
 
 ```tsx
 interface AntdProviderProps {
   children: ReactNode;
   locale?: Locale; // Ant Design 国际化 locale 对象
-  userName?: string; // 用户名（写入 themeUserNameAtom 供水印使用）
+  userName?: string; // 用户名（用于水印显示）
 }
 
 const AntdProvider: React.FC<AntdProviderProps>;
@@ -315,9 +303,9 @@ const AntdProvider: React.FC<AntdProviderProps>;
 <ConfigProvider theme={getAntdTheme(themeColors, darkMode, settings)} locale={locale}>
   <App>
     <ContextHolder />   ← 初始化 message/modal/notification 单例
-    <Watermark content={watermarkContent} {...watermark.settings}>
+    <AppWatermark userName={userName}>   ← 拼接水印文案，并管理水印时间定时器
       {children}
-    </Watermark>
+    </AppWatermark>
   </App>
 </ConfigProvider>
 ```
@@ -359,7 +347,6 @@ const ThemeEffect: React.FC;
 | `darkMode`                             | `toggleCssDarkMode(darkMode)` → `<html>` 加/去 `"dark"` class；写 storage `darkMode` |
 | `grayscaleMode` / `colourWeaknessMode` | `toggleAuxiliaryColorModes()` → `document.documentElement.style.filter`              |
 | `themeColors`                          | 写 storage `themeColor`（主色 hex）                                                  |
-| `watermark.visible` / `enableTime`     | `updateWatermarkTimer()` → 暂停 / 恢复水印时间定时器                                 |
 | `beforeunload` 事件                    | 写 storage `themeSettings`（仅生产环境）                                             |
 
 ---
@@ -736,6 +723,6 @@ const defaultThemeSettings: Theme.ThemeSetting = {
 
 storage 适配器在 `setupTheme` 调用时注入到包内部，`ThemeEffect` 直接使用，无需从外部 prop 传入。调用方不需要关心存储细节，也不会出现同一个 storage 对象被拆成两半传给两个入口的问题。
 
-### userName 通过 atom 传递
+### 水印逻辑放在 AntdProvider 内
 
-`AntdProvider` 接收 `userName` 后写入 `themeUserNameAtom`，而不是通过 React context 或 prop drilling 传递。所有调用 `useTheme()` 的组件都能自动获取完整的 `watermarkContent`，无需额外传参。
+水印文案只在 `AntdProvider` 中使用，所以 `userName` 直接通过 props 传给同文件的 `AppWatermark`，不进入全局主题状态。水印时间定时器也放在 `AppWatermark` 中，仅在水印开启且显示时间时运行，每秒只重新渲染水印，不影响 `AntdProvider` 和其他调用 `useTheme()` 的组件。

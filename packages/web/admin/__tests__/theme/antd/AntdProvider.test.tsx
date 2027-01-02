@@ -1,8 +1,6 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-const themeUserNameAtomMock = {};
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const themeState = vi.hoisted(() => ({
   darkMode: false,
@@ -18,16 +16,15 @@ const themeState = vi.hoisted(() => ({
     warning: '#ffaa00'
   },
   watermark: {
+    enableTime: false,
+    enableUserName: true,
     settings: {
       gap: [24, 24] as [number, number]
-    }
-  },
-  watermarkContent: 'Skyroc - Alice'
-}));
-
-const jotaiMocks = vi.hoisted(() => ({
-  setUserName: vi.fn(),
-  useSetAtom: vi.fn()
+    },
+    text: 'Skyroc',
+    timeFormat: 'YYYY-MM-DD HH:mm:ss',
+    visible: true
+  }
 }));
 
 const antdMocks = vi.hoisted(() => ({
@@ -51,13 +48,6 @@ const antdThemeMock = vi.hoisted(() => ({
 
 const antdUiMocks = vi.hoisted(() => ({
   initAntdUI: vi.fn()
-}));
-
-vi.mock('jotai', () => ({
-  useSetAtom: (atom: unknown) => {
-    jotaiMocks.useSetAtom(atom);
-    return jotaiMocks.setUserName;
-  }
 }));
 
 vi.mock('antd', async () => {
@@ -110,7 +100,6 @@ vi.mock('antd', async () => {
 });
 
 vi.mock('@shell/theme/hooks', () => ({
-  themeUserNameAtom: themeUserNameAtomMock,
   useTheme: () => themeState
 }));
 
@@ -139,18 +128,24 @@ beforeEach(() => {
     warning: '#ffaa00'
   };
   themeState.watermark = {
+    enableTime: false,
+    enableUserName: true,
     settings: {
       gap: [24, 24] as [number, number]
-    }
+    },
+    text: 'Skyroc',
+    timeFormat: 'YYYY-MM-DD HH:mm:ss',
+    visible: true
   };
-  themeState.watermarkContent = 'Skyroc - Alice';
   antdMocks.appProps = undefined;
   antdMocks.configProviderProps = undefined;
   antdMocks.watermarkProps = undefined;
-  jotaiMocks.setUserName.mockClear();
-  jotaiMocks.useSetAtom.mockClear();
   antdUiMocks.initAntdUI.mockClear();
   vi.mocked(getAntdTheme).mockClear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('AntdProvider', () => {
@@ -202,27 +197,55 @@ describe('AntdProvider', () => {
     );
   });
 
-  it('把 userName 写入 themeUserNameAtom，并在 prop 更新时同步', async () => {
-    const { rerender } = render(
-      <AntdProvider userName="Alice">
-        <span>app content</span>
-      </AntdProvider>
-    );
+  it('userName 更新后水印同步更新', () => {
+    const { rerender } = render(<AntdProvider userName="Alice">app content</AntdProvider>);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc - Alice');
 
-    await waitFor(() => {
-      expect(jotaiMocks.setUserName).toHaveBeenCalledWith('Alice');
+    rerender(<AntdProvider userName="Bob">app content</AntdProvider>);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc - Bob');
+  });
+
+  it('userName 缺失或 enableUserName=false 时不拼接用户名', () => {
+    const { rerender } = render(<AntdProvider>app content</AntdProvider>);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc');
+
+    themeState.watermark = { ...themeState.watermark, enableUserName: false };
+    rerender(<AntdProvider userName="Alice">app content</AntdProvider>);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc');
+  });
+
+  it('watermark.visible=false 时水印为空且不启动定时器', () => {
+    vi.useFakeTimers();
+    themeState.watermark = { ...themeState.watermark, enableTime: true, visible: false };
+
+    render(<AntdProvider userName="Alice">app content</AntdProvider>);
+
+    expect(antdMocks.watermarkProps?.content).toBe('');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('enableTime=false 时不启动定时器', () => {
+    vi.useFakeTimers();
+
+    render(<AntdProvider userName="Alice">app content</AntdProvider>);
+
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('enableTime=true 时每秒更新水印，且不重新生成 antd 主题', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2025, 0, 2, 3, 4, 5));
+    themeState.watermark = { ...themeState.watermark, enableTime: true };
+
+    render(<AntdProvider userName="Alice">app content</AntdProvider>);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc - Alice - 2025-01-02 03:04:05');
+
+    vi.mocked(getAntdTheme).mockClear();
+    act(() => {
+      vi.advanceTimersByTime(1000);
     });
 
-    rerender(
-      <AntdProvider userName="Bob">
-        <span>app content</span>
-      </AntdProvider>
-    );
-
-    await waitFor(() => {
-      expect(jotaiMocks.setUserName).toHaveBeenLastCalledWith('Bob');
-    });
-
-    expect(jotaiMocks.useSetAtom).toHaveBeenCalledWith(themeUserNameAtomMock);
+    expect(antdMocks.watermarkProps?.content).toBe('Skyroc - Alice - 2025-01-02 03:04:06');
+    expect(getAntdTheme).not.toHaveBeenCalled();
   });
 });

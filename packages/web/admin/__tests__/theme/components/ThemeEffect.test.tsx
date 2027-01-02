@@ -15,11 +15,6 @@ const themeState = vi.hoisted(() => ({
     primary: '#111111',
     success: '#00aa00',
     warning: '#ffaa00'
-  },
-  updateWatermarkTimer: vi.fn(),
-  watermark: {
-    enableTime: false,
-    visible: false
   }
 }));
 
@@ -61,16 +56,11 @@ function resetThemeState() {
     success: '#00aa00',
     warning: '#ffaa00'
   };
-  themeState.watermark = {
-    enableTime: false,
-    visible: false
-  };
 }
 
 beforeEach(() => {
   resetThemeState();
   storageState.storage.set.mockClear();
-  themeState.updateWatermarkTimer.mockClear();
   utilityMocks.toggleAuxiliaryColorModes.mockClear();
   utilityMocks.toggleCssDarkMode.mockClear();
   vi.stubEnv('DEV', true);
@@ -83,17 +73,13 @@ afterEach(() => {
 });
 
 describe('ThemeEffect', () => {
-  it('挂载时同步暗色、辅助色彩、主题色与水印 timer 副作用', () => {
+  it('挂载时同步暗色、辅助色彩与主题色副作用', () => {
     themeState.darkMode = true;
     themeState.grayscaleMode = true;
     themeState.colourWeaknessMode = true;
     themeState.themeColors = {
       ...themeState.themeColors,
       primary: '#222222'
-    };
-    themeState.watermark = {
-      enableTime: true,
-      visible: true
     };
 
     render(<ThemeEffect />);
@@ -102,7 +88,6 @@ describe('ThemeEffect', () => {
     expect(storageState.storage.set).toHaveBeenCalledWith('darkMode', true);
     expect(utilityMocks.toggleAuxiliaryColorModes).toHaveBeenCalledWith(true, true);
     expect(storageState.storage.set).toHaveBeenCalledWith('themeColor', '#222222');
-    expect(themeState.updateWatermarkTimer).toHaveBeenCalledOnce();
   });
 
   it('依赖变化后重新同步对应副作用', () => {
@@ -114,17 +99,12 @@ describe('ThemeEffect', () => {
       ...themeState.themeColors,
       primary: '#333333'
     };
-    themeState.watermark = {
-      enableTime: true,
-      visible: true
-    };
 
     rerender(<ThemeEffect />);
 
     expect(utilityMocks.toggleCssDarkMode).toHaveBeenLastCalledWith(true);
     expect(utilityMocks.toggleAuxiliaryColorModes).toHaveBeenLastCalledWith(true, false);
     expect(storageState.storage.set).toHaveBeenCalledWith('themeColor', '#333333');
-    expect(themeState.updateWatermarkTimer).toHaveBeenCalledTimes(2);
   });
 
   it('生产环境 beforeunload 时缓存主题设置', () => {

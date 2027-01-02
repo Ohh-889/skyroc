@@ -1,7 +1,6 @@
 import { getPaletteColorByNumber } from '@skyroc/color';
-import { useNow, useSystemTheme } from '@skyroc/hooks/web';
-import { formatDateTime } from '@skyroc/utils';
-import { atom, useAtom, useAtomValue } from 'jotai';
+import { useSystemTheme } from '@skyroc/hooks/web';
+import { atom, useAtom } from 'jotai';
 import { useMemo } from 'react';
 import { defaultThemeSettings } from '../config/default';
 import type { ThemeColor, ThemeColorKey, ThemeLayoutMode, ThemeMode } from '../types';
@@ -9,29 +8,16 @@ import type { ThemeColor, ThemeColorKey, ThemeLayoutMode, ThemeMode } from '../t
 /** Theme settings atom - single source of truth */
 export const themeSettingsAtom = atom<Theme.ThemeSetting>(defaultThemeSettings);
 
-/** 用户名 atom — 由 AntdProvider 写入，useTheme 内部读取 */
-export const themeUserNameAtom = atom<string | undefined>(undefined);
-
 /**
  * Web theme hook
  *
  * Provides theme state management with a simple single-atom approach. Derived values (isDarkMode, themeColors, tokens)
  * are computed via useMemo.
- *
- * UserName 通过 themeUserNameAtom 全局共享， 由 AntdProvider 自动写入，所有调用者无需传参即可获取完整的 watermarkContent。
  */
 export function useTheme() {
-  const userName = useAtomValue(themeUserNameAtom);
-
   const [settings, setSettingsAtom] = useAtom(themeSettingsAtom);
 
   const { isDarkMode: systemIsDark } = useSystemTheme();
-
-  const {
-    now: watermarkTime,
-    pause: pauseWatermarkTime,
-    resume: resumeWatermarkTime
-  } = useNow({ interval: 1000, immediate: settings.watermark.visible });
 
   /** Dark mode */
   const darkMode = useMemo(() => {
@@ -59,31 +45,6 @@ export function useTheme() {
 
   /** Settings JSON for comparison */
   const settingsJson = useMemo(() => JSON.stringify(settings), [settings]);
-
-  /** Watermark time date formatter */
-  const formattedWatermarkTime = useMemo(() => {
-    const { watermark } = settings;
-    return formatDateTime(watermarkTime, watermark.timeFormat);
-  }, [watermarkTime, settings.watermark.timeFormat]);
-
-  /** Watermark content */
-  const watermarkContent = useMemo(() => {
-    const { watermark } = settings;
-
-    if (!watermark.visible) return '';
-
-    let content = watermark.text;
-
-    if (watermark.enableUserName && userName) {
-      content = `${content} - ${userName}`;
-    }
-
-    if (watermark.enableTime) {
-      content = `${content} - ${formattedWatermarkTime}`;
-    }
-
-    return content;
-  }, [settings.watermark, userName, formattedWatermarkTime]);
 
   /** Update settings with partial update */
   function setSettings(update: Partial<Theme.ThemeSetting>) {
@@ -197,19 +158,6 @@ export function useTheme() {
     setSettings(update);
   }
 
-  /** Only run timer when watermark is visible and time display is enabled */
-  function updateWatermarkTimer() {
-    const { watermark } = settings;
-
-    const shouldRunTimer = watermark.visible && watermark.enableTime;
-
-    if (shouldRunTimer) {
-      resumeWatermarkTime();
-    } else {
-      pauseWatermarkTime();
-    }
-  }
-
   /** Reset to default settings */
   function reset() {
     setSettingsAtom(defaultThemeSettings);
@@ -223,7 +171,6 @@ export function useTheme() {
     darkMode,
     themeColors,
     settingsJson,
-    watermarkContent,
     grayscaleMode,
     colourWeaknessMode,
     // Methods
@@ -232,7 +179,6 @@ export function useTheme() {
     setThemeScheme,
     toggleThemeScheme,
     updateThemeColors,
-    updateWatermarkTimer,
     setThemeLayout,
     setWatermarkEnableUserName,
     setWatermarkEnableTime,

@@ -3,25 +3,19 @@ import { Provider, createStore } from 'jotai';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// 受控的系统主题 / now mock —— 在导入 use-theme 之前装好
+// Control the system theme and install the mock before importing use-theme.
+// 受控的系统主题 mock —— 在导入 use-theme 之前装好
 const systemThemeState = { isDarkMode: false };
-const nowState = {
-  now: new Date('2025-01-02T03:04:05Z'),
-  pause: vi.fn(),
-  resume: vi.fn()
-};
 
 vi.mock('@skyroc/hooks/web', () => ({
-  useSystemTheme: () => ({ isDarkMode: systemThemeState.isDarkMode }),
-  useNow: () => nowState
+  useSystemTheme: () => ({ isDarkMode: systemThemeState.isDarkMode })
 }));
 
-const { themeUserNameAtom, useTheme } = await import('@shell/theme/hooks/use-theme');
+const { useTheme } = await import('@shell/theme/hooks/use-theme');
 const { defaultThemeSettings } = await import('@shell/theme/config/default');
 
-function createWrapper(userName?: string) {
+function createWrapper() {
   const store = createStore();
-  if (userName !== undefined) store.set(themeUserNameAtom, userName);
 
   function Wrapper({ children }: { children: ReactNode }) {
     return <Provider store={store}>{children}</Provider>;
@@ -32,8 +26,6 @@ function createWrapper(userName?: string) {
 
 beforeEach(() => {
   systemThemeState.isDarkMode = false;
-  nowState.pause.mockClear();
-  nowState.resume.mockClear();
 });
 
 afterEach(() => {
@@ -167,68 +159,6 @@ describe('useTheme - setSettings / 派生颜色', () => {
 });
 
 describe('useTheme - watermark', () => {
-  it('watermark.visible=false 时 watermarkContent 为空字符串', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    expect(result.current.watermarkContent).toBe('');
-  });
-
-  it('watermark.visible=true 时返回 text', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() =>
-      result.current.setSettings({
-        watermark: { ...defaultThemeSettings.watermark, visible: true }
-      })
-    );
-
-    expect(result.current.watermarkContent).toBe(defaultThemeSettings.watermark.text);
-  });
-
-  it('enableUserName=true 且 userName 存在 → 拼接用户名', () => {
-    const { Wrapper } = createWrapper('Alice');
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() =>
-      result.current.setSettings({
-        watermark: { ...defaultThemeSettings.watermark, visible: true, enableUserName: true }
-      })
-    );
-
-    expect(result.current.watermarkContent).toBe(`${defaultThemeSettings.watermark.text} - Alice`);
-  });
-
-  it('enableUserName=true 但 userName 缺失 → 不拼接', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() =>
-      result.current.setSettings({
-        watermark: { ...defaultThemeSettings.watermark, visible: true, enableUserName: true }
-      })
-    );
-
-    expect(result.current.watermarkContent).toBe(defaultThemeSettings.watermark.text);
-  });
-
-  it('enableTime=true → 拼接格式化后的时间', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() =>
-      result.current.setSettings({
-        watermark: { ...defaultThemeSettings.watermark, visible: true, enableTime: true }
-      })
-    );
-
-    // 默认 timeFormat 是 'YYYY-MM-DD HH:mm'，包含字符串前缀
-    expect(result.current.watermarkContent).toMatch(
-      new RegExp(`^${defaultThemeSettings.watermark.text} - \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$`)
-    );
-  });
-
   it('setWatermarkEnableUserName / setWatermarkEnableTime 更新对应字段', () => {
     const { Wrapper } = createWrapper();
     const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
@@ -238,34 +168,6 @@ describe('useTheme - watermark', () => {
 
     act(() => result.current.setWatermarkEnableTime(true));
     expect(result.current.watermark.enableTime).toBe(true);
-  });
-});
-
-describe('useTheme - updateWatermarkTimer', () => {
-  it('visible=true && enableTime=true → resume', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() =>
-      result.current.setSettings({
-        watermark: { ...defaultThemeSettings.watermark, visible: true, enableTime: true }
-      })
-    );
-
-    act(() => result.current.updateWatermarkTimer());
-
-    expect(nowState.resume).toHaveBeenCalled();
-    expect(nowState.pause).not.toHaveBeenCalled();
-  });
-
-  it('visible=false 时 → pause', () => {
-    const { Wrapper } = createWrapper();
-    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
-
-    act(() => result.current.updateWatermarkTimer());
-
-    expect(nowState.pause).toHaveBeenCalled();
-    expect(nowState.resume).not.toHaveBeenCalled();
   });
 });
 
