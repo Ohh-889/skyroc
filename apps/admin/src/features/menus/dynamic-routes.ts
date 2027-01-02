@@ -6,5 +6,5 @@ import { queryClient } from '@/service/queryClient';
 
 export const loadAdminDynamicRoutes = createAdminDynamicRouteLoader({
   routeTree,
-  loadBackendRoutes: () => queryClient.ensureQueryData(queryMenusOptions())
+  loadBackendRoutes: () => queryClient.query({ ...queryMenusOptions(), staleTime: 'static' })
 });

@@ -8,5 +8,6 @@ import { toBackendRouteResponse } from './ruoyi-routes';
 
 export const loadAdminDynamicRoutes = createAdminDynamicRouteLoader({
   routeTree,
-  loadBackendRoutes: async () => toBackendRouteResponse(await queryClient.ensureQueryData(queryMenusOptions()))
+  loadBackendRoutes: async () =>
+    toBackendRouteResponse(await queryClient.query({ ...queryMenusOptions(), staleTime: 'static' }))
 });
