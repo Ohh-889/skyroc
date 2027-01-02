@@ -35,7 +35,19 @@ interface ResolveContext {
   workspacePackages: Map<string, WorkspacePackage>;
 }
 
+interface PackageManifest {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+}
+
 interface ResolveTemplateMetaOptions {
+  /**
+   * Package whose source is copied into the generated project as build tooling. Its dependencies become
+   * devDependencies.
+   *
+   * 源码会作为构建工具复制进生成项目的包目录，它的依赖并入生成项目的 devDependencies。
+   */
+  buildSourceDir?: string;
   /** 源 admin 应用目录。 */
   sourceDir: string;
   /** Monorepo 根目录。 */
@@ -45,10 +57,13 @@ interface ResolveTemplateMetaOptions {
 const SKIP_DIRS = new Set(['.git', '.turbo', 'dist', 'node_modules']);
 
 /**
- * `@skyroc/tsconfig` 的内容已经被展平进生成应用的 tsconfig.json，再留一条依赖只会指向一个装不上的私有包。 其余 workspace 依赖都必须保留——vite.config、uno.config 真的会
- * import 它们。
+ * `@skyroc/web-admin-vite` is copied into `vite/` as source, so it must not remain as a dependency either.
+ *
+ * `@skyroc/web-admin-vite` 的源码会复制进生成项目的 `vite/`，同样不能留作依赖。
+ *
+ * `@skyroc/tsconfig` 的内容已经被展平进生成应用的 tsconfig.json，再留一条依赖只会指向一个装不上的私有包。 其余 workspace 依赖都必须保留——uno.config 真的会 import 它们。
  */
-const INLINED_DEV_DEPENDENCIES = new Set(['@skyroc/tsconfig']);
+const INLINED_DEV_DEPENDENCIES = new Set(['@skyroc/tsconfig', '@skyroc/web-admin-vite']);
 
 /** Shell 源码会被 `pnpm create skyroc` 原样复制进生成项目的 `src/framework`（经 `@shell` 别名访问）， 依赖里不能再指向这个私有 workspace 包。 */
 const INLINED_DEPENDENCIES = new Set(['@skyroc/web-admin-shell']);
@@ -285,21 +300,29 @@ async function collectWorkspacePackages(workspaceRoot: string, patterns: string[
   return packages;
 }
 
+async function readManifest(packageDir: string) {
+  return JSON.parse(await readFile(path.join(packageDir, 'package.json'), 'utf8')) as PackageManifest;
+}
+
 /** 在 monorepo 内解析出模板的全部物化数据。只能在仓库内调用。 */
 export async function resolveTemplateMeta(options: ResolveTemplateMetaOptions): Promise<TemplateMeta> {
-  const { sourceDir, workspaceRoot } = options;
+  const { buildSourceDir, sourceDir, workspaceRoot } = options;
 
   const catalog = await readWorkspaceCatalog(workspaceRoot);
   const workspacePackages = await collectWorkspacePackages(workspaceRoot, catalog.packages);
   const context: ResolveContext = { catalog, workspacePackages };
 
-  const packageJson = JSON.parse(await readFile(path.join(sourceDir, 'package.json'), 'utf8')) as {
-    dependencies?: Record<string, string>;
-    devDependencies?: Record<string, string>;
-  };
+  const packageJson = await readManifest(sourceDir);
+  const buildPackageJson = buildSourceDir ? await readManifest(buildSourceDir) : undefined;
 
   const dependencies = resolveDependencies(packageJson.dependencies, context, INLINED_DEPENDENCIES);
-  const devDependencies = resolveDependencies(packageJson.devDependencies, context, INLINED_DEV_DEPENDENCIES);
+  // The app's own specifiers win, and anything it already lists as a runtime dependency is not repeated.
+  // 应用自己声明的版本优先；已经是运行时依赖的不再重复写进 devDependencies。
+  const devDependencies = resolveDependencies(
+    { ...buildPackageJson?.dependencies, ...packageJson.devDependencies },
+    context,
+    new Set([...INLINED_DEV_DEPENDENCIES, ...Object.keys(packageJson.dependencies ?? {})])
+  );
 
   const [tsconfig, oxlintConfig] = await Promise.all([
     flattenJsonConfig(path.join(sourceDir, 'tsconfig.json'), mergeTsconfig),

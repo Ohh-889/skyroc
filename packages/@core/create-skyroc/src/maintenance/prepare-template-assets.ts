@@ -174,6 +174,16 @@ async function copyShellSource(workspaceRoot: string, targetDir: string) {
   );
 }
 
+async function copyViteSource(viteSourceDir: string, targetDir: string) {
+  const source = path.join(viteSourceDir, 'src');
+
+  assertSourceExists(source);
+  await cp(source, path.join(targetDir, 'admin-vite'), {
+    filter: currentSource => !isTechnicalGeneratedPath(normalizeRelativePath(path.relative(source, currentSource))),
+    recursive: true
+  });
+}
+
 async function generateRouteTree(adminTargetDir: string) {
   const { configSchema, Generator } = await import('@tanstack/router-generator');
   const routeTreeTmpDir = await mkdtemp(path.join(tmpdir(), 'skyroc-route-tree-'));
@@ -200,6 +210,7 @@ export async function prepareTemplateAssets(options: PrepareTemplateAssetsOption
   const workspaceRoot = path.resolve(options.workspaceRoot || getWorkspaceRoot());
   const sourceDir = path.resolve(options.sourceDir || path.join(workspaceRoot, 'apps/admin'));
   const expoSourceDir = path.resolve(options.expoSourceDir || path.join(workspaceRoot, 'apps/expo-templete'));
+  const viteSourceDir = path.join(workspaceRoot, 'packages/web/admin-vite');
   const targetDir = path.resolve(options.targetDir || getTemplateAssetsDir());
 
   assertSafeTarget(targetDir, workspaceRoot, sourceDir);
@@ -211,12 +222,13 @@ export async function prepareTemplateAssets(options: PrepareTemplateAssetsOption
     copyRootAssets(workspaceRoot, targetDir),
     copyAdminSource(sourceDir, targetDir),
     copyExpoSource(expoSourceDir, targetDir),
-    copyShellSource(workspaceRoot, targetDir)
+    copyShellSource(workspaceRoot, targetDir),
+    copyViteSource(viteSourceDir, targetDir)
   ]);
   await generateRouteTree(path.join(targetDir, 'admin'));
 
   const [meta, expoMeta] = await Promise.all([
-    resolveTemplateMeta({ sourceDir, workspaceRoot }),
+    resolveTemplateMeta({ buildSourceDir: viteSourceDir, sourceDir, workspaceRoot }),
     resolveTemplateMeta({ sourceDir: expoSourceDir, workspaceRoot })
   ]);
   await Promise.all([

@@ -180,10 +180,13 @@ describe('standalone 模式', () => {
 
     expect(all['@skyroc/web-admin-shell']).toBeUndefined();
 
-    // 已内联的 admin shell 模块不应继续以独立包出现，只有构建预设仍走 registry。
-    const legacy = Object.keys(all).filter(
-      name => name.startsWith('@skyroc/web-admin-') && name !== '@skyroc/web-admin-vite'
-    );
+    // 私有包在 registry 上不存在，混进来会让 pnpm install 直接 404。
+    const meta = await readJson<{ unpublishedPackages: string[] }>(path.join(templateAssetsDir, 'admin.meta.json'));
+
+    expect(meta.unpublishedPackages).toEqual([]);
+
+    // shell 和 Vite 配置都以源码形式进入项目，不应再以独立包出现。
+    const legacy = Object.keys(all).filter(name => name.startsWith('@skyroc/web-admin-'));
 
     expect(legacy).toEqual([]);
   });
@@ -199,10 +202,37 @@ describe('standalone 模式', () => {
     expect(raw).not.toContain('@skyroc/tsconfig');
   });
 
-  it('vite.config 不再覆盖 shellAlias（吃 admin-vite 的默认值 src/framework）', async () => {
+  it('Vite 配置源码复制进 vite/，且默认 shell 指向 src/framework', async () => {
     const viteConfig = await readFile(path.join(standaloneDir, 'vite.config.ts'), 'utf8');
+    const presetConfig = await readFile(path.join(standaloneDir, 'vite/config.ts'), 'utf8');
 
-    expect(viteConfig).not.toContain('shellAlias');
+    expect(viteConfig).toContain("from './vite'");
+    expect(viteConfig).not.toContain('packages/web');
+    expect(presetConfig).toContain("DEFAULT_SHELL_ALIAS = 'src/framework'");
+    expect(presetConfig).not.toContain('packages/web');
+    expect(existsSync(path.join(standaloneDir, 'vite/plugins/index.ts'))).toBe(true);
+  });
+
+  it('Vite 配置 import 的包都已写进 package.json', async () => {
+    const { readdirSync } = await import('node:fs');
+    const pkg = await readJson<GeneratedPackageJson>(path.join(standaloneDir, 'package.json'));
+    const all = { ...pkg.dependencies, ...pkg.devDependencies };
+    const files = readdirSync(path.join(standaloneDir, 'vite'), { recursive: true }).map(String);
+    const sources = await Promise.all(
+      files.filter(file => file.endsWith('.ts')).map(file => readFile(path.join(standaloneDir, 'vite', file), 'utf8'))
+    );
+    const imported = sources
+      .flatMap(source => Array.from(source.matchAll(/from '([^'.][^']*)'/g), match => match[1]!))
+      .filter(specifier => !specifier.startsWith('node:'))
+      .map(specifier =>
+        specifier
+          .split('/')
+          .slice(0, specifier.startsWith('@') ? 2 : 1)
+          .join('/')
+      );
+
+    expect(imported.length).toBeGreaterThan(0);
+    expect(imported.filter(name => !all[name])).toEqual([]);
   });
 
   it('业务源码里的 @shell import 在 src/framework 下都能落到实际文件', async () => {
@@ -268,7 +298,8 @@ describe('workspace 模式', () => {
 
     const viteConfig = await readFile(path.join(workspaceDir, 'vite.config.ts'), 'utf8');
 
-    expect(viteConfig).toContain("shellAlias: '../../packages/web/admin'");
+    expect(viteConfig).toContain("from '../../packages/web/admin-vite/src'");
+    expect(existsSync(path.join(workspaceDir, 'vite'))).toBe(false);
   });
 });
 

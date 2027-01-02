@@ -174,16 +174,24 @@ export async function createAdminTemplate(name: string, options: CreateAdminTemp
   await cp(templateDir, targetDir, { recursive: true });
 
   if (options.workspace) {
-    // workspace 模式共用 packages/web/admin 的那份 shell（vite/tsconfig 里的 @shell 已指向它）。
+    // workspace 模式共用 packages/web/admin 的 shell 和 packages/web/admin-vite 的构建配置。
     await updatePackageJson(targetDir, packageName, description);
   } else {
-    // 独立模式把 shell 源码复制进项目，@shell 走 admin-vite 的默认别名 src/framework。
+    // 独立模式把 shell 和 Vite 配置的源码都复制进项目：前者放 src/framework，后者放 vite。
+    // 后者不能放 build，仓库的 .gitignore 会忽略同名目录。
     const shellTemplateDir = path.join(templateAssetsDir, 'admin-shell');
 
     if (!existsSync(shellTemplateDir)) {
       throw new Error(`Admin shell template is missing: ${shellTemplateDir}. Rebuild create-skyroc before packing.`);
     }
 
+    const viteTemplateDir = path.join(templateAssetsDir, 'admin-vite');
+
+    if (!existsSync(viteTemplateDir)) {
+      throw new Error(`Admin Vite template is missing: ${viteTemplateDir}. Rebuild create-skyroc before packing.`);
+    }
+
+    await cp(viteTemplateDir, path.join(targetDir, 'vite'), { recursive: true });
     await cp(shellTemplateDir, path.join(targetDir, 'src', 'framework'), { recursive: true });
     await applyStandaloneMaterialization({ description, packageName, targetDir, templateAssetsDir });
   }

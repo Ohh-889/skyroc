@@ -35,6 +35,7 @@ pnpm create skyroc my-app --template expo
 - `apps/admin` 提供应用源码；
 - `apps/expo-templete` 提供 Expo 应用源码；
 - `packages/web/admin` 的运行时目录进入生成项目的 `src/framework`；
+- `packages/web/admin-vite/src` 进入生成项目的 `vite`，其依赖并入 `devDependencies`；
 - 仓库根的协作说明、编辑器配置和 skills 进入 Admin、Expo 共用的 `root`；
 - workspace / catalog 依赖、tsconfig 与 oxlint 分别解析到 `admin.meta.json`、`expo.meta.json`。
 

@@ -34,25 +34,18 @@ interface StandaloneRewrite {
   replacement: string;
 }
 
-/**
- * 这些 script 靠 `pnpm --filter` 去构建同一个 workspace 里的 `@skyroc/web-admin-vite`。独立工程里该包直接来自 registry， 已经是构建产物，pre* 钩子只会因为
- * filter 不到包而失败。
- */
-const DROPPED_PACKAGE_SCRIPTS = [
-  'build:admin-vite',
-  'prebuild',
-  'prebuild:test',
-  'predev',
-  'predev:prod',
-  'prepreview'
-] as const;
-
 const STANDALONE_REWRITES: StandaloneRewrite[] = [
   {
     file: 'vite.config.ts',
-    hint: 'vite.config.ts 里没找到 monorepo 的 shellAlias 覆盖块，请同步更新 STANDALONE_REWRITES。',
-    pattern: /,\s*\/\/ monorepo 内 shell 源码[^\n]*\n\s*resolve:\s*\{\s*shellAlias:[^}]*\}/,
-    replacement: ''
+    hint: 'vite.config.ts 不再从 packages/web/admin-vite/src 导入，请同步更新 STANDALONE_REWRITES。',
+    pattern: /'\.\.\/\.\.\/packages\/web\/admin-vite\/src'/,
+    replacement: "'./vite'"
+  },
+  {
+    file: 'vite/config.ts',
+    hint: 'admin-vite 的 DEFAULT_SHELL_ALIAS 不再是预期的 monorepo 路径，请同步更新 STANDALONE_REWRITES。',
+    pattern: /DEFAULT_SHELL_ALIAS = '[^']*'/,
+    replacement: "DEFAULT_SHELL_ALIAS = 'src/framework'"
   },
   {
     file: 'uno.config.ts',
@@ -103,14 +96,6 @@ async function materializePackageJson(options: MaterializeOptions) {
   packageJson.private = true;
   packageJson.dependencies = meta.dependencies;
   packageJson.devDependencies = meta.devDependencies;
-
-  const scripts = packageJson.scripts as Record<string, string> | undefined;
-
-  if (scripts) {
-    for (const script of DROPPED_PACKAGE_SCRIPTS) {
-      delete scripts[script];
-    }
-  }
 
   await writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
 }
