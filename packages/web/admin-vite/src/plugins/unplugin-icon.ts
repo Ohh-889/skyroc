@@ -3,8 +3,8 @@ import Icons from 'unplugin-icons/vite';
 import type { PluginOption } from 'vite';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
 
-import type { AdminViteIconOptions } from '../types';
-import { resolveAdminIconOptions } from './icon-utils';
+import type { AdminViteIconOptions } from '../types.ts';
+import { resolveAdminIconOptions } from './icon-utils.ts';
 
 /** Options for the SVG sprite and React icons. SVG 雪碧图和 React 图标组件的配置。 */
 export interface SetupAdminUnpluginIconOptions extends AdminViteIconOptions {

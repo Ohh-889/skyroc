@@ -2,8 +2,8 @@ import { FileSystemIconLoader } from '@iconify/utils/lib/loader/node-loaders';
 import { presetIcons } from '@unocss/preset-icons';
 import unocss from '@unocss/vite';
 
-import type { AdminViteIconOptions } from '../types';
-import { resolveAdminIconOptions } from './icon-utils';
+import type { AdminViteIconOptions } from '../types.ts';
+import { resolveAdminIconOptions } from './icon-utils.ts';
 
 /** UnoCSS icon preset options. UnoCSS 图标预设选项。 */
 export interface SetupAdminUnocssOptions extends AdminViteIconOptions {

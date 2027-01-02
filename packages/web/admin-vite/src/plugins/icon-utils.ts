@@ -1,7 +1,7 @@
 import path from 'node:path';
 import process from 'node:process';
 
-import type { AdminViteIconOptions } from '../types';
+import type { AdminViteIconOptions } from '../types.ts';
 
 /** Optional overrides for the shared icon defaults. 用于覆盖图标默认值的可选配置。 */
 export type ResolveAdminIconOptions = AdminViteIconOptions;

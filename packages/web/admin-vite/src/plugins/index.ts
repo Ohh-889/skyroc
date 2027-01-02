@@ -3,27 +3,27 @@ import type { PluginOption } from 'vite';
 import inspect from 'vite-plugin-inspect';
 import removeConsole from 'vite-plugin-remove-console';
 
-import type { AdminVitePluginAppendOptions, MaybePluginConfig } from '../types';
-import { type SetupAdminAutoImportOptions, setupAdminAutoImport } from './auto-import';
-import { type SetupAdminBabelPluginOptions, setupAdminBabelPlugin } from './babel';
-import { type SetupAdminHtmlPluginOptions, setupAdminHtmlPlugin } from './html';
-import { type SetupAdminProjectInfoOptions, setupAdminProjectInfo } from './info';
-import { type SetupAdminReactPluginOptions, setupAdminReactPlugin } from './react';
-import { type SetupAdminRouterPluginOptions, setupAdminRouterPlugins } from './router';
-import { type SetupAdminUnocssOptions, setupAdminUnocss } from './unocss';
-import { type SetupAdminUnpluginIconOptions, setupAdminUnpluginIcon } from './unplugin-icon';
+import type { AdminVitePluginAppendOptions, MaybePluginConfig } from '../types.ts';
+import { type SetupAdminAutoImportOptions, setupAdminAutoImport } from './auto-import.ts';
+import { type SetupAdminBabelPluginOptions, setupAdminBabelPlugin } from './babel.ts';
+import { type SetupAdminHtmlPluginOptions, setupAdminHtmlPlugin } from './html.ts';
+import { type SetupAdminProjectInfoOptions, setupAdminProjectInfo } from './info.ts';
+import { type SetupAdminReactPluginOptions, setupAdminReactPlugin } from './react.ts';
+import { type SetupAdminRouterPluginOptions, setupAdminRouterPlugins } from './router.ts';
+import { type SetupAdminUnocssOptions, setupAdminUnocss } from './unocss.ts';
+import { type SetupAdminUnpluginIconOptions, setupAdminUnpluginIcon } from './unplugin-icon.ts';
 
 type InspectOptions = NonNullable<Parameters<typeof inspect>[0]>;
 type RemoveConsoleOptions = NonNullable<Parameters<typeof removeConsole>[0]>;
 
-export * from './auto-import';
-export * from './babel';
-export * from './html';
-export * from './info';
-export * from './react';
-export * from './router';
-export * from './unocss';
-export * from './unplugin-icon';
+export * from './auto-import.ts';
+export * from './babel.ts';
+export * from './html.ts';
+export * from './info.ts';
+export * from './react.ts';
+export * from './router.ts';
+export * from './unocss.ts';
+export * from './unplugin-icon.ts';
 
 /** Set any built-in plugin to `false` to skip it. 将任一内置插件设为 `false` 即可跳过注册。 */
 export interface SetupAdminVitePluginsConfig extends AdminVitePluginAppendOptions {

@@ -4,15 +4,15 @@ import process from 'node:process';
 import { defineConfig as defineViteConfig, loadEnv, mergeConfig } from 'vite';
 import type { CSSOptions, ConfigEnv, UserConfig, UserConfigExport } from 'vite';
 
-import { createAdminBuildOptions, createAdminScssPreprocessorOptions } from './build';
-import type { CreateAdminBuildOptionsOptions } from './build';
-import { setupAdminVitePlugins } from './plugins';
-import type { SetupAdminVitePluginsConfig } from './plugins';
-import { createAdminViteProxy, createAdminViteServiceConfig } from './proxy';
-import type { AdminViteServiceConfig, AdminViteServiceEnv } from './proxy';
-import { getBuildTime } from './time';
-import type { GetBuildTimeOptions } from './time';
-import type { MaybePluginConfig } from './types';
+import { createAdminBuildOptions, createAdminScssPreprocessorOptions } from './build.ts';
+import type { CreateAdminBuildOptionsOptions } from './build.ts';
+import { setupAdminVitePlugins } from './plugins/index.ts';
+import type { SetupAdminVitePluginsConfig } from './plugins/index.ts';
+import { createAdminViteProxy, createAdminViteServiceConfig } from './proxy.ts';
+import type { AdminViteServiceConfig, AdminViteServiceEnv } from './proxy.ts';
+import { getBuildTime } from './time.ts';
+import type { GetBuildTimeOptions } from './time.ts';
+import type { MaybePluginConfig } from './types.ts';
 
 /** A literal value or a function evaluated after loading the environment. 固定值或加载环境变量后求值的函数。 */
 type AdminViteConfigValue<T, E extends AdminViteEnv> = T | ((context: AdminViteConfigContext<E>) => T);

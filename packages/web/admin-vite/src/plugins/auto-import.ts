@@ -1,8 +1,8 @@
 import AutoImport from 'unplugin-auto-import/vite';
 import IconsResolver from 'unplugin-icons/resolver';
 
-import type { AdminViteIconOptions } from '../types';
-import { resolveAdminIconOptions } from './icon-utils';
+import type { AdminViteIconOptions } from '../types.ts';
+import { resolveAdminIconOptions } from './icon-utils.ts';
 
 type AutoImportOptions = NonNullable<Parameters<typeof AutoImport>[0]>;
 

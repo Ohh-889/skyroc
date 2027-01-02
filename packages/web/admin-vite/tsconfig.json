@@ -1,6 +1,7 @@
 {
   "extends": "@skyroc/tsconfig/web.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "outDir": "./dist",
     "rootDir": ".",
     "types": ["node", "vite/client"]
