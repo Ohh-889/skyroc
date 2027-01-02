@@ -126,5 +126,5 @@
     "node": ">=18.12.0",
     "pnpm": ">=11"
   },
-  "website": "https://skyroc-admin.com/home/"
+  "website": "https://admin.skyroc.me/home/"
 }
