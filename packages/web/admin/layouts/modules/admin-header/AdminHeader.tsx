@@ -98,7 +98,7 @@ const GlobalHeader = memo(() => {
         className="h-full flex-y-center flex-1-hidden"
         id={GLOBAL_HEADER_MENU_ID}
       >
-        {!isMobile && !showMenu && <AdminBreadcrumb />}
+        {!isMobile && !showMenu && header.breadcrumb.visible && <AdminBreadcrumb />}
       </div>
 
       <div className="h-full flex-y-center justify-end">

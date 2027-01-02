@@ -1,3 +1,4 @@
+import { useSettingsTheme } from '@shell/theme';
 import { I18nLabel, SvgIcon } from '@shell/ui/compose';
 import { Link } from '@tanstack/react-router';
 import { Breadcrumb as ABreadcrumb, type BreadcrumbProps } from 'antd';
@@ -22,6 +23,7 @@ const itemRender: BreadcrumbProps['itemRender'] = (currentRoute, _, items) => {
 
 const AdminBreadcrumb = () => {
   const { activeMenu, currentMenu, getMenuInfoByPath, home, openKeys, selectedKey } = useAdminMenus();
+  const { header } = useSettingsTheme();
   const { defaultIcon } = getAdminLayoutsOptions();
 
   const isHome = selectedKey[0] === home;
@@ -39,11 +41,13 @@ const AdminBreadcrumb = () => {
       return {
         title: (
           <>
-            <SvgIcon
-              className="text-icon mr-4px"
-              icon={menuInfo.menu?.icon || defaultIcon}
-              localIcon={menuInfo.menu?.localIcon}
-            />
+            {header.breadcrumb.showIcon && (
+              <SvgIcon
+                className="text-icon mr-4px"
+                icon={menuInfo.menu?.icon || defaultIcon}
+                localIcon={menuInfo.menu?.localIcon}
+              />
+            )}
             <span>
               <I18nLabel
                 fallback={menuInfo.title}

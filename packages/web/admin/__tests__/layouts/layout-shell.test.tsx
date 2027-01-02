@@ -141,6 +141,27 @@ describe('页头与面包屑', () => {
     expect(result.current.themeDrawerVisible).toBe(true);
   });
 
+  it('面包屑和图标按主题设置显示', async () => {
+    const { wrapper } = await createShell('vertical', '/detail');
+    const theme = renderHook(useSettingsTheme, { wrapper });
+    render(
+      <I18nextProvider i18n={i18n}>
+        <AdminHeader />
+      </I18nextProvider>,
+      { wrapper }
+    );
+    const { header } = theme.result.current;
+    act(() =>
+      theme.result.current.setSettings({ header: { ...header, breadcrumb: { visible: true, showIcon: false } } })
+    );
+    expect(screen.getByText('用户详情')).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'mdi:user' })).toBeNull();
+    act(() =>
+      theme.result.current.setSettings({ header: { ...header, breadcrumb: { visible: false, showIcon: true } } })
+    );
+    expect(screen.queryByText('用户详情')).toBeNull();
+  });
+
   it.each(['/home', '/missing'])('在 %s 去重首页，跳过已失效的父级链接', async path => {
     const { wrapper } = await createShell('vertical', path);
     render(
