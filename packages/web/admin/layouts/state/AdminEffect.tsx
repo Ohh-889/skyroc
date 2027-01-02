@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useSettingsTheme } from '@shell/theme';
+import { useUpdateEffect } from 'ahooks';
 import { useEffect } from 'react';
 
 import { LAYOUT_MODE_VERTICAL } from '../constant';
@@ -8,7 +9,7 @@ import AdminTabEffect from './AdminTabEffect';
 import { useAdminState } from './use-admin-state';
 
 const AdminEffect = () => {
-  const { isMobile, mixSiderFixed, setSiderCollapse, siderCollapse } = useAdminState();
+  const { isMobile, mixSiderFixed, setMixSiderFixed, setSiderCollapse, siderCollapse } = useAdminState();
 
   const { layout, setThemeLayout } = useSettingsTheme();
   const { storage } = getAdminLayoutsOptions();
@@ -38,16 +39,14 @@ const AdminEffect = () => {
     }
   }, [isMobile]);
 
+  // Restore once per layout. Reading it in useAdminState would reset the pin whenever a new consumer mounts.
+  // 每个布局只恢复一次；放在 useAdminState 里读取，会让每个新挂载的调用方都把固定状态重置一遍。
   useEffect(() => {
-    function handleBeforeUnload() {
-      storage.set('mixSiderFixed', mixSiderFixed ? 'Y' : 'N');
-    }
+    setMixSiderFixed(storage.get('mixSiderFixed') === 'Y');
+  }, []);
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
+  useUpdateEffect(() => {
+    storage.set('mixSiderFixed', mixSiderFixed ? 'Y' : 'N');
   }, [mixSiderFixed]);
 
   return <AdminTabEffect />;

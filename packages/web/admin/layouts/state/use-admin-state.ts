@@ -2,10 +2,8 @@ import { useSettingsTheme } from '@shell/theme';
 import { atomWithPartial } from '@skyroc/core-state';
 import { useResponsive } from 'ahooks';
 import { useAtom } from 'jotai';
-import { useEffect } from 'react';
 
 import { LAYOUT_MODE_VERTICAL_HYBRID_HEADER_FIRST, LAYOUT_MODE_VERTICAL_MIX } from '../constant';
-import { getAdminLayoutsOptions } from '../setup';
 
 const initialState = {
   siderCollapse: false,
@@ -34,7 +32,6 @@ export const useAdminState = () => {
   const [adminState, setAdminState] = useAtom(adminStateAtom);
 
   const { layout, page, sider } = useSettingsTheme();
-  const { storage } = getAdminLayoutsOptions();
 
   const responsive = useResponsive();
 
@@ -94,10 +91,6 @@ export const useAdminState = () => {
 
     setReloadFlag(true);
   }
-
-  useEffect(() => {
-    setAdminState({ mixSiderFixed: storage.get('mixSiderFixed') === 'Y' });
-  }, [setAdminState, storage]);
 
   return {
     adminState,

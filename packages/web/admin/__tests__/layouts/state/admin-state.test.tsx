@@ -137,6 +137,19 @@ describe('AdminEffect', () => {
     expect(storage).not.toHaveProperty('backupThemeSettingBeforeIsMobile');
   });
 
+  it('固定子菜单后立即保存，其他组件挂载时不重置', async () => {
+    const { storage, wrapper } = await createLayoutContext();
+    const { result } = renderHook(useAdminState, { wrapper });
+    render(<AdminEffect />, { wrapper });
+
+    act(() => result.current.setMixSiderFixed(true));
+    expect(storage.mixSiderFixed).toBe('Y');
+
+    delete storage.mixSiderFixed;
+    renderHook(useAdminState, { wrapper });
+    expect(result.current.mixSiderFixed).toBe(true);
+  });
+
   it('页面离开时持久化最新侧栏状态和标签，卸载后不再写入', async () => {
     const { storage, wrapper } = await createLayoutContext();
     storage.mixSiderFixed = 'Y';
