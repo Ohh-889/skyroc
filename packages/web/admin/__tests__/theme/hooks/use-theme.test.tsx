@@ -137,6 +137,21 @@ describe('useTheme - setSettings / 派生颜色', () => {
     expect(result.current.otherColor.error).toBe(defaultThemeSettings.otherColor.error);
   });
 
+  it('信息色跟随主色变化，关闭跟随后恢复独立设置的信息色', () => {
+    const { Wrapper } = createWrapper();
+    const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });
+
+    act(() => result.current.updateThemeColors('info', '#225588'));
+    act(() => result.current.setSettings({ isInfoFollowPrimary: true }));
+    act(() => result.current.updateThemeColors('primary', '#112233'));
+
+    expect(result.current.themeColors.info).toBe('#112233');
+    expect(result.current.otherColor.info).toBe('#225588');
+
+    act(() => result.current.setSettings({ isInfoFollowPrimary: false }));
+    expect(result.current.themeColors.info).toBe('#225588');
+  });
+
   it('updateThemeColors 在 recommendColor=true 时走推荐调色板', () => {
     const { Wrapper } = createWrapper();
     const { result } = renderHook(() => useTheme(), { wrapper: Wrapper });

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { defaultThemeSettings } from '@shell/theme/config/default';
 import { themeSettingsAtom } from '@shell/theme/hooks';
-import { defineThemeOverrides, setupTheme } from '@shell/theme/setup';
+import { defineThemeOverrides, getInternalStorage, setupTheme } from '@shell/theme/setup';
 
 function createStorageMock(initial: Record<string, unknown> = {}) {
   const store: Record<string, unknown> = { ...initial };
@@ -39,6 +39,16 @@ describe('defineThemeOverrides', () => {
 });
 
 describe('setupTheme - 开发环境', () => {
+  it('无参数初始化时向主题副作用提供默认存储，重新初始化后改用宿主存储', () => {
+    setupTheme();
+    getInternalStorage()?.set('themeColor', '#123456');
+    expect(window.localStorage.getItem('SR_themeColor')).toBe(JSON.stringify('#123456'));
+
+    const storage = createStorageMock();
+    setupTheme({ storage });
+    expect(getInternalStorage()).toBe(storage);
+  });
+
   it('默认开发环境直接使用默认配置且不读 storage', () => {
     const storage = createStorageMock();
 

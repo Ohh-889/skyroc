@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { azir, compact, dark, defaultPreset, getAllPresets, getPreset, presets, shadcn } from '@shell/theme/presets';
 
@@ -10,7 +10,7 @@ describe('presets', () => {
   it('每个预设有 name / order 字段', () => {
     for (const value of Object.values(presets)) {
       expect(value).toHaveProperty('name');
-      expect(typeof (value as any).order).toBe('number');
+      expect(typeof value.order).toBe('number');
     }
   });
 
@@ -41,10 +41,25 @@ describe('getAllPresets', () => {
   });
 
   it('order 字段单调不下降', () => {
-    const orders = getAllPresets().map(p => (p as any).order ?? 0);
+    const orders = getAllPresets().map(p => p.order);
 
     for (let i = 1; i < orders.length; i += 1) {
       expect(orders[i]).toBeGreaterThanOrEqual(orders[i - 1]);
+    }
+  });
+
+  it('未指定顺序的预设按 0 排在正序号预设之前', async () => {
+    vi.resetModules();
+    vi.doMock('@shell/theme/presets/compact.json', () => ({ default: { ...compact, order: undefined } }));
+    try {
+      const catalog = await import('@shell/theme/presets');
+      const sorted = catalog.getAllPresets();
+
+      expect(sorted[0]).toBe(catalog.compact);
+      expect(sorted[1]).toBe(catalog.defaultPreset);
+    } finally {
+      vi.doUnmock('@shell/theme/presets/compact.json');
+      vi.resetModules();
     }
   });
 });

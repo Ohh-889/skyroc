@@ -1,10 +1,22 @@
 import derivativeDark from '@shell/theme/antd-algorithm/algorithm/dark';
 import derivative from '@shell/theme/antd-algorithm/algorithm/default';
 import { seedToken } from '@shell/theme/antd-algorithm/seed';
-import type { SeedToken } from 'antd/lib/theme/interface';
+import { theme } from 'antd';
 import { describe, expect, it } from 'vitest';
 
-const token = seedToken as unknown as SeedToken;
+const token = { ...theme.defaultSeed, ...seedToken };
+
+it.each([
+  ['浅色', derivative],
+  ['深色', derivativeDark]
+] as const)('%s模式跳过空预设色，其他色板和主色仍正常生成', (_, generate) => {
+  const result = generate({ ...token, blue: '' });
+
+  expect(result).not.toHaveProperty('blue1');
+  expect(result).not.toHaveProperty('blue-500');
+  expect(result).toHaveProperty('geekblue-500');
+  expect(result.colorPrimary.toLowerCase()).toBe(token.colorPrimary.toLowerCase());
+});
 
 describe('derivative（light 模式）', () => {
   it('应继承 seed token 中的非颜色字段', () => {
