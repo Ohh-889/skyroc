@@ -50,7 +50,9 @@ export const Route = createFileRoute('/(admin)/orders/')({
 });
 ```
 
-这个示例要求用户具有 `R_ADMIN` 或配置的超级角色。**布局下的页面路由如果没有 `staticData`，菜单生成器会连同它的子路由一起跳过。**
+这个示例要求用户具有 `R_ADMIN` 或配置的[超级角色](./docs/menus_zh.md#超级角色)。**布局下的页面路由如果没有 `staticData`，菜单生成器会连同它的子路由一起跳过。**
+
+这里的 `orders.pending` 是自己取的名字。只配置 `valueKey` 时，角标起初不显示。调用 `setMenuBadgeValue('orders.pending', 12)` 后，“订单”旁会显示 12。固定数字和红点见[侧栏角标示例](./docs/menus_zh.md#更新角标)。
 
 详情页 `/(admin)/orders/$id` 与列表页分别声明权限。下面的配置会隐藏详情页入口、高亮订单菜单，并允许同时打开多条订单。
 

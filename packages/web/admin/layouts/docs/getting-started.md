@@ -56,12 +56,14 @@ setupAdminLayouts({
   defaultHome: '/home',
   defaultIcon: 'mdi:menu',
   menuCategories: { admin: { key: 'admin', layout: '/(admin)' } },
-  permissionSuperRole: 'R_SUPER',
+  permissionSuperRole: import.meta.env.VITE_STATIC_SUPER_ROLE,
   routeMode: import.meta.env.VITE_AUTH_ROUTE_MODE === 'dynamic' ? 'dynamic' : 'static',
   routeTree,
   storage: createStorage<StorageType.Local>('local', 'MY_APP_')
 });
 ```
+
+`menuCategories` determines [where each layout gets its menus](#menu-categories). `permissionSuperRole` names the [role that bypasses role checks](./menus.md#super-role). Generated projects pass `R_SUPER` by default. Omit this option to apply the declared role requirements to everyone.
 
 This configuration defaults to static menus. For dynamic mode, also pass [`loadDynamicRoutes`](./menus.md#use-backend-menus) in the options.
 
@@ -95,9 +97,27 @@ export function assertRouteAccess(matches: MakeRouteMatchUnion[], userInfo: Api.
 }
 ```
 
+## Menu categories
+
+**`menuCategories` defines the navigation trees in an app and pairs each with a layout route.** If the whole admin area shares one menu, keep the `admin` entry in `src/features/menus/menu-category.ts`. For a new Orders or Users entry, [add a page route](../README.md#add-a-page-to-the-menu) under `src/pages/(admin)/`. No new category is needed.
+
+With the default `admin: { key: 'admin', layout: '/(admin)' }`, three things happen after sign-in in static mode.
+
+1. `initMenus` uses `layout: '/(admin)'` to find the top-level layout route defined by `src/pages/(admin)/layout.tsx` and visits its pages. Other groups, such as the login page under `/(auth)`, stay out of this menu.
+2. The shell stores the menu tree and path index under `key: 'admin'`. Read the tree with `useMenus().menus.get('admin')`.
+3. `<AdminLayout />` defaults to the first category, equivalent here to `<AdminLayout categoryKey="admin" />`. `useAdminMenus()` reads the current category for the sidebar, search and breadcrumbs.
+
+| Setting              | Example                                       | Purpose                                                                                                                                          |
+| -------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Object key and `key` | Use `admin` for both                          | Identifies the menu selected by `categoryKey`. Mismatched keys can break static menu generation                                                  |
+| `layout`             | A TanStack Router route ID such as `/(admin)` | Static mode looks for a direct child of the root route. No match leaves an empty menu. Use the layout route ID even when a page URL is `/orders` |
+| `home`               | Optional page path such as `/home`            | Sets the category's home tab, breadcrumb and default logo destination. Falls back to the global home if omitted or inaccessible                  |
+
+In dynamic mode, the **top-level backend node** sets `layout` to the category's `key`, such as `'admin'`. The entire branch belongs to that category. Omitting it selects the first category. Categories organize navigation. The [route guard](#check-route-access) still checks access.
+
 ## Add another layout
 
-Use categories to give the portal and the admin area separate menus. To move the same menu between the header and sidebar, [switch layout modes](./layout-modes.md#switch-layouts).
+Add a `portal` category when one app needs separate menus for the admin area and a portal. To move the same menu from the sidebar to the header, [switch layout modes](./layout-modes.md#switch-layouts).
 
 Add the category in `src/features/menus/menu-category.ts` and pass the updated `menuCategories` to `setupAdminLayouts`. Create a top-level layout route in `src/pages/(portal)/layout.tsx`, keep the authentication guard and pass its `categoryKey` to the layout.
 
@@ -123,10 +143,12 @@ export const PortalLayout = () => {
 };
 ```
 
-- Each object key must equal its `key`. Otherwise static menu generation throws.
-- `layout` must be a direct child of the root route. If nothing matches, the menu is empty and no warning appears.
-- `home` is the category's home, used by the home tab, breadcrumb and logo. The global home is used when it is omitted or the user cannot access it. `/dashboard` in this example must be a page under `/(portal)`.
+| Page file                                | Static layout route ID | Top-level dynamic `layout` | Component displaying the menu          |
+| ---------------------------------------- | ---------------------- | -------------------------- | -------------------------------------- |
+| `src/pages/(admin)/orders/index.tsx`     | `/(admin)`             | `'admin'` or omitted       | `<AdminLayout />`                      |
+| `src/pages/(portal)/dashboard/index.tsx` | `/(portal)`            | `'portal'`                 | `<AdminLayout categoryKey="portal" />` |
+
 - `home` does not affect guards or the redirect after sign-in. The host still decides those, usually with `useMenus().home`.
 - All categories share one set of tab data. Switching layouts only restores tabs in `globalTabs` that belong to the new category. Open tabs are not remembered separately for each layout.
 
-In dynamic mode, set `layout: 'portal'` on the top-level backend node. Omitting it selects the first category. Follow the [standalone checks](./development.md#in-a-standalone-project) to verify menus, tabs and breadcrumbs.
+Follow the [standalone checks](./development.md#in-a-standalone-project) to verify menus, tabs and breadcrumbs.

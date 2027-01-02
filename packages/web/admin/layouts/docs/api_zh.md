@@ -35,18 +35,18 @@
 
 `setupAdminLayouts(options: AdminLayoutsOptions): void` 在首次渲染前调用。未调用时，依赖配置的 API 会抛错。
 
-| 选项                  | 必填     | 类型与作用                                                                                            |
-| --------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `defaultHome`         | 是       | `Router.RoutePath`。静态模式的首页，也是动态首页缺失时的后备                                          |
-| `defaultIcon`         | 是       | `string`，菜单没有图标时使用的 Iconify 图标                                                           |
-| `menuCategories`      | 是       | `Record<string, AdminLayoutMenuCategory>`，每项含 `key`、布局路由 ID `layout` 和可选的首页 `home`     |
-| `routeMode`           | 是       | `'static' \| 'dynamic'`                                                                               |
-| `routeTree`           | 是       | `AnyRoute`，TanStack Router 生成的路由树                                                              |
-| `storage`             | 是       | `AdminLayoutsStorage`，同步的 `get(key)`、`set(key, value)` 和 `remove(key)`，`get` 无值时返回 `null` |
-| `loadDynamicRoutes`   | 动态模式 | `() => Promise<AdminLayoutsDynamicRoutes>`。缺失时 `initMenus` 抛错                                   |
-| `menuNodeCallback`    | 否       | `MenuNodeCallback`，即 `(routeId: Router.RouteId) => MenuNodeConfig[]`                                |
-| `extras`              | 否       | `Partial<Record<Router.Extra, ComponentType<any>>>`，组件接收 `GeneratedMenu` 的字段作为 props        |
-| `permissionSuperRole` | 否       | `string`，拥有该角色的用户通过所有角色检查                                                            |
+| 选项                  | 必填     | 类型与作用                                                                                                                                     |
+| --------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultHome`         | 是       | `Router.RoutePath`。静态模式的首页，也是动态首页缺失时的后备                                                                                   |
+| `defaultIcon`         | 是       | `string`，菜单没有图标时使用的 Iconify 图标                                                                                                    |
+| `menuCategories`      | 是       | `Record<string, AdminLayoutMenuCategory>`，为每套布局指定[菜单来源和分类首页](./getting-started_zh.md#菜单分类)。单后台保留默认的 `admin` 即可 |
+| `routeMode`           | 是       | `'static' \| 'dynamic'`                                                                                                                        |
+| `routeTree`           | 是       | `AnyRoute`，TanStack Router 生成的路由树                                                                                                       |
+| `storage`             | 是       | `AdminLayoutsStorage`，同步的 `get(key)`、`set(key, value)` 和 `remove(key)`，`get` 无值时返回 `null`                                          |
+| `loadDynamicRoutes`   | 动态模式 | `() => Promise<AdminLayoutsDynamicRoutes>`。缺失时 `initMenus` 抛错                                                                            |
+| `menuNodeCallback`    | 否       | `MenuNodeCallback`，即 `(routeId: Router.RouteId) => MenuNodeConfig[]`                                                                         |
+| `extras`              | 否       | `Partial<Record<Router.Extra, ComponentType<any>>>`，组件接收 `GeneratedMenu` 的字段作为 props                                                 |
+| `permissionSuperRole` | 否       | `string`，匹配 `userInfo.roles` 时跳过本模块的[菜单与路由角色检查](./menus_zh.md#超级角色)。省略时没有特权角色                                 |
 
 - `AdminLayoutsDynamicRoutes` 含 `routes: Api.Route.BackendRoute[]` 和可选的 `home`。
 - `MenuNodeConfig` 的字段均可选，包含 `id`、`path`、`children` 和全部[路由元数据](#路由元数据)。除分割线外必须提供 `path`，否则节点会被忽略。外链节点同样需要 `path` 作为唯一标识。
@@ -188,7 +188,11 @@
 
 ## 菜单角标
 
-路由的 `menu.badge` 声明角标，以下函数更新它的动态值。函数可在组件外调用，均返回 `void`。
+**`key` 没有默认值。** 在路由的 `staticData.menu.badge.valueKey` 中自定义一个名称，例如 `'orders.pending'`，再调用 `setMenuBadgeValue('orders.pending', 12)`。框架不会从路由 ID 或路径推导这个名称。仅调用函数不会给菜单添加角标。
+
+固定数字只需 `menu: { badge: { value: 3 } }`，红点只需 `menu: { badge: { type: 'dot', variant: 'error' } }`。两者都可以省略 `valueKey`。详见[在侧栏显示和更新角标](./menus_zh.md#更新角标)。
+
+前三个函数可在组件外调用，均返回 `void`。`useAdminMenuBadges()` 是 React Hook。
 
 | API                             | 作用                                                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -197,19 +201,19 @@
 | `clearMenuBadgeValues(keys?)`   | 删除指定的 `keys: string[]`，省略时全部删除                                                 |
 | `useAdminMenuBadges()`          | 返回响应式的 `badgeValues` 和以上三个函数                                                   |
 
-| `Router.MenuBadge` 字段 | 默认值    | 含义                                                        |
-| ----------------------- | --------- | ----------------------------------------------------------- |
-| `type`                  | `normal`  | `dot` 始终显示圆点，忽略数值                                |
-| `value`                 | 无        | 静态值，没有动态值时使用                                    |
-| `valueKey`              | 无        | 动态值的键                                                  |
-| `showZero`              | `false`   | 值为 `0` 时是否显示                                         |
-| `variant`               | `default` | `default`、`primary`、`info`、`success`、`warning`、`error` |
+| `Router.MenuBadge` 字段 | 默认值    | 含义                                                                              |
+| ----------------------- | --------- | --------------------------------------------------------------------------------- |
+| `type`                  | `normal`  | `dot` 始终显示圆点，忽略数值                                                      |
+| `value`                 | 无        | 静态值，没有动态值时使用                                                          |
+| `valueKey`              | 无        | 业务自定义的非空字符串，传给 `setMenuBadgeValue` 的第一个参数。省略时只读 `value` |
+| `showZero`              | `false`   | 值为 `0` 时是否显示                                                               |
+| `variant`               | `default` | `default`、`primary`、`info`、`success`、`warning`、`error`                       |
 
-设为 `null`、`undefined` 或空字符串会隐藏角标。要恢复静态 `value`，调用 `clearMenuBadgeValues([key])`。
+将动态值显式设为 `null`、`undefined` 或空字符串会隐藏 `normal` 角标。要恢复静态 `value`，调用 `clearMenuBadgeValues([key])`。
 
 ## 权限与路径
 
-下表的 `userInfo` 类型为 `Api.Auth.UserInfo | null | undefined`，只读取 `roles`。
+下表的 `userInfo` 类型为 `Api.Auth.UserInfo | null | undefined`，只读取 `roles`。[超级角色](./menus_zh.md#超级角色)也需要通过动态模式的路径检查。
 
 | 函数                                            | 返回值                            | 作用                                                                      |
 | ----------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------- |

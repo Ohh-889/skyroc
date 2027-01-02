@@ -6,7 +6,7 @@ Generated admin projects use [static menus](#static-menus) by default. Use [back
 
 ## From routes to menus
 
-After sign-in, the host passes the current user to `initMenus` in `src/features/auth/use-auth.ts`. [`useMenus()`](../features/menus/use-menus.ts) stores two results per category.
+After sign-in, the host passes the current user to `initMenus` in `src/features/auth/use-auth.ts`. [`useMenus()`](../features/menus/use-menus.ts) stores two results per [menu category](./getting-started.md#menu-categories).
 
 | Result                | Contents                                                                                           | Used by                                                   |
 | --------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -69,19 +69,51 @@ const ordersRoute = {
 
 The [backend route normalizer](../features/menus/dynamic-routes.ts) converts `/orders/:id` to `/orders/$id` before checking the frontend route tree. Return nested `children` in the response. The normalizer does not build a tree from `parentId`. For multiple tabs, keep the backend's `multiTab` in sync with the frontend's `tab.multi`. See [tabs and caching](./tabs-and-cache.md) and the [dynamic route fields](./api.md#dynamic-routes).
 
+## Super role
+
+In generated projects, `src/bootstrap.tsx` passes `import.meta.env.VITE_STATIC_SUPER_ROLE` to `permissionSuperRole`. The template sets it to `R_SUPER`. This option names **the role that bypasses menu and route role checks**. The current user’s `userInfo.roles` must contain that exact string. The option itself grants no roles.
+
+Consider an order page requiring `R_ADMIN`. Assume the page exists and, in dynamic mode, the backend returned it.
+
+| `userInfo.roles` | With `permissionSuperRole: 'R_SUPER'` | Option omitted or empty |
+| ---------------- | ------------------------------------- | ----------------------- |
+| `['R_ADMIN']`    | Allowed by the page rule              | Allowed                 |
+| `['R_SUPER']`    | Allowed by the role bypass            | Denied                  |
+| `['R_USER']`     | Denied                                | Denied                  |
+
+Despite `STATIC` in the variable name, both modes use the [role check](../features/menus/permissions.ts). Static mode checks `permissions` along the matched route chain. Dynamic mode uses permissions mapped from `handle.roles`. The super role still requires sign-in, leaves hidden entries hidden and cannot open pages missing from the dynamic menu index. Backend APIs enforce their own access rules.
+
 ## Update a badge
 
-Once the orders menu declares `badge: { valueKey: 'orders.pending', variant: 'error' }`, update the count from an API callback or an event handler without regenerating menus.
+### Display a sidebar badge
+
+No global switch is required. Expand the sidebar and set `badge` inside the [orders route](../README.md#add-a-page-to-the-menu)'s `staticData.menu`, keeping the existing icon, order and other fields. Choose one of these options.
+
+| Desired result            | Setting inside `staticData.menu`                          | Additional action                                  |
+| ------------------------- | --------------------------------------------------------- | -------------------------------------------------- |
+| Fixed count of 3          | `badge: { value: 3 }`                                     | None                                               |
+| Persistent red dot        | `badge: { type: 'dot', variant: 'error' }`                | None. A dot ignores the value                      |
+| Pending count from an API | `badge: { valueKey: 'orders.pending', variant: 'error' }` | Write the count under the same key when it arrives |
+
+For dynamic menus, put the same badge object in the backend node's `handle.badge`. The built-in loader reads `meta.badge` only if `handle` is absent. Dynamic mode does not merge in `staticData.menu.badge` from the frontend route.
+
+### Write a dynamic count
+
+**`valueKey` has no default.** The app chooses `orders.pending` independently of the route path and menu category. Menus sharing the same key display the same value. Declaring only a `valueKey` leaves the badge hidden until the first write and does not fetch data.
+
+To show a count before the user opens the orders page, write it when pending counts arrive after sign-in. Use each operation below independently.
 
 ```ts
 import { clearMenuBadgeValues, setMenuBadgeValue } from '@shell/layouts';
 
-setMenuBadgeValue('orders.pending', 12); // Show the pending count
-setMenuBadgeValue('orders.pending', null); // Hide the count
-clearMenuBadgeValues(['orders.pending']); // Remove the override and restore the static value
+setMenuBadgeValue('orders.pending', 12); // Show 12
+setMenuBadgeValue('orders.pending', null); // Hide the count while keeping the key
+clearMenuBadgeValues(['orders.pending']); // Remove the key and fall back to value, or hide if absent
 ```
 
-Set `showZero: true` to display a count of `0`, which is hidden by default. With `type: 'dot'`, the badge always shows a dot and ignores the count. See [menu badges](./api.md#menu-badges) for all options.
+- To display 3 while waiting for the API, use `badge: { value: 3, valueKey: 'orders.pending' }`. The number `0` is hidden by default. Enable `showZero: true` to display it.
+- To keep user counts separate, call `clearMenuBadgeValues()` on sign-out. `clearMenus()` only clears menu data.
+- If the badge stays hidden, check the key and menu source and expand the sidebar. A collapsed icon column in mixed modes omits badges. See the [menu badge API](./api.md#menu-badges) for all fields.
 
 ## Add dividers and extra components
 

@@ -50,7 +50,9 @@ export const Route = createFileRoute('/(admin)/orders/')({
 });
 ```
 
-This example requires `R_ADMIN` or the configured super role. **Under the layout, the menu generator skips a page route and its children if the route has no `staticData`.**
+This example requires `R_ADMIN` or the configured [super role](./docs/menus.md#super-role). **Under the layout, the menu generator skips a page route and its children if the route has no `staticData`.**
+
+The app chooses the name `orders.pending`. With only a `valueKey`, the badge starts hidden. Call `setMenuBadgeValue('orders.pending', 12)` to show 12 beside “Orders”. See [sidebar badges](./docs/menus.md#update-a-badge) for fixed counts and dots.
 
 Declare permissions separately on the detail route `/(admin)/orders/$id`. This configuration hides the detail entry, highlights the order list and lets users open multiple orders.
 

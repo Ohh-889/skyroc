@@ -6,7 +6,7 @@
 
 ## 从路由到菜单
 
-登录后，宿主在 `src/features/auth/use-auth.ts` 中将当前用户信息传给 `initMenus`。[`useMenus()`](../features/menus/use-menus.ts) 按分类保存两份结果。
+登录后，宿主在 `src/features/auth/use-auth.ts` 中将当前用户信息传给 `initMenus`。[`useMenus()`](../features/menus/use-menus.ts) 按[菜单分类](./getting-started_zh.md#菜单分类)保存两份结果。
 
 | 结果                  | 包含哪些页面                                                         | 谁使用                                     |
 | --------------------- | -------------------------------------------------------------------- | ------------------------------------------ |
@@ -69,19 +69,51 @@ const ordersRoute = {
 
 [后端路由转换器](../features/menus/dynamic-routes.ts)把 `/orders/:id` 转成 `/orders/$id`，再与前端路由树核对。接口需要用 `children` 提供层级，单独返回 `parentId` 不会自动组树。使用多标签页时，后端 `multiTab` 与前端 `tab.multi` 应保持一致，详见[标签页与缓存](./tabs-and-cache_zh.md)。完整字段见[动态路由](./api_zh.md#动态路由)。
 
+## 超级角色
+
+生成项目的 `src/bootstrap.tsx` 把 `import.meta.env.VITE_STATIC_SUPER_ROLE` 传给 `permissionSuperRole`，模板默认值为 `R_SUPER`。这个配置告诉布局**哪个角色可以跳过菜单和路由的角色检查**。当前用户的 `userInfo.roles` 必须包含这个字符串，配置本身不会给用户分配角色。
+
+以要求 `R_ADMIN` 的订单页为例，假设页面存在，动态模式下后端也返回了该页面。
+
+| `userInfo.roles` | 配置 `permissionSuperRole: 'R_SUPER'` | 省略该选项或传空字符串 |
+| ---------------- | ------------------------------------- | ---------------------- |
+| `['R_ADMIN']`    | 通过，符合页面要求                    | 通过                   |
+| `['R_SUPER']`    | 通过，跳过角色检查                    | 拒绝                   |
+| `['R_USER']`     | 拒绝                                  | 拒绝                   |
+
+虽然变量名带有 `STATIC`，[角色检查](../features/menus/permissions.ts)在两种模式下都会执行。静态模式检查路由链的 `permissions`，动态模式检查由后端 `handle.roles` 转换的权限。超级角色仍需登录，不能让隐藏菜单自动显示，也不能访问动态菜单索引中不存在的页面。后端接口仍按服务端的权限规则处理请求。
+
 ## 更新角标
 
-订单菜单声明 `badge: { valueKey: 'orders.pending', variant: 'error' }` 后，可在接口回调或组件事件中更新数量，无需重新生成菜单。
+### 在侧栏显示角标
+
+不需要开启全局开关。展开侧栏，在[订单列表路由](../README_zh.md#新增菜单页面)的 `staticData.menu` 下设置 `badge`，保留原来的图标、排序等字段。按预期效果选择一种配置。
+
+| 希望看到的效果       | `staticData.menu` 中的配置                                | 还需要做什么             |
+| -------------------- | --------------------------------------------------------- | ------------------------ |
+| 固定数字 3           | `badge: { value: 3 }`                                     | 无                       |
+| 常驻红点             | `badge: { type: 'dot', variant: 'error' }`                | 无，圆点忽略数值         |
+| 接口返回的待处理数量 | `badge: { valueKey: 'orders.pending', variant: 'error' }` | 在拿到数量后写入同名的键 |
+
+动态菜单使用后端节点的 `handle.badge`。节点没有 `handle` 时，内置加载器才读取 `meta.badge`。两者使用上表中相同的角标对象，动态模式不会合并前端路由的 `staticData.menu.badge`。
+
+### 写入动态数量
+
+**`valueKey` 没有默认值。** `orders.pending` 是业务自定义的字符串，和路由路径、菜单分类都没有自动关联。使用同一个键的菜单会共享数值。只声明 `valueKey` 不会自动发请求，首次写入前角标为空。
+
+如果希望用户一登录就看到数量，在登录后的数据加载完成时写入，别等订单页挂载。下例演示三种独立操作。
 
 ```ts
 import { clearMenuBadgeValues, setMenuBadgeValue } from '@shell/layouts';
 
-setMenuBadgeValue('orders.pending', 12); // 显示待处理数
-setMenuBadgeValue('orders.pending', null); // 隐藏数字角标
-clearMenuBadgeValues(['orders.pending']); // 清除动态值，恢复静态 value
+setMenuBadgeValue('orders.pending', 12); // 显示 12
+setMenuBadgeValue('orders.pending', null); // 隐藏，保留这个键
+clearMenuBadgeValues(['orders.pending']); // 删除键，恢复静态 value，未设置则隐藏
 ```
 
-数字 `0` 默认隐藏，需要显示时设置 `showZero: true`。`type: 'dot'` 始终显示圆点，忽略数值。更多配置见[菜单角标](./api_zh.md#菜单角标)。
+- 要在等待接口时先显示 3，配置 `badge: { value: 3, valueKey: 'orders.pending' }`。数字 `0` 默认隐藏，设置 `showZero: true` 可显示零。
+- 要让不同用户的计数互不影响，退出时调用 `clearMenuBadgeValues()`。`clearMenus()` 只清理菜单数据。
+- 若写入后仍看不到角标，先核对键名和菜单来源，再展开侧栏。混合布局的图标列折叠时不渲染角标。更多字段见[菜单角标 API](./api_zh.md#菜单角标)。
 
 ## 追加分割线和扩展组件
 
