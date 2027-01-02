@@ -2,6 +2,7 @@ import { transformColorWithOpacity } from '@skyroc/color';
 import type { ConfigProviderProps } from 'antd';
 import { defaultPresetColors, derivative, derivativeDark } from '../antd-algorithm';
 
+// Register the custom token so Ant Design can generate --color-inverted in cssVar mode.
 // 注册自定义 token，antd cssVar 会据此生成 --color-inverted
 declare module 'antd/es/theme/interface' {
   interface AliasToken {
@@ -26,6 +27,7 @@ export function getAntdTheme(colors: Theme.ThemeColor, darkMode: boolean, settin
 
   const borderColor = darkMode ? '#2E3138' : '#C6C6C8';
 
+  // The custom inverted token applies only in light mode.
   // inverted 是自定义 token，只在亮色下生效
   const invertedColor = tokens.light.colors.inverted;
 
@@ -60,6 +62,7 @@ export function getAntdTheme(colors: Theme.ThemeColor, darkMode: boolean, settin
       }
     },
     token: {
+      // Load the preset palette first, then override semantic colors with runtime theme colors.
       // 先注入预设色板，再用运行时主题色覆盖语义色
       ...defaultPresetColors,
       colorBgContainer: containerBgColor,

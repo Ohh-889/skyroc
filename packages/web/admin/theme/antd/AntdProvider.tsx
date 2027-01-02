@@ -8,17 +8,33 @@ import { getAntdTheme } from './shared';
 import { initAntdUI } from './ui';
 
 interface AntdProviderProps {
-  /** 传送门内容 */
+  /**
+   * Content rendered inside the watermark.
+   *
+   * 水印区域内渲染的内容
+   */
   children: ReactNode;
 
-  /** Antd 国际化 locale 对象 */
+  /**
+   * Locale settings for Ant Design.
+   *
+   * Antd 国际化 locale 对象
+   */
   locale?: Locale;
 
-  /** 用户名（用于水印显示，自动写入全局 atom） */
+  /**
+   * User name displayed in the watermark and saved to the global atom.
+   *
+   * 用户名（用于水印显示，自动写入全局 atom）
+   */
   userName?: string;
 }
 
-/** ContextHolder — 利用 App.useApp() 获取 message/modal/notification 实例， 自动完成 UI 实例初始化，无需消费者手动调用 init 函数。 */
+/**
+ * ContextHolder initializes the message, modal, and notification APIs via App.useApp() automatically.
+ *
+ * ContextHolder 通过 App.useApp() 自动初始化消息、模态框和通知实例，无需手动调用初始化函数。
+ */
 function ContextHolder() {
   const { message, modal, notification } = App.useApp();
 
@@ -27,15 +43,22 @@ function ContextHolder() {
 }
 
 /**
+ * Ant Design provider
+ *
  * Antd 统一 Provider
  *
- * 整合 ConfigProvider + App + Watermark + ContextHolder， 内部自动通过 useTheme 获取主题状态。
+ * Combines ConfigProvider, App, Watermark, and ContextHolder and reads theme state from useTheme.
  *
- * UserName 通过 themeUserNameAtom 全局共享， 所有 useTheme 调用者都能获取到完整的 watermarkContent。
+ * 整合 ConfigProvider、App、Watermark 和 ContextHolder，通过 useTheme 获取主题状态。
+ *
+ * Shares userName via themeUserNameAtom so every useTheme caller receives the full watermarkContent.
+ *
+ * 通过 themeUserNameAtom 共享 userName，所有 useTheme 调用者都能获取完整的 watermarkContent。
  */
 const AntdProvider = (props: AntdProviderProps) => {
   const { children, locale, userName } = props;
 
+  // Store userName in the global atom for all useTheme callers.
   // 将 userName 写入全局 atom，供所有 useTheme 调用者读取
   const setUserName = useSetAtom(themeUserNameAtom);
 
