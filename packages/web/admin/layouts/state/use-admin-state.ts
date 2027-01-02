@@ -42,10 +42,6 @@ export const useAdminState = () => {
 
   const verticalMenuWidth = getVerticalMenuWidth(layout.mode, sider, adminState.siderCollapse);
 
-  useEffect(() => {
-    setAdminState({ mixSiderFixed: storage.get('mixSiderFixed') === 'Y' });
-  }, [setAdminState, storage]);
-
   function toggleSiderCollapse() {
     setAdminState({ siderCollapse: !adminState.siderCollapse });
   }
@@ -98,6 +94,10 @@ export const useAdminState = () => {
 
     setReloadFlag(true);
   }
+
+  useEffect(() => {
+    setAdminState({ mixSiderFixed: storage.get('mixSiderFixed') === 'Y' });
+  }, [setAdminState, storage]);
 
   return {
     adminState,
