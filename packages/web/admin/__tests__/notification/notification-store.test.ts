@@ -422,3 +422,182 @@ describe('NotificationStore: 打开通知', () => {
     });
   });
 });
+
+describe('NotificationStore: 浏览器权限和提醒', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it('无浏览器环境时保留队列，申请权限返回失败并通知宿主', async () => {
+    const onBrowserNotificationUnsupported = vi.fn();
+    const store = new NotificationStore({ onBrowserNotificationUnsupported });
+    vi.stubGlobal('window', undefined);
+    store.syncPermission();
+    await expect(store.requestPermission()).resolves.toBe(false);
+    expect(onBrowserNotificationUnsupported).toHaveBeenCalledOnce();
+    expect(store.getSnapshot().permission).toBe('default');
+  });
+
+  it('同步权限不会发起请求或重复发布快照，主动申请时同步用户的选择', async () => {
+    const requestPermission = vi.fn().mockResolvedValueOnce('denied').mockResolvedValueOnce('granted');
+    vi.stubGlobal('Notification', { permission: 'default', requestPermission });
+    const store = new NotificationStore();
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.syncPermission();
+    expect(requestPermission).not.toHaveBeenCalled();
+    expect(listener).not.toHaveBeenCalled();
+
+    await expect(store.requestPermission()).resolves.toBe(false);
+    expect(store.getSnapshot().permission).toBe('denied');
+    await expect(store.requestPermission()).resolves.toBe(true);
+    expect(store.getSnapshot().permission).toBe('granted');
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('申请权限失败时透传错误，保留原有权限', async () => {
+    const error = new Error('权限不可用');
+    vi.stubGlobal('Notification', { permission: 'denied', requestPermission: vi.fn().mockRejectedValue(error) });
+    const onRequestPermissionError = vi.fn();
+    const store = new NotificationStore({ onRequestPermissionError });
+    store.syncPermission();
+    await expect(store.requestPermission()).resolves.toBe(false);
+    expect(onRequestPermissionError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(store.getSnapshot().permission).toBe('denied');
+  });
+
+  it('静音同时禁止两种提醒，单独关闭浏览器提醒不影响提示音', () => {
+    const play = vi.fn().mockResolvedValue(undefined);
+    const show = vi.fn();
+    vi.stubGlobal(
+      'Audio',
+      class {
+        play = play;
+      }
+    );
+    vi.stubGlobal(
+      'Notification',
+      class {
+        static permission = 'granted';
+        constructor(title: string) {
+          show(title);
+        }
+        addEventListener = vi.fn();
+      }
+    );
+    const store = new NotificationStore({ soundUrl: 'ring.wav' });
+    store.syncPermission();
+    store.add(input({ silent: true }));
+    store.add(input({ showBrowserNotification: false }));
+    store.updateConfig({ browserNotificationEnabled: false });
+    store.add(input());
+    store.updateConfig({ browserNotificationEnabled: true, soundEnabled: false });
+    store.add(input({ title: '只弹窗' }));
+    expect(show).toHaveBeenCalledExactlyOnceWith('只弹窗');
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(store.getSnapshot().unreadCount).toBe(4);
+  });
+
+  it('浏览器通知构造失败或授权后 API 消失时仍保留未读消息', () => {
+    const error = new Error('无法显示');
+    vi.stubGlobal(
+      'Notification',
+      class {
+        static permission = 'granted';
+        constructor() {
+          throw error;
+        }
+      }
+    );
+    const onBrowserNotificationError = vi.fn();
+    const store = new NotificationStore({ onBrowserNotificationError });
+    store.syncPermission();
+    store.addInfo('网络', '断开');
+    vi.stubGlobal('window', {});
+    store.addWarning('网络', '重试');
+    expect(onBrowserNotificationError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(store.getSnapshot().unreadCount).toBe(2);
+  });
+
+  it('同日免打扰时段包含起止分钟，时段外恢复提醒', () => {
+    vi.useFakeTimers();
+    const play = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal(
+      'Audio',
+      class {
+        play = play;
+      }
+    );
+    const store = new NotificationStore({
+      defaultConfig: { doNotDisturb: true, doNotDisturbTime: { end: '10:00', start: '09:00' } },
+      soundUrl: 'ring.wav'
+    });
+    for (const [hour, minute] of [
+      [8, 59],
+      [9, 0],
+      [10, 0],
+      [10, 1]
+    ]) {
+      vi.setSystemTime(new Date(2027, 0, 1, hour, minute));
+      store.add(input());
+    }
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(store.getSnapshot().unreadCount).toBe(4);
+  });
+
+  it('复用相同音源，更换音源后仍会向最新回调报告同步和异步播放失败', async () => {
+    const first = new Error('同步失败');
+    const second = new Error('异步失败');
+    const play = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        throw first;
+      })
+      .mockRejectedValueOnce(second)
+      .mockResolvedValue(undefined);
+    const load = vi.fn();
+    vi.stubGlobal(
+      'Audio',
+      class {
+        constructor(url: string) {
+          load(url);
+        }
+        play = play;
+      }
+    );
+    const onPlaySoundError = vi.fn();
+    const store = new NotificationStore({ onPlaySoundError, soundUrl: 'first.wav' });
+    store.add(input());
+    store.add(input());
+    await Promise.resolve();
+    expect(onPlaySoundError.mock.calls).toEqual([[first], [second]]);
+    store.setOptions({ soundUrl: 'second.wav' });
+    store.add(input());
+    expect(load.mock.calls).toEqual([['first.wav'], ['second.wav']]);
+  });
+
+  it('缺省导航写入地址，打开已移除的通知不再跳转', () => {
+    const location = { href: '/' };
+    vi.stubGlobal('window', { location });
+    const store = new NotificationStore();
+    const id = store.addMessage('查看', '详情', { link: '/details' });
+    store.open(id);
+    expect(location.href).toBe('/details');
+    store.clearAll();
+    location.href = '/';
+    store.open(id);
+    expect(location.href).toBe('/');
+  });
+
+  it('销毁时不会向已卸载的订阅者发布清空事件', () => {
+    const store = new NotificationStore();
+    store.addInfo('系统', '提示');
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.destroy();
+    store.updateConfig({ soundEnabled: false });
+    expect(store.getSnapshot().notifications).toEqual([]);
+    expect(listener).not.toHaveBeenCalled();
+  });
+});
