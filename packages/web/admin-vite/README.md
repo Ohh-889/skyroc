@@ -1,10 +1,10 @@
 # @skyroc/web-admin-vite
 
-Skyroc Admin 的 Vite 配置预设包，用来把 admin 应用里重复的构建、代理、插件、别名和开发服务器配置收口到一个共享入口。
+Skyroc Admin 共享的 Vite 配置源码，用来把 admin 应用里重复的构建、代理、插件、别名和开发服务器配置收口到一个共享入口。
 
 ## 什么时候使用
 
-当一个 admin 应用符合下面约定时，可以直接使用这个包：
+当一个 admin 应用符合下面约定时，可以直接使用它：
 
 - 页面目录在 `src/pages`
 - 组件目录在 `src/components`
@@ -19,7 +19,7 @@ Skyroc Admin 的 Vite 配置预设包，用来把 admin 应用里重复的构建
 在应用的 `vite.config.ts` 中使用：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -33,7 +33,7 @@ export default defineConfig({
 如果完全使用默认预设，也可以写成：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig();
 ```
@@ -41,7 +41,7 @@ export default defineConfig();
 需要根据 Vite 命令或 mode 动态配置时，传入工厂函数：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig(configEnv => {
   return {
@@ -61,10 +61,10 @@ export default defineConfig(configEnv => {
 - `base`: 使用 `application.base`，否则读取 `VITE_BASE_URL`，再否则为 `/`
 - `build`: 统一资源输出目录和基础 manual chunks
 - `define`: 注入 `__DEV__` 和 `BUILD_TIME`
-- `css`: 可配置 SCSS `additionalData`
+- `css`: 默认向 SCSS 注入 `@/styles/scss/global.scss`
 - `plugins`: 注入 admin 内置插件组
 - `preview`: 默认端口 `9725`
-- `resolve`: 默认 `@ -> src`、`~ -> .`，并 dedupe React runtime
+- `resolve`: 默认 `@ -> src`、`~ -> .`、`@shell -> ../../packages/web/admin`，并 dedupe React runtime
 - `server`: 默认 `host = 0.0.0.0`、`open = true`、`port = 9527`
 - `proxy`: 开发服务下根据环境变量创建代理
 
@@ -100,7 +100,7 @@ VITE_OTHER_SERVICE_BASE_URL={ auth: "https://auth.example.com" }
 ## 配置结构
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -319,6 +319,7 @@ export default defineConfig({
 
 - `@` 指向 `src`
 - `~` 指向应用根目录
+- `@shell` 指向 `../../packages/web/admin`，生成的独立项目里为 `src/framework`
 
 默认 dedupe：
 
@@ -432,7 +433,7 @@ export default defineConfig({
 
 ```ts
 import type { Plugin } from 'vite';
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const myPlugin: Plugin = {
   name: 'my-plugin'
@@ -543,7 +544,7 @@ export default defineConfig({
 
 ```ts
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const localIconPath = fileURLToPath(new URL('./src/icons', import.meta.url));
 
@@ -644,7 +645,7 @@ export default defineConfig({
 需要使用 Vite 原生配置时，放到 `vite` 字段：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -666,7 +667,6 @@ export default defineConfig({
 
 ```bash
 pnpm --filter @skyroc/web-admin-vite typecheck
-pnpm --filter @skyroc/web-admin-vite build
 ```
 
-在 workspace 应用中直接消费该包时，建议在应用的 `predev`、`prebuild`、`prepreview` 中先构建本包，避免 Vite 加载到过期的 `dist`。
+这里的源码由各应用的 `vite.config.ts` 按相对路径直接引用，不需要构建，也不发布到 npm。

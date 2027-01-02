@@ -1,6 +1,7 @@
 {
   "name": "@skyroc/web-admin-vite",
   "version": "0.1.2",
+  "private": true,
   "description": "Configurable Vite build helpers and plugin presets for Skyroc admin applications.",
   "keywords": [
     "admin",
@@ -24,47 +25,9 @@
     "url": "https://github.com/Ohh-889/skyroc.git",
     "directory": "packages/web/admin-vite"
   },
-  "files": [
-    "dist",
-    "README.md"
-  ],
   "type": "module",
   "sideEffects": false,
-  "main": "./dist/index.mjs",
-  "module": "./dist/index.mjs",
-  "types": "./src/index.ts",
-  "typesVersions": {
-    "*": {
-      "*": [
-        "./src/*"
-      ]
-    }
-  },
-  "exports": {
-    ".": {
-      "types": "./src/index.ts",
-      "default": "./dist/index.mjs"
-    }
-  },
-  "publishConfig": {
-    "main": "./dist/index.mjs",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.mts",
-    "exports": {
-      ".": {
-        "import": {
-          "types": "./dist/index.d.mts",
-          "default": "./dist/index.mjs"
-        }
-      }
-    },
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "scripts": {
-    "build": "tsdown",
-    "clean": "rimraf dist",
-    "dev": "tsdown --watch",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "typecheck": "tsc --noEmit --skipLibCheck"
@@ -76,6 +39,7 @@
     "@rolldown/plugin-babel": "catalog:dev",
     "@tanstack/devtools-vite": "catalog:web",
     "@tanstack/router-plugin": "catalog:web",
+    "@types/babel__core": "catalog:dev",
     "@unocss/preset-icons": "catalog:dev",
     "@unocss/vite": "catalog:web",
     "@vitejs/plugin-react": "catalog:web",
@@ -95,11 +59,8 @@
   "devDependencies": {
     "@skyroc/config": "workspace:*",
     "@skyroc/tsconfig": "workspace:*",
-    "@types/babel__core": "catalog:dev",
     "@types/node": "catalog:dev",
     "oxlint": "catalog:dev",
-    "rimraf": "catalog:dev",
-    "tsdown": "catalog:dev",
     "typescript": "catalog:core",
     "vite": "catalog:core"
   },

@@ -3070,6 +3070,9 @@ importers:
       '@tanstack/router-plugin':
         specifier: catalog:web
         version: 1.170.3(@tanstack/react-router@1.172.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(esbuild@0.28.2)(rolldown@1.6.0)(supports-color@10.2.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)(terser@5.46.0)(tsx@4.23.18)(yaml@2.9.1))
+      '@types/babel__core':
+        specifier: catalog:dev
+        version: 7.20.5
       '@unocss/preset-icons':
         specifier: catalog:dev
         version: 66.15.0
@@ -3125,21 +3128,12 @@ importers:
       '@skyroc/tsconfig':
         specifier: workspace:*
         version: link:../../../internal/tsconfig
-      '@types/babel__core':
-        specifier: catalog:dev
-        version: 7.20.5
       '@types/node':
         specifier: catalog:dev
         version: 26.6.12
       oxlint:
         specifier: catalog:dev
         version: 1.100.0
-      rimraf:
-        specifier: catalog:dev
-        version: 6.1.7
-      tsdown:
-        specifier: catalog:dev
-        version: 0.23.13(tsx@4.23.18)(typescript@7.1.2)
       typescript:
         specifier: 7.1.2
         version: 7.1.2

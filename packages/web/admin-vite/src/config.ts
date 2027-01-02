@@ -53,7 +53,7 @@ export interface AdminViteConfigContext<E extends AdminViteEnv = AdminViteEnv> {
 }
 
 export interface AdminViteCssOptions<E extends AdminViteEnv = AdminViteEnv> {
-  /** SCSS content injected before app styles. */
+  /** SCSS content injected before app styles. Defaults to the app's `@/styles/scss/global.scss`. */
   additionalData?: AdminViteConfigValue<string, E>;
 }
 
@@ -78,7 +78,10 @@ export interface AdminViteResolveOptions {
   /**
    * Path used by the `@shell` alias (admin shell source).
    *
-   * 默认值面向 `pnpm create skyroc` 生成的独立项目（shell 源码被复制到 `src/framework`）。 monorepo 内的应用需显式指回 `../../packages/web/admin`。
+   * Defaults to the shared shell in this monorepo. `create-skyroc` rewrites the default to `src/framework` in generated
+   * standalone projects.
+   *
+   * 默认指向 monorepo 内共享的 shell；`create-skyroc` 生成独立项目时会把默认值改写成 `src/framework`。
    */
   shellAlias?: false | string;
 
@@ -158,6 +161,12 @@ export type DefineAdminViteConfigFactory<E extends AdminViteEnv = AdminViteEnv> 
 export type DefineAdminViteConfig<E extends AdminViteEnv = AdminViteEnv> =
   | AdminViteUserConfig<E>
   | DefineAdminViteConfigFactory<E>;
+
+// create-skyroc rewrites this line for standalone projects; keep its STANDALONE_REWRITES in sync.
+// create-skyroc 生成独立项目时会改写这一行，改动时需同步它的 STANDALONE_REWRITES。
+const DEFAULT_SHELL_ALIAS = '../../packages/web/admin';
+
+const DEFAULT_SCSS_ADDITIONAL_DATA = '@use "@/styles/scss/global.scss" as *;';
 
 const DEFAULT_REACT_DEDUPE = ['react', 'react-dom', 'react/jsx-dev-runtime', 'react/jsx-runtime'];
 
@@ -289,7 +298,7 @@ function createCssOptions<E extends AdminViteEnv>(
 ): CSSOptions | undefined {
   if (css === false) return undefined;
 
-  const additionalData = resolveConfigValue(css?.additionalData, context);
+  const additionalData = resolveConfigValue(css?.additionalData, context) ?? DEFAULT_SCSS_ADDITIONAL_DATA;
   if (!additionalData) return undefined;
 
   return {
@@ -301,7 +310,12 @@ function createResolveOptions(
   resolveOptions: AdminViteResolveOptions | undefined,
   root: string
 ): UserConfig['resolve'] {
-  const { dedupeReact = true, rootAlias = '.', shellAlias = 'src/framework', srcAlias = 'src' } = resolveOptions ?? {};
+  const {
+    dedupeReact = true,
+    rootAlias = '.',
+    shellAlias = DEFAULT_SHELL_ALIAS,
+    srcAlias = 'src'
+  } = resolveOptions ?? {};
   const alias: Record<string, string> = {};
 
   if (srcAlias !== false) {

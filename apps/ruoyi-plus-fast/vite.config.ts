@@ -1,7 +1,8 @@
 import process from 'node:process';
 
-import { defineConfig } from '@skyroc/web-admin-vite';
 import { loadEnv } from 'vite';
+
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig(configEnv => {
   const env = loadEnv(configEnv?.mode ?? 'test', process.cwd());
@@ -15,15 +16,6 @@ export default defineConfig(configEnv => {
   const realtimeTarget = env.VITE_SERVICE_BASE_URL ? new URL(env.VITE_SERVICE_BASE_URL).origin : '';
 
   return {
-    application: {
-      css: {
-        additionalData: '@use "@/styles/scss/global.scss" as *;'
-      },
-      // monorepo 内 shell 源码在 packages/web/admin；独立项目用默认值 src/framework
-      resolve: {
-        shellAlias: '../../packages/web/admin'
-      }
-    },
     vite: realtimeTarget
       ? {
           server: {
