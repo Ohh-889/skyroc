@@ -96,7 +96,7 @@ function toRoutePayload(router: RuoYiRouter, parentPath: string, index: number):
  * 首页是 Vue 端写死在前端路由上的，后端只管权限菜单；三个联调用的测试页同理，它们是这个壳自带 的调试入口，不该为了能访问就去后台建菜单。
  *
  * 但动态模式下「后端菜单」同时是权限白名单：`hasAuthorizedRoutePath` 只认 quickReferenceMenus 里的路径，不在里面的页面会被守卫打到 /403（首页还会让 `initHomeTab`
- * 拿不到菜单信息，返回 null 之后整条标签栏渲染成空）。所以这几条由前端在这一层补，后端契约不用动。
+ * 拿不到菜单信息，标签栏里就没有固定的首页标签）。所以这几条由前端在这一层补，后端契约不用动。
  *
  * 字段和各页面自己的 staticData 对齐，静态/动态两种模式下菜单表现一致；order 沿用静态模式的相 对顺序，后端顶层菜单的 order 从 0 开始排，首页取负数排在最前，测试页取大数排在最后。
  */

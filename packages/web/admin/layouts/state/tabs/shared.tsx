@@ -7,19 +7,15 @@ import { getAdminLayoutsOptions } from '../../setup';
  * @param homeTab Home tab
  */
 export function getAllTabs(tabs: App.Global.Tab[], homeTab: App.Global.Tab | null) {
-  if (!homeTab) {
-    return [];
-  }
-
-  const filterHomeTabs = tabs.filter(tab => tab.id !== homeTab.id);
+  const filterHomeTabs = tabs.filter(tab => tab.id !== homeTab?.id);
 
   const fixedTabs = filterHomeTabs.filter(isFixedTab).toSorted((a, b) => a.fixedIndex! - b.fixedIndex!);
 
   const remainTabs = filterHomeTabs.filter(tab => !isFixedTab(tab));
 
-  const allTabs = [homeTab, ...fixedTabs, ...remainTabs];
+  const allTabs = [...fixedTabs, ...remainTabs];
 
-  return allTabs;
+  return homeTab ? [homeTab, ...allTabs] : allTabs;
 }
 
 /**

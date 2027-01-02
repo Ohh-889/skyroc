@@ -171,16 +171,22 @@ describe('useAdminTab', () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith({ to: '/home' });
   });
 
-  it('首页不可用时清空最后一个活跃标签，不跳转到无权限的页面', async () => {
-    const { navigate, result, storage } = await renderTabs(TAB_ROUTES.filter(route => route.path !== '/home'));
+  it('首页不可用时标签栏照常显示，始终保留一个标签且不跳转', async () => {
+    const { ids, navigate, result, storage } = await renderTabs(TAB_ROUTES.filter(route => route.path !== '/home'));
     expect(result.current.homeTab).toBeNull();
     expect(result.current.activeTabId).toBe('/users');
     act(() => result.current.cacheTabs());
     expect(storage.globalTabs?.map(item => item.id)).toEqual(['/users']);
 
+    act(() => result.current.addTab('/logs', '/logs', false));
+    expect(ids()).toEqual(['/users', '/logs']);
+    expect(result.current.isTabRetain('/users')).toBe(false);
+
     await act(() => result.current.clearTabs());
-    act(() => result.current.cacheTabs());
-    expect(storage.globalTabs).toEqual([]);
+    expect(ids()).toEqual(['/users']);
+    expect(result.current.isTabRetain('/users')).toBe(true);
+    await act(() => result.current.removeActiveTab());
+    expect(ids()).toEqual(['/users']);
     expect(navigate).not.toHaveBeenCalled();
   });
 

@@ -58,6 +58,10 @@ export const useAdminTab = () => {
   /** Get all tabs (including home tab and reordered by fixed index) */
   const allTabs = getAllTabs(tabState.tabs, tabState.homeTab);
 
+  // Without a home tab there is nowhere to go after closing the last tab, so it stays open.
+  // 没有首页标签时，关闭最后一个标签后无处可去，因此始终保留一个。
+  const isOnlyTab = !tabState.homeTab && allTabs.length === 1;
+
   /**
    * Set active tab id
    *
@@ -160,7 +164,7 @@ export const useAdminTab = () => {
    */
   async function removeTab(tabId: string) {
     const removeTabIndex = tabState.tabs.findIndex(tab => tab.id === tabId);
-    if (removeTabIndex === -1) return;
+    if (removeTabIndex === -1 || isOnlyTab) return;
 
     const isRemoveActiveTab = tabState.activeTabId === tabId;
 
@@ -190,6 +194,10 @@ export const useAdminTab = () => {
    */
   async function clearTabs(excludes: string[] = []) {
     const remainTabIds = [...getFixedTabIds(tabState.tabs), ...excludes];
+
+    if (!tabState.homeTab && !tabState.tabs.some(tab => remainTabIds.includes(tab.id))) {
+      remainTabIds.push(tabState.activeTabId);
+    }
 
     const tabsToRemove = tabState.tabs.filter(tab => !remainTabIds.includes(tab.id));
     const removedTabsIds = tabsToRemove.map(tab => tab.id);
@@ -341,12 +349,12 @@ export const useAdminTab = () => {
   }
 
   /**
-   * Is tab retain (home tab or fixed tab)
+   * Is tab retain (home tab, fixed tab, or the only tab when there is no home)
    *
    * @param tabId
    */
   function isTabRetain(tabId: string) {
-    if (tabId === tabState.homeTab?.id) return true;
+    if (isOnlyTab || tabId === tabState.homeTab?.id) return true;
 
     const fixedTabIds = getFixedTabIds(allTabs);
 

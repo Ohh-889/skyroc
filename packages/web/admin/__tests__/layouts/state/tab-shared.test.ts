@@ -18,11 +18,11 @@ function tab(id: string, fixedIndex?: number | null): App.Global.Tab {
 }
 
 describe('标签页数据', () => {
-  it('首页只保留一份，固定标签按序号排在普通标签之前，原数组顺序不变', () => {
+  it('首页只保留一份，没有首页时照常显示，固定标签按序号排在普通标签之前，原数组顺序不变', () => {
     const home = tab('/home');
     const tabs = [tab('/a', null), tab('/b', 3), tab('/home'), tab('/c', 0), tab('/d')];
 
-    expect(getAllTabs(tabs, null)).toEqual([]);
+    expect(getAllTabs([tabs[0], tabs[1]], null)).toEqual([tabs[1], tabs[0]]);
     expect(getAllTabs(tabs, home)).toEqual([home, tabs[3], tabs[1], tabs[0], tabs[4]]);
     expect(getFixedTabIds(tabs)).toEqual(['/b', '/c']);
 
