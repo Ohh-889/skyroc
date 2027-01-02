@@ -30,6 +30,7 @@ const AccordionUI = (props: AccordionProps & RefAttributes<ComponentRef<typeof R
   return (
     <AccordionRoot
       className={className || classNames?.root}
+      dir={dir}
       ref={ref}
       size={size}
       {...rest}

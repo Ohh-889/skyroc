@@ -9,6 +9,8 @@ There are two ways to use it:
 - **`Accordion`**: pass an `items` array and it renders the whole structure. Use this in most cases.
 - **`AccordionRoot` / `AccordionItem` / `AccordionHeader` / `AccordionTrigger` / `AccordionContent`**: compose the parts yourself when you need full control over the markup.
 
+To show one panel at a time behind a row of tabs, use [`Tabs`](../tabs). For a single collapsible section, use [`Collapsible`](../collapsible).
+
 ## Usage
 
 ```tsx
@@ -167,5 +169,8 @@ Also accepts the other Radix Accordion root props.
 
 ## Notes
 
-- `itemProps.disabled` overrides the `disabled` of every item.
-- A `className` in `headerProps`, `triggerProps`, `contentProps` or `itemProps` replaces the matching `classNames` entry instead of merging with it.
+- With `type="single"`, clicking the open panel does not close it. Add `collapsible` to allow that.
+- An item cannot turn off `triggerLeading` or `triggerTrailing`: a `null` or `false` `leading` or `trailing` falls back to them. If only some items need one, set it on those items instead.
+- `itemProps.disabled` overrides the `disabled` of every item. To disable some items, set `disabled` in `items`.
+- A `className` in `headerProps`, `triggerProps`, `contentProps` or `itemProps` replaces the matching `classNames` entry instead of merging with it. Set each slot's classes in one place.
+- When composing the parts, `size` on `AccordionRoot` does not reach the others. Pass the same `size` to `AccordionTrigger` and `AccordionContent`.

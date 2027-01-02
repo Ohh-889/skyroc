@@ -9,6 +9,8 @@
 - **`Accordion`**：传入 `items` 数组，自动渲染完整结构，适合大多数场景。
 - **`AccordionRoot` / `AccordionItem` / `AccordionHeader` / `AccordionTrigger` / `AccordionContent`**：需要完全控制结构时，自行组合各部分。
 
+用一排标签切换、同时只显示一个面板时，请使用 [`Tabs`](../tabs/README_zh.md)；只有一个可折叠区块时，请使用 [`Collapsible`](../collapsible/README_zh.md)。
+
 ## 使用
 
 ```tsx
@@ -167,5 +169,8 @@ const [value, setValue] = useState<string[]>([]);
 
 ## 注意事项
 
-- `itemProps.disabled` 会覆盖每个条目自身的 `disabled`。
-- `headerProps`、`triggerProps`、`contentProps`、`itemProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。
+- `type="single"` 时，点击已展开的面板不会收起。需要收起时，加上 `collapsible`。
+- 条目无法单独关闭 `triggerLeading` 或 `triggerTrailing`：`leading`、`trailing` 传 `null` 或 `false` 时仍会使用它们。只有部分条目需要时，直接写在这些条目上。
+- `itemProps.disabled` 会覆盖每个条目自身的 `disabled`。只禁用部分条目时，在 `items` 里设置 `disabled`。
+- `headerProps`、`triggerProps`、`contentProps`、`itemProps` 中的 `className` 会取代 `classNames` 中对应的项，而不是合并。同一个 slot 的 class 只写在一处。
+- 组合使用时，`AccordionRoot` 的 `size` 不会传给其他部分。需要给 `AccordionTrigger` 和 `AccordionContent` 传相同的 `size`。

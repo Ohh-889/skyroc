@@ -133,4 +133,26 @@ describe('Accordion', () => {
     expect(screen.getByText('Lead')).toHaveClass('shrink-0');
     expect(screen.getByText('+')).toHaveClass('trigger-icon');
   });
+
+  it('reverses horizontal arrow keys in RTL', async () => {
+    const user = setupUser();
+
+    render(
+      <Accordion
+        dir="rtl"
+        orientation="horizontal"
+        type="single"
+        items={[
+          { children: 'First details', title: 'First', value: 'first' },
+          { children: 'Second details', title: 'Second', value: 'second' },
+          { children: 'Third details', title: 'Third', value: 'third' }
+        ]}
+      />
+    );
+
+    screen.getByRole('button', { name: 'First' }).focus();
+    await user.keyboard('{ArrowLeft}');
+
+    expect(screen.getByRole('button', { name: 'Second' })).toHaveFocus();
+  });
 });
