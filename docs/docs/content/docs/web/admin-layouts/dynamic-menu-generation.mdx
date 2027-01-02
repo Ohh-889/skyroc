@@ -38,7 +38,7 @@ setupAdminLayouts({
 `loadAdminDynamicRoutes()` 内部才会调用：
 
 ```ts
-queryClient.ensureQueryData(queryMenusOptions());
+queryClient.query({ ...queryMenusOptions(), staleTime: 'static' });
 ```
 
 这样 `queryMenusOptions()` 仍然表示真实后端接口缓存，`loadDynamicRoutes` 表示布局运行时需要的动态菜单数据。
@@ -219,7 +219,7 @@ interface BackendRoute extends Router.Meta {
 ```text
 useMenus().initMenus(userInfo)
   ├─ loadAdminDynamicRoutes()
-  │    ├─ queryClient.ensureQueryData(queryMenusOptions())
+  │    ├─ queryClient.query({ ...queryMenusOptions(), staleTime: 'static' })
   │    └─ normalizeBackendRouteResponse(rawResponse)
   └─ menuGenerator.generate({ backendRoutes, home, userInfo })
        └─ generateDynamicMenus()

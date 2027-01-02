@@ -246,7 +246,7 @@ export function useReportListQuery(params: Api.Report.ReportSearchParams) {
 }
 ```
 
-`route/hooks.ts` 的 `queryMenusOptions()` 就是这种模式，因为动态菜单加载要在 `queryClient.ensureQueryData()` 中复用。
+`route/hooks.ts` 的 `queryMenusOptions()` 就是这种模式，因为动态菜单加载要在 `queryClient.query()` 中复用。
 
 ## 页面如何接入
 

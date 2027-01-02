@@ -218,7 +218,7 @@ const { clearMenus, getHomeRoute, home, initMenus, menus, quickReferenceMenus } 
 
 ```tsx
 async function initAuth() {
-  const userInfo = await queryClient.ensureQueryData(queryUserInfoOptions());
+  const userInfo = await queryClient.query({ ...queryUserInfoOptions(), staleTime: 'static' });
 
   await initMenus(userInfo);
 
