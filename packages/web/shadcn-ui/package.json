@@ -40,6 +40,7 @@
     "CHANGELOG_ZH.md",
     "DESIGN.md",
     "README.md",
+    "README_zh.md",
     "dist",
     "src/components/*/README.md",
     "src/components/*/README_zh.md"

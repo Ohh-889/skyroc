@@ -1,5 +1,7 @@
 # @skyroc/web-ui
 
+English | [简体中文](./README_zh.md)
+
 Accessible React components built on [Radix UI](https://www.radix-ui.com/) and [Tailwind CSS](https://tailwindcss.com/). Install the package, or add the source code to your project with the [shadcn CLI](https://ui.shadcn.com/docs/cli).
 
 Works with Next.js, Vite and any other React 19 app.
