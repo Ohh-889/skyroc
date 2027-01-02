@@ -73,6 +73,28 @@ export function getTabByMenuInfo(
 }
 
 /**
+ * Refresh an open tab from its route while keeping what the user changed
+ *
+ * 用路由信息刷新已打开的标签，保留用户的固定状态和自定义标题
+ *
+ * A custom title describes one address, so it is dropped when the tab moves to another one. 自定义标题只对应一个地址，地址变化后不再保留。
+ *
+ * @param openTab Tab already in the list
+ * @param routeTab Tab built from the current route
+ */
+export function mergeVisitedTab(openTab: App.Global.Tab, routeTab: App.Global.Tab): App.Global.Tab {
+  const keepLabel = Boolean(openTab.isCustomLabel) && openTab.fullPath === routeTab.fullPath;
+
+  return {
+    ...openTab,
+    ...routeTab,
+    fixedIndex: openTab.fixedIndex,
+    i18nKey: keepLabel ? openTab.i18nKey : routeTab.i18nKey,
+    isCustomLabel: keepLabel
+  };
+}
+
+/**
  * Is tab in tabs
  *
  * @param tabId

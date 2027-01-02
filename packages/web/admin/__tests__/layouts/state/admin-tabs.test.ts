@@ -199,4 +199,32 @@ describe('useAdminTab', () => {
     });
     expect(result.current.tabs.slice(1).map(item => item.i18nKey)).toEqual(['用户', '日志']);
   });
+
+  it('再次访问标签时保留固定状态，自定义标题只在地址不变时保留', async () => {
+    const { result } = await renderTabs();
+    act(() => result.current.addTab('/logs?page=1', '/logs'));
+    act(() => result.current.fixTab('/logs'));
+    act(() => result.current.setTabLabel('操作记录', '/logs'));
+
+    act(() => result.current.addTab('/logs?page=1', '/logs'));
+    expect(result.current.tabs[1]).toMatchObject({ fixedIndex: 0, i18nKey: '操作记录', id: '/logs' });
+
+    act(() => result.current.addTab('/logs?page=2', '/logs'));
+    expect(result.current.tabs[1]).toMatchObject({ fixedIndex: 0, fullPath: '/logs?page=2', i18nKey: 'route.logs' });
+
+    act(() => result.current.unfixTab('/logs'));
+    act(() => result.current.addTab('/logs?page=2', '/logs'));
+    expect(result.current.isTabRetain('/logs')).toBe(false);
+  });
+
+  it('宿主删除缓存后重新初始化，不恢复上个账号的标签', async () => {
+    tab.cache = true;
+    const { ids, result, storage } = await renderTabs();
+    act(() => result.current.addTab('/logs', '/logs'));
+    act(() => result.current.cacheTabs());
+    delete storage.globalTabs;
+
+    act(() => result.current.initTabStore());
+    expect(ids()).toEqual(['/home', '/users']);
+  });
 });

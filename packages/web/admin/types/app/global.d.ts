@@ -24,6 +24,8 @@ declare global {
       fullPath: string;
       /** I18n key */
       i18nKey?: I18n.I18nKey | null;
+      /** Whether the title was changed through `setTabLabel`. 标题是否通过 `setTabLabel` 修改过 */
+      isCustomLabel?: boolean;
       /**
        * Tab icon
        *

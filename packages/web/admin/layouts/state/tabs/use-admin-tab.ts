@@ -3,7 +3,7 @@ import { atomWithPartial, createAtomWithStorage, getAtomValue, setAtomValue } fr
 import { useNavigate } from '@tanstack/react-router';
 import { useAtom } from 'jotai';
 
-import { ADMIN_LAYOUTS_STORAGE } from '../../setup';
+import { ADMIN_LAYOUTS_STORAGE, getAdminLayoutsOptions } from '../../setup';
 import { useAdminMenus } from '../menus/use-admin-menus';
 
 import {
@@ -13,6 +13,7 @@ import {
   getFixedTabIds,
   getTabByMenuInfo,
   getTabIdByRoute,
+  mergeVisitedTab,
   reorderFixedTabs
 } from './shared';
 
@@ -99,7 +100,9 @@ export const useAdminTab = () => {
    * @param allRoutes All available route IDs for validation
    */
   function initTabStore() {
-    const storageTabs = getAtomValue(cachedTabsAtom);
+    // Read storage directly. The host may have removed this key on account change, which the atom cannot see.
+    // 直接读存储：切换账号时宿主会删除这个 key，而 atom 里的副本感知不到。
+    const storageTabs = getAdminLayoutsOptions().storage.get('globalTabs') ?? [];
 
     const homeTab = initHomeTab(home);
 
@@ -142,7 +145,7 @@ export const useAdminTab = () => {
     }
 
     if (!isHomeTab && existingTab) {
-      setTabState({ tabs: oldTabs.map(item => (item.id === tab.id ? { ...item, ...tab } : item)) });
+      setTabState({ tabs: oldTabs.map(item => (item.id === tab.id ? mergeVisitedTab(item, tab) : item)) });
     }
 
     if (active) {
@@ -314,6 +317,7 @@ export const useAdminTab = () => {
     if (!tab) return;
 
     tab.i18nKey = label as I18n.I18nKey;
+    tab.isCustomLabel = true;
 
     setTabState({ tabs: newTabs });
   }
@@ -332,6 +336,7 @@ export const useAdminTab = () => {
     if (!tab) return;
 
     tab.i18nKey = tab.oldLabel as I18n.I18nKey;
+    tab.isCustomLabel = false;
     setTabState({ tabs: newTabs });
   }
 
