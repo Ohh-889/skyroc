@@ -4,7 +4,7 @@ import { FlipText } from '@shell/ui/compose';
 import { LangSwitch } from '@shell/i18n';
 import SystemLogo from '@/components/SystemLogo';
 
-const Header = memo(() => {
+const Header = () => {
   const { t } = useTranslation();
   const { header } = useSettingsTheme();
 
@@ -13,7 +13,7 @@ const Header = memo(() => {
       <SystemLogo className="size-5xl text-primary lt-sm:size-4xl" />
 
       <FlipText
-        className="text-3xl text-primary font-500 lt-sm:text-2xl"
+        className="text-3xl text-primary font-medium lt-sm:text-2xl"
         word={t('system.title')}
       />
 
@@ -29,6 +29,6 @@ const Header = memo(() => {
       </div>
     </header>
   );
-});
+};
 
 export default Header;

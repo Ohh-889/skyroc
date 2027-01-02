@@ -13,34 +13,20 @@ const LoginSearchSchema = z.object({
   redirect: z.string().startsWith('/').optional()
 });
 
-export const Route = createFileRoute('/(auth)/login')({
-  component: LoginLayout,
-  validateSearch: LoginSearchSchema,
-  beforeLoad: async ({ context, search }) => {
-    if (context.isLoggedIn) {
-      throw redirect({ to: search.redirect || context.getHomeRoute() });
-    }
-  },
-  staticData: {
-    title: 'login',
-    i18nKey: 'route.login'
-  }
-});
+const LoginLayout = () => {
+  const location = useLocation();
 
-function LoginLayout() {
   const { darkMode, themeColor } = useSettingsTheme();
 
   const bgThemeColor = darkMode ? getPaletteColorByNumber(themeColor, 600) : themeColor;
 
   const ratio = darkMode ? 0.5 : 0.2;
 
-  const location = useLocation();
-
   const bgColor = mixColor(COLOR_WHITE, themeColor, ratio);
 
   return (
     <div
-      className="relative size-full flex-center overflow-hidden bg-layout"
+      className="relative size-full flex-center overflow-hidden"
       style={{ backgroundColor: bgColor }}
     >
       <WaveBg themeColor={bgThemeColor} />
@@ -79,4 +65,18 @@ function LoginLayout() {
       </ACard>
     </div>
   );
-}
+};
+
+export const Route = createFileRoute('/(auth)/login')({
+  component: LoginLayout,
+  validateSearch: LoginSearchSchema,
+  beforeLoad: async ({ context, search }) => {
+    if (context.isLoggedIn) {
+      throw redirect({ to: search.redirect || context.getHomeRoute() });
+    }
+  },
+  staticData: {
+    title: 'login',
+    i18nKey: 'route.login'
+  }
+});
