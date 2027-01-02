@@ -1,7 +1,9 @@
 import type BScroll from '@better-scroll/core';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { createInstance } from 'i18next';
 import type { DependencyList, ElementType, ReactNode } from 'react';
 import { createRef } from 'react';
+import { I18nextProvider } from 'react-i18next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -47,6 +49,7 @@ function pickDomProps(props: DomElementProps) {
 const betterScrollMocks = vi.hoisted(() => ({
   instances: [] as Record<string, unknown>[],
   BScroll: vi.fn(function MockBScroll(this: Record<string, unknown>, wrapper: Element, options: unknown) {
+    this.destroy = vi.fn();
     this.options = options;
     this.refresh = vi.fn();
     this.wrapper = wrapper;
@@ -56,7 +59,6 @@ const betterScrollMocks = vi.hoisted(() => ({
 
 const ahooksMocks = vi.hoisted(() => ({
   contentSize: { height: 100, width: 100 },
-  mountImmediately: false,
   useSizeCallIndex: 0,
   wrapperSize: { height: 100, width: 100 }
 }));
@@ -73,9 +75,9 @@ const intersectionMocks = vi.hoisted(() => ({
 
 const motionMocks = vi.hoisted(() => ({
   animate: vi.fn(),
-  cancel: vi.fn(),
   domMax: { name: 'domMax' },
   loadedFeatures: vi.fn(),
+  stop: vi.fn(),
   useInView: vi.fn(() => true)
 }));
 
@@ -104,17 +106,6 @@ vi.mock('ahooks', async () => {
   const ReactModule = await vi.importActual<typeof import('react')>('react');
 
   return {
-    useMount: (effect: () => void) => {
-      if (ahooksMocks.mountImmediately) {
-        effect();
-
-        return;
-      }
-
-      ReactModule.useEffect(() => {
-        effect();
-      }, []);
-    },
     useSize: () => {
       const size = ahooksMocks.useSizeCallIndex % 2 === 0 ? ahooksMocks.wrapperSize : ahooksMocks.contentSize;
       ahooksMocks.useSizeCallIndex += 1;
@@ -176,7 +167,7 @@ vi.mock('motion/react', async () => {
       options?.onUpdate?.(to);
 
       return {
-        cancel: motionMocks.cancel
+        stop: motionMocks.stop
       };
     }
   );
@@ -205,19 +196,6 @@ vi.mock('motion/react', async () => {
   };
 });
 
-vi.mock('react-i18next', async () => {
-  const ReactModule = await vi.importActual<typeof import('react')>('react');
-
-  return {
-    Translation: (props: { children: (t: (key: string) => string) => ReactNode }) =>
-      ReactModule.createElement(
-        ReactModule.Fragment,
-        null,
-        props.children(key => `translated:${key}`)
-      )
-  };
-});
-
 beforeEach(() => {
   class MockIntersectionObserver {
     records: IntersectionObserverEntry[] = [];
@@ -238,7 +216,6 @@ beforeEach(() => {
   }
 
   ahooksMocks.contentSize = { height: 100, width: 100 };
-  ahooksMocks.mountImmediately = false;
   ahooksMocks.useSizeCallIndex = 0;
   ahooksMocks.wrapperSize = { height: 100, width: 100 };
   betterScrollMocks.instances = [];
@@ -275,6 +252,23 @@ describe('@shell/ui/compose exports', () => {
 });
 
 describe('BetterScroll', () => {
+  it('严格模式下重新挂载只保留一个滚动实例，卸载后每个实例都恰好销毁一次', () => {
+    const { unmount } = render(
+      <BetterScroll
+        options={{ scrollY: true }}
+        ref={createRef<BScroll>()}
+      />,
+      { reactStrictMode: true }
+    );
+    const [previous, current] = betterScrollMocks.instances;
+    expect(previous.destroy).toHaveBeenCalledOnce();
+    expect(current.destroy).not.toHaveBeenCalled();
+
+    unmount();
+    expect(previous.destroy).toHaveBeenCalledOnce();
+    expect(current.destroy).toHaveBeenCalledOnce();
+  });
+
   it('renders the wrapper/content structure and initializes BScroll with options', async () => {
     const options = { bounce: false, scrollY: true };
     const ref = createRef<BScroll>();
@@ -305,7 +299,7 @@ describe('BetterScroll', () => {
   it('refreshes the BScroll instance when measured dimensions change', async () => {
     const ref = createRef<BScroll>();
 
-    const { rerender } = render(
+    const { rerender, unmount } = render(
       <BetterScroll
         options={{ scrollY: false }}
         ref={ref}
@@ -337,22 +331,11 @@ describe('BetterScroll', () => {
     });
 
     expect(screen.getByText('Updated content').parentElement).toHaveClass('h-full');
-  });
-
-  it('does not initialize BScroll before the wrapper ref is attached', () => {
-    ahooksMocks.mountImmediately = true;
-    const ref = createRef<BScroll>();
-
-    render(
-      <BetterScroll
-        options={{}}
-        ref={ref}
-      >
-        <span>Early mount content</span>
-      </BetterScroll>
-    );
-
-    expect(betterScrollMocks.BScroll).not.toHaveBeenCalled();
+    expect(ref.current).toBe(instance);
+    expect(betterScrollMocks.BScroll).toHaveBeenCalledOnce();
+    unmount();
+    expect(ref.current).toBeNull();
+    expect(instance.destroy).toHaveBeenCalledOnce();
   });
 });
 
@@ -398,16 +381,40 @@ describe('FlipText', () => {
 });
 
 describe('I18nLabel', () => {
-  it('renders fallback content when no i18n key is provided', () => {
-    render(<I18nLabel fallback={<span>Fallback label</span>} />);
+  it('没有翻译键时使用回退内容，提供键后读取上下文中的翻译', async () => {
+    const i18n = createInstance();
+    await i18n.init({ lng: 'zh', resources: { zh: { translation: { save: '保存' } } } });
+    render(
+      <I18nextProvider i18n={i18n}>
+        <I18nLabel fallback={<span>Fallback label</span>} />
+        <I18nLabel i18nKey="save" />
+      </I18nextProvider>
+    );
 
     expect(screen.getByText('Fallback label')).toBeInTheDocument();
+    expect(screen.getByText('保存')).toBeInTheDocument();
   });
 
-  it('renders translated text when an i18n key is provided', () => {
-    render(<I18nLabel i18nKey="common.save" />);
+  it('指定独立的翻译实例时随语言切换更新文案', async () => {
+    const i18n = createInstance();
+    await i18n.init({
+      lng: 'zh',
+      resources: { en: { translation: { save: 'Save' } }, zh: { translation: { save: '保存' } } }
+    });
 
-    expect(screen.getByText('translated:common.save')).toBeInTheDocument();
+    render(
+      <I18nLabel
+        i18n={i18n}
+        i18nKey="save"
+      />
+    );
+    expect(screen.getByText('保存')).toBeInTheDocument();
+
+    await act(async () => {
+      await i18n.changeLanguage('en');
+    });
+    expect(screen.getByText('Save')).toBeInTheDocument();
+    expect(screen.queryByText('保存')).not.toBeInTheDocument();
   });
 });
 
@@ -449,6 +456,61 @@ describe('LookForward', () => {
 });
 
 describe('NumberTicker', () => {
+  it('目标值变化时取消上一段定时动画，卸载时取消当前动画', () => {
+    vi.useFakeTimers();
+    const { rerender, unmount } = render(
+      <NumberTicker
+        duration={1}
+        value={10}
+      />
+    );
+    expect(motionMocks.stop).not.toHaveBeenCalled();
+
+    rerender(
+      <NumberTicker
+        duration={1}
+        value={25}
+      />
+    );
+    expect(motionMocks.stop).toHaveBeenCalledOnce();
+    expect(screen.getByText('25')).toBeInTheDocument();
+
+    unmount();
+    expect(motionMocks.stop).toHaveBeenCalledTimes(2);
+  });
+
+  it('卸载后到达的最后一帧不会再写入已移除的节点', () => {
+    const { unmount } = render(
+      <NumberTicker
+        duration={1}
+        value={42}
+      />
+    );
+    const ticker = screen.getByText('42');
+    const { onUpdate } = motionMocks.animate.mock.calls[0][2];
+
+    unmount();
+    expect(() => onUpdate(43)).not.toThrow();
+    expect(ticker).toHaveTextContent('42');
+  });
+
+  it('定时动画进入视口后才开始，并使用传入的延迟', () => {
+    motionMocks.useInView.mockReturnValue(false);
+    const ticker = (
+      <NumberTicker
+        delay={0.5}
+        duration={1}
+        value={10}
+      />
+    );
+    const { rerender } = render(ticker);
+    expect(motionMocks.animate).not.toHaveBeenCalled();
+
+    motionMocks.useInView.mockReturnValue(true);
+    rerender(<div>{ticker}</div>);
+    expect(motionMocks.animate).toHaveBeenCalledWith(0, 10, expect.objectContaining({ delay: 0.5, duration: 1 }));
+  });
+
   it('updates the displayed value after the configured delay', () => {
     vi.useFakeTimers();
 
@@ -554,6 +616,38 @@ describe('NumberTicker', () => {
 });
 
 describe('Portal', () => {
+  it('启用自动创建时复用已有容器，内容更新和卸载均保留原有节点', () => {
+    const target = document.createElement('section');
+    target.id = 'shared-target';
+    target.textContent = '原有内容';
+    document.body.appendChild(target);
+
+    const { rerender, unmount } = render(
+      <Portal
+        autoCreate
+        container="#shared-target"
+      >
+        第一条
+      </Portal>
+    );
+    expect(target).toHaveTextContent('第一条');
+
+    rerender(
+      <Portal
+        autoCreate
+        container="#shared-target"
+      >
+        第二条
+      </Portal>
+    );
+    expect(target).toHaveTextContent('第二条');
+    expect(target).not.toHaveTextContent('第一条');
+
+    unmount();
+    expect(target).toBeInTheDocument();
+    expect(target.textContent).toBe('原有内容');
+  });
+
   it('renders fallback content before a target element is found', () => {
     render(
       <Portal
@@ -670,6 +764,18 @@ describe('Portal', () => {
 });
 
 describe('SvgIcon', () => {
+  it('同时提供两类图标时优先使用本地符号和自定义前缀', () => {
+    const { container } = render(
+      <SvgIcon
+        icon="mdi:home"
+        localIcon="home"
+        localIconPrefix="app"
+      />
+    );
+    expect(container.querySelector('use')).toHaveAttribute('href', '#app-home');
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
   it('renders local svg icons and normalizes empty local names', () => {
     const { container, rerender } = render(
       <SvgIcon
@@ -700,6 +806,39 @@ describe('SvgIcon', () => {
 });
 
 describe('TypingAnimation', () => {
+  it('更换文本时停止旧的打字任务，按新间隔从首字开始', () => {
+    vi.useFakeTimers();
+    const { container, rerender, unmount } = render(<TypingAnimation duration={10}>旧文本</TypingAnimation>);
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
+    act(() => {
+      vi.advanceTimersByTime(10);
+    });
+    expect(container.textContent).toBe('旧');
+
+    rerender(<TypingAnimation duration={20}>更新</TypingAnimation>);
+    act(() => {
+      vi.advanceTimersByTime(20);
+    });
+    expect(container.textContent).toBe('更');
+    act(() => {
+      vi.advanceTimersByTime(20);
+    });
+    expect(container.textContent).toBe('更新');
+
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('进入视口前卸载会停止观察', () => {
+    const { unmount } = render(<TypingAnimation startOnView>等待</TypingAnimation>);
+    expect(intersectionMocks.disconnect).not.toHaveBeenCalled();
+
+    unmount();
+    expect(intersectionMocks.disconnect).toHaveBeenCalledOnce();
+  });
+
   it('types the text after delay using the configured interval', async () => {
     vi.useFakeTimers();
 

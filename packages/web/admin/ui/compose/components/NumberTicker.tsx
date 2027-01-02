@@ -1,5 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { clsx } from 'clsx';
-import type { AnimationPlaybackControls } from 'motion/react';
 import { animate, useInView, useMotionValue, useSpring } from 'motion/react';
 import type { ComponentPropsWithoutRef } from 'react';
 import { useEffect, useRef } from 'react';
@@ -59,37 +59,33 @@ const NumberTicker = ({
   }
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    isInView &&
-      setTimeout(() => {
-        motionValue.set(endValue);
-      }, delay * 1000);
-  }, [motionValue, isInView, delay, endValue]);
+    if (!isInView) return undefined;
 
-  useEffect(() => {
-    let animation: AnimationPlaybackControls;
     if (duration) {
-      animation = animate(
-        motionValue.get(), // 起始值
-        endValue, // 目标值
-        {
-          duration, // 动画时长（秒）
-          onUpdate: latest => {
-            // 更新 motionValue（可选：如果后续还有依赖该值的逻辑）
-            motionValue.set(latest);
-
-            updateTextContent(latest);
-          }
+      const animation = animate(motionValue.get(), endValue, {
+        delay,
+        duration,
+        onUpdate: latest => {
+          // Keep the current value so the next animation continues from it.
+          // 记录当前值，目标变化时从这里继续。
+          motionValue.set(latest);
+          updateTextContent(latest);
         }
-      );
-    } else {
-      springValue.on('change', latest => {
-        updateTextContent(latest);
       });
+
+      return () => animation.stop();
     }
-    return () => animation?.cancel();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [motionValue, springValue, endValue, duration]);
+
+    const unsubscribe = springValue.on('change', updateTextContent);
+    const timer = setTimeout(() => {
+      motionValue.set(endValue);
+    }, delay * 1000);
+
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
+  }, [motionValue, springValue, isInView, delay, endValue, duration]);
 
   return (
     <span
