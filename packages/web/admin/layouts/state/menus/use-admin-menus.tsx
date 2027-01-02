@@ -11,6 +11,7 @@ import type { GeneratedMenu } from '../../features/menus/menu-generator';
 import { renderCommonMenus } from '../../features/menus/menu-renderer';
 import { useMenus } from '../../features/menus/use-menus';
 import { useRoute } from '../../features/use-route';
+import { getMenuCategoryHome } from '../../setup';
 
 interface MenusAtom {
   activeFirstLevelMenuKey: string;
@@ -37,12 +38,17 @@ export const useAdminMenus = (categoryKey?: string) => {
 
   const navigate = useNavigate();
 
-  const { home, menus: allMenus, quickReferenceMenus: allQuickReferenceMenus } = useMenus();
+  const { home: globalHome, menus: allMenus, quickReferenceMenus: allQuickReferenceMenus } = useMenus();
   const activeCategoryKey = categoryKey ?? adminLayoutContext.categoryKey;
 
   const rawMenus = allMenus?.get(activeCategoryKey) || EMPTY_GENERATED_MENUS;
   const menus = useMemo(() => renderCommonMenus(rawMenus), [rawMenus]);
   const quickReferenceMenus = allQuickReferenceMenus?.get(activeCategoryKey);
+
+  // Use the category's home only when the current user can access it.
+  // 当前用户能访问分类首页时才使用它，否则沿用全局首页。
+  const categoryHome = getMenuCategoryHome(activeCategoryKey);
+  const home = categoryHome && quickReferenceMenus?.has(categoryHome) ? categoryHome : globalHome;
 
   const fullPath = normalizePath(route.originPath) as Router.RoutePath;
   const currentMenu = quickReferenceMenus?.get(fullPath);

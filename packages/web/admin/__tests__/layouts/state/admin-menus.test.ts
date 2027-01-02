@@ -2,6 +2,7 @@ import { JotaiProvider } from '@skyroc/core-state';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { getAdminLayoutsOptions, setupAdminLayouts } from '@shell/layouts/setup';
 import { clearMenuBadgeValues, useAdminMenuBadges } from '@shell/layouts/state/menus/use-admin-menu-badges';
 import { useAdminMenus } from '@shell/layouts/state/menus/use-admin-menus';
 
@@ -139,4 +140,19 @@ describe('useAdminMenus', () => {
     result.current.routerPushByKey('/home');
     expect(navigate).toHaveBeenLastCalledWith({ to: '/home' });
   });
+
+  it('分类首页可访问时优先使用，没有权限时沿用全局首页', async () => {
+    const { wrapper } = await createLayoutContext('/users', ROUTES);
+    const options = getAdminLayoutsOptions();
+
+    function getHome(home?: string) {
+      setupAdminLayouts({ ...options, menuCategories: { admin: { home, key: 'admin', layout: 'admin' } } });
+      return renderHook(() => useAdminMenus(), { wrapper }).result.current.home;
+    }
+
+    expect(getHome('/logs')).toBe('/logs');
+    expect(getHome('/forbidden')).toBe('/home');
+    expect(getHome()).toBe('/home');
+  });
+
 });

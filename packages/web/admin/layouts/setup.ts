@@ -15,6 +15,8 @@ export interface AdminLayoutsStorage {
 }
 
 export interface AdminLayoutMenuCategory {
+  /** Home of this category. Defaults to the global home. 该分类的首页，默认使用全局首页。 */
+  home?: Router.RoutePath;
   /** Menu category key, usually identifying a layout group. 菜单分类标识，通常对应一个布局分组。 */
   key: string;
   /** TanStack Router layout route ID for this category. TanStack Router 中承载该菜单分类的 layout route id。 */
@@ -107,6 +109,12 @@ export function getMenuCategoryKey(layout: Router.RouteId) {
   const { menuCategories } = getAdminLayoutsOptions();
 
   return Object.values(menuCategories).find(category => category.layout === layout)?.key;
+}
+
+export function getMenuCategoryHome(categoryKey: string) {
+  const { menuCategories } = getAdminLayoutsOptions();
+
+  return Object.values(menuCategories).find(category => category.key === categoryKey)?.home;
 }
 
 export function getConfiguredCategoryKeys() {

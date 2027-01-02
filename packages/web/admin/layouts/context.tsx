@@ -25,7 +25,7 @@ export interface AdminLayoutSlots {
   content?: ReactNode;
   /** Footer content. 页脚区域。 */
   footer?: ReactNode;
-  /** Left header slot between search and fullscreen controls. 头部操作区左侧插槽，位于搜索和全屏按钮之间。 */
+  /** Left header slot before the search button. 头部操作区左侧插槽，位于搜索按钮之前。 */
   headerLeftActions?: ReactNode;
   /** Middle header slot between the language and theme controls. 头部操作区中间插槽，位于语言切换和主题按钮之间。 */
   headerMiddleActions?: ReactNode;
@@ -37,7 +37,7 @@ export interface AdminLayoutSlots {
   logoComponent?: AdminLayoutLogoComponent;
   /** Brand title rendered by the default logo. 品牌标题，由默认 Logo 组件渲染。 */
   logoTitle?: ReactNode;
-  /** Logo link destination. Defaults to the layout's defaultHome. 点击 Logo 时跳转的路径，默认使用布局配置的 defaultHome。 */
+  /** Logo link destination. Defaults to the current category's home. 点击 Logo 时跳转的路径，默认使用当前分类的首页。 */
   logoTo?: Router.RoutePath;
 }
 

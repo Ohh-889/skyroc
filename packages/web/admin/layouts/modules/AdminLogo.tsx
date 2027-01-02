@@ -2,18 +2,18 @@ import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 
 import type { AdminLayoutLogoProps } from '../context';
-import { getAdminLayoutsOptions } from '../setup';
+import { useAdminMenus } from '../state/menus/use-admin-menus';
 
 const AdminLogo = (props: AdminLayoutLogoProps) => {
   const { className, logo, showTitle = true, style, title, to } = props;
 
-  const targetPath = to ?? getAdminLayoutsOptions().defaultHome;
+  const { home } = useAdminMenus();
 
   return (
     <Link
       className={clsx('w-full flex-center nowrap-hidden', className)}
       style={style}
-      to={targetPath}
+      to={to ?? home}
     >
       {logo}
 
