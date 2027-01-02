@@ -1,5 +1,6 @@
 import { COVERAGE_EXCLUDE, COVERAGE_PROVIDER, SOURCE_PATTERNS, TEST_ENVIRONMENT } from '@skyroc/config/vitest';
 import { configDefaults, defineConfig } from 'vitest/config';
+import { ADMIN_COVERAGE } from './packages/web/admin/vitest.config';
 
 /**
  * 根目录 Vitest 配置
@@ -25,20 +26,25 @@ const SETUP_FILES = [
 ];
 
 /**
- * 源文件匹配模式（根目录视角）
+ * 采用标准 src 目录的包。Admin Shell 单独复用其包内的覆盖率范围。
  *
  * 只覆盖有测试的包，避免无测试包产生大量 0% 噪音。 新包加测试后，在这里加一行即可。
  */
-const TESTED_PACKAGES = [
+const SRC_PACKAGES = [
   'packages/hooks',
   'packages/@core/utils',
   'packages/@core/color',
   'packages/@core/axios',
   'packages/@core/state',
-  'packages/@core/service',
-  'packages/web/admin'
+  'packages/@core/service'
 ];
-const ROOT_SOURCE_PATTERNS = TESTED_PACKAGES.flatMap(pkg => SOURCE_PATTERNS.map(p => `${pkg}/${p}`));
+
+function rootCoveragePatterns(patterns: string[], adminPatterns: string[]): string[] {
+  return [
+    ...SRC_PACKAGES.flatMap(pkg => patterns.map(pattern => `${pkg}/${pattern}`)),
+    ...adminPatterns.map(pattern => `packages/web/admin/${pattern}`)
+  ];
+}
 
 // ==================== Vitest 配置 ====================
 
@@ -59,8 +65,8 @@ export default defineConfig({
     coverage: {
       provider: COVERAGE_PROVIDER,
       enabled: true,
-      include: ROOT_SOURCE_PATTERNS,
-      exclude: COVERAGE_EXCLUDE
+      include: rootCoveragePatterns(SOURCE_PATTERNS, ADMIN_COVERAGE.include),
+      exclude: rootCoveragePatterns(COVERAGE_EXCLUDE, ADMIN_COVERAGE.exclude)
     }
   }
 });
