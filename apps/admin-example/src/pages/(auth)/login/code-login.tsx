@@ -5,10 +5,12 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { useAuthFormRules } from '@/features/auth/use-auth-form-rules';
 
-type FormValues = {
+interface FormValues {
+  /** SMS verification code. 短信验证码。 */
   code: string;
+  /** Phone number that receives the verification code. 接收验证码的手机号。 */
   phone: string;
-};
+}
 
 const CodeLogin = () => {
   const [form] = AForm.useForm<FormValues>();
@@ -36,13 +38,17 @@ const CodeLogin = () => {
     getCaptcha(phone);
   }
 
-  useKeyPress('enter', () => {
-    form.submit();
+  // Submit on Enter only when nothing is focused; focused inputs and buttons already handle Enter natively
+  // 仅在没有聚焦元素时响应回车，输入框和按钮聚焦时由浏览器原生处理，避免重复提交
+  useKeyPress('enter', event => {
+    if (event.target === document.body) {
+      form.submit();
+    }
   });
 
   return (
     <>
-      <h3 className="text-18px text-primary font-medium">{t('page.login.codeLogin.title')}</h3>
+      <h3 className="text-xl text-primary font-medium">{t('page.login.codeLogin.title')}</h3>
       <AForm
         className="pt-24px"
         form={form}
@@ -52,15 +58,24 @@ const CodeLogin = () => {
           name="phone"
           rules={formRules.phone}
         >
-          <AInput placeholder={t('page.login.common.phonePlaceholder')} />
+          <AInput
+            placeholder={t('page.login.common.phonePlaceholder')}
+            size="large"
+          />
         </AForm.Item>
 
-        <AForm.Item
-          name="code"
-          rules={formRules.code}
-        >
+        <AForm.Item>
           <div className="w-full flex-y-center gap-16px">
-            <AInput placeholder={t('page.login.common.codePlaceholder')} />
+            <AForm.Item
+              noStyle
+              name="code"
+              rules={formRules.code}
+            >
+              <AInput
+                placeholder={t('page.login.common.codePlaceholder')}
+                size="large"
+              />
+            </AForm.Item>
             <AButton
               disabled={!isValidPhone || isCounting}
               loading={loading}

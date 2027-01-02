@@ -7,9 +7,13 @@ import { useInitLogin } from '@/features/auth/use-login';
 type AccountKey = 'admin' | 'super' | 'user';
 
 interface Account {
+  /** Unique key of the demo account. 演示账号的唯一标识。 */
   key: AccountKey;
+  /** Text shown on the quick login button. 快捷登录按钮上的文字。 */
   label: string;
+  /** Password submitted on quick login. 快捷登录时提交的密码。 */
   password: string;
+  /** Username submitted on quick login. 快捷登录时提交的用户名。 */
   userName: string;
 }
 
@@ -64,13 +68,17 @@ const Login = () => {
     });
   }
 
-  useKeyPress('enter', () => {
-    form.submit();
+  // Submit on Enter only when nothing is focused; focused inputs and buttons already handle Enter natively
+  // 仅在没有聚焦元素时响应回车，输入框和按钮聚焦时由浏览器原生处理，避免重复提交
+  useKeyPress('enter', event => {
+    if (event.target === document.body) {
+      form.submit();
+    }
   });
 
   return (
     <>
-      <h3 className="text-18px text-primary font-medium">{t('page.login.pwdLogin.title')}</h3>
+      <h3 className="text-xl text-primary font-medium">{t('page.login.pwdLogin.title')}</h3>
       <AForm
         className="pt-24px"
         form={form}
@@ -89,7 +97,7 @@ const Login = () => {
           rules={pwd}
         >
           <AInput.Password
-            autoComplete="password"
+            autoComplete="current-password"
             size="large"
           />
         </AForm.Item>
@@ -135,7 +143,7 @@ const Login = () => {
               {t(LOGIN_ACTION_I18N_KEYS.register) as string}
             </ButtonLink>
           </div>
-          <ADivider className="!m-0 !text-14px !text-#666">{t('page.login.pwdLogin.otherAccountLogin')}</ADivider>
+          <ADivider className="!m-0 !text-md !text-secondary">{t('page.login.pwdLogin.otherAccountLogin')}</ADivider>
           <div className="flex-center gap-12px">
             {accounts.map(item => {
               return (
