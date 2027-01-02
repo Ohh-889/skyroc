@@ -5,6 +5,11 @@
 
 > `CLAUDE.md` 是指向本文件的符号链接，只修改本文件。
 
+## 模块文档
+
+使用或修改 `packages/web/admin` 下的模块前，先读该模块目录里的 `README.md`（如果有）。
+改动使其内容过时时，同步更新 `README.md` 和 `README_zh.md`。
+
 ## 样式方案
 
 UnoCSS + `@skyroc/tailwind-plugin`（`platform: 'web'`，默认值），通过 `className` prop。
