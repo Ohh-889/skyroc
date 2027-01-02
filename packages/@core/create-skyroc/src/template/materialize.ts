@@ -37,9 +37,9 @@ interface StandaloneRewrite {
 const STANDALONE_REWRITES: StandaloneRewrite[] = [
   {
     file: 'vite.config.ts',
-    hint: 'vite.config.ts 不再从 packages/web/admin-vite/src 导入，请同步更新 STANDALONE_REWRITES。',
-    pattern: /'\.\.\/\.\.\/packages\/web\/admin-vite\/src'/,
-    replacement: "'./vite'"
+    hint: 'vite.config.ts 不再从 packages/web/admin-vite/src/index.ts 导入，请同步更新 STANDALONE_REWRITES。',
+    pattern: /'\.\.\/\.\.\/packages\/web\/admin-vite\/src\/index\.ts'/,
+    replacement: "'./vite/index.ts'"
   },
   {
     file: 'vite/config.ts',

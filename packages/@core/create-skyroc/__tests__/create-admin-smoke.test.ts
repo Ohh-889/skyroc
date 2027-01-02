@@ -206,7 +206,7 @@ describe('standalone 模式', () => {
     const viteConfig = await readFile(path.join(standaloneDir, 'vite.config.ts'), 'utf8');
     const presetConfig = await readFile(path.join(standaloneDir, 'vite/config.ts'), 'utf8');
 
-    expect(viteConfig).toContain("from './vite'");
+    expect(viteConfig).toContain("from './vite/index.ts'");
     expect(viteConfig).not.toContain('packages/web');
     expect(presetConfig).toContain("DEFAULT_SHELL_ALIAS = 'src/framework'");
     expect(presetConfig).not.toContain('packages/web');
@@ -298,7 +298,7 @@ describe('workspace 模式', () => {
 
     const viteConfig = await readFile(path.join(workspaceDir, 'vite.config.ts'), 'utf8');
 
-    expect(viteConfig).toContain("from '../../packages/web/admin-vite/src'");
+    expect(viteConfig).toContain("from '../../packages/web/admin-vite/src/index.ts'");
     expect(existsSync(path.join(workspaceDir, 'vite'))).toBe(false);
   });
 });

@@ -99,7 +99,7 @@ packages/
 
 和 shell 一样是集中维护的源码，不构建、不发包；`package.json` 只用来声明插件依赖。
 
-- app 的 `vite.config.ts` 用相对路径导入 `../../packages/web/admin-vite/src`。`@shell` 等别名由这份配置创建，
+- app 的 `vite.config.ts` 用相对路径导入 `../../packages/web/admin-vite/src/index.ts`。`@shell` 等别名由这份配置创建，
   加载 `vite.config.ts` 时还不存在，不能用来引用它。
 - app 的 `devDependencies` 仍保留 `@skyroc/web-admin-vite`，只为让 turbo 在它变化时让 app 的构建缓存失效。
 - `create-skyroc` 把 `src/` 复制到生成项目的 `vite/`，把它的依赖并入 `devDependencies`，并将默认 shell 路径改写为

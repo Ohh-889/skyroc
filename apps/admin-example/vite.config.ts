@@ -1,4 +1,4 @@
-import { defineConfig } from '../../packages/web/admin-vite/src';
+import { defineConfig } from '../../packages/web/admin-vite/src/index.ts';
 
 export default defineConfig({
   application: {

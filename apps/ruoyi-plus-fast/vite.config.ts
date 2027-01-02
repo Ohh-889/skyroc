@@ -2,7 +2,7 @@ import process from 'node:process';
 
 import { loadEnv } from 'vite';
 
-import { defineConfig } from '../../packages/web/admin-vite/src';
+import { defineConfig } from '../../packages/web/admin-vite/src/index.ts';
 
 export default defineConfig(configEnv => {
   const env = loadEnv(configEnv?.mode ?? 'test', process.cwd());
