@@ -23,7 +23,7 @@ function removeFocus() {
 const AdminTab = () => {
   const { t } = useTranslation();
 
-  const { fullContent, reloadFlag: isReload, reloadPage, toggleFullContent } = useAdminState();
+  const { fullContent, reloadFlag, reloadPage, toggleFullContent } = useAdminState();
 
   const { activeTabId, addTab, initTabStore, isTabRetain, removeTab, route, switchRouteByTab, tabs } = useAdminTab();
 
@@ -124,7 +124,7 @@ const AdminTab = () => {
       </div>
 
       <ReloadButton
-        isReload={isReload}
+        reloading={!reloadFlag}
         tooltipContent={t('icon.reload')}
         onClick={handleReloadPage}
       />

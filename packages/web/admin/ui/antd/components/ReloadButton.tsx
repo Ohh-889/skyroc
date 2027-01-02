@@ -4,16 +4,21 @@ import type { ButtonIconProps } from './ButtonIcon';
 import ButtonIcon from './ButtonIcon';
 
 type Props = ButtonIconProps & {
-  isReload: boolean;
+  /**
+   * Whether a reload is in progress. The icon spins while true.
+   *
+   * 是否正在刷新，为 true 时图标旋转。
+   */
+  reloading: boolean;
 };
 
 const ReloadButton = (props: Props) => {
-  const { isReload, ...rest } = props;
+  const { reloading, ...rest } = props;
 
   return (
     <ButtonIcon {...rest}>
       <Icon
-        className={isReload ? '' : 'animate-spin animate-duration-750'}
+        className={reloading ? 'animate-spin animate-duration-750' : ''}
         icon="ant-design:reload-outlined"
       />
     </ButtonIcon>
