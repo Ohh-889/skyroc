@@ -141,29 +141,22 @@ VITE_OTHER_SERVICE_BASE_URL={ demo: "http://localhost:9528" }
 当前 `apps/admin/vite.config.ts` 很薄：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
-export default defineConfig({
-  application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    }
-  }
-});
+export default defineConfig();
 ```
 
-这表示 `apps/admin` 接受共享 Vite 预设的大部分默认值，只声明本应用的 SCSS 全局注入。
+这表示 `apps/admin` 完全使用共享 Vite 预设的默认值，包括 `@/styles/scss/global.scss` 的全局注入和指向 `packages/web/admin` 的 `@shell` 别名。
+
+预设是直接引用的源码，不构建、不发包，改完重启 Vite 即可生效。这里必须用相对路径：加载 `vite.config.ts` 时别名还不存在。`pnpm create skyroc` 生成的独立项目会把这份源码复制到 `vite/`，并从 `./vite` 导入。
 
 `apps/admin-example/vite.config.ts` 也是同一套写法，只额外保留示例应用端口：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    },
     server: {
       port: 9528
     }
@@ -184,7 +177,7 @@ defineConfig(configEnv => ({ application: {}, vite: {} }));
 函数写法适合根据 `mode` 或命令动态配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig(configEnv => {
   return {
@@ -214,7 +207,7 @@ export default defineConfig(configEnv => {
 示例：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -247,7 +240,7 @@ export default defineConfig({
 | `base`    | 优先使用 `application.base`，否则读取 `VITE_BASE_URL`，再否则为 `/`。                                                                       |
 | `build`   | 使用 admin 构建输出规则，拆分 CSS、图片、页面 chunk、组件 chunk 和基础 vendor chunk。                                                       |
 | `define`  | 注入 `__DEV__`；默认还会注入 `BUILD_TIME`。                                                                                                 |
-| `css`     | 当 `application.css.additionalData` 存在时，写入 SCSS preprocessor options。                                                                |
+| `css`     | 默认向 SCSS 注入 `@/styles/scss/global.scss`，可用 `application.css` 覆盖或关闭。                                                           |
 | `plugins` | 注入 TanStack Devtools、TanStack Router、React、Babel、UnoCSS、Icons、auto-import、HTML、inspect、remove-console、project info 等内置插件。 |
 | `preview` | 默认端口 `9725`。                                                                                                                           |
 | `resolve` | 默认 `@ -> src`、`~ -> .`，并 dedupe React runtime。                                                                                        |
@@ -342,13 +335,10 @@ pnpm --filter skyroc-admin dev
 在 `apps/admin/vite.config.ts` 中修改 admin preset 的 server 配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    },
     server: {
       open: false,
       port: 3000
@@ -381,7 +371,7 @@ VITE_OTHER_SERVICE_BASE_URL={ demo: "http://localhost:9528", auth: "https://auth
 如果某个应用不需要项目启动提示：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -411,7 +401,7 @@ export default defineConfig({
 ```ts
 import { fileURLToPath } from 'node:url';
 
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const iconOptions = {
   iconPrefix: 'icon',

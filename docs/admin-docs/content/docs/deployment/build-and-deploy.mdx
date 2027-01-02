@@ -76,20 +76,6 @@ pnpm --filter skyroc-admin build:test
 vite build --mode test
 ```
 
-两个构建命令都会先执行对应的 `prebuild` 脚本：
-
-```bash
-pnpm run build:admin-vite
-```
-
-也就是先构建 `@skyroc/web-admin-vite`：
-
-```bash
-pnpm --filter @skyroc/web-admin-vite build
-```
-
-原因是 `apps/admin/vite.config.ts` 直接从共享包导入 `defineConfig`。构建应用前先构建共享 Vite 预设，可以确保本次构建使用的是最新的 preset 产物。
-
 ## mode 和 env
 
 脚本和 env 的关系如下：
@@ -122,7 +108,7 @@ config.preview = {
 如果要改 preview 端口，在 `apps/admin/vite.config.ts` 配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -266,7 +252,7 @@ location /api/ {
 需要增加 manual chunks 时，不要完全重写 Vite 配置，优先通过 `application.build.manualChunks` 扩展：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -294,15 +280,14 @@ pnpm --filter skyroc-admin build
 
 ## 常见问题
 
-| 现象                                       | 先检查                                                                                              |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 构建时找不到 `@skyroc/web-admin-vite` 产物 | 是否通过 `pnpm --filter skyroc-admin build` 执行，让 `prebuild` 先构建 admin-vite。                 |
-| 线上刷新 `/manage/user` 404                | Nginx 或静态服务器是否把未知路径 rewrite 到 `index.html`。                                          |
-| 部署在 `/admin/` 后资源 404                | `VITE_BASE_URL` 是否在构建前改成 `/admin/` 并重新构建。                                             |
-| 线上仍请求测试后端                         | 构建时 mode 是否是 `prod`，`.env.prod` 是否覆盖了正确的 `VITE_SERVICE_BASE_URL`。                   |
-| 生产环境代理没有生效                       | Vite dev proxy 只服务开发服务器；生产需要真实后端地址或 Nginx/API 网关转发。                        |
-| sourcemap 没生成                           | 当前 `VITE_SOURCE_MAP` 只是 env 声明，preset 没直接读取；需要在 `vite.build.sourcemap` 中明确配置。 |
-| 修改 env 后线上没有变化                    | env 在构建时注入，必须重新构建并发布新产物。                                                        |
+| 现象                        | 先检查                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| 线上刷新 `/manage/user` 404 | Nginx 或静态服务器是否把未知路径 rewrite 到 `index.html`。                                          |
+| 部署在 `/admin/` 后资源 404 | `VITE_BASE_URL` 是否在构建前改成 `/admin/` 并重新构建。                                             |
+| 线上仍请求测试后端          | 构建时 mode 是否是 `prod`，`.env.prod` 是否覆盖了正确的 `VITE_SERVICE_BASE_URL`。                   |
+| 生产环境代理没有生效        | Vite dev proxy 只服务开发服务器；生产需要真实后端地址或 Nginx/API 网关转发。                        |
+| sourcemap 没生成            | 当前 `VITE_SOURCE_MAP` 只是 env 声明，preset 没直接读取；需要在 `vite.build.sourcemap` 中明确配置。 |
+| 修改 env 后线上没有变化     | env 在构建时注入，必须重新构建并发布新产物。                                                        |
 
 ## 相关链接
 

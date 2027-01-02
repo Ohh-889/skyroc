@@ -9,7 +9,8 @@ description: 'packages/web 下组件库、admin shell 与构建预设的定位�
 
 它由三部分组成：
 
-- **`@skyroc/web-ui`**（`shadcn-ui`）和 **`@skyroc/web-admin-vite`**（`admin-vite`）是发布到 npm 的包；
+- **`@skyroc/web-ui`**（`shadcn-ui`）是发布到 npm 的包；
+- **共享 Vite 配置**（`admin-vite`）不发布，仓库内按相对路径引用源码，`pnpm create skyroc` 时复制到新项目的 `vite`；
 - **admin shell**（`admin`）不发布。布局、主题、i18n、通知等都是它的目录，仓库内经 `@shell/*` 别名引用，`pnpm create skyroc` 时整份源码复制到新项目的 `src/framework`。
 
 ## 文档入口

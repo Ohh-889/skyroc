@@ -62,7 +62,7 @@
 | `@skyroc/form`、`@skyroc/hooks`、`@skyroc/core-state`                | 删改 hook、组件或函数的参数、返回值和行为                  |
 | `@skyroc/utils`、`@skyroc/color`、`@skyroc/axios`、`@skyroc/service` | 删改导出函数、子路径导出、类型或默认行为                   |
 | `@skyroc/expo-bluetooth`、`@skyroc/expo-wechat`                      | 删改 JS API 或原生配置，提高 Expo、iOS、Android 的最低版本 |
-| `create-skyroc`、`@skyroc/scripts`、`@skyroc/web-admin-vite`         | 删改命令、参数或配置项，提高 Node、Vite 的最低版本         |
+| `create-skyroc`、`@skyroc/scripts`                                   | 删改命令、参数或配置项，提高 Node、Vite 的最低版本         |
 
 ### 子包的主版本
 

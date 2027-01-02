@@ -108,7 +108,7 @@ internal/* ── 为各 workspace 提供 TypeScript、测试、Lint 与 UnoCSS 
 | 命名               | 适用范围                             | 示例                                                                     |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------------ |
 | `@skyroc/<能力>`   | 跨端基础设施、共享能力或平台无关原语 | `@skyroc/utils`、`@skyroc/service`、`@skyroc/form`、`@skyroc/uno-config` |
-| `@skyroc/web-*`    | Web 布局、主题、UI 与运行时能力      | `@skyroc/web-ui`、`@skyroc/web-admin-vite`                               |
+| `@skyroc/web-*`    | Web 布局、主题、UI 与运行时能力      | `@skyroc/web-ui`                                                         |
 | `@skyroc/native-*` | React Native / Expo 专属能力         | `@skyroc/native-ui`                                                      |
 | `@skyroc/expo-*`   | Expo 原生模块（含自定义原生代码）    | `@skyroc/expo-bluetooth`、`@skyroc/expo-wechat`                          |
 
@@ -118,7 +118,7 @@ internal/* ── 为各 workspace 提供 TypeScript、测试、Lint 与 UnoCSS 
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **跨端内核**   | `@skyroc/utils` · `@skyroc/axios` · `@skyroc/service` · `@skyroc/core-state` · `@skyroc/logger` · `@skyroc/color` · `@skyroc/tailwind-plugin` · `@skyroc/scripts` · `create-skyroc` |
 | **共享与原语** | `@skyroc/hooks` · `@skyroc/form`                                                                                                                                                    |
-| **Web Kit**    | admin shell（`packages/web/admin`，经 `@shell/*` 别名引用，包含开发调试面板）· `@skyroc/web-admin-vite`                                                                             |
+| **Web Kit**    | admin shell（`packages/web/admin`，经 `@shell/*` 别名引用，包含开发调试面板）· 共享 Vite 配置（`packages/web/admin-vite`）                                                          |
 | **UI**         | `@skyroc/web-ui` · `@skyroc/native-ui`（admin 侧复合组件已并入 shell 的 `ui/`）                                                                                                     |
 | **原生模块**   | `@skyroc/expo-bluetooth` · `@skyroc/expo-wechat`                                                                                                                                    |
 | **内部配置**   | `@skyroc/config` · `@skyroc/tsconfig` · `@skyroc/uno-config`                                                                                                                        |
@@ -156,7 +156,7 @@ internal/* ── 为各 workspace 提供 TypeScript、测试、Lint 与 UnoCSS 
 | 包名                          | 职责                                                                                                                                                                                  |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/web/admin`（shell） | 后台应用壳源码目录：布局、主题、i18n、通知、运行时、开发调试面板、全局样式与全局类型。不发布，仓库内经 `@shell/*` 别名共享，`pnpm create skyroc` 生成独立项目时复制进 `src/framework` |
-| `@skyroc/web-admin-vite`      | Vite、React Compiler、TanStack Router、UnoCSS、自动导入等构建预设                                                                                                                     |
+| `packages/web/admin-vite`     | Vite、React Compiler、TanStack Router、UnoCSS、自动导入等构建预设。不发布，应用按相对路径引用源码，生成独立项目时复制进 `vite/`                                                       |
 
 ### 🎨 UI 组件库与原生模块
 

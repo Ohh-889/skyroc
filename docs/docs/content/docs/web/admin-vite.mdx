@@ -1,6 +1,6 @@
 ---
 title: '@skyroc/web-admin-vite'
-description: 'Skyroc Admin 的 Vite 配置预设包 — 收口构建产物、开发代理、路由插件、React 插件、图标插件、自动导入、别名与开发服务器默认配置'
+description: 'Skyroc Admin 共享的 Vite 配置源码 — 收口构建产物、开发代理、路由插件、React 插件、图标插件、自动导入、别名与开发服务器默认配置'
 ---
 
 ## 概述
@@ -35,7 +35,7 @@ description: 'Skyroc Admin 的 Vite 配置预设包 — 收口构建产物、开
 ```text
 apps/admin/vite.config.ts
   │
-  └─ import { defineConfig } from '@skyroc/web-admin-vite'
+  └─ import { defineConfig } from '../../packages/web/admin-vite/src'
        │
        ▼
 packages/web/admin-vite/src/config.ts
@@ -72,24 +72,10 @@ src/
 
 ## 快速开始
 
-最常见的应用配置只需要声明 SCSS 全局注入：
+默认预设已包含 SCSS 全局注入和 `@shell` 别名，应用通常不需要传任何配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
-
-export default defineConfig({
-  application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    }
-  }
-});
-```
-
-如果完全接受默认预设，可以进一步简化：
-
-```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig();
 ```
@@ -97,7 +83,7 @@ export default defineConfig();
 需要根据 Vite 命令或 mode 动态配置时，传入工厂函数：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig(configEnv => {
   return {
@@ -121,7 +107,7 @@ defineConfig(configEnv => ({ application: {}, vite: {} }));
 完整结构：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -301,13 +287,7 @@ export default defineConfig({
 配置 SCSS 全局注入：
 
 ```ts
-export default defineConfig({
-  application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    }
-  }
-});
+export default defineConfig();
 ```
 
 也可以根据环境动态返回：
@@ -628,7 +608,7 @@ plugins: {
 
 ```ts
 import type { Plugin } from 'vite';
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const myPlugin: Plugin = {
   name: 'my-plugin'
@@ -754,7 +734,7 @@ export default defineConfig({
 
 ```ts
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const localIconPath = fileURLToPath(new URL('./src/icons', import.meta.url));
 
@@ -916,7 +896,7 @@ export default defineConfig({
 需要使用 Vite 原生能力时，放到 `vite` 字段。
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -970,26 +950,19 @@ export default defineConfig({
 
 ## 迁移建议
 
-从应用本地 `build/*` 迁移到本包时，推荐顺序：
+从应用本地 `build/*` 迁移到这份共享配置时，推荐顺序：
 
 1. 先保留应用现有行为，抽出可复用 helper 到 `packages/web/admin-vite/src`
-2. 将 `apps/admin/vite.config.ts` 改为直接 `import { defineConfig } from '@skyroc/web-admin-vite'`
+2. 将 `apps/admin/vite.config.ts` 改为直接 `import { defineConfig } from '../../packages/web/admin-vite/src'`
 3. 将 app 侧只保留差异配置，例如 `application.css.additionalData`
 4. 删除 app 本地 `build/config`、`build/plugins`、`build/shared` 这类桥接代码
-5. 在 app 的 `predev`、`prebuild`、`prepreview` 中先构建 `@skyroc/web-admin-vite`
 
 应用入口应尽量保持这种形态：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
-export default defineConfig({
-  application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    }
-  }
-});
+export default defineConfig();
 ```
 
 ## 常见问题
@@ -1018,22 +991,9 @@ plugins: {
 
 除非确定所有依赖解析稳定，否则不要关闭 `dedupeReact`。
 
-### 为什么 workspace 消费前要先构建本包？
+### 为什么用相对路径引用？
 
-包的发布入口指向 `dist/index.mjs`。本地 workspace 直接消费时，Vite 运行时也会加载 dist。如果源码已变但 dist 未更新，应用会使用旧逻辑。
-
-建议在应用脚本里加：
-
-```json
-{
-  "scripts": {
-    "build:admin-vite": "pnpm --filter @skyroc/web-admin-vite build",
-    "predev": "pnpm run build:admin-vite",
-    "prebuild": "pnpm run build:admin-vite",
-    "prepreview": "pnpm run build:admin-vite"
-  }
-}
-```
+预设是直接引用的源码，不构建、不发包，改完重启 Vite 即可生效。这里必须用相对路径：加载 `vite.config.ts` 时别名还不存在。`pnpm create skyroc` 生成的独立项目会把这份源码复制到 `vite/`，并从 `./vite` 导入。
 
 ### 什么时候用 application，什么时候用 vite？
 
@@ -1051,7 +1011,6 @@ plugins: {
 
 ```bash
 pnpm --filter @skyroc/web-admin-vite typecheck
-pnpm --filter @skyroc/web-admin-vite build
 ```
 
 如果同时改了应用消费方式，再运行：

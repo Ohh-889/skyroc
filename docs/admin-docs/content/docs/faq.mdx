@@ -34,7 +34,6 @@ App.tsx
 | 刷新页面 404                   | 生产静态服务是否配置 history rewrite                                                        |
 | 代理失败                       | `VITE_HTTP_PROXY`、`VITE_SERVICE_BASE_URL`、`VITE_OTHER_SERVICE_BASE_URL`、是否重启 Vite    |
 | token 异常                     | `localStg`、`setAuth()`、请求 adapter、业务 code 配置                                       |
-| 启动时 Vite 预设未构建         | `predev` / `prebuild` 是否执行了 `build:admin-vite`                                         |
 | devtools 或 NProgress 顺序异常 | `main.tsx`、`bootstrap.tsx`、`setupAdminPlugins()` 的执行顺序                               |
 
 ## 菜单不显示
@@ -231,38 +230,6 @@ Authorization: Bearer {token}
 | 过期 code    | `VITE_SERVICE_EXPIRED_TOKEN_CODES` 是否和后端 token 过期 code 一致。        |
 
 如果刷新后变成未登录，检查浏览器 localStorage 中对应 `VITE_STORAGE_PREFIX` 下的 `token` 是否存在。
-
-## Vite 预设未构建
-
-`apps/admin/vite.config.ts` 从 `@skyroc/web-admin-vite` 导入：
-
-```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
-```
-
-因此启动和构建前都需要先构建这个 workspace 包。`apps/admin/package.json` 已经配置了：
-
-```json
-{
-  "predev": "pnpm run build:admin-vite",
-  "prebuild": "pnpm run build:admin-vite",
-  "prepreview": "pnpm run build:admin-vite"
-}
-```
-
-推荐命令：
-
-```bash
-pnpm --filter skyroc-admin dev
-pnpm --filter skyroc-admin build
-pnpm --filter skyroc-admin preview
-```
-
-如果你绕过 package script 直接运行 `vite`，就不会自动触发这些 `pre*` 脚本。遇到预设产物缺失时，先执行：
-
-```bash
-pnpm --filter skyroc-admin build:admin-vite
-```
 
 ## devtools 初始化顺序
 

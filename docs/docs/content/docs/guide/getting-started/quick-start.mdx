@@ -47,7 +47,7 @@ pnpm --filter skyroc-admin dev
 
 这个命令默认使用 Vite 的 `test` mode。当前测试环境通过开发代理访问 Apifox Mock，因此只想查看和开发前端时，不需要先启动本地后端。
 
-Admin 的 `predev` 会自动构建启动所需的 `@skyroc/web-admin-vite`，首次启动可能稍慢，但不需要提前执行全仓 `pnpm build`。
+Admin 直接引用共享 Vite 配置的源码，不需要提前构建它。
 
 如果需要读取 `.env.prod`，可以用生产 mode 启动开发服务器：
 

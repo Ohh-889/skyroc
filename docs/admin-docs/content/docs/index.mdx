@@ -28,7 +28,7 @@ Skyroc Admin React 是一个面向中后台产品的 React 管理端模板。当
 | 菜单和权限    | `setupAdminLayouts()` 接收 route tree、菜单分类、动态路由加载器和超级角色；后台入口统一走 `guardAdminRoute()`。     |
 | 请求服务      | `apps/admin/src/service` 按 `urls`、`api`、`hooks`、`keys`、`types` 分层，页面优先通过 React Query hooks 使用接口。 |
 | 主题和语言    | `@shell/theme`、`@shell/i18n` 提供运行时能力，`apps/admin` 负责默认配置、缓存适配和第三方库同步。                   |
-| 构建配置      | `apps/admin/vite.config.ts` 使用 `@skyroc/web-admin-vite`，env、proxy、base、router 插件和产物规则都从这里进入。    |
+| 构建配置      | `apps/admin/vite.config.ts` 使用 `packages/web/admin-vite`，env、proxy、base、router 插件和产物规则都从这里进入。   |
 
 ## 技术栈
 

@@ -24,7 +24,7 @@ packages/
 ├── primitives/             # 可复用的交互或领域原语
 ├── web/                    # Web UI、管理端 shell 和构建能力
 │   ├── admin/              # admin shell 源码目录（不发布，@shell/* 别名引用，见下方专节）
-│   ├── admin-vite/         # @skyroc/web-admin-vite，构建预设
+│   ├── admin-vite/         # 共享 Vite 配置源码（不发布，相对路径引用，见下方专节）
 │   └── shadcn-ui/          # @skyroc/web-ui
 └── native/                 # React Native / Expo 专属能力
     └── ui/                 # @skyroc/native-ui
@@ -79,9 +79,8 @@ packages/
 - 它的 `package.json` 只是给 pnpm 的依赖清单（`private: true`，永不发布），
   没有 `exports`——消费方一律经 **`@shell/*` 别名** 访问
   （`@shell/layouts`、`@shell/theme`、`@shell/styles/global.css`……）。
-- 别名两侧同名：monorepo 里指向 `packages/web/admin/*`（app 的 vite.config 显式传
-  `shellAlias: '../../packages/web/admin'`），`pnpm create skyroc` 生成的独立项目里指向
-  `src/framework/*`（admin-vite 的默认值）。因此 **shell 源码在两侧字节相同**，
+- 别名两侧同名：monorepo 里指向 `packages/web/admin/*`（admin-vite 的默认值），`pnpm create skyroc` 生成的独立项目里指向
+  `src/framework/*`（生成时改写该默认值）。因此 **shell 源码在两侧字节相同**，
   生成时只需整目录复制，不需要改写任何 import。
 - 全局命名空间声明（`Api` / `App` / `Theme` / 路由增强）都在 shell 里；
   monorepo 内的 app 通过 tsconfig `include` 的
@@ -96,12 +95,22 @@ packages/
 「复制进项目」的 shadcn 模型；而 `web-ui` / `utils` 这类底座是消费者当黑盒用的，
 继续走 npm。
 
+## 共享 Vite 配置（`web/admin-vite/`）
+
+和 shell 一样是集中维护的源码，不构建、不发包；`package.json` 只用来声明插件依赖。
+
+- app 的 `vite.config.ts` 用相对路径导入 `../../packages/web/admin-vite/src`。`@shell` 等别名由这份配置创建，
+  加载 `vite.config.ts` 时还不存在，不能用来引用它。
+- app 的 `devDependencies` 仍保留 `@skyroc/web-admin-vite`，只为让 turbo 在它变化时让 app 的构建缓存失效。
+- `create-skyroc` 把 `src/` 复制到生成项目的 `vite/`，把它的依赖并入 `devDependencies`，并将默认 shell 路径改写为
+  `src/framework`。不能放 `build/`，仓库的 `.gitignore` 会忽略同名目录。
+
 ## 包命名
 
 | 包类别          | 命名方式           | 示例                                             |
 | --------------- | ------------------ | ------------------------------------------------ |
 | 跨平台能力      | 不带平台前缀       | `@skyroc/utils`、`@skyroc/hooks`、`@skyroc/form` |
-| Web 专属能力    | `@skyroc/web-*`    | `@skyroc/web-ui`、`@skyroc/web-admin-vite`       |
+| Web 专属能力    | `@skyroc/web-*`    | `@skyroc/web-ui`                                 |
 | Native 专属能力 | `@skyroc/native-*` | `@skyroc/native-ui`                              |
 
 新增平台 UI 包时不要使用 `@skyroc/ui` 这种无法识别所属平台的裸名。
@@ -132,7 +141,7 @@ hooks
 - 跨平台包不得依赖 Web 或 Native 平台包。
 - Web 和 Native 包不得互相依赖。
 - 包之间只能通过公开 `exports` 访问，不得导入其他包的 `src` 内部路径。
-  唯一例外是 admin shell：它经 `@shell/*` 别名按目录访问（见上方专节）。
+  例外只有两个：admin shell 经 `@shell/*` 别名按目录访问，共享 Vite 配置按相对路径导入（见上方专节）。
 - 上一条约束的是模块导入。构建脚本可以把其他包或应用的源码当作文件读取，例如 `@skyroc/cli/build`
   读取 Demo 生成组件数据、playground 读取 `web-ui` 源码生成 registry；这类任务须在 `turbo.json` 的
   `inputs` 中列出包外文件，避免命中过期缓存。

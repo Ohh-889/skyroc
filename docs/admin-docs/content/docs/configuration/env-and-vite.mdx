@@ -8,12 +8,12 @@ description: 理解 apps/admin 的 .env 加载、开发代理、defineConfig 预
 ```text
 apps/admin/.env*
   -> apps/admin/vite.config.ts
-    -> @skyroc/web-admin-vite
+    -> packages/web/admin-vite/src
       -> Vite runtime
       -> apps/admin/src import.meta.env
 ```
 
-`.env*` 提供运行时和代理参数；`apps/admin/vite.config.ts` 描述当前应用和共享预设的差异；`@skyroc/web-admin-vite` 负责生成 Vite 配置、读取 env、创建代理、注入插件和全局常量。
+`.env*` 提供运行时和代理参数；`apps/admin/vite.config.ts` 描述当前应用和共享预设的差异；`packages/web/admin-vite` 负责生成 Vite 配置、读取 env、创建代理、注入插件和全局常量。
 
 ## 适用场景
 
@@ -36,7 +36,7 @@ apps/admin/.env*
 | `apps/admin/.env`                       | 公共环境变量。包含应用标题、路由模式、代理开关、服务 code、默认后端和图标前缀等。 |
 | `apps/admin/.env.test`                  | test mode 覆盖项。当前主要覆盖测试环境后端地址和其他服务地址。                    |
 | `apps/admin/.env.prod`                  | prod mode 覆盖项。当前主要覆盖生产环境后端地址和其他服务地址。                    |
-| `apps/admin/vite.config.ts`             | 应用 Vite 入口。直接使用 `@skyroc/web-admin-vite` 的 `defineConfig`。             |
+| `apps/admin/vite.config.ts`             | 应用 Vite 入口。直接使用 `packages/web/admin-vite` 的 `defineConfig`。            |
 | `apps/admin-example/vite.config.ts`     | 示例应用 Vite 入口。沿用同一套 admin preset，只额外指定示例应用 dev server 端口。 |
 | `apps/admin/src/types/vite-env.d.ts`    | `import.meta.env` 类型声明。新增 env 时应同步这里。                               |
 | `apps/admin/src/utils/service.ts`       | 前端请求层根据 env 生成真实 baseURL 或代理 baseURL。                              |
@@ -55,7 +55,7 @@ apps/admin/.env*
 | `pnpm --filter skyroc-admin build:test` | `test`                 | `.env` + `.env.test`                |
 | `pnpm --filter skyroc-admin preview`    | Vite preview 默认 mode | 已构建产物的运行配置来自构建时 mode |
 
-`@skyroc/web-admin-vite` 的 `defineConfig` 会在内部执行：
+`packages/web/admin-vite` 的 `defineConfig` 会在内部执行：
 
 ```ts
 const root = application.root ?? process.cwd();
@@ -95,9 +95,9 @@ const env = loadEnv(configEnv.mode, application.envDir ?? root);
 | `VITE_ICON_LOCAL_PREFIX` | 本地 svg 图标前缀，当前 `globalConfig.localIconPrefix` 会读取它。 |
 | `VITE_ICONIFY_URL`       | `setupAdminPlugins()` 中的 Iconify 离线服务地址。                 |
 
-`@skyroc/web-admin-vite` 的图标插件也可以通过 `application.plugins.unpluginIcon`、`application.plugins.unocss` 和 `application.plugins.autoImport` 传入图标相关 options。应用运行时读取的 env 和构建插件 options 不要混在一起：页面和运行时读取 `import.meta.env`，构建期插件差异放到 `vite.config.ts`。
+`packages/web/admin-vite` 的图标插件也可以通过 `application.plugins.unpluginIcon`、`application.plugins.unocss` 和 `application.plugins.autoImport` 传入图标相关 options。应用运行时读取的 env 和构建插件 options 不要混在一起：页面和运行时读取 `import.meta.env`，构建期插件差异放到 `vite.config.ts`。
 
-默认情况下不需要在 `vite.config.ts` 里专门写图标配置。`@skyroc/web-admin-vite` 会按当前应用启动目录解析 `src/assets/svg-icon`，并同时配置：
+默认情况下不需要在 `vite.config.ts` 里专门写图标配置。`packages/web/admin-vite` 会按当前应用启动目录解析 `src/assets/svg-icon`，并同时配置：
 
 | 插件配置                           | 作用                                                       |
 | ---------------------------------- | ---------------------------------------------------------- |
@@ -141,29 +141,22 @@ VITE_OTHER_SERVICE_BASE_URL={ demo: "http://localhost:9528" }
 当前 `apps/admin/vite.config.ts` 很薄：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
-export default defineConfig({
-  application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    }
-  }
-});
+export default defineConfig();
 ```
 
-这表示 `apps/admin` 接受共享 Vite 预设的大部分默认值，只声明本应用的 SCSS 全局注入。
+这表示 `apps/admin` 完全使用共享 Vite 预设的默认值，包括 `@/styles/scss/global.scss` 的全局注入和指向 `packages/web/admin` 的 `@shell` 别名。
+
+预设是直接引用的源码，不构建、不发包，改完重启 Vite 即可生效。这里必须用相对路径：加载 `vite.config.ts` 时别名还不存在。`pnpm create skyroc` 生成的独立项目会把这份源码复制到 `vite/`，并从 `./vite` 导入。
 
 `apps/admin-example/vite.config.ts` 也是同一套写法，只额外保留示例应用端口：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    },
     server: {
       port: 9528
     }
@@ -184,7 +177,7 @@ defineConfig(configEnv => ({ application: {}, vite: {} }));
 函数写法适合根据 `mode` 或命令动态配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig(configEnv => {
   return {
@@ -197,7 +190,7 @@ export default defineConfig(configEnv => {
 
 ## `application` 和 `vite` 的边界
 
-`@skyroc/web-admin-vite` 刻意把配置分成两层：
+`packages/web/admin-vite` 刻意把配置分成两层：
 
 | 字段          | 职责                                               | 示例                                                                                         |
 | ------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -214,7 +207,7 @@ export default defineConfig(configEnv => {
 示例：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -247,10 +240,10 @@ export default defineConfig({
 | `base`    | 优先使用 `application.base`，否则读取 `VITE_BASE_URL`，再否则为 `/`。                                                                       |
 | `build`   | 使用 admin 构建输出规则，拆分 CSS、图片、页面 chunk、组件 chunk 和基础 vendor chunk。                                                       |
 | `define`  | 注入 `__DEV__`；默认还会注入 `BUILD_TIME`。                                                                                                 |
-| `css`     | 当 `application.css.additionalData` 存在时，写入 SCSS preprocessor options。                                                                |
+| `css`     | 默认向 SCSS 注入 `@/styles/scss/global.scss`，可用 `application.css` 覆盖或关闭。                                                           |
 | `plugins` | 注入 TanStack Devtools、TanStack Router、React、Babel、UnoCSS、Icons、auto-import、HTML、inspect、remove-console、project info 等内置插件。 |
 | `preview` | 默认端口 `9725`。                                                                                                                           |
-| `resolve` | 默认 `@ -> src`、`~ -> .`，并 dedupe React runtime。                                                                                        |
+| `resolve` | 默认 `@ -> src`、`~ -> .`、`@shell -> ../../packages/web/admin`，并 dedupe React runtime。                                                  |
 | `server`  | 默认 `host = 0.0.0.0`、`open = true`、`port = 9527`，并配置 warmup 文件。                                                                   |
 | `proxy`   | dev server 下按 env 生成代理。                                                                                                              |
 
@@ -262,7 +255,7 @@ export default defineConfig({
 
 ### Vite dev server 代理
 
-`@skyroc/web-admin-vite` 默认在满足下面条件时创建代理：
+`packages/web/admin-vite` 默认在满足下面条件时创建代理：
 
 ```text
 configEnv.command === 'serve'
@@ -342,13 +335,10 @@ pnpm --filter skyroc-admin dev
 在 `apps/admin/vite.config.ts` 中修改 admin preset 的 server 配置：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
-    css: {
-      additionalData: '@use "@/styles/scss/global.scss" as *;'
-    },
     server: {
       open: false,
       port: 3000
@@ -381,7 +371,7 @@ VITE_OTHER_SERVICE_BASE_URL={ demo: "http://localhost:9528", auth: "https://auth
 如果某个应用不需要项目启动提示：
 
 ```ts
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 export default defineConfig({
   application: {
@@ -411,7 +401,7 @@ export default defineConfig({
 ```ts
 import { fileURLToPath } from 'node:url';
 
-import { defineConfig } from '@skyroc/web-admin-vite';
+import { defineConfig } from '../../packages/web/admin-vite/src';
 
 const iconOptions = {
   iconPrefix: 'icon',
@@ -442,7 +432,7 @@ export default defineConfig({
 | `VITE_OTHER_SERVICE_BASE_URL` 写成非法 JSON/JSON5 | 使用对象字符串，key 对应代理前缀和请求层 other key。解析失败时其他服务会变成空对象。                      |
 | 把后端服务地址硬编码进 API 文件                   | 优先通过 `.env.test` / `.env.prod` 配置，再让请求实例读取 `getServiceBaseURL()` 的结果。                  |
 | 在 `vite.config.ts` 顶层平铺 Vite 配置            | 使用 `application` 描述 admin preset 差异，使用 `vite` 放原始 Vite 配置。                                 |
-| 在 `apps/admin` 里复制 admin-vite 内置插件组合    | 通过 `application.plugins` 修改开关或参数；可复用默认行为应留在 `@skyroc/web-admin-vite`。                |
+| 在 `apps/admin` 里复制 admin-vite 内置插件组合    | 通过 `application.plugins` 修改开关或参数；可复用默认行为应留在 `packages/web/admin-vite`。               |
 | 新增 env 后没有类型                               | 同步更新 `apps/admin/src/types/vite-env.d.ts`，让 `import.meta.env` 可检查。                              |
 
 ## 排查顺序

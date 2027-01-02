@@ -62,7 +62,7 @@ The following changes affect users when they upgrade and are treated as breaking
 | `@skyroc/form`, `@skyroc/hooks`, `@skyroc/core-state`                | Removing or changing the parameters, return values or behavior of hooks, components or functions          |
 | `@skyroc/utils`, `@skyroc/color`, `@skyroc/axios`, `@skyroc/service` | Removing or changing exported functions, subpath exports, types or default behavior                       |
 | `@skyroc/expo-bluetooth`, `@skyroc/expo-wechat`                      | Removing or changing JS APIs or native configuration, or raising the minimum Expo, iOS or Android version |
-| `create-skyroc`, `@skyroc/scripts`, `@skyroc/web-admin-vite`         | Removing or changing commands, arguments or options, or raising the minimum Node or Vite version          |
+| `create-skyroc`, `@skyroc/scripts`                                   | Removing or changing commands, arguments or options, or raising the minimum Node or Vite version          |
 
 ### Major versions of packages
 
