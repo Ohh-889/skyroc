@@ -13,9 +13,9 @@ async function syncWebUiChangelog(): Promise<void> {
   const chinesePath = path.join(directory, 'CHANGELOG_ZH.md');
   const english = await readFile(englishPath, 'utf8');
   const chinese = await readFile(chinesePath, 'utf8');
-  const heading = '## ' + release.newVersion;
+  const heading = `## ${release.newVersion}`;
   const section = english.split(/(?=^## )/m)[1];
-  if (!section?.startsWith(heading + '\n')) throw new Error('Missing Web UI release notes for ' + heading);
+  if (!section?.startsWith(`${heading}\n`)) throw new Error(`Missing Web UI release notes for ${heading}`);
   if (chinese.split('\n').includes(heading)) return;
 
   const translated = section
@@ -23,10 +23,10 @@ async function syncWebUiChangelog(): Promise<void> {
     .replace(/^### Minor Changes$/gm, '### 次版本更新')
     .replace(/^### Patch Changes$/gm, '### 补丁更新')
     .replace(/^- (.*)$/gm, (_, line: string) => {
-      if (line.startsWith('Updated dependencies')) return '- ' + line.replace('Updated dependencies', '更新依赖');
+      if (line.startsWith('Updated dependencies')) return `- ${line.replace('Updated dependencies', '更新依赖')}`;
       const match = line.match(/^((?:[a-f0-9]{7,40}: )?).+?\s*<!-- zh-CN: (.+?) -->$/);
-      if (!match) throw new Error('Missing <!-- zh-CN: 中文说明 --> in Web UI changeset: ' + line);
-      return '- ' + match[1] + match[2];
+      if (!match) throw new Error(`Missing <!-- zh-CN: 中文说明 --> in Web UI changeset: ${line}`);
+      return `- ${match[1]}${match[2]}`;
     });
 
   const cleaned = section.replace(/ +<!-- zh-CN: .+? -->$/gm, '');
@@ -36,7 +36,7 @@ async function syncWebUiChangelog(): Promise<void> {
   );
   await writeFile(
     chinesePath,
-    chinese.replace(/^## /m, () => translated.trimEnd() + '\n\n## ')
+    chinese.replace(/^## /m, () => `${translated.trimEnd()}\n\n## `)
   );
 }
 
