@@ -12,7 +12,7 @@ const theme = {
   darkMode: false,
   header: { height: 56 },
   layout: { mode: 'vertical' },
-  sider: { inverted: true, mixChildMenuWidth: 192, mixCollapsedWidth: 48, mixWidth: 80 },
+  sider: { autoSelectFirstMenu: false, inverted: true, mixChildMenuWidth: 192, mixCollapsedWidth: 48, mixWidth: 80 },
   themeColor: '#1677ff'
 };
 const state = {
@@ -36,6 +36,7 @@ const menus = {
   changeActiveSecondLevelMenuKey: vi.fn(),
   childLevelMenus: [user],
   drawerVisible: false,
+  getFirstPageKey: vi.fn((_key: string): string | undefined => '/users'),
   firstLevelMenus: [home, { key: '/manage', label: '管理' }, { key: '/logs', label: '日志' }],
   menus: [home, { key: 'line', type: 'divider' }, manage, logs],
   openKeys: ['/manage', '/accounts'],
@@ -68,6 +69,7 @@ function managementGroup() {
 beforeEach(() => {
   vi.clearAllMocks();
   theme.darkMode = false;
+  theme.sider.autoSelectFirstMenu = false;
   state.mixSiderFixed = false;
   state.siderCollapse = false;
   menus.activeFirstLevelMenuKey = '/manage';
@@ -156,6 +158,35 @@ describe('布局菜单', () => {
     expect(sider.getByText('新')).toBeInTheDocument();
     fireEvent.click(sider.getByText('首页'));
     expect(menus.routerPushByKey).toHaveBeenLastCalledWith('/home');
+  });
+
+  it('开启自动选择后，混合布局点击一级菜单直接进入第一个页面', async () => {
+    theme.sider.autoSelectFirstMenu = true;
+    menus.activeFirstLevelMenuKey = '/other';
+    const { header } = await renderMenu('vertical-hybrid-header-first');
+    fireEvent.click(header.getByText('管理'));
+    expect(menus.getFirstPageKey).toHaveBeenCalledWith('/manage');
+    expect(menus.routerPushByKey).toHaveBeenCalledExactlyOnceWith('/users');
+    expect(menus.setDrawerVisible).not.toHaveBeenCalled();
+  });
+
+  it('自动选择在侧栏优先布局生效，没有可选页面时只切换菜单', async () => {
+    theme.sider.autoSelectFirstMenu = true;
+    const { sider } = await renderMenu('top-hybrid-sidebar-first');
+    fireEvent.click(sider.getByText('管理'));
+    expect(menus.routerPushByKey).toHaveBeenCalledExactlyOnceWith('/users');
+    menus.getFirstPageKey.mockReturnValueOnce(undefined);
+    fireEvent.click(sider.getByText('日志'));
+    expect(menus.changeActiveFirstLevelMenuKey).toHaveBeenLastCalledWith('/logs');
+    expect(menus.routerPushByKey).toHaveBeenCalledOnce();
+  });
+
+  it('纵向混合布局不提供自动选择设置，点击后只展开子菜单', async () => {
+    theme.sider.autoSelectFirstMenu = true;
+    const { sider } = await renderMenu('vertical-mix');
+    fireEvent.click(sider.getByText('管理', { selector: 'p' }));
+    expect(menus.setDrawerVisible).toHaveBeenCalledWith(true);
+    expect(menus.routerPushByKey).not.toHaveBeenCalled();
   });
 
   it('纵向混合菜单可展开、固定子菜单，离开后重置一级选择', async () => {

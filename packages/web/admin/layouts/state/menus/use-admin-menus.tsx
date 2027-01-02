@@ -114,6 +114,11 @@ export const useAdminMenus = (categoryKey?: string) => {
     setMenuState({ activeSecondLevelMenuKey: key || '' });
   }
 
+  /** Find the first page under a top-level menu, skipping external links. 查找一级菜单下的第一个页面，跳过外链。 */
+  function getFirstPageKey(firstLevelKey: string) {
+    return findFirstPageKey(rawMenus.find(menu => menu.key === firstLevelKey)?.children);
+  }
+
   function setDrawerVisible(visible: boolean) {
     setMenuState({ drawerVisible: visible });
   }
@@ -151,9 +156,24 @@ export const useAdminMenus = (categoryKey?: string) => {
     routerPushByKey,
     changeActiveFirstLevelMenuKey,
     changeActiveSecondLevelMenuKey,
+    getFirstPageKey,
     getMenuInfoByPath
   };
 };
+
+function findFirstPageKey(menus: GeneratedMenu[] = []): string | undefined {
+  for (const menu of menus) {
+    if (menu.children?.length) {
+      const key = findFirstPageKey(menu.children);
+
+      if (key) return key;
+    } else if (menu.type !== 'divider' && !menu.href) {
+      return menu.key;
+    }
+  }
+
+  return undefined;
+}
 
 function createRouteSearch(query: Api.Route.BackendRouteQuery[] | null | undefined) {
   const search: Record<string, string> = {};

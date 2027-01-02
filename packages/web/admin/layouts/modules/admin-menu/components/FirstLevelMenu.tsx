@@ -4,6 +4,7 @@ import { ScrollArea } from '@skyroc/web-ui';
 import { clsx } from 'clsx';
 import { cloneElement, memo } from 'react';
 
+import { LAYOUT_MODE_TOP_HYBRID_SIDEBAR_FIRST } from '../../../constant';
 import MenuToggler from '../../../state/menus/MenuToggler';
 import { useAdminMenus } from '../../../state/menus/use-admin-menus';
 import { useAdminState } from '../../../state/use-admin-state';
@@ -101,7 +102,8 @@ const FirstLevelMenu = memo((props: FirstLevelMenuProps) => {
   const { children, inverted, mode = FirstLevelMenuMode.All, onSelect } = props;
 
   const {
-    sider: { mixCollapsedWidth, mixWidth }
+    layout,
+    sider: { autoSelectFirstMenu, mixCollapsedWidth, mixWidth }
   } = useSettingsTheme();
 
   const { siderCollapse } = useAdminState();
@@ -111,7 +113,9 @@ const FirstLevelMenu = memo((props: FirstLevelMenuProps) => {
     activeSecondLevelMenuKey,
     changeActiveFirstLevelMenuKey,
     changeActiveSecondLevelMenuKey,
+    getFirstPageKey,
     menus: allMenus,
+    routerPushByKey,
     secondLevelMenus
   } = useAdminMenus();
 
@@ -123,6 +127,20 @@ const FirstLevelMenu = memo((props: FirstLevelMenuProps) => {
 
   // Choose the active menu resolver for this mode. 根据模式选择对应的激活菜单函数
   const handleSelectMenu = isFirst ? changeActiveFirstLevelMenuKey : changeActiveSecondLevelMenuKey;
+
+  // The theme drawer offers this setting only in hybrid modes, so vertical-mix ignores it.
+  // 主题抽屉只在混合布局中提供该设置，因此 vertical-mix 不受影响。
+  const autoSelect = autoSelectFirstMenu && layout.mode === LAYOUT_MODE_TOP_HYBRID_SIDEBAR_FIRST;
+
+  function handleOpenSubmenu(key: string) {
+    const firstPageKey = autoSelect ? getFirstPageKey(key) : undefined;
+
+    if (firstPageKey) {
+      routerPushByKey(firstPageKey);
+    } else {
+      onSelect?.();
+    }
+  }
 
   const firstLevelMenuStyle = {
     width: `${siderCollapse ? mixCollapsedWidth : mixWidth}px`
@@ -145,7 +163,7 @@ const FirstLevelMenu = memo((props: FirstLevelMenuProps) => {
                 key={item.key}
                 menu={item}
                 mode={mode}
-                onClick={onSelect}
+                onClick={() => handleOpenSubmenu(item.key)}
                 onSelectMenu={handleSelectMenu}
               />
             ))}

@@ -23,13 +23,14 @@ function findChildren(menus: Menu.CommonMenu[], key: string) {
 const HorizontalMenu = memo((props: Props) => {
   const { mode } = props;
 
-  const { header } = useSettingsTheme();
+  const { header, sider } = useSettingsTheme();
 
   const {
     activeFirstLevelMenuKey,
     changeActiveFirstLevelMenuKey,
     changeActiveSecondLevelMenuKey,
     firstLevelMenus,
+    getFirstPageKey,
     menus,
     routerPushByKey,
     secondLevelMenus,
@@ -61,9 +62,14 @@ const HorizontalMenu = memo((props: Props) => {
       changeActiveFirstLevelMenuKey(menuInfo.key);
 
       const children = findChildren(menus, menuInfo.key);
+      const firstPageKey = sider.autoSelectFirstMenu ? getFirstPageKey(menuInfo.key) : undefined;
 
       if (!children.length) {
         routerPushByKey(menuInfo.key);
+      } else if (firstPageKey) {
+        // Drop a manual second-level choice so it follows the new route. 清除手动选择的二级菜单，使其跟随新路由。
+        changeActiveSecondLevelMenuKey();
+        routerPushByKey(firstPageKey);
       } else {
         const child = children[0].children || [];
 

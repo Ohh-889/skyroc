@@ -155,4 +155,29 @@ describe('useAdminMenus', () => {
     expect(getHome()).toBe('/home');
   });
 
+  it('查找一级菜单下的第一个页面时逐层深入，跳过分割线和外链', async () => {
+    const { wrapper } = await createLayoutContext('/home', [
+      { id: 'home', path: '/home' },
+      {
+        id: 'system',
+        path: '/system',
+        children: [
+          { id: 'line', path: '/line', menu: { order: 1, type: 'divider' } },
+          {
+            id: 'links',
+            path: '/links',
+            menu: { order: 2 },
+            children: [{ id: 'docs', path: '/docs', href: 'https://example.org' }]
+          },
+          { id: 'accounts', path: '/accounts', menu: { order: 3 }, children: [{ id: 'users', path: '/users' }] }
+        ]
+      },
+      { id: 'external', path: '/external', children: [{ id: 'site', path: '/site', href: 'https://example.org' }] }
+    ]);
+    const { result } = renderHook(() => useAdminMenus(), { wrapper });
+
+    expect(result.current.getFirstPageKey('/system')).toBe('/users');
+    expect(result.current.getFirstPageKey('/external')).toBeUndefined();
+    expect(result.current.getFirstPageKey('/home')).toBeUndefined();
+  });
 });
