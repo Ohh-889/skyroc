@@ -68,6 +68,27 @@ describe('AdminTab', () => {
     expect(navigate).toHaveBeenNthCalledWith(2, { to: '/users' });
   });
 
+  it('中键仅在开启设置后关闭标签，首页和固定标签不受影响', async () => {
+    const { result, visit } = await renderBar();
+    await visit('/logs');
+    act(() => result.current.fixTab('/users'));
+    const middleClick = (label: string) =>
+      fireEvent(screen.getByText(label), new MouseEvent('auxclick', { bubbles: true, button: 1 }));
+
+    middleClick('route.logs');
+    expect(screen.getByText('route.logs')).toBeInTheDocument();
+
+    theme.tab.closeTabByMiddleClick = true;
+    await visit('/detail');
+    middleClick('首页');
+    middleClick('用户');
+    fireEvent(screen.getByText('route.logs'), new MouseEvent('auxclick', { bubbles: true, button: 2 }));
+    expect(result.current.tabs.map(item => item.id)).toEqual(['/home', '/users', '/logs', '/detail']);
+    middleClick('route.logs');
+    expect(screen.queryByText('route.logs')).not.toBeInTheDocument();
+    theme.tab.closeTabByMiddleClick = false;
+  });
+
   it('刷新按钮短暂隐藏内容，全屏按钮切换布局并显示退出图标', async () => {
     const { wrapper } = await renderBar('chrome');
     const { result } = renderHook(useAdminState, { wrapper });

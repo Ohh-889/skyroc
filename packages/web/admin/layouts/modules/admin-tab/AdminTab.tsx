@@ -56,6 +56,17 @@ const AdminTab = () => {
     removeTab(tab.id);
   }
 
+  // Stop the browser from starting middle-button autoscroll on the tab bar. 阻止中键在标签栏上触发浏览器的自动滚动。
+  function handleMouseDown(event: React.MouseEvent) {
+    if (event.button === 1 && tabSettings.closeTabByMiddleClick) event.preventDefault();
+  }
+
+  function handleAuxClick(event: React.MouseEvent, tab: App.Global.Tab) {
+    if (event.button !== 1 || !tabSettings.closeTabByMiddleClick || isTabRetain(tab.id)) return;
+
+    handleCloseTab(tab);
+  }
+
   function switchTab(tab: App.Global.Tab) {
     switchRouteByTab(tab);
   }
@@ -96,6 +107,8 @@ const AdminTab = () => {
                 <div
                   className={tabSettings.mode === 'slider' ? 'h-full' : undefined}
                   id={tab.id}
+                  onAuxClick={event => handleAuxClick(event, tab)}
+                  onMouseDown={handleMouseDown}
                 >
                   <PageTab
                     active={tab.id === activeTabId}
