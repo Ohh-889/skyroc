@@ -1,24 +1,18 @@
 import { Outlet, createRootRouteWithContext, useLocation, useMatches } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-
 import ErrorPage from './error';
 import GlobalLoading from './loading';
 import NotFound from './not-found';
 
-interface RouteMatchWithStaticData {
-  /** Route metadata used by global document side effects. */
-  staticData?: Router.Meta;
-}
-
-function getCurrentRouteMeta(matches: RouteMatchWithStaticData[]) {
-  return matches.findLast(match => match.staticData?.i18nKey || match.staticData?.title)?.staticData ?? null;
-}
-
 const Root = () => {
   const { pathname } = useLocation();
-  const matches = useMatches();
+  // Use the deepest route that has a title, since index routes may keep it on the parent layout
+  // 取最深一级有标题的路由，因为 index 路由的标题可能写在父级 layout 上
+  const routeMeta = useMatches({
+    select: matches => matches.findLast(match => match.staticData.i18nKey || match.staticData.title)?.staticData
+  });
   const { t } = useTranslation();
-  const routeMeta = getCurrentRouteMeta(matches);
+
   const documentTitle = routeMeta?.i18nKey ? t(routeMeta.i18nKey) : routeMeta?.title;
 
   useEffect(() => {
