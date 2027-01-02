@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setupAppVersionNotification } from '@shell/runtime/app-update';
+import { getHtmlBuildTime, setupAppVersionNotification } from '@shell/runtime';
 
 const CURRENT_BUILD_TIME = '2026-01-01 00:00:00';
 const NEWER_BUILD_TIME = '2026-02-02 00:00:00';
@@ -51,6 +51,24 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+});
+
+describe('getHtmlBuildTime', () => {
+  it('按部署目录构造防缓存 URL，并透传取消信号', async () => {
+    const { signal } = new AbortController();
+    const now = Date.now();
+    await expect(getHtmlBuildTime({ baseUrl: '/admin/', signal })).resolves.toBe(CURRENT_BUILD_TIME);
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(`/admin/index.html?time=${now}`, { signal });
+  });
+
+  it.each([
+    [503, htmlWith(NEWER_BUILD_TIME)],
+    [200, '<html></html>'],
+    [200, htmlWith('')]
+  ] as const)('响应状态 %i 或构建标签无效时返回 null（%s）', async (status, body) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body, { status })));
+    await expect(getHtmlBuildTime()).resolves.toBeNull();
+  });
 });
 
 describe('setupAppVersionNotification - 开关', () => {
